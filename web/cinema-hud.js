@@ -12,18 +12,19 @@ import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
 import { cinemaStageFormatSignal } from "./cinema-stage.js";
 import { USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFlag } from "./user-prefs.js";
 import { modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus } from "./modal-a11y.js";
+import { ktvIconSetButton } from "./icons.js";
 
 const CINEMA_HUD_SLEEP_STEPS = [0, 30, 60, 90];
 
-function cinemaHudMakeBtn(label, cls, onClick, title = "") {
+function cinemaHudMakeBtn(label, cls, onClick, title = "", iconName = "") {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = cls;
-  btn.textContent = label;
-  if (title) {
-    btn.title = title;
-    btn.setAttribute("aria-label", title);
-  }
+  ktvIconSetButton(btn, iconName, label, {
+    iconOnly: Boolean(iconName && !label),
+    title,
+    ariaLabel: title || label,
+  });
   btn.addEventListener("click", onClick);
   return btn;
 }
@@ -94,14 +95,14 @@ function cinemaHudRenderBar(hudEl, opts, actions) {
   prevBtn.setAttribute("dir", "ltr");
   actionRow.appendChild(prevBtn);
   if (opts.hasPreviousChannel?.()) {
-    actionRow.appendChild(cinemaHudMakeBtn("↩", "zap-btn", () => opts.onLastChannel?.(), t(lang, "lastChannel")));
+    actionRow.appendChild(cinemaHudMakeBtn("", "zap-btn", () => opts.onLastChannel?.(), t(lang, "lastChannel"), "history"));
   }
   const nextBtn = cinemaHudMakeBtn("CH+", "zap-btn", () => opts.onZap?.(1), t(lang, "nextChannel"));
   nextBtn.setAttribute("dir", "ltr");
   actionRow.appendChild(nextBtn);
-  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "guideDrawerBtn"), "action-btn", actions.openGuide));
-  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "epgGuideBtn"), "action-btn", () => opts.onOpenEpg?.()));
-  actionRow.appendChild(cinemaHudMakeBtn("✕", "action-btn", () => opts.onExitFullscreen?.(), t(lang, "fullscreenExit")));
+  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "guideDrawerBtn"), "action-btn", actions.openGuide, "", "menu"));
+  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "epgGuideBtn"), "action-btn", () => opts.onOpenEpg?.(), "", "guide"));
+  actionRow.appendChild(cinemaHudMakeBtn("", "action-btn", () => opts.onExitFullscreen?.(), t(lang, "fullscreenExit"), "exitFullscreen"));
   hudEl.replaceChildren(cinemaHudBuildMainInfo(ch, opts, lang), actionRow);
 }
 
@@ -169,9 +170,10 @@ function cinemaHudRenderQualityMenu(els, hudState, levels, lang, onPick) {
   }
   els.qualityWrap.hidden = false;
   const active = levels.find((l) => l.active) || levels[0];
-  els.qualityBtn.textContent = active.index === -1
+  const qLabel = active.index === -1
     ? `HD · ${t(lang, "qualityAuto")}`
     : cinemaHudFormatLevelLabel(active, lang);
+  ktvIconSetButton(els.qualityBtn, "quality", qLabel, { title: t(lang, "qualityBtn") });
 
   const frag = document.createDocumentFragment();
   for (const lv of levels) {
@@ -192,10 +194,11 @@ function cinemaHudSyncSleepBtn(btn, remainingMins, lang) {
   const active = remainingMins > 0;
   btn.classList.toggle("active", active);
   btn.setAttribute("aria-pressed", String(active));
-  btn.textContent = active ? `🌙 ${tFormat(lang, "sleepMinutes", { mins: remainingMins })}` : `🌙 ${t(lang, "sleepBtn")}`;
-  btn.title = active
+  const text = active ? tFormat(lang, "sleepMinutes", { mins: remainingMins }) : t(lang, "sleepBtn");
+  const title = active
     ? `${t(lang, "sleepBtn")}: ${tFormat(lang, "sleepMinutes", { mins: remainingMins })}`
     : `${t(lang, "sleepBtn")}: ${t(lang, "sleepOff")}`;
+  ktvIconSetButton(btn, "sleep", text, { title, ariaLabel: title });
 }
 
 function cinemaHudSyncDockCapabilities(els, videoEl, isHlsPlaying) {
@@ -247,12 +250,15 @@ function cinemaHudCycleSleep(hudState, els, opts) {
   return nextStep;
 }
 
-function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
-  const onKeydown = (evt) => {
-    if (!hudState.guideOpen) { return; }
-    if (evt.key === "Escape") { evt.preventDefault?.(); close(); return; }
-    modalA11yTrapFocus(evt, els.guideDrawer);
+function cinemaHudMakeDialogKeyHandler(isOpenFn, dialogEl, closeFn) {
+  return (evt) => {
+    if (!isOpenFn()) { return; }
+    if (evt.key === "Escape") { evt.preventDefault?.(); closeFn(); return; }
+    modalA11yTrapFocus(evt, dialogEl);
   };
+}
+
+function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
   const close = () => {
     if (!hudState.guideOpen) { return false; }
     hudState.guideOpen = false;
@@ -261,6 +267,7 @@ function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
     focusMgr.restore(els.fullscreenBtn);
     return true;
   };
+  const onKeydown = cinemaHudMakeDialogKeyHandler(() => hudState.guideOpen, els.guideDrawer, close);
   const open = () => {
     if (!els.guideDrawer) { return; }
     const wasOpen = hudState.guideOpen;
@@ -276,11 +283,41 @@ function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
   return { open, close };
 }
 
+function cinemaHudToggleSettingsPopover(els, hudState, open, onKeydown, focusMgr) {
+  hudState.settingsOpen = open;
+  if (els.settingsPopover) { els.settingsPopover.hidden = !open; }
+  els.settingsBtn?.setAttribute?.("aria-expanded", String(open));
+  if (open) {
+    focusMgr.capture();
+    document.addEventListener("keydown", onKeydown);
+    modalA11yGetFocusable(els.settingsPopover)[0]?.focus?.();
+    return true;
+  }
+  document.removeEventListener("keydown", onKeydown);
+  focusMgr.restore(els.settingsBtn);
+  return true;
+}
+
+function cinemaHudCreateSettingsSub(els, hudState) {
+  const focusMgr = modalA11yCreateFocusManager();
+  const close = () => (hudState.settingsOpen ? cinemaHudToggleSettingsPopover(els, hudState, false, onKeydown, focusMgr) : false);
+  const onKeydown = cinemaHudMakeDialogKeyHandler(() => hudState.settingsOpen, els.settingsPopover, close);
+  const open = () => {
+    if (els.settingsPopover && !hudState.settingsOpen) {
+      cinemaHudToggleSettingsPopover(els, hudState, true, onKeydown, focusMgr);
+    }
+  };
+  const toggle = () => (hudState.settingsOpen ? close() : open());
+  els.settingsBtn?.addEventListener("click", (evt) => { evt?.stopPropagation?.(); toggle(); });
+  els.settingsCloseBtn?.addEventListener("click", close);
+  return { open, close, toggle };
+}
+
 function cinemaHudApplyTheater(els, hudState, enabled, persist) {
   hudState.theaterMode = userPrefsApplyBodyMode("theater-mode", els.theaterBtn, USER_PREF_KEYS.theaterMode, enabled, persist);
 }
 
-function cinemaHudBindControls(els, hudState, opts) {
+function cinemaHudBindControls(els, hudState, opts, settings) {
   els.qualityBtn?.addEventListener("click", () => {
     hudState.qualityOpen = !hudState.qualityOpen;
     if (els.qualityPopover) { els.qualityPopover.hidden = !hudState.qualityOpen; }
@@ -290,6 +327,9 @@ function cinemaHudBindControls(els, hudState, opts) {
     document.addEventListener("click", (evt) => {
       if (hudState.qualityOpen && !els.qualityWrap?.contains?.(evt.target)) {
         cinemaHudCloseQuality(els, hudState);
+      }
+      if (hudState.settingsOpen && !els.settingsPopover?.contains?.(evt.target) && !els.settingsBtn?.contains?.(evt.target)) {
+        settings.close();
       }
     });
   }
@@ -349,15 +389,16 @@ export function cinemaHudCreateController(opts) {
   const els = opts.els || {};
   const focusMgr = modalA11yCreateFocusManager();
   const hudState = {
-    hudTimer: null, guideOpen: false, qualityOpen: false,
+    hudTimer: null, guideOpen: false, qualityOpen: false, settingsOpen: false,
     sleepStep: 0, sleepRemaining: 0, sleepInterval: null,
     theaterMode: Boolean(userPrefsLoadFlag(USER_PREF_KEYS.theaterMode)),
   };
   const guide = cinemaHudCreateGuideSub(els, opts, hudState, focusMgr);
+  const settings = cinemaHudCreateSettingsSub(els, hudState);
   const showHud = () => cinemaHudDisplayBar(els, hudState, opts, guide);
   const hideHud = () => cinemaHudHideBar(els, hudState);
 
-  cinemaHudBindControls(els, hudState, opts);
+  cinemaHudBindControls(els, hudState, opts, settings);
   cinemaHudApplyTheater(els, hudState, hudState.theaterMode, false);
 
   return {
@@ -365,6 +406,8 @@ export function cinemaHudCreateController(opts) {
     syncAll: () => cinemaHudSyncState(els, hudState, opts, guide),
     closeQualityMenu: () => cinemaHudCloseQuality(els, hudState),
     openGuideDrawer: guide.open, closeGuideDrawer: guide.close,
+    openSettings: settings.open, closeSettings: settings.close, toggleSettings: settings.toggle,
+    isSettingsOpen: () => hudState.settingsOpen,
     applyTheater: (en, p = false) => cinemaHudApplyTheater(els, hudState, en, p),
     toggleHud: () => (els.hudBar?.classList?.contains("is-hidden") || els.hudBar?.hidden ? showHud() : hideHud()),
     toggleGuideDrawer: () => (hudState.guideOpen ? guide.close() : guide.open()),

@@ -6,6 +6,7 @@
 
 import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, t } from "./i18n.js";
+import { ktvIconSetButton } from "./icons.js";
 
 const DISCOVERY_CATEGORY_ORDER = [
   "news", "general", "kids", "culture", "entertainment",
@@ -124,8 +125,6 @@ export function discoverySyncLastButton(btnEl, switcherEl, previousChannel, lang
   const name = normalizeSoraniDisplay(channelDisplayName(previousChannel, lang));
   const label = `${t(lang, "lastChannel")}: ${name}`;
   btnEl.hidden = false;
-  btnEl.textContent = "↩";
-  btnEl.title = label;
-  btnEl.setAttribute("aria-label", label);
+  ktvIconSetButton(btnEl, "history", "", { iconOnly: true, title: label, ariaLabel: label });
   switcherEl?.classList?.add("has-last-btn");
 }

@@ -395,7 +395,7 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
       playerPlaceholder: stub(), fullscreenBtn: fsBtn, langButtons: [],
     };
     applyChromeLabels(dom, "en", true);
-    assert.equal(fsBtn.textContent, "⛶ Fullscreen");
+    assert.equal(fsBtn.textContent, "Fullscreen");
     globalThis.document.body.classList.add("tv-fullscreen");
     applyChromeLabels(dom, "kmr", true);
     assert.ok(fsBtn.textContent.includes("Ji Dîmendera Tam"));

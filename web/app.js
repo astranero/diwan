@@ -4,7 +4,7 @@
  * instant discovery chips, bilingual EPG drawer, and Smart TV remote controls.
  */
 
-import { applyChromeLabels, t } from "./i18n.js";
+import { applyChromeLabels, syncFavToggleChrome, t } from "./i18n.js";
 import { epgFormatNowSnippet, epgGetNowProgress, parseXmltvDocument } from "./epg.js";
 import {
   USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFavorites, userPrefsLoadFlag,
@@ -163,8 +163,7 @@ function getFilteredChannels() {
 }
 
 function syncFavToggleButton() {
-  dom.favToggle.classList.toggle("active", state.favoritesOnly);
-  dom.favToggle.setAttribute("aria-pressed", String(state.favoritesOnly));
+  syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang);
 }
 
 function renderDiscovery() {
@@ -216,10 +215,14 @@ function rebuildVisibleCatalog() {
     state.coreChannels, state.starterPacks, state.enabledPacks, state.customChannels, state.syncedChannels
   );
   state.channels = combined.filter((ch) => player.canPlayHls(ch) || Boolean(ch.youtube?.channel_id && ch.youtube.live_now === true));
+  const packTotal = state.starterPacks.reduce((sum, p) => sum + (p.channels?.length || 0), 0);
   if (dom.packsCountBadge) {
-    const packTotal = state.starterPacks.reduce((sum, p) => sum + (p.channels?.length || 0), 0);
     dom.packsCountBadge.textContent = `+${packTotal}`;
     dom.packsCountBadge.hidden = packTotal <= 0;
+  }
+  if (dom.settingsDot) {
+    dom.settingsDot.textContent = `+${packTotal}`;
+    dom.settingsDot.hidden = packTotal <= 0;
   }
   state.category = renderFilterControls(dom.dialectSelect, dom.categorySelect, state.channels, state).category;
   renderChannelGrid();
@@ -287,13 +290,14 @@ function applyTvMode(enabled, persist = false) {
 }
 
 function hasOpenOverlay() {
-  return channelManager.isOpen() || cinemaHud.isGuideDrawerOpen() || epgGuide.isOpen() || cinemaHud.isQualityOpen();
+  return channelManager.isOpen() || cinemaHud.isGuideDrawerOpen() || epgGuide.isOpen() || cinemaHud.isQualityOpen() || cinemaHud.isSettingsOpen();
 }
 
 function closeTopOverlay() {
   if (channelManager.isOpen()) { channelManager.close(); return true; }
   if (cinemaHud.isGuideDrawerOpen()) { cinemaHud.closeGuideDrawer(); return true; }
   if (epgGuide.isOpen()) { epgGuide.close(); return true; }
+  if (cinemaHud.isSettingsOpen()) { cinemaHud.closeSettings(); return true; }
   if (cinemaHud.isQualityOpen()) { cinemaHud.closeQualityMenu(); return true; }
   return false;
 }
@@ -325,7 +329,7 @@ function bindFilterEvents() {
   for (const btn of dom.langButtons) { btn.addEventListener("click", () => applyLanguageDirection(btn.dataset.langBtn)); }
   dom.tvModeBtn?.addEventListener("click", () => applyTvMode(!state.tvMode, true));
   dom.addChannelsBtn.addEventListener("click", () => {
-    clearPendingQuickTune(); cinemaHud.closeQualityMenu(); epgGuide.close(); channelManager.open();
+    clearPendingQuickTune(); cinemaHud.closeQualityMenu(); cinemaHud.closeSettings(); epgGuide.close(); channelManager.open();
   });
   dom.searchInput.addEventListener("input", (e) => { state.query = e.target.value; renderChannelGrid(); });
   dom.searchInput.addEventListener("keydown", (event) => handleSearchInputKeydown(event, {

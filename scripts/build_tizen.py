@@ -40,6 +40,7 @@ DEFAULT_WORK_DIR = Path("/tmp/kurdish-tv-tizen-build")
 DEFAULT_OUT_WGT = DEFAULT_WORK_DIR / "kurdish-tv.wgt"
 ORDERED_WEB_MODULES = (
     "normalize.js",
+    "icons.js",
     "i18n.js",
     "epg.js",
     "user-prefs.js",

@@ -14,6 +14,7 @@ export const USER_PREF_KEYS = {
   recent: "kurdish_tv_recent_channels",
   tvMode: "kurdish_tv_mode",
   theaterMode: "kurdish_tv_theater_mode",
+  multiviewSlots: "kurdish_tv_multiview_slots",
 };
 
 const USER_PREFS_MAX_RECENT = 6;
@@ -147,6 +148,26 @@ export function userPrefsRecordSwitch(currentActiveId, nextId, currentPrevId) {
   return { lastChannelId: nextClean, previousChannelId: prevOut };
 }
 
+export function userPrefsLoadMultiviewSlots() {
+  try {
+    const parsed = JSON.parse(userPrefsRead(USER_PREF_KEYS.multiviewSlots) || "[]");
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    return parsed.filter((id) => typeof id === "string" && id.trim()).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+export function userPrefsSaveMultiviewSlots(slotIds) {
+  if (!Array.isArray(slotIds)) {
+    return;
+  }
+  const clean = slotIds.filter((id) => typeof id === "string" && id.trim()).slice(0, 4);
+  userPrefsWrite(USER_PREF_KEYS.multiviewSlots, JSON.stringify(clean));
+}
+
 export function userPrefsLoadFlag(key) {
   const raw = userPrefsRead(key);
   if (raw === "1" || raw === "true") {
@@ -236,6 +257,7 @@ const USER_PREFS_DOM_ID_MAP = {
   channelListHeading: "channel-list-heading", quickSwitcher: "quick-switcher", prevChannelBtn: "prev-channel-btn", lastChannelBtn: "last-channel-btn",
   channelPicker: "channel-picker", nextChannelBtn: "next-channel-btn", channelCount: "channel-count", grid: "channel-grid",
   playerStage: "player-stage", video: "hls-video", ytHost: "youtube-host", unmuteBtn: "unmute-btn",
+  ambientCanvas: "ambient-canvas", cinemaControlsRoot: "cinema-controls-root",
   signalPill: "cinema-signal-pill", signalText: "cinema-signal-text", tuningOverlay: "cinema-tuning-overlay", tuningText: "cinema-tuning-text",
   cinemaHero: "cinema-hero", heroActions: "cinema-hero-actions", playerPlaceholder: "player-placeholder", playerStatus: "player-status",
   errorCard: "cinema-error-card", errorText: "cinema-error-text", errorActions: "cinema-error-actions", nowChannelCrest: "now-channel-crest",
@@ -246,6 +268,14 @@ const USER_PREFS_DOM_ID_MAP = {
   pipBtn: "pip-btn", sleepBtn: "sleep-btn", theaterBtn: "theater-btn", fullscreenBtn: "fullscreen-btn",
   hudBar: "cinema-hud-bar", guideDrawer: "cinema-guide-drawer", keyboardHint: "keyboard-hint", modalRoot: "channel-modal-root",
   footerNote: "footer-note", footerM3u: "footer-m3u", footerAllM3u: "footer-all-m3u", footerEpg: "footer-epg",
+  modeSwitcher: "mode-switcher", modeWatchBtn: "mode-watch-btn", modeWallBtn: "mode-wall-btn", modeQuadBtn: "mode-quad-btn",
+  wallShortcutBtn: "wall-shortcut-btn", settingsBtn: "settings-btn", settingsDot: "settings-dot",
+  settingsPopover: "settings-popover", settingsCloseBtn: "settings-close-btn",
+  settingsTitle: "settings-title", settingsPlaybackTitle: "settings-playback-title",
+  settingsFiltersTitle: "settings-filters-title", settingsExportsTitle: "settings-exports-title",
+  settingsShortcutsTitle: "settings-shortcuts-title",
+  watchView: "watch-view", channelWallView: "channel-wall-view", multiviewStage: "multiview-stage",
+  searchIconSlot: "search-icon-slot",
 };
 
 /** Resolve all application DOM element references from the active document. */

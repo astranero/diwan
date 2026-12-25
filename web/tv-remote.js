@@ -6,6 +6,7 @@
  */
 
 import { t } from "./i18n.js";
+import { ktvIconSetButton } from "./icons.js";
 
 const TV_TIZEN_OWNED = new Set([427, 428, 403, 10009, "ChannelUp", "ChannelDown", "ColorF0Red"]);
 const TV_UA_RE = /Tizen|SMART-TV|VIDAA|Hisense|Web0S|WebOS|NetCast|Android TV|AFT|BRAVIA|Viera|Odin\//i;
@@ -63,9 +64,7 @@ function tvRemoteSyncButton(opts) {
   if (!btn) { return; }
   const active = tvRemoteIsFullscreen();
   const label = t(opts.getLang ? opts.getLang() : "ckb", active ? "fullscreenExit" : "fullscreenEnter");
-  btn.textContent = label;
-  btn.title = label;
-  btn.setAttribute?.("aria-label", label);
+  ktvIconSetButton(btn, active ? "exitFullscreen" : "fullscreen", label, { title: label, ariaLabel: label });
   btn.setAttribute?.("aria-pressed", String(active));
 }
 

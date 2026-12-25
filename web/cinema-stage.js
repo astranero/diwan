@@ -12,6 +12,7 @@ import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t, tFormat } from "./i18n.js";
 import { computeProgrammeProgress, findNowAndNext, formatLocalTime, pickLocalizedField } from "./epg.js";
 import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
+import { createIconSvg, ktvIconSetButton } from "./icons.js";
 
 const CINEMA_STAGE_FLAGSHIP_IDS = [
   "RudawTV.iq",
@@ -101,6 +102,10 @@ function cinemaStageBuildResumeBtn(channel, opts) {
     epgSpan.textContent = `· ${liveTitle}`;
     btn.appendChild(epgSpan);
   }
+  const playIco = createIconSvg("play", "ktv-ico cinema-resume-icon");
+  if (playIco) {
+    btn.appendChild(playIco);
+  }
   btn.addEventListener("click", () => opts.onSelectChannel?.(channel));
   return btn;
 }
@@ -152,22 +157,22 @@ function cinemaStageRenderHeroDom(els, opts) {
 
 function cinemaStageBuildErrorButtons(channel, lang, actions, msgKey) {
   const frag = document.createDocumentFragment();
-  const makeBtn = (label, cls, fn) => {
+  const makeBtn = (iconName, label, cls, fn) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = cls;
-    btn.textContent = label;
+    ktvIconSetButton(btn, iconName, label);
     btn.addEventListener("click", fn);
     return btn;
   };
-  frag.appendChild(makeBtn(t(lang, "retryBtn"), "pill-btn active", () => actions.onRetry?.()));
+  frag.appendChild(makeBtn("retry", t(lang, "retryBtn"), "pill-btn active", () => actions.onRetry?.()));
   const canTryYt = Boolean(
     channel?.youtube?.channel_id && msgKey !== "youtubeOffline" && channel.youtube.live_now !== false
   );
   if (canTryYt) {
-    frag.appendChild(makeBtn(t(lang, "tryYoutubeBtn"), "action-btn", () => actions.onTryYoutube?.(channel)));
+    frag.appendChild(makeBtn("play", t(lang, "tryYoutubeBtn"), "action-btn", () => actions.onTryYoutube?.(channel)));
   }
-  frag.appendChild(makeBtn(t(lang, "nextChannelShort"), "action-btn", () => actions.onNext?.()));
+  frag.appendChild(makeBtn("chevronRight", t(lang, "nextChannelShort"), "action-btn", () => actions.onNext?.()));
   return frag;
 }
 
@@ -283,9 +288,12 @@ function cinemaStageRenderDockCrest(crestEl, ch, primaryName) {
 
 function cinemaStageRenderDockSources(dockEls, ch, ctx) {
   const isFav = ctx.favorites.has(ch.id);
+  const favLabel = t(ctx.lang, isFav ? "favoriteRemove" : "favoriteAdd");
   dockEls.favActiveBtn.hidden = false;
-  dockEls.favActiveBtn.textContent = isFav ? "★" : "☆";
-  dockEls.favActiveBtn.title = t(ctx.lang, isFav ? "favoriteRemove" : "favoriteAdd");
+  dockEls.favActiveBtn.classList?.toggle?.("is-favorited", isFav);
+  ktvIconSetButton(dockEls.favActiveBtn, isFav ? "starFilled" : "star", "", {
+    iconOnly: true, title: favLabel, ariaLabel: favLabel,
+  });
 
   const ytLive = Boolean(ch.youtube?.channel_id && ch.youtube.live_now === true);
   const hasBoth = Boolean(ctx.canPlayHls(ch) && ytLive && ctx.activeMode !== "none");
@@ -296,7 +304,7 @@ function cinemaStageRenderDockSources(dockEls, ch, ctx) {
   dockEls.openYoutubeLink.hidden = !ytLive;
   if (ytLive) {
     dockEls.openYoutubeLink.href = `https://www.youtube.com/channel/${encodeURIComponent(ch.youtube.channel_id)}/live`;
-    dockEls.openYoutubeLink.textContent = t(ctx.lang, "openYoutube");
+    ktvIconSetButton(dockEls.openYoutubeLink, "external", t(ctx.lang, "openYoutube"));
   }
 }
 

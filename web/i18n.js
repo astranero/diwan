@@ -2,6 +2,8 @@
  * Dual-script Kurdish UI localization (Sorani RTL, Kurmanji LTR, English LTR).
  */
 
+import { createIconSvg, ktvIconSetButton } from "./icons.js";
+
 export const SUPPORTED_LANGS = {
   ckb: { code: "ckb", dir: "rtl", label: "سۆرانی" },
   kmr: { code: "kmr", dir: "ltr", label: "Kurmancî" },
@@ -23,8 +25,8 @@ const MESSAGES = {
     nowPlaying: "ئێستا لە پەخشدا", upNext: "دواتر", noEpg: "خشتەی بەرنامە بەردەست نییە",
     liveBadge: "ڕاستەوخۆ", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "تەنها ئەپ",
     switchToYoutube: "گۆڕین بۆ یوتیوب", switchToHls: "گۆڕین بۆ HLS", openYoutube: "کردنەوە لە یوتیوب",
-    castBtn: "Cast", fullscreenEnter: "⛶ شاشەی تەواو", fullscreenExit: "✕ دەرچوون لە شاشەی تەواو",
-    unmuteBtn: "🔊 دەنگ بکەرەوە", addChannelsBtn: "+ زیادکردنی کەناڵ",
+    castBtn: "Cast", fullscreenEnter: "شاشەی تەواو", fullscreenExit: "دەرچوون لە شاشەی تەواو",
+    unmuteBtn: "دەنگ بکەرەوە", addChannelsBtn: "زیادکردنی کەناڵ",
     favoriteAdd: "زیادکردن بۆ دڵخوازەکان", favoriteRemove: "لابردن لە دڵخوازەکان",
     selectChannelPrompt: "کەناڵێک هەڵبژێرە بۆ سەیرکردنی پەخشی ڕاستەوخۆ",
     channelListHeading: "کەناڵەکان", channelPickerLabel: "گۆڕینی کەناڵ",
@@ -45,19 +47,32 @@ const MESSAGES = {
     importJsonBtn: "هاوردەکردنی JSON", deleteBtn: "سڕینەوە",
     packEmptyNote: "هیچ پاکێجێکی بەردەست نەدۆزرایەوە.", probingMsg: "تاقیکردنەوەی پەخشی ڕاستەوخۆ...",
     allChip: "هەموو", recentWatched: "دوایینەکان", lastChannel: "کەناڵی پێشوو",
-    epgGuideBtn: "📅 خشتە", epgGuideTitle: "خشتەی بەرنامەکان",
-    epgTabChannel: "خشتەی ئەم کەناڵە", epgTabOnNow: "ئێستا لە پەخشدا",
+    epgGuideBtn: "خشتە", epgGuideTitle: "خشتەی بەرنامەکان",
+    epgTabChannel: "خشتەی ئەم کەناڵە", epgTabOnNow: "ئێستا لە پەخشدا", epgGridTab: "خشتەی کات",
     epgNoChannelGuide: "خشتەی بەرنامە بۆ ئەم کەناڵە بەردەست نییە.",
     epgViewOnNow: "بینیینی بەرنامەکانی ئێستا", epgNoOnNow: "هیچ بەرنامەیەکی چالاک نەدۆزرایەوە.",
-    tvModeBtn: "دۆخی تیڤی", resumeWatching: "▶ بەردەوامبوون: {name}",
+    epgNowLabel: "ئێستا", epgWatchBtn: "سەیرکردنی کەناڵ",
+    tvModeBtn: "دۆخی تیڤی", resumeWatching: "بەردەوامبوون: {name}",
     quickLaunchTitle: "پەخشی خێرا", tuningChannel: "ئامادەکردنی {name}...",
-    bufferingStream: "بارکردنی پەخش...", retryBtn: "↻ دووبارە هەوڵدان",
-    tryYoutubeBtn: "▶ یوتیوب تاقیبکەرەوە", nextChannelShort: "CH+ داهاتوو",
+    bufferingStream: "بارکردنی پەخش...", retryBtn: "دووبارە هەوڵدان",
+    tryYoutubeBtn: "یوتیوب تاقیبکەرەوە", nextChannelShort: "CH+ داهاتوو",
     qualityBtn: "کوالێتی", qualityAuto: "خۆکار (Auto)", airplayBtn: "AirPlay",
     pipBtn: "وێنە لە وێنە", sleepBtn: "کاتژمێری خەو", sleepOff: "کوژاوە",
     sleepMinutes: "{mins} خولەک", theaterBtn: "سینەما",
-    guideDrawerBtn: "☰ کەناڵەکان", guideDrawerTitle: "لیستی کەناڵەکان",
+    guideDrawerBtn: "کەناڵەکان", guideDrawerTitle: "لیستی کەناڵەکان",
     muteBtn: "بێدەنگ", unmuteShort: "دەنگ", infoHudBtn: "زانیاری",
+    modeWatch: "سەیرکردن", modeWall: "دیواری کەناڵ", modeQuad: "٢×٢ چوار شاشە",
+    settingsBtn: "ڕێکخستنەکان", settingsTitle: "ڕێکخستنەکان و ئامرازەکان",
+    settingsPlayback: "پەخش و دۆخ", settingsFilters: "پاڵێوەر و کەناڵ",
+    settingsExports: "هەناردەکردنی M3U / XMLTV", settingsShortcuts: "کورتکراوەکان",
+    volumeLabel: "دەنگ", playBtn: "پەخش", pauseBtn: "وەستان",
+    quadAudioHint: "کلیک لەسەر هەر شاشەیەک بکە بۆ دەنگ · دوو کلیک بۆ گەورەکردن",
+    quadSwapBtn: "گۆڕینی کەناڵ", quadExpandBtn: "کردنەوە بە تەنها", quadPickTitle: "کەناڵێک هەڵبژێرە بۆ ئەم چوارگۆشەیە",
+    wallSearchPlaceholder: "گەڕان لە هەموو کەناڵەکان...", wallEmpty: "هیچ کەناڵێک نەدۆزرایەوە",
+    wallSectionRecent: "دوایینەکان", wallSectionFavorites: "دڵخوازەکان",
+    wallSectionKurdishNews: "هەواڵی کوردی", wallSectionKurdishGeneral: "کوردی گشتی و منداڵان و کلتوور",
+    wallSectionArabic: "MBC و عەرەبی", wallSectionTurkish: "تورکی",
+    wallSectionWorld: "هەواڵی جیهانی و دۆکیومێنتاری", wallSectionOther: "کەناڵەکانی تر",
     modalNamePlaceholder: "ناوی کەناڵ (نموونە: کوردستان ٢٤)",
     modalUrlPlaceholder: "https://example.org/live/index.m3u8",
     modalM3uUrlPlaceholder: "لینکی HTTPS M3U/M3U8 (ئارەزوومەندانە)",
@@ -94,8 +109,8 @@ const MESSAGES = {
     nowPlaying: "Niha li ser weşanê", upNext: "Piştre", noEpg: "Bernameya EPG tune ye",
     liveBadge: "ZINDÎ", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "Tenê App",
     switchToYoutube: "Derbasî YouTube bibe", switchToHls: "Derbasî HLS bibe", openYoutube: "Li ser YouTube veke",
-    castBtn: "Cast", fullscreenEnter: "⛶ Dîmendera Tam", fullscreenExit: "✕ Ji Dîmendera Tam Derkeve",
-    unmuteBtn: "🔊 Deng Veke", addChannelsBtn: "+ Qenal Zêde Bike",
+    castBtn: "Cast", fullscreenEnter: "Dîmendera Tam", fullscreenExit: "Ji Dîmendera Tam Derkeve",
+    unmuteBtn: "Deng Veke", addChannelsBtn: "Qenal Zêde Bike",
     favoriteAdd: "Tevlî bijarteyan bike", favoriteRemove: "Ji bijarteyan rake",
     selectChannelPrompt: "Ji bo temaşekirina zindî qenalekê hilbijêre",
     channelListHeading: "Qenal", channelPickerLabel: "Qenalê biguherîne",
@@ -116,19 +131,32 @@ const MESSAGES = {
     importJsonBtn: "JSON Têxe", deleteBtn: "Jê bibe",
     packEmptyNote: "Tu pakêt nehat dîtin.", probingMsg: "Weşan tê kontrolkirin...",
     allChip: "Hemû", recentWatched: "Yên Dawî", lastChannel: "Qenala Berê",
-    epgGuideBtn: "📅 Bername", epgGuideTitle: "Rêbera Bernameyan",
-    epgTabChannel: "Bernameya Qenalê", epgTabOnNow: "Niha Li Weşanê",
+    epgGuideBtn: "Bername", epgGuideTitle: "Rêbera Bernameyan",
+    epgTabChannel: "Bernameya Qenalê", epgTabOnNow: "Niha Li Weşanê", epgGridTab: "Xişteya Demê",
     epgNoChannelGuide: "Ji bo vê qenalê rêbera bernameyan tune ye.",
     epgViewOnNow: "Bernameyên Niha Bibîne", epgNoOnNow: "Tu bernameya çalak nehat dîtin.",
-    tvModeBtn: "Moda TV", resumeWatching: "▶ Bidomîne: {name}",
+    epgNowLabel: "Niha", epgWatchBtn: "Li qenalê temaşe bike",
+    tvModeBtn: "Moda TV", resumeWatching: "Bidomîne: {name}",
     quickLaunchTitle: "Vekirina Bilez", tuningChannel: "{name} tê amadekirin...",
-    bufferingStream: "Weşan tê barkirin...", retryBtn: "↻ Dîsa Biceribîne",
-    tryYoutubeBtn: "▶ YouTube Biceribîne", nextChannelShort: "CH+ Pêş",
+    bufferingStream: "Weşan tê barkirin...", retryBtn: "Dîsa Biceribîne",
+    tryYoutubeBtn: "YouTube Biceribîne", nextChannelShort: "CH+ Pêş",
     qualityBtn: "Kalîte", qualityAuto: "Otomatîk (Auto)", airplayBtn: "AirPlay",
     pipBtn: "PiP", sleepBtn: "Demjimêra Xewê", sleepOff: "Girtî",
     sleepMinutes: "{mins} dq", theaterBtn: "Sînema",
-    guideDrawerBtn: "☰ Qenal", guideDrawerTitle: "Lîsteya Qenalan",
+    guideDrawerBtn: "Qenal", guideDrawerTitle: "Lîsteya Qenalan",
     muteBtn: "Bêdeng", unmuteShort: "Deng", infoHudBtn: "Agahî",
+    modeWatch: "Temaşe", modeWall: "Dîwarê Qenalan", modeQuad: "2×2 Çar Dîmen",
+    settingsBtn: "Mîheng", settingsTitle: "Mîheng & Amûr",
+    settingsPlayback: "Weşan & Mod", settingsFilters: "Parzûn & Qenal",
+    settingsExports: "Derketina M3U / XMLTV", settingsShortcuts: "Kurterê",
+    volumeLabel: "Deng", playBtn: "Lêde", pauseBtn: "Rawestîne",
+    quadAudioHint: "Ji bo dengî li dîmenekê bitikîne · Du caran ji bo tam-dîmen",
+    quadSwapBtn: "Qenalê biguherîne", quadExpandBtn: "Bi tenê veke", quadPickTitle: "Qenalekê ji bo vê çargoşeyê hilbijêre",
+    wallSearchPlaceholder: "Li hemû qenalan bigere...", wallEmpty: "Tu qenal nehat dîtin",
+    wallSectionRecent: "Yên Dawî", wallSectionFavorites: "Bijarte",
+    wallSectionKurdishNews: "Nûçeyên Kurdî", wallSectionKurdishGeneral: "Kurdî Giştî, Zarok & Çand",
+    wallSectionArabic: "MBC & Erebî", wallSectionTurkish: "Tirkî",
+    wallSectionWorld: "Nûçeyên Cîhanî & Belgefîlm", wallSectionOther: "Qenalên Din",
     modalNamePlaceholder: "Navê qenalê (mînak: Rûdaw TV)",
     modalUrlPlaceholder: "https://example.org/live/index.m3u8",
     modalM3uUrlPlaceholder: "Lînka HTTPS M3U/M3U8 (bijarte)",
@@ -165,8 +193,8 @@ const MESSAGES = {
     nowPlaying: "Now Playing", upNext: "Up Next", noEpg: "Program guide unavailable",
     liveBadge: "LIVE", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "App Only",
     switchToYoutube: "Switch to YouTube", switchToHls: "Switch to HLS", openYoutube: "Open on YouTube",
-    castBtn: "Cast", fullscreenEnter: "⛶ Fullscreen", fullscreenExit: "✕ Exit Fullscreen",
-    unmuteBtn: "🔊 Unmute", addChannelsBtn: "+ Add Channels",
+    castBtn: "Cast", fullscreenEnter: "Fullscreen", fullscreenExit: "Exit Fullscreen",
+    unmuteBtn: "Unmute", addChannelsBtn: "Add Channels",
     favoriteAdd: "Add to favorites", favoriteRemove: "Remove from favorites",
     selectChannelPrompt: "Choose a channel to start watching live",
     channelListHeading: "Channels", channelPickerLabel: "Switch channel",
@@ -187,19 +215,32 @@ const MESSAGES = {
     importJsonBtn: "Import JSON", deleteBtn: "Remove",
     packEmptyNote: "No starter packs available.", probingMsg: "Probing live stream...",
     allChip: "All", recentWatched: "Recent", lastChannel: "Last channel",
-    epgGuideBtn: "📅 Guide", epgGuideTitle: "Program Guide",
-    epgTabChannel: "Channel Schedule", epgTabOnNow: "On Now",
+    epgGuideBtn: "Guide", epgGuideTitle: "Program Guide",
+    epgTabChannel: "Channel Schedule", epgTabOnNow: "On Now", epgGridTab: "Time Grid",
     epgNoChannelGuide: "No schedule available for this channel.",
     epgViewOnNow: "Browse On Now", epgNoOnNow: "No active schedule entries right now.",
-    tvModeBtn: "TV Mode", resumeWatching: "▶ Resume {name}",
+    epgNowLabel: "Now", epgWatchBtn: "Watch Channel",
+    tvModeBtn: "TV Mode", resumeWatching: "Resume {name}",
     quickLaunchTitle: "Quick Launch", tuningChannel: "Tuning {name}...",
-    bufferingStream: "Buffering stream...", retryBtn: "↻ Retry",
-    tryYoutubeBtn: "▶ Try YouTube", nextChannelShort: "CH+ Next",
+    bufferingStream: "Buffering stream...", retryBtn: "Retry",
+    tryYoutubeBtn: "Try YouTube", nextChannelShort: "CH+ Next",
     qualityBtn: "Quality", qualityAuto: "Auto", airplayBtn: "AirPlay",
     pipBtn: "PiP", sleepBtn: "Sleep", sleepOff: "Off",
     sleepMinutes: "{mins}m", theaterBtn: "Theater",
-    guideDrawerBtn: "☰ Guide", guideDrawerTitle: "Channel Guide",
+    guideDrawerBtn: "Guide", guideDrawerTitle: "Channel Guide",
     muteBtn: "Mute", unmuteShort: "Unmute", infoHudBtn: "Info",
+    modeWatch: "Watch", modeWall: "Browse Wall", modeQuad: "2×2 Multi-View",
+    settingsBtn: "Settings", settingsTitle: "Settings & Tools",
+    settingsPlayback: "Playback & Modes", settingsFilters: "Filters & Channels",
+    settingsExports: "M3U / XMLTV Exports", settingsShortcuts: "Shortcuts",
+    volumeLabel: "Volume", playBtn: "Play", pauseBtn: "Pause",
+    quadAudioHint: "Click any tile for audio · Double-click to expand solo",
+    quadSwapBtn: "Swap channel", quadExpandBtn: "Expand solo", quadPickTitle: "Pick a channel for this slot",
+    wallSearchPlaceholder: "Search all channels...", wallEmpty: "No matching channels",
+    wallSectionRecent: "Recently Watched", wallSectionFavorites: "Favorites",
+    wallSectionKurdishNews: "Kurdish News", wallSectionKurdishGeneral: "Kurdish General, Kids & Culture",
+    wallSectionArabic: "MBC & Arabic", wallSectionTurkish: "Turkish",
+    wallSectionWorld: "World News & Docs", wallSectionOther: "More Channels",
     modalNamePlaceholder: "Channel name (e.g. Kurdistan 24)",
     modalUrlPlaceholder: "https://example.org/live/index.m3u8",
     modalM3uUrlPlaceholder: "Optional HTTPS M3U/M3U8 playlist URL",
@@ -289,36 +330,44 @@ export function channelSecondaryName(channel, lang) {
   return channel.name_ckb || "";
 }
 
+export function syncFavToggleChrome(btn, active, lang) {
+  if (!btn) { return; }
+  btn.classList?.toggle?.("active", Boolean(active));
+  btn.setAttribute?.("aria-pressed", String(Boolean(active)));
+  ktvIconSetButton(btn, active ? "starFilled" : "star", "", {
+    iconOnly: true, title: t(lang, "favoritesOnly"), ariaLabel: t(lang, "favoritesOnly"),
+  });
+}
+
+function syncCinemaV2Chrome(dom, code) {
+  const searchIco = createIconSvg("search", "ktv-ico search-ico");
+  if (dom.searchIconSlot && searchIco && typeof dom.searchIconSlot.replaceChildren === "function") {
+    dom.searchIconSlot.replaceChildren(searchIco);
+  }
+  ktvIconSetButton(dom.modeWatchBtn, "tv", t(code, "modeWatch"));
+  ktvIconSetButton(dom.modeWallBtn, "wall", t(code, "modeWall"));
+  ktvIconSetButton(dom.modeQuadBtn, "quad", t(code, "modeQuad"));
+  ktvIconSetButton(dom.settingsBtn, "settings", "", { iconOnly: true, title: t(code, "settingsBtn"), ariaLabel: t(code, "settingsBtn") });
+  ktvIconSetButton(dom.settingsCloseBtn, "close", "", { iconOnly: true, title: t(code, "closeBtn"), ariaLabel: t(code, "closeBtn") });
+  ktvIconSetButton(dom.wallShortcutBtn, "wall", "", { iconOnly: true, title: t(code, "modeWall"), ariaLabel: t(code, "modeWall") });
+  if (dom.settingsTitle) { dom.settingsTitle.textContent = t(code, "settingsTitle"); }
+  if (dom.settingsPlaybackTitle) { dom.settingsPlaybackTitle.textContent = t(code, "settingsPlayback"); }
+  if (dom.settingsFiltersTitle) { dom.settingsFiltersTitle.textContent = t(code, "settingsFilters"); }
+  if (dom.settingsExportsTitle) { dom.settingsExportsTitle.textContent = t(code, "settingsExports"); }
+  if (dom.settingsShortcutsTitle) { dom.settingsShortcutsTitle.textContent = t(code, "settingsShortcuts"); }
+}
+
 function syncOptionalChromeButtons(dom, code) {
-  if (dom.tvModeBtn) {
-    dom.tvModeBtn.textContent = t(code, "tvModeBtn");
-  }
-  if (dom.epgGuideBtn) {
-    dom.epgGuideBtn.textContent = t(code, "epgGuideBtn");
-    dom.epgGuideBtn.title = t(code, "epgGuideTitle");
-  }
-  if (dom.airplayBtn) {
-    dom.airplayBtn.textContent = t(code, "airplayBtn");
-  }
-  if (dom.pipBtn) {
-    dom.pipBtn.textContent = t(code, "pipBtn");
-  }
-  if (dom.theaterBtn) {
-    dom.theaterBtn.textContent = `▭ ${t(code, "theaterBtn")}`;
-    dom.theaterBtn.title = t(code, "theaterBtn");
-  }
-  if (dom.footerNote) {
-    dom.footerNote.textContent = t(code, "footerNote");
-  }
-  if (dom.footerAllM3u) {
-    dom.footerAllM3u.textContent = t(code, "footerAllPacksM3u");
-  }
-  if (dom.footerM3u) {
-    dom.footerM3u.textContent = t(code, "m3uLink");
-  }
-  if (dom.footerEpg) {
-    dom.footerEpg.textContent = t(code, "epgLink");
-  }
+  ktvIconSetButton(dom.tvModeBtn, "tv", t(code, "tvModeBtn"));
+  ktvIconSetButton(dom.epgGuideBtn, "guide", t(code, "epgGuideBtn"), { title: t(code, "epgGuideTitle") });
+  ktvIconSetButton(dom.airplayBtn, "airplay", t(code, "airplayBtn"));
+  ktvIconSetButton(dom.pipBtn, "pip", t(code, "pipBtn"));
+  ktvIconSetButton(dom.theaterBtn, "theater", t(code, "theaterBtn"), { title: t(code, "theaterBtn") });
+  if (dom.footerNote) { dom.footerNote.textContent = t(code, "footerNote"); }
+  if (dom.footerAllM3u) { dom.footerAllM3u.textContent = t(code, "footerAllPacksM3u"); }
+  if (dom.footerM3u) { dom.footerM3u.textContent = t(code, "m3uLink"); }
+  if (dom.footerEpg) { dom.footerEpg.textContent = t(code, "epgLink"); }
+  syncCinemaV2Chrome(dom, code);
 }
 
 function syncFullscreenChromeButton(btn, code) {
@@ -331,9 +380,7 @@ function syncFullscreenChromeButton(btn, code) {
     document.body?.classList?.contains("tv-fullscreen")
   );
   const fsLabel = t(code, isFs ? "fullscreenExit" : "fullscreenEnter");
-  btn.textContent = fsLabel;
-  btn.title = fsLabel;
-  btn.setAttribute("aria-label", fsLabel);
+  ktvIconSetButton(btn, isFs ? "exitFullscreen" : "fullscreen", fsLabel, { title: fsLabel, ariaLabel: fsLabel });
   btn.setAttribute("aria-pressed", String(isFs));
 }
 
@@ -348,8 +395,8 @@ export function applyChromeLabels(dom, lang, isIdle) {
 
   dom.appTitle.textContent = t(cfg.code, "appTitle");
   dom.appSubtitle.textContent = t(cfg.code, "appSubtitle");
-  dom.addChannelsBtn.textContent = t(cfg.code, "addChannelsBtn");
-  dom.unmuteBtn.textContent = t(cfg.code, "unmuteBtn");
+  ktvIconSetButton(dom.addChannelsBtn, "plus", t(cfg.code, "addChannelsBtn"));
+  ktvIconSetButton(dom.unmuteBtn, "volumeOn", t(cfg.code, "unmuteBtn"));
   dom.channelListHeading.textContent = t(cfg.code, "channelListHeading");
   dom.quickSwitcher?.setAttribute("aria-label", t(cfg.code, "channelPickerLabel"));
   dom.channelPicker.setAttribute("aria-label", t(cfg.code, "channelPickerLabel"));
@@ -361,10 +408,12 @@ export function applyChromeLabels(dom, lang, isIdle) {
   dom.searchInput.setAttribute("aria-label", t(cfg.code, "searchPlaceholder"));
   dom.dialectSelect.setAttribute("aria-label", t(cfg.code, "allDialects"));
   dom.categorySelect.setAttribute("aria-label", t(cfg.code, "allCategories"));
-  dom.favToggle.textContent = `★ ${t(cfg.code, "favoritesOnly")}`;
+  ktvIconSetButton(dom.favToggle, "star", "", {
+    iconOnly: true, title: t(cfg.code, "favoritesOnly"), ariaLabel: t(cfg.code, "favoritesOnly"),
+  });
   dom.webOnlyToggle.textContent = t(cfg.code, "browserReadyOnly");
   dom.keyboardHint.textContent = t(cfg.code, "keyboardHint");
-  dom.castBtn.textContent = t(cfg.code, "castBtn");
+  ktvIconSetButton(dom.castBtn, "cast", t(cfg.code, "castBtn"));
   syncFullscreenChromeButton(dom.fullscreenBtn, cfg.code);
   syncOptionalChromeButtons(dom, cfg.code);
   if (isIdle) {
