@@ -111,7 +111,7 @@ Hisense TVs running Linux-based **VIDAA OS 9.0** (such as `65A5FE` / `Olohuone`,
    # Optional: read-only SSDP DIAL discovery check
    PYTHONDONTWRITEBYTECODE=1 python3 scripts/vidaa_lan.py --discover-only
 
-   # Start same-Wi-Fi LAN preview (serves web/ with CORS & Referrer-Policy headers)
+   # Start same-Wi-Fi LAN preview (serves web/ with CORS, no-cache & optional login gate via --passphrase / ACCESS_PASSPHRASE)
    PYTHONDONTWRITEBYTECODE=1 python3 scripts/vidaa_lan.py --host 0.0.0.0 --port 8080
    ```
    - On first run, click **Allow** on the one-time **macOS Application Firewall** prompt for Python so your TV can reach `http://<MAC_LAN_IP>:8080/`.

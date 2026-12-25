@@ -18,6 +18,7 @@ import {
 
 const KEYS = {
   packs: "kurdish_tv_enabled_packs",
+  packsDefaultV1: "kurdish_tv_arabic_default_v1",
   custom: "kurdish_tv_custom_channels",
   syncUrl: "kurdish_tv_remote_sync_url",
 };
@@ -46,20 +47,32 @@ export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq"];
 
 export function loadEnabledPacks() {
   const raw = safeGetStorage(KEYS.packs);
+  const migrated = safeGetStorage(KEYS.packsDefaultV1) === "1";
   if (raw === null) {
+    safeSetStorage(KEYS.packsDefaultV1, "1");
     return new Set(DEFAULT_ENABLED_PACKS);
   }
   try {
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed)
+    const out = Array.isArray(parsed)
       ? new Set(parsed.filter((x) => typeof x === "string"))
       : new Set(DEFAULT_ENABLED_PACKS);
+    if (!migrated) {
+      for (const id of DEFAULT_ENABLED_PACKS) {
+        out.add(id);
+      }
+      safeSetStorage(KEYS.packsDefaultV1, "1");
+      safeSetStorage(KEYS.packs, JSON.stringify([...out]));
+    }
+    return out;
   } catch {
+    safeSetStorage(KEYS.packsDefaultV1, "1");
     return new Set(DEFAULT_ENABLED_PACKS);
   }
 }
 
 export function saveEnabledPacks(packSet) {
+  safeSetStorage(KEYS.packsDefaultV1, "1");
   safeSetStorage(KEYS.packs, JSON.stringify([...packSet]));
 }
 

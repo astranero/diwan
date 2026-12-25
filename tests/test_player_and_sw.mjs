@@ -444,6 +444,43 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     assert.deepEqual(errors, ["youtubeOffline"]);
     assert.deepEqual(offlineChannels, ["TestYT.iq"]);
   });
+
+  it("recovers once on fatal HLS NETWORK_ERROR and fails over via hls.js stall watchdog when playback never starts", async () => {
+    const startLoadCalls = [];
+    const loadedUrls = [];
+    let errorCb = null;
+    globalThis.Hls = class StallFakeHls {
+      static Events = { MANIFEST_PARSED: "manifestParsed", ERROR: "error" };
+      static ErrorTypes = { MEDIA_ERROR: "mediaError", NETWORK_ERROR: "networkError" };
+      static isSupported() { return true; }
+      loadSource(url) { loadedUrls.push(url); }
+      attachMedia() {}
+      startLoad(pos) { startLoadCalls.push(pos); }
+      on(evt, fn) { if (evt === "error") { errorCb = fn; } }
+      destroy() {}
+    };
+    const dom = createFakeDom("");
+    const errors = [];
+    const player = new StreamPlayer({ ...dom, hlsStallTimeoutMs: 25, onError: (k) => errors.push(k) });
+
+    player.play({
+      id: "Zagros24.eu",
+      hls_url: "https://cdn.example.org/primary.m3u8",
+      backup_hls: ["https://cdn.example.org/backup.m3u8"],
+      native_ok: true,
+      browser_ok: true,
+    });
+    // Fatal network error triggers one live-edge startLoad(-1) instead of dying immediately
+    errorCb("error", { fatal: true, type: "networkError", details: "fragLoadError" });
+    assert.deepEqual(startLoadCalls, [-1]);
+    assert.equal(loadedUrls.length, 1);
+
+    // Wait for stall watchdog (1st tick -> startLoad(-1), 2nd tick -> failover to backup)
+    await new Promise((r) => setTimeout(r, 95));
+    assert.ok(startLoadCalls.length >= 2, "Stall watchdog should retry startLoad(-1) before failing over");
+    assert.equal(loadedUrls[1], "https://cdn.example.org/backup.m3u8", "Stall watchdog must fail over to backup URL");
+    player.stop();
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {

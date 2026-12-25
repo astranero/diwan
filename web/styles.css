@@ -2661,6 +2661,10 @@ html[dir="rtl"] .wall-search-field {
   padding: 0 0.75rem 0.75rem;
 }
 
+.multiview-picker-list .guide-drawer-row {
+  grid-template-columns: 36px minmax(0, 1fr);
+}
+
 @media (max-width: 720px) {
   .multiview-grid {
     grid-template-columns: 1fr;

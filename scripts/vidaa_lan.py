@@ -18,6 +18,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import json
 import math
+import os
 from pathlib import Path
 import posixpath
 import re
@@ -35,6 +36,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from http_transport import Fetcher, HttpResponse, USER_AGENT, http_fetch  # noqa: E402
+from lan_auth import handle_lan_auth_get, handle_lan_auth_post  # noqa: E402
 
 SSDP_MULTICAST_ADDR = ("239.255.255.250", 1900)
 DIAL_SEARCH_TARGET = "urn:dial-multiscreen-org:service:dial:1"
@@ -362,21 +364,32 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
     web_root: Path = Path(".")
     default_origin: str = "http://127.0.0.1:8080"
     quiet_logs: bool = False
+    auth_passphrase: str = ""
+    auth_signing_secret: str = ""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._pending_renewal_cookie: str | None = None
         super().__init__(*args, directory=str(self.web_root), **kwargs)
 
     def _clean_path(self) -> str:
         return normalize_request_path(self.path)
 
     def end_headers(self) -> None:
+        pathname = self._clean_path()
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
-        if _is_cors_path(self._clean_path()):
+        if self._pending_renewal_cookie:
+            self.send_header("Set-Cookie", self._pending_renewal_cookie)
+            self._pending_renewal_cookie = None
+        if self.auth_passphrase and pathname.startswith("/data/"):
+            self.send_header("X-KTV-Auth", "active")
+        if _is_cors_path(pathname):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Authorization, X-TV-Sync-Token")
+            self.send_header("Cache-Control", "no-cache")
+        elif not pathname.startswith("/assets/fonts/") and not pathname.startswith("/_auth/"):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
@@ -413,18 +426,33 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self) -> None:  # noqa: N802
-        if _is_hidden_path(self._clean_path()):
+        pathname = self._clean_path()
+        if _is_hidden_path(pathname):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
+        handled, renewal = handle_lan_auth_get(self, pathname, self.auth_passphrase, self.auth_signing_secret)
+        if handled:
+            return
+        self._pending_renewal_cookie = renewal
         if not self._serve_msx_nav(head_only=False):
             super().do_GET()
 
     def do_HEAD(self) -> None:  # noqa: N802
-        if _is_hidden_path(self._clean_path()):
+        pathname = self._clean_path()
+        if _is_hidden_path(pathname):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+            return
+        handled, _ = handle_lan_auth_get(self, pathname, self.auth_passphrase, self.auth_signing_secret)
+        if handled:
             return
         if not self._serve_msx_nav(head_only=True):
             super().do_HEAD()
+
+    def do_POST(self) -> None:  # noqa: N802
+        pathname = self._clean_path()
+        if handle_lan_auth_post(self, pathname, self.auth_passphrase, self.auth_signing_secret):
+            return
+        self.send_error(HTTPStatus.METHOD_NOT_ALLOWED, "Method Not Allowed")
 
     def log_message(self, fmt: str, *args: Any) -> None:
         if not self.quiet_logs:
@@ -437,30 +465,31 @@ class ReusableLanServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
 
-def make_lan_handler(web_dir: Path, default_origin: str, *, quiet: bool = False) -> type[VidaaLanHandler]:
+def make_lan_handler(
+    web_dir: Path, default_origin: str, *, quiet: bool = False, passphrase: str = "", signing_secret: str = ""
+) -> type[VidaaLanHandler]:
     """Create a configured VidaaLanHandler bound to web_dir and default_origin."""
-    resolved_root = web_dir.resolve()
-    return type(
-        "ConfiguredVidaaLanHandler",
-        (VidaaLanHandler,),
-        {"web_root": resolved_root, "default_origin": default_origin, "quiet_logs": quiet},
-    )
+    attrs = {
+        "web_root": web_dir.resolve(),
+        "default_origin": default_origin,
+        "quiet_logs": quiet,
+        "auth_passphrase": passphrase,
+        "auth_signing_secret": signing_secret or passphrase,
+    }
+    return type("ConfiguredVidaaLanHandler", (VidaaLanHandler,), attrs)
 
 
 def create_lan_server(
-    host: str,
-    port: int,
-    web_dir: Path,
-    *,
-    lan_ip: str | None = None,
-    quiet: bool = False,
+    host: str, port: int, web_dir: Path, *, lan_ip: str | None = None,
+    quiet: bool = False, passphrase: str = "", signing_secret: str = "",
 ) -> ReusableLanServer:
     """Create a ReusableLanServer serving web_dir with VIDAA LAN headers."""
     resolved_ip = lan_ip or detect_lan_ip()
-    handler_cls = make_lan_handler(web_dir, f"http://{resolved_ip}:{port}", quiet=quiet)
+    handler_cls = make_lan_handler(
+        web_dir, f"http://{resolved_ip}:{port}", quiet=quiet, passphrase=passphrase, signing_secret=signing_secret
+    )
     server = ReusableLanServer((host, port), handler_cls)
-    actual_port = int(server.server_address[1])
-    handler_cls.default_origin = f"http://{resolved_ip}:{actual_port}"
+    handler_cls.default_origin = f"http://{resolved_ip}:{int(server.server_address[1])}"
     return server
 
 
@@ -523,6 +552,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--port", type=_valid_port, default=8080, help="TCP port to listen on (default: 8080)")
     parser.add_argument("--web-dir", type=Path, default=default_web, help="Directory to serve (default: web/)")
     parser.add_argument("--discover-timeout", type=_valid_timeout, default=2.5, help="SSDP wait timeout in seconds")
+    parser.add_argument("--passphrase", default="", help="Optional household passphrase (or set ACCESS_PASSPHRASE)")
     parser.add_argument("--json", action="store_true", help="Emit JSON output when used with --discover-only")
     return parser.parse_args(argv)
 
@@ -545,7 +575,11 @@ def main(argv: list[str] | None = None) -> int:
         raise FileNotFoundError(f"web directory does not exist: {web_dir}")
 
     advertised_host = lan_ip if args.host in {"0.0.0.0", "", "::"} else args.host
-    server = create_lan_server(args.host, args.port, web_dir, lan_ip=advertised_host)
+    passphrase = args.passphrase or os.environ.get("ACCESS_PASSPHRASE", "")
+    signing_secret = os.environ.get("SESSION_SIGNING_SECRET", "") or passphrase
+    server = create_lan_server(
+        args.host, args.port, web_dir, lan_ip=advertised_host, passphrase=passphrase, signing_secret=signing_secret
+    )
     actual_port = int(server.server_address[1])
     print(format_banner(advertised_host, actual_port, devices, discover_only=False), flush=True)
     try:

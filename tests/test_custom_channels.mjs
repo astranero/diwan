@@ -324,9 +324,13 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
       assert.deepEqual([...defaults], DEFAULT_ENABLED_PACKS);
       assert.equal(defaults.has("arabic_mbc_iraq"), true);
 
-      // Corrupted storage falls back to default pack; explicit empty opt-out is respected
+      // Corrupted storage falls back to default pack; returning pre-v1 empty storage auto-enables Arabic once
       store.set("kurdish_tv_enabled_packs", "{bad-json");
       assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true);
+      store.clear();
+      store.set("kurdish_tv_enabled_packs", "[]");
+      assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true, "Pre-migration empty storage should enable Arabic pack once");
+      // Explicit opt-out after migration is respected permanently
       saveEnabledPacks(new Set());
       assert.deepEqual([...loadEnabledPacks()], []);
       saveEnabledPacks(new Set(["arabic_mbc_iraq", "turkish_fta"]));

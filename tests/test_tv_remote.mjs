@@ -506,10 +506,10 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     }
   });
 
-  it("includes all Cinema modules & fonts in Service Worker shell cache v9 and keeps #fullscreen-btn accessible in fullscreen CSS", () => {
+  it("includes all Cinema modules & fonts in Service Worker shell cache v10, keeps #fullscreen-btn accessible, and sizes Multi-View picker rows", () => {
     const swPath = path.resolve(import.meta.dirname, "../web/sw.js");
     const swText = fs.readFileSync(swPath, "utf-8");
-    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v9"'));
+    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v10"'));
     for (const asset of [
       "./icons.js",
       "./ambient-glow.js",
@@ -532,6 +532,7 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     }
     const cssText = fs.readFileSync(path.resolve(import.meta.dirname, "../web/styles.css"), "utf-8");
     assert.ok(cssText.includes("body.tv-fullscreen #fullscreen-btn"));
+    assert.ok(cssText.includes(".multiview-picker-list .guide-drawer-row"));
     assert.ok(!cssText.includes("body.tv-fullscreen .player-meta,\n"));
   });
 

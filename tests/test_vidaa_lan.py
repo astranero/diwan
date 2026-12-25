@@ -324,6 +324,86 @@ class TestVidaaLanHttpServer(unittest.TestCase):
             server.server_close()
             thread.join(timeout=3)
 
+    def test_optional_lan_login_gate_and_indefinite_cookie(self) -> None:
+        server = vidaa_lan.create_lan_server(
+            "127.0.0.1", 0, PROJECT_ROOT / "web", lan_ip="127.0.0.1", quiet=True, passphrase="family-secret-pass"
+        )
+        port = int(server.server_address[1])
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            # Unauthenticated GET / redirects to /_auth/login
+            conn.request("GET", "/")
+            r1 = conn.getresponse()
+            r1.read()
+            self.assertEqual(r1.status, 302)
+            self.assertEqual(r1.getheader("Location"), "/_auth/login")
+
+            # GET /_auth/login renders Cinema v2 trilingual login screen
+            conn.request("GET", "/_auth/login")
+            r2 = conn.getresponse()
+            login_html = r2.read().decode("utf-8")
+            self.assertEqual(r2.status, 200)
+            self.assertIn("login-shell", login_html)
+            self.assertIn("Stays signed in on this TV", login_html)
+
+            # Wrong passphrase redirects to err=1 without Set-Cookie
+            bad_body = "passphrase=wrong"
+            conn.request(
+                "POST", "/_auth/login", body=bad_body,
+                headers={"Content-Type": "application/x-www-form-urlencoded", "Content-Length": str(len(bad_body))},
+            )
+            r3 = conn.getresponse()
+            r3.read()
+            self.assertEqual(r3.status, 303)
+            self.assertEqual(r3.getheader("Location"), "/_auth/login?err=1")
+            self.assertIsNone(r3.getheader("Set-Cookie"))
+
+            # Valid passphrase sets indefinite 0.<nonce>.<sig> cookie with 400d Max-Age + Expires
+            ok_body = "passphrase=family-secret-pass"
+            conn.request(
+                "POST", "/_auth/login", body=ok_body,
+                headers={"Content-Type": "application/x-www-form-urlencoded", "Content-Length": str(len(ok_body))},
+            )
+            r4 = conn.getresponse()
+            r4.read()
+            self.assertEqual(r4.status, 303)
+            self.assertEqual(r4.getheader("Location"), "/")
+            set_cookie = r4.getheader("Set-Cookie") or ""
+            self.assertIn("ktv_session=0.", set_cookie)
+            self.assertIn("Max-Age=34560000", set_cookie)
+            self.assertIn("Expires=", set_cookie)
+            cookie_pair = set_cookie.split(";", 1)[0]
+
+            # Authenticated GET / succeeds, renews sliding cookie, and sends Cache-Control: no-cache
+            conn.request("GET", "/", headers={"Cookie": cookie_pair})
+            r5 = conn.getresponse()
+            r5.read()
+            self.assertEqual(r5.status, 200)
+            self.assertEqual(r5.getheader("Cache-Control"), "no-cache")
+            self.assertIn("ktv_session=0.", r5.getheader("Set-Cookie") or "")
+
+            # Authenticated /data/catalog.json emits X-KTV-Auth: active for Settings Sign Out button
+            conn.request("GET", "/data/catalog.json", headers={"Cookie": cookie_pair})
+            r6 = conn.getresponse()
+            r6.read()
+            self.assertEqual(r6.status, 200)
+            self.assertEqual(r6.getheader("X-KTV-Auth"), "active")
+
+            # POST /_auth/logout clears cookie and redirects to login
+            conn.request("POST", "/_auth/logout", headers={"Cookie": cookie_pair, "Content-Length": "0"})
+            r7 = conn.getresponse()
+            r7.read()
+            self.assertEqual(r7.status, 303)
+            self.assertEqual(r7.getheader("Location"), "/_auth/login")
+            self.assertIn("Max-Age=0", r7.getheader("Set-Cookie") or "")
+            conn.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
 
 if __name__ == "__main__":
     unittest.main()

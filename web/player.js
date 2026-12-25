@@ -12,6 +12,7 @@ const YOUTUBE_ORIGINS = new Set(["https://www.youtube.com", "https://www.youtube
 const YOUTUBE_FATAL_ERRORS = new Set([100, 101, 150, 153]);
 const NONFATAL_RECOVERABLE_DETAILS = new Set(["bufferAddCodecError", "bufferAppendError", "fragParsingError"]);
 const NATIVE_HLS_STALL_TIMEOUT_MS = 8000;
+const HLS_STALL_TIMEOUT_MS = 10000;
 
 export class StreamPlayer {
   constructor(refs) {
@@ -25,7 +26,11 @@ export class StreamPlayer {
     this.onStateChange = refs.onStateChange || null;
     this.onTelemetry = refs.onTelemetry || null;
     this.nativeStallTimeoutMs = Number(refs.nativeStallTimeoutMs || NATIVE_HLS_STALL_TIMEOUT_MS);
+    this.hlsStallTimeoutMs = Number(refs.hlsStallTimeoutMs || HLS_STALL_TIMEOUT_MS);
     this.hlsInstance = null;
+    this.hlsStallTimer = null;
+    this.hlsStallRetries = 0;
+    this.networkRecoveryCount = 0;
     this.activeHlsUrl = null;
     this.activeChannel = null;
     this.activeMode = "none";
@@ -116,6 +121,7 @@ export class StreamPlayer {
   /** Stop and detach any active HLS instance, TV adapter, or YouTube iframe. */
   stop(resetMedia = true) {
     this._clearNativeErrorHandler();
+    this._clearHlsStallTimer();
     this._clearYoutubeMessageHandler();
     globalThis.__KTV_TV_ADAPTER__?.stop?.();
     if (this.hlsInstance) {
@@ -207,6 +213,7 @@ export class StreamPlayer {
       if (this.activeMode === "hls") { this.onStateChange?.("buffering", this.activeChannel); }
     });
     this.videoEl.addEventListener("playing", () => {
+      this._clearHlsStallTimer();
       this._updateUnmuteButton();
       if (this.activeMode === "hls") {
         this.onStateChange?.("playing", this.activeChannel);
@@ -272,6 +279,31 @@ export class StreamPlayer {
     }
   }
 
+  _clearHlsStallTimer() {
+    if (this.hlsStallTimer) {
+      clearTimeout(this.hlsStallTimer);
+      this.hlsStallTimer = null;
+    }
+  }
+
+  _armHlsStallWatchdog(hls, channel, restUrls) {
+    this._clearHlsStallTimer();
+    if (!(this.hlsStallTimeoutMs > 0)) { return; }
+    this.hlsStallTimer = setTimeout(() => {
+      this.hlsStallTimer = null;
+      if (this.hlsInstance !== hls || this.activeMode !== "hls") { return; }
+      if (this.hlsStallRetries < 1 && typeof hls.startLoad === "function") {
+        this.hlsStallRetries += 1;
+        hls.startLoad(-1);
+        this._armHlsStallWatchdog(hls, channel, restUrls);
+        return;
+      }
+      hls.destroy();
+      this.hlsInstance = null;
+      this._failoverHls(channel, restUrls);
+    }, this.hlsStallTimeoutMs);
+  }
+
   _clearYoutubeMessageHandler() {
     if (this.ytMessageHandler && typeof globalThis.removeEventListener === "function") {
       globalThis.removeEventListener("message", this.ytMessageHandler);
@@ -290,6 +322,8 @@ export class StreamPlayer {
     this.activeMode = "hls";
     this.mediaRecoveryCount = 0;
     this.audioSwapCount = 0;
+    this.networkRecoveryCount = 0;
+    this.hlsStallRetries = 0;
     this.statusEl.hidden = true;
     this._updateCastButton();
 
@@ -333,18 +367,32 @@ export class StreamPlayer {
     return false;
   }
 
+  _recoverFatalNetworkError(hls) {
+    if (this.networkRecoveryCount >= 1 || typeof hls.startLoad !== "function") { return false; }
+    this.networkRecoveryCount += 1;
+    hls.startLoad(-1);
+    return true;
+  }
+
+  _handleNonFatalHlsError(hls, data, mediaErrType) {
+    const recoverable = NONFATAL_RECOVERABLE_DETAILS.has(data?.details);
+    if (data?.type === mediaErrType && recoverable && this.mediaRecoveryCount === 0 && typeof hls.recoverMediaError === "function") {
+      this.mediaRecoveryCount += 1;
+      hls.recoverMediaError();
+    }
+  }
+
   _handleHlsError(HlsCtor, hls, data, channel, restUrls) {
     if (this.hlsInstance !== hls) { return; }
     const mediaErrType = HlsCtor.ErrorTypes?.MEDIA_ERROR || "mediaError";
+    const netErrType = HlsCtor.ErrorTypes?.NETWORK_ERROR || "networkError";
     if (!data?.fatal) {
-      const recoverable = NONFATAL_RECOVERABLE_DETAILS.has(data?.details);
-      if (data?.type === mediaErrType && recoverable && this.mediaRecoveryCount === 0 && typeof hls.recoverMediaError === "function") {
-        this.mediaRecoveryCount += 1;
-        hls.recoverMediaError();
-      }
+      this._handleNonFatalHlsError(hls, data, mediaErrType);
       return;
     }
     if (data.type === mediaErrType && this._recoverFatalMediaError(hls)) { return; }
+    if (data.type === netErrType && this._recoverFatalNetworkError(hls)) { return; }
+    this._clearHlsStallTimer();
     hls.destroy();
     this.hlsInstance = null;
     this._failoverHls(channel, restUrls);
@@ -360,6 +408,7 @@ export class StreamPlayer {
     hls.on(HlsCtor.Events.MANIFEST_PARSED, () => {
       this._emitHlsTelemetry(-1);
       this._playVideoWithRecovery(currentUrl);
+      this._armHlsStallWatchdog(hls, channel, restUrls);
     });
     if (HlsCtor.Events?.LEVEL_SWITCHED) {
       hls.on(HlsCtor.Events.LEVEL_SWITCHED, (_evt, data) => this._emitHlsTelemetry(data?.level));
@@ -367,6 +416,7 @@ export class StreamPlayer {
     hls.on(HlsCtor.Events.ERROR, (_evt, data) => this._handleHlsError(HlsCtor, hls, data, channel, restUrls));
     hls.attachMedia(this.videoEl);
     if (!mediaAttachedEvt) { hls.loadSource(currentUrl); }
+    this._armHlsStallWatchdog(hls, channel, restUrls);
   }
 
   _fallbackNativeToHlsJs(channel, currentUrl, restUrls) {
