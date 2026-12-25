@@ -112,6 +112,21 @@ function multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls) {
   }
 }
 
+function multiviewBuildHlsConfig() {
+  return {
+    enableWorker: true,
+    lowLatencyMode: false,
+    startFragPrefetch: false,
+    capLevelToPlayerSize: true,
+    backBufferLength: 15,
+    xhrSetup: (xhr, reqUrl) => {
+      if (typeof reqUrl === "string" && /^https:\/\/hlspackager\.akamaized\.net\//i.test(reqUrl) && !reqUrl.includes("?") && /\.m3u8$/i.test(reqUrl)) {
+        xhr.open("GET", `${reqUrl}?_ktv=${Date.now()}`, true);
+      }
+    },
+  };
+}
+
 function multiviewAttachUrlQueue(slot, channel, urls) {
   multiviewDestroySlotMedia(slot);
   const [url, ...restUrls] = urls;
@@ -120,17 +135,7 @@ function multiviewAttachUrlQueue(slot, channel, urls) {
   slot.netRecoveries = 0;
   const HlsCtor = globalThis.Hls;
   if (HlsCtor && typeof HlsCtor.isSupported === "function" && HlsCtor.isSupported()) {
-    const hls = new HlsCtor({
-      enableWorker: true,
-      lowLatencyMode: false,
-      capLevelToPlayerSize: true,
-      backBufferLength: 15,
-      xhrSetup: (xhr, reqUrl) => {
-        if (typeof reqUrl === "string" && /^https:\/\/hlspackager\.akamaized\.net\//i.test(reqUrl) && !reqUrl.includes("?") && /\.m3u8$/i.test(reqUrl)) {
-          xhr.open("GET", `${reqUrl}?_ktv=${Date.now()}`, true);
-        }
-      },
-    });
+    const hls = new HlsCtor(multiviewBuildHlsConfig());
     slot.hls = hls;
     const maEvt = HlsCtor.Events?.MEDIA_ATTACHED;
     if (maEvt) { hls.on(maEvt, () => hls.loadSource(url)); }

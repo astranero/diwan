@@ -445,7 +445,8 @@ export class StreamPlayer {
     return {
       enableWorker: true,
       lowLatencyMode: false,
-      startFragPrefetch: true,
+      startFragPrefetch: false,
+      liveSyncDurationCount: 3,
       backBufferLength: 30,
       fragLoadPolicy: { default: { maxTimeToFirstByteMs: 8000, maxLoadTimeMs: 16000, timeoutRetry: retryCfg, errorRetry: retryCfg } },
       xhrSetup: (xhr, url) => {
