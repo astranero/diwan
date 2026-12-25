@@ -222,6 +222,8 @@ function handleSingleLetterShortcut(event, tuner, opts) {
     m: opts.onToggleMute,
     g: opts.onToggleGuide,
     i: opts.onToggleInfo,
+    w: opts.onToggleWall,
+    q: opts.onToggleQuad,
   };
   const handler = map[lower];
   if (typeof handler !== "function") {

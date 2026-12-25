@@ -7,6 +7,15 @@
 
 import { t } from "./i18n.js";
 import { ktvIconSetButton } from "./icons.js";
+import {
+  computeZapTarget, createQuickTuneController, formatChannelOsdLabel, hideQuickOsd, showQuickOsd,
+} from "./quick-tune.js";
+
+export function tvRemoteComputeZapTarget(list, active, delta) { return computeZapTarget(list, active, delta); }
+export function tvRemoteFormatOsd(list, ch, lang) { return formatChannelOsdLabel(list, ch, lang); }
+export function tvRemoteShowOsd(text) { return showQuickOsd(text); }
+export function tvRemoteHideOsd() { return hideQuickOsd(); }
+export function tvRemoteCreateQuickTune(opts) { return createQuickTuneController(opts); }
 
 const TV_TIZEN_OWNED = new Set([427, 428, 403, 10009, 37, 39, "ChannelUp", "ChannelDown", "ColorF0Red", "ArrowLeft", "ArrowRight"]);
 const TV_ARROW_ZAP_BLOCKED_SELECTOR = '[role="tablist"], .category-chips, .recent-strip, .mode-switcher, .lang-switcher, .channel-wall-view, .multiview-stage';

@@ -17,14 +17,17 @@ import {
   renderChannelList, renderFilterControls, syncListActiveRow, syncQuickSwitcherControls,
 } from "./channel-grid.js";
 import { channelWallCreateController } from "./channel-wall.js";
+import { multiviewCreateController, multiviewIsSupported } from "./multiview.js";
 import { discoveryRenderCategoryChips, discoveryRenderRecentStrip, discoverySyncLastButton } from "./discovery-bar.js";
 import {
   epgGuideCreateController, epgGuideFormatNow, epgGuideGetProgress, epgGuideParseXmltv,
 } from "./epg-guide.js";
 import { cinemaStageCreateController, cinemaStageRenderDockEpg, cinemaStageRenderDockHeader } from "./cinema-stage.js";
 import { cinemaHudCreateController } from "./cinema-hud.js";
-import { computeZapTarget, createQuickTuneController, formatChannelOsdLabel, hideQuickOsd, showQuickOsd } from "./quick-tune.js";
-import { createTvRemoteController, detectTvEnvironment } from "./tv-remote.js";
+import {
+  createTvRemoteController, detectTvEnvironment, tvRemoteComputeZapTarget,
+  tvRemoteCreateQuickTune, tvRemoteFormatOsd, tvRemoteHideOsd, tvRemoteShowOsd,
+} from "./tv-remote.js";
 import {
   fetchRemoteSyncChannels, loadCustomChannels, loadEnabledPacks, loadRemoteSyncUrl,
   mergeAllChannels, mountChannelManager, saveCustomChannels, saveEnabledPacks, saveRemoteSyncUrl,
@@ -121,7 +124,7 @@ const cinemaHud = cinemaHudCreateController({
     if (tvRemote?.isFullscreen()) { tvRemote.exitFullscreen(); }
     player.stop(true); state.activeMode = "none";
     renderActiveHeader(); syncListActiveRow(dom.grid, null, false); cinemaHud.syncAll();
-    showQuickOsd(t(state.lang, "sleepBtn"));
+    tvRemoteShowOsd(t(state.lang, "sleepBtn"));
   },
 });
 
@@ -130,6 +133,11 @@ const channelWall = channelWallCreateController({
   getFavorites: () => state.favorites, getRecentIds: () => state.recentIds,
   getActiveChannel: () => state.activeChannel, getEpgByChannel: () => state.epgByChannel,
   onSelectChannel: selectAndReveal,
+});
+
+const multiview = multiviewCreateController({
+  rootEl: dom.multiviewStage, getLang: () => state.lang, getChannels: () => state.channels,
+  onExpandChannel: selectAndReveal,
 });
 
 const channelManager = mountChannelManager({
@@ -156,20 +164,16 @@ const channelManager = mountChannelManager({
 
 function getFilteredChannels() {
   return filterChannelList(state.channels, {
-    favorites: state.favorites, favoritesOnly: state.favoritesOnly,
-    browserReadyOnly: state.browserReadyOnly, dialect: state.dialect,
-    category: state.category, query: state.query, canPlayHls: (ch) => player.canPlayHls(ch),
+    favorites: state.favorites, favoritesOnly: state.favoritesOnly, browserReadyOnly: state.browserReadyOnly,
+    dialect: state.dialect, category: state.category, query: state.query, canPlayHls: (ch) => player.canPlayHls(ch),
   });
 }
 
-function syncFavToggleButton() {
-  syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang);
-}
+function syncFavToggleButton() { syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang); }
 
 function renderDiscovery() {
   discoveryRenderCategoryChips(dom.categoryChips, state.channels, {
-    lang: state.lang, category: state.category, favoritesOnly: state.favoritesOnly,
-    favoritesCount: state.favorites.size,
+    lang: state.lang, category: state.category, favoritesOnly: state.favoritesOnly, favoritesCount: state.favorites.size,
     onSelectCategory: (cat, clearFavs) => {
       state.category = cat;
       if (clearFavs && state.favoritesOnly) { state.favoritesOnly = false; syncFavToggleButton(); }
@@ -179,33 +183,34 @@ function renderDiscovery() {
     onToggleFavorites: () => { state.favoritesOnly = !state.favoritesOnly; syncFavToggleButton(); renderChannelGrid(); },
   });
   discoveryRenderRecentStrip(dom.recentStrip, state.recentIds, state.channels, {
-    lang: state.lang, activeChannelId: state.activeChannel?.id || null,
-    isPlaying: state.activeMode !== "none", onSelectChannel: selectAndReveal,
+    lang: state.lang, activeChannelId: state.activeChannel?.id || null, isPlaying: state.activeMode !== "none", onSelectChannel: selectAndReveal,
   });
-  const prevCh = state.previousChannelId && state.previousChannelId !== state.activeChannel?.id
-    ? state.channels.find((c) => c.id === state.previousChannelId) || null : null;
+  const prevCh = state.previousChannelId && state.previousChannelId !== state.activeChannel?.id ? state.channels.find((c) => c.id === state.previousChannelId) || null : null;
   discoverySyncLastButton(dom.lastChannelBtn, dom.quickSwitcher, prevCh, state.lang);
 }
 
 function syncQuickSwitcher(list, forcePicker = true) {
-  syncQuickSwitcherControls(
-    { prevBtn: dom.prevChannelBtn, nextBtn: dom.nextChannelBtn, picker: dom.channelPicker }, list,
-    { lang: state.lang, favorites: state.favorites, activeChannel: state.activeChannel, isPlaying: state.activeMode !== "none" },
-    forcePicker
-  );
+  syncQuickSwitcherControls({ prevBtn: dom.prevChannelBtn, nextBtn: dom.nextChannelBtn, picker: dom.channelPicker }, list,
+    { lang: state.lang, favorites: state.favorites, activeChannel: state.activeChannel, isPlaying: state.activeMode !== "none" }, forcePicker);
 }
 
-function setViewMode(mode) {
-  const next = mode === "wall" || mode === "quad" ? mode : "watch";
-  state.viewMode = next;
-  if (dom.watchView) { dom.watchView.hidden = next !== "watch"; }
-  if (dom.channelWallView) { dom.channelWallView.hidden = next !== "wall"; }
-  if (dom.multiviewStage) { dom.multiviewStage.hidden = next !== "quad"; }
-  for (const [m, btn] of [["watch", dom.modeWatchBtn], ["wall", dom.modeWallBtn], ["quad", dom.modeQuadBtn]]) {
+function syncViewContainers(next) {
+  const views = [["watch", dom.watchView, dom.modeWatchBtn], ["wall", dom.channelWallView, dom.modeWallBtn], ["quad", dom.multiviewStage, dom.modeQuadBtn]];
+  for (const [m, viewEl, btn] of views) {
+    if (viewEl) { viewEl.hidden = next !== m; }
     btn?.classList.toggle("active", next === m);
     btn?.setAttribute("aria-pressed", String(next === m));
   }
+}
+
+function setViewMode(mode) {
+  const requested = mode === "wall" || mode === "quad" ? mode : "watch";
+  const next = requested === "quad" && !multiviewIsSupported() ? "watch" : requested;
+  if (state.viewMode === "quad" && next !== "quad") { multiview.unmount(); }
+  state.viewMode = next;
+  syncViewContainers(next);
   if (next === "wall") { channelWall.render(); }
+  if (next === "quad") { player.stop(true); cinemaStage.stopAmbient(); state.activeMode = "none"; renderActiveHeader(); syncListActiveRow(dom.grid, null, false); multiview.mount(); }
 }
 
 function renderChannelGrid(forcePicker = true) {
@@ -258,6 +263,7 @@ function applyLanguageDirection(lang) {
   if (channelManager.isOpen()) { channelManager.refresh(); }
   if (epgGuide.isOpen()) { epgGuide.refresh(); }
   if (state.viewMode === "wall") { channelWall.render(); }
+  if (state.viewMode === "quad") { multiview.refreshLocale(); }
 }
 
 function selectChannel(channel, mode, shouldScrollList = false) {
@@ -281,19 +287,19 @@ function recallLastChannel() {
   const prev = state.previousChannelId ? state.channels.find((c) => c.id === state.previousChannelId) : null;
   if (!prev || prev.id === state.activeChannel?.id) { return null; }
   selectChannel(prev, "auto", true);
-  showQuickOsd(formatChannelOsdLabel(getFilteredChannels(), prev, state.lang));
+  tvRemoteShowOsd(tvRemoteFormatOsd(getFilteredChannels(), prev, state.lang));
   return prev;
 }
 
 function zapChannel(delta) {
-  const target = computeZapTarget(getFilteredChannels(), state.activeChannel, delta);
+  const target = tvRemoteComputeZapTarget(getFilteredChannels(), state.activeChannel, delta);
   if (target) { selectChannel(target, "auto", true); }
   return target;
 }
 
 function zapWithOsd(delta) {
   const target = zapChannel(delta);
-  if (target) { showQuickOsd(formatChannelOsdLabel(getFilteredChannels(), target, state.lang)); }
+  if (target) { tvRemoteShowOsd(tvRemoteFormatOsd(getFilteredChannels(), target, state.lang)); }
   return target;
 }
 
@@ -302,11 +308,12 @@ function applyTvMode(enabled, persist = false) {
 }
 
 function hasOpenOverlay() {
-  return channelManager.isOpen() || cinemaHud.isGuideDrawerOpen() || epgGuide.isOpen() || cinemaHud.isQualityOpen() || cinemaHud.isSettingsOpen();
+  return channelManager.isOpen() || cinemaHud.isGuideDrawerOpen() || epgGuide.isOpen() || cinemaHud.isQualityOpen() || cinemaHud.isSettingsOpen() || multiview.isPickerOpen();
 }
 
 function closeTopOverlay() {
   if (channelManager.isOpen()) { channelManager.close(); return true; }
+  if (multiview.isPickerOpen()) { multiview.closePicker(); return true; }
   if (cinemaHud.isGuideDrawerOpen()) { cinemaHud.closeGuideDrawer(); return true; }
   if (epgGuide.isOpen()) { epgGuide.close(); return true; }
   if (cinemaHud.isSettingsOpen()) { cinemaHud.closeSettings(); return true; }
@@ -322,12 +329,12 @@ function toggleInfoShortcut() {
   if (tvRemote?.isFullscreen()) { cinemaHud.toggleHud(); return; }
   if (state.activeChannel) {
     cinemaStage.revealSignal();
-    showQuickOsd(formatChannelOsdLabel(getFilteredChannels(), state.activeChannel, state.lang));
+    tvRemoteShowOsd(tvRemoteFormatOsd(getFilteredChannels(), state.activeChannel, state.lang));
   }
 }
 
 function toggleMuteShortcut() {
-  showQuickOsd(t(state.lang, player.toggleMute() ? "muteBtn" : "unmuteShort"));
+  tvRemoteShowOsd(t(state.lang, player.toggleMute() ? "muteBtn" : "unmuteShort"));
 }
 
 function handleFullscreenChange(active) {
@@ -335,7 +342,7 @@ function handleFullscreenChange(active) {
   cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll(); cinemaStage.syncControls();
 }
 
-function clearPendingQuickTune() { quickTune?.clearBuffer(); hideQuickOsd(); }
+function clearPendingQuickTune() { quickTune?.clearBuffer(); tvRemoteHideOsd(); }
 
 function bindFilterEvents() {
   for (const btn of dom.langButtons) { btn.addEventListener("click", () => applyLanguageDirection(btn.dataset.langBtn)); }
@@ -384,13 +391,15 @@ function bindPlayerEvents() {
 }
 
 function bindRemoteControllers() {
-  quickTune = createQuickTuneController({
+  quickTune = tvRemoteCreateQuickTune({
     getChannels: getFilteredChannels, isBlocked: hasOpenOverlay,
     focusSearch: () => { dom.searchInput.focus(); dom.searchInput.select(); },
-    showNotice: showQuickOsd, hideNotice: hideQuickOsd, onZap: zapWithOsd,
+    showNotice: tvRemoteShowOsd, hideNotice: tvRemoteHideOsd, onZap: zapWithOsd,
     onLastChannel: recallLastChannel, onToggleMute: toggleMuteShortcut,
     onToggleGuide: toggleGuideShortcut, onToggleInfo: toggleInfoShortcut,
-    onSelectChannel: (ch) => { selectChannel(ch, "auto", true); showQuickOsd(formatChannelOsdLabel(getFilteredChannels(), ch, state.lang)); },
+    onToggleWall: () => setViewMode(state.viewMode === "wall" ? "watch" : "wall"),
+    onToggleQuad: () => { if (multiviewIsSupported()) { setViewMode(state.viewMode === "quad" ? "watch" : "quad"); } },
+    onSelectChannel: (ch) => { selectChannel(ch, "auto", true); tvRemoteShowOsd(tvRemoteFormatOsd(getFilteredChannels(), ch, state.lang)); },
   });
   document.addEventListener("keydown", quickTune.handleKeydown, true);
   tvRemote = createTvRemoteController({
@@ -421,6 +430,7 @@ function startPeriodicRefresh() {
 }
 
 async function init() {
+  if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
   bindFilterEvents(); bindPlayerEvents(); bindRemoteControllers();
   applyTvMode(state.tvMode, false); applyLanguageDirection(state.lang);
   globalThis.__KTV_APP__ = {

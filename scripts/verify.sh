@@ -9,8 +9,8 @@ export PYTHONDONTWRITEBYTECODE=1
 echo "==> 1/8 Node.js dual-script normalization tests (24+ cases)"
 node --test tests/test_normalize.mjs
 
-echo "==> 2/8 Node.js middleware, EPG, player, SW, i18n, selector, TV remote, prefs, guide, HUD & custom-channels tests"
-node --test tests/test_middleware_and_epg.mjs tests/test_i18n.test.js tests/test_player_and_sw.mjs tests/test_custom_channels.mjs tests/test_channel_selector.mjs tests/test_tv_remote.mjs tests/test_user_prefs.mjs tests/test_epg_guide.mjs tests/test_cinema_hud.mjs
+echo "==> 2/8 Node.js middleware, EPG, player, SW, i18n, selector, TV remote, prefs, guide, HUD, Cinema v2 & custom-channels tests"
+node --test tests/test_middleware_and_epg.mjs tests/test_i18n.test.js tests/test_player_and_sw.mjs tests/test_custom_channels.mjs tests/test_channel_selector.mjs tests/test_tv_remote.mjs tests/test_user_prefs.mjs tests/test_epg_guide.mjs tests/test_cinema_hud.mjs tests/test_cinema_v2.mjs
 
 echo "==> 3/8 Python catalog, blocklist, 3-hop probe, EPG, Tizen, MSX, USB & VIDAA LAN tests"
 python3 -m unittest discover -s tests -v

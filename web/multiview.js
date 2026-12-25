@@ -1,0 +1,336 @@
+/**
+ * Live 2x2 News Multi-View ("Quad Screen", `#multiview-stage`).
+ * Streams 4 simultaneous live HLS channels capped at <= 720p with 1-click sole
+ * audio focus, channel swapping, double-click solo expand, and strict hls.js
+ * teardown on exit. Automatically disabled on single-decoder Samsung avplay.
+ * Unique top-level prefix (`multiview*`) for single-IIFE Tizen 5.0 bundling.
+ */
+
+import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
+import { channelDisplayName, t } from "./i18n.js";
+import { createChannelCrest } from "./channel-grid.js";
+import { ktvIconSetButton } from "./icons.js";
+import { userPrefsLoadMultiviewSlots, userPrefsSaveMultiviewSlots } from "./user-prefs.js";
+
+export const MULTIVIEW_DEFAULT_IDS = [
+  "RudawTV.iq",
+  "Kurdistan24.iq",
+  "KurdistanTV.iq",
+  "Channel8.iq",
+];
+
+/** Return false on single-decoder Samsung Tizen hardware where 4 decoders are unsupported. */
+export function multiviewIsSupported() {
+  if (globalThis.webapis?.avplay) {
+    return false;
+  }
+  return !Boolean(globalThis.__KTV_TV_ADAPTER__);
+}
+
+function multiviewIsHlsCandidate(ch) {
+  return Boolean(ch?.id && ch.hls_url && ch.native_ok && ch.browser_ok !== false);
+}
+
+/** Resolve 4 playable HLS channels for Multi-View from saved IDs, defaults, and catalog fallback. */
+export function multiviewResolveSlots(channels, savedIds = []) {
+  const playable = (Array.isArray(channels) ? channels : []).filter(multiviewIsHlsCandidate);
+  const byId = new Map(playable.map((c) => [c.id, c]));
+  const picked = [];
+  const seen = new Set();
+  const push = (ch) => {
+    if (ch && !seen.has(ch.id) && picked.length < 4) {
+      seen.add(ch.id);
+      picked.push(ch);
+    }
+  };
+  for (const id of savedIds || []) { push(byId.get(id)); }
+  for (const id of MULTIVIEW_DEFAULT_IDS) { push(byId.get(id)); }
+  for (const ch of playable) { push(ch); }
+  return picked;
+}
+
+function multiviewCap720p(hls) {
+  const levels = hls?.levels;
+  if (!Array.isArray(levels) || !levels.length) { return; }
+  let bestIdx = 0;
+  for (let i = 0; i < levels.length; i += 1) {
+    const h = Number(levels[i]?.height || 0);
+    if (h > 0 && h <= 720) { bestIdx = i; }
+  }
+  hls.autoLevelCapping = bestIdx;
+}
+
+function multiviewSafePlay(videoEl) {
+  if (typeof videoEl?.play !== "function") { return; }
+  try {
+    Promise.resolve(videoEl.play()).catch(() => {});
+  } catch {
+    // Ignore autoplay errors on muted/unmuted tile.
+  }
+}
+
+function multiviewDestroySlotMedia(slot) {
+  if (!slot) { return; }
+  if (slot.hls) {
+    try { slot.hls.destroy(); } catch { /* ignore */ }
+    slot.hls = null;
+  }
+  if (slot.video) {
+    slot.video.pause?.();
+    slot.video.removeAttribute?.("src");
+    slot.video.load?.();
+  }
+}
+
+function multiviewAttachStream(slot, channel) {
+  multiviewDestroySlotMedia(slot);
+  if (!slot?.video || !channel?.hls_url) { return; }
+  const HlsCtor = globalThis.Hls;
+  if (HlsCtor && typeof HlsCtor.isSupported === "function" && HlsCtor.isSupported()) {
+    const hls = new HlsCtor({
+      enableWorker: true,
+      lowLatencyMode: false,
+      capLevelToPlayerSize: true,
+      backBufferLength: 15,
+    });
+    slot.hls = hls;
+    const maEvt = HlsCtor.Events?.MEDIA_ATTACHED;
+    if (maEvt) { hls.on(maEvt, () => hls.loadSource(channel.hls_url)); }
+    if (HlsCtor.Events?.MANIFEST_PARSED) {
+      hls.on(HlsCtor.Events.MANIFEST_PARSED, () => {
+        multiviewCap720p(hls);
+        multiviewSafePlay(slot.video);
+      });
+    }
+    hls.attachMedia(slot.video);
+    if (!maEvt) { hls.loadSource(channel.hls_url); }
+    return;
+  }
+  if (typeof slot.video.canPlayType === "function" && slot.video.canPlayType("application/vnd.apple.mpegurl")) {
+    slot.video.src = channel.hls_url;
+    multiviewSafePlay(slot.video);
+  }
+}
+
+function multiviewSyncAudioState(state, lang) {
+  state.slots.forEach((slot, idx) => {
+    const isFocused = idx === state.audioIndex;
+    if (slot.video) {
+      slot.video.muted = !isFocused;
+      if (isFocused && slot.video.paused) { multiviewSafePlay(slot.video); }
+    }
+    slot.cell?.classList?.toggle("is-audio-focus", isFocused);
+    slot.cell?.setAttribute?.("aria-pressed", String(isFocused));
+    if (slot.audioBadge) {
+      const label = t(lang, isFocused ? "unmuteShort" : "muteBtn");
+      ktvIconSetButton(slot.audioBadge, isFocused ? "volumeOn" : "volumeMute", "", {
+        iconOnly: true, title: label, ariaLabel: label,
+      });
+    }
+  });
+}
+
+function multiviewRenderPickerList(listEl, playable, query, lang, onChoose) {
+  const frag = document.createDocumentFragment();
+  const matches = query ? playable.filter((ch) => matchesChannelQuery(ch, query)) : playable;
+  for (const ch of matches) {
+    const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "guide-drawer-row";
+    const name = document.createElement("bdi");
+    name.className = "channel-row-name";
+    name.textContent = primary;
+    btn.append(createChannelCrest(ch, primary), name);
+    btn.addEventListener("click", () => onChoose(ch));
+    frag.appendChild(btn);
+  }
+  listEl.replaceChildren(frag);
+}
+
+function multiviewBuildPicker(rootEl, state, slotIndex, opts, onPick) {
+  const lang = opts.getLang ? opts.getLang() : "ckb";
+  const playable = (opts.getChannels ? opts.getChannels() : []).filter(multiviewIsHlsCandidate);
+  const backdrop = document.createElement("div");
+  backdrop.className = "multiview-picker-backdrop";
+  const card = document.createElement("div");
+  card.className = "multiview-picker";
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-modal", "true");
+
+  const close = () => { backdrop.remove?.(); state.pickerEl = null; };
+  const head = document.createElement("div");
+  head.className = "drawer-head";
+  const h2 = document.createElement("h2");
+  h2.textContent = t(lang, "quadPickTitle");
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "icon-pill-btn";
+  ktvIconSetButton(closeBtn, "close", "", { iconOnly: true, title: t(lang, "closeBtn"), ariaLabel: t(lang, "closeBtn") });
+  closeBtn.addEventListener("click", close);
+  head.append(h2, closeBtn);
+
+  const search = document.createElement("input");
+  search.type = "search";
+  search.className = "search-input multiview-picker-search";
+  search.placeholder = t(lang, "wallSearchPlaceholder");
+  const list = document.createElement("div");
+  list.className = "multiview-picker-list";
+  const choose = (ch) => { close(); onPick(slotIndex, ch); };
+
+  search.addEventListener("input", () => multiviewRenderPickerList(list, playable, search.value, lang, choose));
+  backdrop.addEventListener("click", (evt) => { if (evt.target === backdrop) { close(); } });
+  multiviewRenderPickerList(list, playable, "", lang, choose);
+  card.append(head, search, list);
+  backdrop.appendChild(card);
+  rootEl.appendChild(backdrop);
+  state.pickerEl = backdrop;
+  search.focus?.();
+}
+
+function multiviewBuildCell(ch, idx, ctx) {
+  const { lang, onFocusAudio, onSwapClick, onExpandClick } = ctx;
+  const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
+  const cell = document.createElement("div");
+  cell.className = "multiview-cell";
+  cell.dataset.slotIndex = String(idx);
+  cell.dataset.channelId = ch.id;
+  cell.setAttribute("tabindex", "0");
+  cell.setAttribute("role", "button");
+
+  const video = document.createElement("video");
+  video.className = "multiview-video";
+  video.playsInline = true;
+  video.muted = true;
+  video.autoplay = true;
+
+  const overlay = document.createElement("div");
+  overlay.className = "multiview-overlay";
+  const labelWrap = document.createElement("div");
+  labelWrap.className = "multiview-label";
+  const audioBadge = document.createElement("span");
+  audioBadge.className = "multiview-audio-badge";
+  const nameEl = document.createElement("bdi");
+  nameEl.className = "multiview-ch-name";
+  nameEl.textContent = primary;
+  labelWrap.append(createChannelCrest(ch, primary, "scrim-crest"), nameEl, audioBadge);
+
+  const actions = document.createElement("div");
+  actions.className = "multiview-cell-actions";
+  const swapBtn = document.createElement("button");
+  swapBtn.type = "button";
+  swapBtn.className = "scrim-btn";
+  ktvIconSetButton(swapBtn, "swap", "", { iconOnly: true, title: t(lang, "quadSwapBtn"), ariaLabel: t(lang, "quadSwapBtn") });
+  swapBtn.addEventListener("click", (evt) => { evt?.stopPropagation?.(); onSwapClick(idx); });
+
+  const expandBtn = document.createElement("button");
+  expandBtn.type = "button";
+  expandBtn.className = "scrim-btn";
+  ktvIconSetButton(expandBtn, "expand", "", { iconOnly: true, title: t(lang, "quadExpandBtn"), ariaLabel: t(lang, "quadExpandBtn") });
+  expandBtn.addEventListener("click", (evt) => { evt?.stopPropagation?.(); onExpandClick(idx); });
+
+  actions.append(swapBtn, expandBtn);
+  overlay.append(labelWrap, actions);
+  cell.append(video, overlay);
+  cell.addEventListener("click", () => onFocusAudio(idx));
+  cell.addEventListener("dblclick", () => onExpandClick(idx));
+  cell.addEventListener("keydown", (evt) => {
+    if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault?.(); onFocusAudio(idx); }
+  });
+  return { cell, video, audioBadge, nameEl, channel: ch, hls: null };
+}
+
+function multiviewMountGrid(rootEl, state, opts, handlers) {
+  const lang = opts.getLang ? opts.getLang() : "ckb";
+  const resolved = multiviewResolveSlots(opts.getChannels ? opts.getChannels() : [], state.slotIds);
+  state.slotIds = resolved.map((c) => c.id);
+  const bar = document.createElement("div");
+  bar.className = "multiview-bar";
+  const hint = document.createElement("span");
+  hint.className = "multiview-hint";
+  hint.textContent = t(lang, "quadAudioHint");
+  bar.appendChild(hint);
+
+  const grid = document.createElement("div");
+  grid.className = "multiview-grid";
+  state.slots = resolved.map((ch, idx) => {
+    const slot = multiviewBuildCell(ch, idx, { lang, ...handlers });
+    grid.appendChild(slot.cell);
+    return slot;
+  });
+  rootEl.replaceChildren(bar, grid);
+  state.audioIndex = Math.min(state.audioIndex, Math.max(0, state.slots.length - 1));
+  multiviewSyncAudioState(state, lang);
+  for (const slot of state.slots) {
+    multiviewAttachStream(slot, slot.channel);
+  }
+}
+
+function multiviewClosePickerState(state) {
+  if (!state.pickerEl) { return false; }
+  state.pickerEl.remove?.();
+  state.pickerEl = null;
+  return true;
+}
+
+function multiviewUnmountState(rootEl, state) {
+  multiviewClosePickerState(state);
+  for (const slot of state.slots) { multiviewDestroySlotMedia(slot); }
+  state.slots = [];
+  state.mounted = false;
+  rootEl?.replaceChildren?.();
+}
+
+function multiviewSwapSlotState(state, idx, channel, opts) {
+  const slot = state.slots[idx];
+  if (!slot || !channel) { return; }
+  const lang = opts.getLang ? opts.getLang() : "ckb";
+  slot.channel = channel;
+  state.slotIds[idx] = channel.id;
+  userPrefsSaveMultiviewSlots(state.slotIds);
+  slot.cell.dataset.channelId = channel.id;
+  slot.nameEl.textContent = normalizeSoraniDisplay(channelDisplayName(channel, lang));
+  multiviewAttachStream(slot, channel);
+  multiviewSyncAudioState(state, lang);
+}
+
+/**
+ * Create the 2x2 Live News Multi-View controller with strict hls.js lifecycle cleanup.
+ */
+export function multiviewCreateController(opts = {}) {
+  const rootEl = opts.rootEl || null;
+  const state = {
+    mounted: false, audioIndex: 0, slotIds: userPrefsLoadMultiviewSlots(), slots: [], pickerEl: null,
+  };
+  const closePicker = () => multiviewClosePickerState(state);
+  const unmount = () => multiviewUnmountState(rootEl, state);
+  const swapSlot = (idx, channel) => multiviewSwapSlotState(state, idx, channel, opts);
+  const setAudioFocus = (idx) => {
+    if (idx >= 0 && idx < state.slots.length) {
+      state.audioIndex = idx;
+      multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
+    }
+  };
+  const mount = () => {
+    if (!rootEl || !multiviewIsSupported()) { return false; }
+    unmount();
+    state.mounted = true;
+    multiviewMountGrid(rootEl, state, opts, {
+      onFocusAudio: setAudioFocus,
+      onSwapClick: (idx) => multiviewBuildPicker(rootEl, state, idx, opts, swapSlot),
+      onExpandClick: (idx) => {
+        const ch = state.slots[idx]?.channel;
+        if (ch) { unmount(); opts.onExpandChannel?.(ch); }
+      },
+    });
+    return true;
+  };
+  return {
+    mount, unmount, setAudioFocus, swapSlot, closePicker,
+    isMounted: () => state.mounted,
+    isPickerOpen: () => Boolean(state.pickerEl),
+    getAudioIndex: () => state.audioIndex,
+    getSlotIds: () => [...state.slotIds],
+    refreshLocale: () => { if (state.mounted) { mount(); } },
+  };
+}
