@@ -23,9 +23,9 @@ https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8
 https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="ZarokTV.tr" tvg-name="Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="kmr" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)
 https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ZarokTVSorani.tr" tvg-name="Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)" tvg-logo="" tvg-language="ckb" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)
+#EXTINF:-1 tvg-id="ZarokTVSorani.tr" tvg-name="Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="ckb" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)
 https://zindisorani.zaroktv.com.tr/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ZarokTVZazaki.tr" tvg-name="Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)" tvg-logo="" tvg-language="zza" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)
+#EXTINF:-1 tvg-id="ZarokTVZazaki.tr" tvg-name="Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="zza" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)
 https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8
 #EXTINF:-1 tvg-id="GaliKurdistan.iq" tvg-name="Gali Kurdistan | گەلی کوردستان" tvg-logo="https://i.imgur.com/Jd9DywP.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",Gali Kurdistan | گەلی کوردستان
 https://live.host247.net/gk/gksat/playlist.m3u8
@@ -47,7 +47,7 @@ https://live.jintv.org/medialive/jintv.m3u8
 https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8
 #EXTINF:-1 tvg-id="RojhelatTV.se" tvg-name="Rojhelat TV | ڕۆژهەڵات تیڤی" tvg-logo="" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Rojhelat TV | ڕۆژهەڵات تیڤی
 https://hlspackager.akamaized.net/live/DB/ROJHELAT/HLS/ROJHELAT.m3u8
-#EXTINF:-1 tvg-id="MedyaHaber.be" tvg-name="Medya Haber | میدیا هەبەر" tvg-logo="" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Medya Haber | میدیا هەبەر
+#EXTINF:-1 tvg-id="MedyaHaber.be" tvg-name="Medya Haber | میدیا هەبەر" tvg-logo="https://i.imgur.com/l1E2Pha.png" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Medya Haber | میدیا هەبەر
 https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8
 #EXTINF:-1 tvg-id="KomalaTV.se" tvg-name="Komala TV | کۆمەڵە تیڤی" tvg-logo="https://i.imgur.com/D6KBLB8.png" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Komala TV | کۆمەڵە تیڤی
 https://komhls.wns.live/hls/stream.m3u8
@@ -79,11 +79,11 @@ https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8
 https://hlspackager.akamaized.net/live/DB/SUROYO_TV/HLS/SUROYO_TV.m3u8
 #EXTINF:-1 tvg-id="SuryoyoSat.se" tvg-name="Suryoyo Sat | سوریۆیۆ سات" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/c/c5/Suryoyo-sat-se.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Kurdistan Regional (Ankawa / Syriac-Assyrian)",Suryoyo Sat | سوریۆیۆ سات
 https://hlspackager.akamaized.net/live/DB/SURYOYO_SAT/HLS/SURYOYO_SAT.m3u8
-#EXTINF:-1 tvg-id="AlJazeeraArabic.qa" tvg-name="Al Jazeera Arabic | ئەلجەزیرە" tvg-logo="" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Jazeera Arabic | ئەلجەزیرە
+#EXTINF:-1 tvg-id="AlJazeeraArabic.qa" tvg-name="Al Jazeera Arabic | ئەلجەزیرە" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Jazeera Arabic | ئەلجەزیرە
 https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8
 #EXTINF:-1 tvg-id="AlJazeeraMubasher.qa" tvg-name="Al Jazeera Mubasher | ئەلجەزیرە مباشر" tvg-logo="https://i.imgur.com/DfJI4t5.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Jazeera Mubasher | ئەلجەزیرە مباشر
 https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
-#EXTINF:-1 tvg-id="AlArabiya.ae" tvg-name="Al Arabiya | ئەلعەرەبییە" tvg-logo="" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Arabiya | ئەلعەرەبییە
+#EXTINF:-1 tvg-id="AlArabiya.ae" tvg-name="Al Arabiya | ئەلعەرەبییە" tvg-logo="https://i.imgur.com/NXFkYFj.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Arabiya | ئەلعەرەبییە
 https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AlHadath.sa" tvg-name="Al Hadath | ئەلحەدەس" tvg-logo="https://i.imgur.com/De4SEWE.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Hadath | ئەلحەدەس
 https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8
@@ -95,9 +95,9 @@ https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7
 https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="AlArabyTV2.qa" tvg-name="Al Araby 2 | ئەلعەرەبی ٢" tvg-logo="https://i.imgur.com/Gp5mNea.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Araby 2 | ئەلعەرەبی ٢
 https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="DWArabic.de" tvg-name="DW Arabic | دی دەبلیو عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="DE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",DW Arabic | دی دەبلیو عەرەبی
+#EXTINF:-1 tvg-id="DWArabic.de" tvg-name="DW Arabic | دی دەبلیو عەرەبی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",DW Arabic | دی دەبلیو عەرەبی
 https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
-#EXTINF:-1 tvg-id="France24AR.fr" tvg-name="France 24 Arabic | فڕانس ٢٤ عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Arabic News, Iraqi & Official MBC",France 24 Arabic | فڕانس ٢٤ عەرەبی
+#EXTINF:-1 tvg-id="France24AR.fr" tvg-name="France 24 Arabic | فڕانس ٢٤ عەرەبی" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Arabic News, Iraqi & Official MBC",France 24 Arabic | فڕانس ٢٤ عەرەبی
 https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="TRTArabi.tr" tvg-name="TRT Arabi | تی ئاڕ تی عەرەبی" tvg-logo="https://i.imgur.com/dEfI2M9.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Arabic News, Iraqi & Official MBC",TRT Arabi | تی ئاڕ تی عەرەبی
 https://tv-trtarabi.medya.trt.com.tr/master.m3u8
@@ -133,9 +133,9 @@ https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39c
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
 #EXTINF:-1 tvg-id="MBCPlusDrama.sa" tvg-name="MBC Plus Drama | ئێم بی سی پڵەس دراما" tvg-logo="https://i.imgur.com/lxWdjXG.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Plus Drama | ئێم بی سی پڵەس دراما
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8
-#EXTINF:-1 tvg-id="MakkahQuranTV.sa" tvg-name="Makkah Quran TV | قورئانی پیرۆز (مەککە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Makkah Quran TV | قورئانی پیرۆز (مەککە)
+#EXTINF:-1 tvg-id="MakkahQuranTV.sa" tvg-name="Makkah Quran TV | قورئانی پیرۆز (مەککە)" tvg-logo="https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Makkah Quran TV | قورئانی پیرۆز (مەککە)
 https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
-#EXTINF:-1 tvg-id="MadinahSunnahTV.sa" tvg-name="Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)
+#EXTINF:-1 tvg-id="MadinahSunnahTV.sa" tvg-name="Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)" tvg-logo="https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)
 https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
 #EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
@@ -149,17 +149,17 @@ https://tv.ensonhaber.com/haberturk/haberturk.m3u8
 https://halktv-live.daioncdn.net/halktv/halktv.m3u8
 #EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1 | تی ئاڕ تی ١" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT 1 | تی ئاڕ تی ١
 https://tv-trt1.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="AlJazeeraEnglish.qa" tvg-name="Al Jazeera English | ئەلجەزیرە ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="QA" group-title="Free Pack - World News, Kids & Docs",Al Jazeera English | ئەلجەزیرە ئینگلیزی
+#EXTINF:-1 tvg-id="AlJazeeraEnglish.qa" tvg-name="Al Jazeera English | ئەلجەزیرە ئینگلیزی" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="QA" group-title="Free Pack - World News, Kids & Docs",Al Jazeera English | ئەلجەزیرە ئینگلیزی
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World | تی ئاڕ تی وۆرڵد" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - World News, Kids & Docs",TRT World | تی ئاڕ تی وۆرڵد
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="EuronewsEnglish.fr" tvg-name="Euronews English | یورۆنیوز ئینگلیزی" tvg-logo="https://a.jsrdn.com/hls/22886/euronews/extras/1080_logo.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",Euronews English | یورۆنیوز ئینگلیزی
 https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
-#EXTINF:-1 tvg-id="DWEnglish.de" tvg-name="DW English | دی دەبلیو ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="DE" group-title="Free Pack - World News, Kids & Docs",DW English | دی دەبلیو ئینگلیزی
+#EXTINF:-1 tvg-id="DWEnglish.de" tvg-name="DW English | دی دەبلیو ئینگلیزی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - World News, Kids & Docs",DW English | دی دەبلیو ئینگلیزی
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
-#EXTINF:-1 tvg-id="France24EN.fr" tvg-name="France 24 English | فڕانس ٢٤ ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 English | فڕانس ٢٤ ئینگلیزی
+#EXTINF:-1 tvg-id="France24EN.fr" tvg-name="France 24 English | فڕانس ٢٤ ئینگلیزی" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 English | فڕانس ٢٤ ئینگلیزی
 https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-id="France24FR.fr" tvg-name="France 24 Français | فڕانس ٢٤ فەرەنسی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 Français | فڕانس ٢٤ فەرەنسی
+#EXTINF:-1 tvg-id="France24FR.fr" tvg-name="France 24 Français | فڕانس ٢٤ فەرەنسی" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 Français | فڕانس ٢٤ فەرەنسی
 https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="NHKWorldJapan.jp" tvg-name="NHK World-Japan | ئێن ئێچ کەی جیهانی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/960px-PBS_Kids_logo_%282022%29.svg.png" tvg-language="multi" tvg-country="JP" group-title="Free Pack - World News, Kids & Docs",NHK World-Japan | ئێن ئێچ کەی جیهانی
 https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
@@ -173,7 +173,7 @@ https://bloomberg.com/media-manifest/streams/eu.m3u8
 https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8
 #EXTINF:-1 tvg-id="WION.in" tvg-name="WION | ویۆن نیوز" tvg-logo="https://dtil.tmsimg.com/assets/s144087_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="IN" group-title="Free Pack - World News, Kids & Docs",WION | ویۆن نیوز
 https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
-#EXTINF:-1 tvg-id="CGTNEnglish.cn" tvg-name="CGTN English | سی جی تی ئێن ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="CN" group-title="Free Pack - World News, Kids & Docs",CGTN English | سی جی تی ئێن ئینگلیزی
+#EXTINF:-1 tvg-id="CGTNEnglish.cn" tvg-name="CGTN English | سی جی تی ئێن ئینگلیزی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png" tvg-language="multi" tvg-country="CN" group-title="Free Pack - World News, Kids & Docs",CGTN English | سی جی تی ئێن ئینگلیزی
 https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
 #EXTINF:-1 tvg-id="GBNews.uk" tvg-name="GB News | جی بی نیوز" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png" tvg-language="multi" tvg-country="UK" group-title="Free Pack - World News, Kids & Docs",GB News | جی بی نیوز
 https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8

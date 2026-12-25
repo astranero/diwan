@@ -97,13 +97,15 @@
       "title": "Zarok TV (Soranî) · زارۆک تیڤی (سۆرانی)",
       "playerLabel": "Zarok TV (Soranî)",
       "label": "KIDS · CKB",
-      "action": "video:https://zindisorani.zaroktv.com.tr/hls/stream.m3u8"
+      "action": "video:https://zindisorani.zaroktv.com.tr/hls/stream.m3u8",
+      "image": "https://i.imgur.com/o0eevnb.png"
     },
     {
       "title": "Zarok TV (Kirmanckî/Zazakî) · زارۆک تیڤی (زازاکی)",
       "playerLabel": "Zarok TV (Kirmanckî/Zazakî)",
       "label": "KIDS · ZZA",
-      "action": "video:https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8"
+      "action": "video:https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8",
+      "image": "https://i.imgur.com/o0eevnb.png"
     },
     {
       "title": "Gali Kurdistan · گەلی کوردستان",
@@ -177,7 +179,8 @@
       "title": "Medya Haber · میدیا هەبەر",
       "playerLabel": "Medya Haber",
       "label": "NEWS · MULTI",
-      "action": "video:https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8"
+      "action": "video:https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8",
+      "image": "https://i.imgur.com/l1E2Pha.png"
     },
     {
       "title": "Komala TV · کۆمەڵە تیڤی",

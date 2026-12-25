@@ -217,14 +217,20 @@ class TestMsxMultiTabGenerator(unittest.TestCase):
             ]
         }
         docs = build_msx.build_msx_documents(catalog, packs)
-        expected_files = {"start.json", "menu.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json"}
+        expected_files = {"start.json", "menu.json", "top.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json"}
         self.assertEqual(set(docs.keys()), expected_files)
         self.assertIn("menu.json", docs["start.json"]["parameter"])
-        self.assertEqual(len(docs["menu.json"]["menu"]), 5)
+        self.assertEqual(len(docs["menu.json"]["menu"]), 6)
+        self.assertEqual(len(docs["top.json"]["items"]), 2)
         self.assertEqual(len(docs["kurdish.json"]["items"]), 1)
         self.assertEqual(docs["kurdish.json"]["items"][0]["action"], "video:https://live.rudaw.net/hls/rudaw-tv/master.m3u8")
         self.assertEqual(len(docs["arabic.json"]["items"]), 1)
         self.assertEqual(len(docs["extras.json"]["items"]), 1)
+
+    def test_tizen_module_manifest_matches_service_worker_shell_assets(self) -> None:
+        sw_text = (PROJECT_ROOT / "web" / "sw.js").read_text(encoding="utf-8")
+        for mod in build_tizen.ORDERED_WEB_MODULES:
+            self.assertIn(f'"./{mod}"', sw_text, f"Module {mod} missing from web/sw.js SHELL_ASSETS")
 
 
 class TestNonDestructiveUsbParentsKit(unittest.TestCase):

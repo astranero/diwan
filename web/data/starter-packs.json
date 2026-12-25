@@ -118,7 +118,7 @@
           "dialect": "multi",
           "category": "news",
           "country": "QA",
-          "logo": "",
+          "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
           "hls_url": "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8",
           "backup_hls": [
             "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8"
@@ -196,7 +196,7 @@
           "dialect": "multi",
           "category": "news",
           "country": "AE",
-          "logo": "",
+          "logo": "https://i.imgur.com/NXFkYFj.png",
           "hls_url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
           "backup_hls": [
             "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-alarabiya/7f90de73d777d04f3dada92f90d35c44/index.m3u8"
@@ -210,7 +210,15 @@
           "variant_count": 4,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@AlArabiya",
+            "channel_id": "UCrj5BGAhtWxDfqbza9T9hqA",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -252,7 +260,15 @@
           "variant_count": 4,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@AlHadath",
+            "channel_id": "UCrj5BGAhtWxDfqbza9T9hqA",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -293,7 +309,15 @@
           "variant_count": 5,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@SkyNewsArabia",
+            "channel_id": "UCIJXOvggjKtCagMfxvcCzAA",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -421,7 +445,7 @@
           "dialect": "multi",
           "category": "news",
           "country": "DE",
-          "logo": "",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png",
           "hls_url": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
           "backup_hls": [],
           "browser_ok": true,
@@ -433,7 +457,15 @@
           "variant_count": 10,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@DWArabic",
+            "channel_id": "UC30ditU5JI16o5NbFsHde_Q",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -456,7 +488,7 @@
           "dialect": "multi",
           "category": "news",
           "country": "FR",
-          "logo": "",
+          "logo": "https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540",
           "hls_url": "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8",
           "backup_hls": [
             "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
@@ -470,7 +502,15 @@
           "variant_count": 1,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@FRANCE24Arabic",
+            "channel_id": "UCdTyuXgmJkG_O8_75eqej-w",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -505,7 +545,15 @@
           "variant_count": 5,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@TRTArabi",
+            "channel_id": "UC5GvVahlgulCyo4cshSmbcg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -1036,7 +1084,7 @@
           "dialect": "multi",
           "category": "religious",
           "country": "SA",
-          "logo": "",
+          "logo": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
           "hls_url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
           "backup_hls": [],
           "browser_ok": true,
@@ -1071,7 +1119,7 @@
           "dialect": "multi",
           "category": "religious",
           "country": "SA",
-          "logo": "",
+          "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
           "hls_url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
           "backup_hls": [],
           "browser_ok": true,
@@ -1294,7 +1342,7 @@
           "dialect": "multi",
           "category": "world",
           "country": "QA",
-          "logo": "",
+          "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
           "hls_url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
           "backup_hls": [
             "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"
@@ -1308,7 +1356,15 @@
           "variant_count": 5,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@aljazeeraenglish",
+            "channel_id": "UCNye-wNBqNL5ZzHSJj3l8Bg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -1382,7 +1438,7 @@
           "dialect": "multi",
           "category": "world",
           "country": "DE",
-          "logo": "",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png",
           "hls_url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
           "backup_hls": [],
           "browser_ok": true,
@@ -1394,7 +1450,15 @@
           "variant_count": 10,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@DWNews",
+            "channel_id": "UCknLrEdhRCp1aegoMqRaCZg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -1409,7 +1473,7 @@
           "dialect": "multi",
           "category": "world",
           "country": "FR",
-          "logo": "",
+          "logo": "https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540",
           "hls_url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
           "backup_hls": [
             "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8"
@@ -1423,7 +1487,15 @@
           "variant_count": 1,
           "probe_status": "ok",
           "probe_detail": "",
-          "youtube": null,
+          "youtube": {
+            "handle": "@FRANCE24English",
+            "channel_id": "UCQfwfsi5VrQ8yKZ-UWmAEFg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true,
+            "live_status": "live",
+            "live_now": true
+          },
           "dispatcharr_profile": "Proxy",
           "epg_source": "schedule.json",
           "notes": "",
@@ -1438,7 +1510,7 @@
           "dialect": "multi",
           "category": "world",
           "country": "FR",
-          "logo": "",
+          "logo": "https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540",
           "hls_url": "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8",
           "backup_hls": [
             "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8"
@@ -1637,7 +1709,7 @@
           "dialect": "multi",
           "category": "world",
           "country": "CN",
-          "logo": "",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png",
           "hls_url": "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8",
           "backup_hls": [],
           "browser_ok": true,

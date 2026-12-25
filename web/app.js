@@ -63,9 +63,7 @@ function selectAndReveal(ch) {
   if (state.viewMode !== "watch") { setViewMode("watch"); }
   selectChannel(ch, "auto", true);
   const rect = dom.playerStage?.getBoundingClientRect?.();
-  if (rect && rect.top < 0 && typeof dom.playerStage.scrollIntoView === "function") {
-    dom.playerStage.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
+  if (rect && rect.top < 0) { dom.playerStage.scrollIntoView?.({ behavior: "smooth", block: "nearest" }); }
 }
 
 const player = new StreamPlayer({
@@ -84,9 +82,7 @@ const player = new StreamPlayer({
   onTelemetry: (info) => { cinemaHud.syncAll(); cinemaStage.updateTelemetry(info); },
   onYoutubeOffline: (ch) => {
     if (ch?.youtube) { ch.youtube.live_now = false; }
-    state.activeMode = "none";
-    renderActiveHeader();
-    renderChannelGrid();
+    state.activeMode = "none"; renderActiveHeader(); renderChannelGrid();
   },
 });
 
@@ -207,15 +203,13 @@ function getFilteredChannels() {
 }
 
 function resetAllFilters() {
-  state.query = ""; state.dialect = "all"; state.category = "all";
-  state.favoritesOnly = false; state.browserReadyOnly = false;
+  state.query = ""; state.dialect = "all"; state.category = "all"; state.favoritesOnly = false; state.browserReadyOnly = false;
   if (dom.searchInput) { dom.searchInput.value = ""; }
   if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
   if (dom.categorySelect) { dom.categorySelect.value = "all"; }
   dom.webOnlyToggle?.classList?.remove("active");
   dom.webOnlyToggle?.setAttribute?.("aria-pressed", "false");
-  syncFavToggleButton();
-  renderChannelGrid();
+  syncFavToggleButton(); renderChannelGrid();
 }
 
 function syncFavToggleButton() { syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang); }
@@ -234,13 +228,11 @@ function selectCategoryFilter(cat, clearFavs = false) {
 function toggleFavoritesFilter() {
   state.favoritesOnly = !state.favoritesOnly;
   if (state.favoritesOnly) {
-    state.category = "all";
-    state.dialect = "all";
+    state.category = "all"; state.dialect = "all";
     if (dom.categorySelect) { dom.categorySelect.value = "all"; }
     if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
   }
-  syncFavToggleButton();
-  renderChannelGrid();
+  syncFavToggleButton(); renderChannelGrid();
 }
 
 function renderDiscovery() {
@@ -458,8 +450,7 @@ function bindFilterEvents() {
   dom.webOnlyToggle.addEventListener("click", () => {
     state.browserReadyOnly = !state.browserReadyOnly;
     dom.webOnlyToggle.classList.toggle("active", state.browserReadyOnly);
-    dom.webOnlyToggle.setAttribute("aria-pressed", String(state.browserReadyOnly));
-    renderChannelGrid();
+    dom.webOnlyToggle.setAttribute("aria-pressed", String(state.browserReadyOnly)); renderChannelGrid();
   });
 }
 

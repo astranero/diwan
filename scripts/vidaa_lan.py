@@ -49,7 +49,7 @@ RFC1918_NETWORKS = (
 )
 MSX_NAV_PATHS = frozenset({"/msx/start.json", "/msx/menu.json"})
 MSX_NAV_URL_RE = re.compile(
-    r"^(menu:)?https?://[^/\s]+/msx/(start|menu|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$",
+    r"^(menu:)?https?://[^/\s]+/msx/(start|menu|top|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$",
     re.IGNORECASE,
 )
 SAFE_HOST_RE = re.compile(
@@ -479,14 +479,24 @@ def make_lan_handler(
     return type("ConfiguredVidaaLanHandler", (VidaaLanHandler,), attrs)
 
 
+@dataclass(frozen=True)
+class LanServerOptions:
+    """Optional configuration for create_lan_server."""
+    lan_ip: str | None = None
+    quiet: bool = False
+    passphrase: str = ""
+    signing_secret: str = ""
+
+
 def create_lan_server(
-    host: str, port: int, web_dir: Path, *, lan_ip: str | None = None,
-    quiet: bool = False, passphrase: str = "", signing_secret: str = "",
+    host: str, port: int, web_dir: Path, *, options: LanServerOptions | None = None,
 ) -> ReusableLanServer:
     """Create a ReusableLanServer serving web_dir with VIDAA LAN headers."""
-    resolved_ip = lan_ip or detect_lan_ip()
+    opts = options or LanServerOptions()
+    resolved_ip = opts.lan_ip or detect_lan_ip()
     handler_cls = make_lan_handler(
-        web_dir, f"http://{resolved_ip}:{port}", quiet=quiet, passphrase=passphrase, signing_secret=signing_secret
+        web_dir, f"http://{resolved_ip}:{port}", quiet=opts.quiet,
+        passphrase=opts.passphrase, signing_secret=opts.signing_secret,
     )
     server = ReusableLanServer((host, port), handler_cls)
     handler_cls.default_origin = f"http://{resolved_ip}:{int(server.server_address[1])}"
@@ -577,9 +587,8 @@ def main(argv: list[str] | None = None) -> int:
     advertised_host = lan_ip if args.host in {"0.0.0.0", "", "::"} else args.host
     passphrase = args.passphrase or os.environ.get("ACCESS_PASSPHRASE", "")
     signing_secret = os.environ.get("SESSION_SIGNING_SECRET", "") or passphrase
-    server = create_lan_server(
-        args.host, args.port, web_dir, lan_ip=advertised_host, passphrase=passphrase, signing_secret=signing_secret
-    )
+    opts = LanServerOptions(lan_ip=advertised_host, passphrase=passphrase, signing_secret=signing_secret)
+    server = create_lan_server(args.host, args.port, web_dir, options=opts)
     actual_port = int(server.server_address[1])
     print(format_banner(advertised_host, actual_port, devices, discover_only=False), flush=True)
     try:

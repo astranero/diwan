@@ -2,6 +2,11 @@
   "headline": "Diwan · دیوان",
   "menu": [
     {
+      "icon": "favorite",
+      "label": "Top & Family · سەرەکی (12)",
+      "data": "https://{SERVER}/msx/top.json"
+    },
+    {
       "icon": "live-tv",
       "label": "Kurdish · کوردی (37)",
       "data": "https://{SERVER}/msx/kurdish.json"

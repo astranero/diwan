@@ -36,7 +36,7 @@ const TV_DATA_PATHS = new Set([
   "/data/epg.xml.gz",
 ]);
 const MSX_NAV_PATHS = new Set(["/msx/start.json", "/msx/menu.json"]);
-const MSX_NAV_URL_RE = /^(menu:)?https?:\/\/[^/\s]+\/msx\/(start|menu|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$/i;
+const MSX_NAV_URL_RE = /^(menu:)?https?:\/\/[^/\s]+\/msx\/(start|menu|top|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$/i;
 
 const encoder = new TextEncoder();
 

@@ -236,7 +236,9 @@ class TestVidaaLanHttpServer(unittest.TestCase):
         self.assertEqual(rewritten_menu["menu"][1]["data"], "https://external.example/x.json")
 
     def test_ephemeral_lan_server_serves_web_cors_and_rewritten_msx(self) -> None:
-        server = vidaa_lan.create_lan_server("127.0.0.1", 0, PROJECT_ROOT / "web", lan_ip="127.0.0.1", quiet=True)
+        server = vidaa_lan.create_lan_server(
+            "127.0.0.1", 0, PROJECT_ROOT / "web", options=vidaa_lan.LanServerOptions(lan_ip="127.0.0.1", quiet=True)
+        )
         port = int(server.server_address[1])
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -326,7 +328,8 @@ class TestVidaaLanHttpServer(unittest.TestCase):
 
     def test_optional_lan_login_gate_and_indefinite_cookie(self) -> None:
         server = vidaa_lan.create_lan_server(
-            "127.0.0.1", 0, PROJECT_ROOT / "web", lan_ip="127.0.0.1", quiet=True, passphrase="family-secret-pass"
+            "127.0.0.1", 0, PROJECT_ROOT / "web",
+            options=vidaa_lan.LanServerOptions(lan_ip="127.0.0.1", quiet=True, passphrase="family-secret-pass"),
         )
         port = int(server.server_address[1])
         thread = threading.Thread(target=server.serve_forever, daemon=True)

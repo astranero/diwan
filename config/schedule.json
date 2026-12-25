@@ -569,6 +569,66 @@
           "category": "Kids"
         }
       ]
+    },
+    "KurdistanTV.iq": {
+      "display_names": { "ckb": "کوردستان تیڤی", "kmr": "Kurdistan TV", "en": "Kurdistan TV" },
+      "slots": [
+        { "start": "08:00", "end": "12:00", "title": { "ckb": "بەیانی کوردستان", "kmr": "Sibeha Kurdistanê", "en": "Kurdistan Morning" }, "desc": { "ckb": "بەرنامەی خێزانی و هەواڵەکانی بەیانی", "kmr": "Bernameya malbatî û nûçeyên sibehê", "en": "Morning family magazine and bulletins" }, "category": "General" },
+        { "start": "12:00", "end": "19:00", "title": { "ckb": "کلتوور، دراما و گەشتەکان", "kmr": "Çand, Drama û Nûçe", "en": "Culture, Drama & Afternoon News" }, "desc": { "ckb": "بەرنامە کلتووری و هونەرییەکان و گەشتی هەواڵ", "kmr": "Bernameyên çandî, hunerî û nûçe", "en": "Cultural programs, drama, and regional updates" }, "category": "Culture" },
+        { "start": "19:00", "end": "21:00", "title": { "ckb": "هەواڵە سەرەکییەکانی ئێوارە", "kmr": "Nûçeyên Sereke yên Êvarê", "en": "Main Evening News" }, "desc": { "ckb": "گرنگترین هەواڵەکانی هەرێمی کوردستان و عێراق", "kmr": "Nûçeyên sereke yên Herêma Kurdistanê û Iraqê", "en": "Flagship news from Kurdistan and Iraq" }, "category": "News" },
+        { "start": "21:00", "end": "08:00", "title": { "ckb": "گفتوگۆی ئێوارە و بەرنامەکانی شەو", "kmr": "Gotûbêj û Bernameyên Şevê", "en": "Evening Talk & Night Schedule" }, "desc": { "ckb": "گفتوگۆی سیاسی، میوزیک و دووبارەپەخش", "kmr": "Gotûbêja siyasî, muzîk û dubareweşan", "en": "Political panels, music, and replays" }, "category": "General" }
+      ]
+    },
+    "Channel8.iq": {
+      "display_names": { "ckb": "کەناڵ ٨", "kmr": "Channel 8", "en": "Channel 8" },
+      "slots": [
+        { "start": "08:00", "end": "13:00", "title": { "ckb": "ڕووماڵی بەیانی کەناڵ ٨", "kmr": "Weşana Sibehê ya Channel 8", "en": "Channel 8 Morning Desk" }, "desc": { "ckb": "هەواڵەکانی بەیانی و گفتوگۆی ڕاستەوخۆ", "kmr": "Nûçeyên sibehê û gotûbêja zindî", "en": "Live morning bulletins and interviews" }, "category": "News" },
+        { "start": "13:00", "end": "19:00", "title": { "ckb": "هەواڵ و ڕاپۆرتی مەیدانی", "kmr": "Nûçe û Raporên Zindî", "en": "Live News & Field Reports" }, "desc": { "ckb": "ڕووماڵی ڕاستەوخۆ لە هەرێم و عێراق", "kmr": "Weşana zindî ji Herêmê û Iraqê", "en": "Continuous regional coverage" }, "category": "News" },
+        { "start": "19:00", "end": "21:00", "title": { "ckb": "گەشتی سەرەکی هەواڵ", "kmr": "Bultena Sereke ya Nûçeyan", "en": "Prime Evening Bulletin" }, "desc": { "ckb": "گەشتی سەرەکی ئێوارەی کەناڵ ٨", "kmr": "Bultena sereke ya êvarê ya Channel 8", "en": "Main evening news hour" }, "category": "News" },
+        { "start": "21:00", "end": "08:00", "title": { "ckb": "شرۆڤە و هەواڵەکانی شەو", "kmr": "Analîz û Nûçeyên Şevê", "en": "Analysis & Overnight News" }, "desc": { "ckb": "گفتوگۆی ڕۆژ و پوختەی هەواڵ", "kmr": "Gotûbêja rojê û kurteya nûçeyan", "en": "Evening analysis and overnight headlines" }, "category": "Talk" }
+      ]
+    },
+    "KurdsatNews.iq": {
+      "display_names": { "ckb": "کوردسات نیوز", "kmr": "Kurdsat News", "en": "Kurdsat News" },
+      "slots": [
+        { "start": "08:00", "end": "18:00", "title": { "ckb": "گەشتی هەواڵەکانی کوردسات نیوز", "kmr": "Bultenên Nûçeyan ên Kurdsat News", "en": "Kurdsat News Hourly Desk" }, "desc": { "ckb": "هەواڵەکانی سەر کاتژمێر لە سلێمانی و هەرێم", "kmr": "Nûçeyên saetane ji Silêmanî û Herêmê", "en": "Hourly bulletins from Sulaimani and Kurdistan" }, "category": "News" },
+        { "start": "18:00", "end": "22:00", "title": { "ckb": "هەواڵی ئێوارە و گفتوگۆ", "kmr": "Nûçeyên Êvarê û Gotûbêj", "en": "Evening News & Political Panel" }, "desc": { "ckb": "گەشتی سەرەکی و شرۆڤەی پێشهاتەکان", "kmr": "Bultena sereke û şîroveya rojevê", "en": "Prime news and political discussion" }, "category": "News" },
+        { "start": "22:00", "end": "08:00", "title": { "ckb": "پوختەی هەواڵەکانی شەو", "kmr": "Kurteya Nûçeyên Şevê", "en": "Overnight News Roundup" }, "desc": { "ckb": "پوختەی هەواڵ و ڕاپۆرتی تایبەت", "kmr": "Kurteya nûçeyan û raporên taybet", "en": "Overnight headlines and special reports" }, "category": "News" }
+      ]
+    },
+    "PayamTV.iq": {
+      "display_names": { "ckb": "پەیام تیڤی", "kmr": "Payam TV", "en": "Payam TV" },
+      "slots": [
+        { "start": "08:00", "end": "19:00", "title": { "ckb": "بەرنامە کۆمەڵایەتی و هەواڵەکان", "kmr": "Bernameyên Civakî û Nûçe", "en": "Community Programs & News" }, "desc": { "ckb": "بەرنامەی خێزانی، فێرکاری و گەشتی هەواڵ", "kmr": "Bernameyên malbatî, perwerdehî û nûçe", "en": "Family, cultural, and news programming" }, "category": "General" },
+        { "start": "19:00", "end": "21:00", "title": { "ckb": "گەشتی سەرەکی هەواڵەکانی پەیام", "kmr": "Nûçeyên Sereke yên Payam TV", "en": "Payam Evening News" }, "desc": { "ckb": "هەواڵەکانی کوردستان، عێراق و ناوچەکە", "kmr": "Nûçeyên Kurdistan, Iraq û herêmê", "en": "Main evening news broadcast" }, "category": "News" },
+        { "start": "21:00", "end": "08:00", "title": { "ckb": "گفتوگۆ و بەرنامەی شەو", "kmr": "Gotûbêj û Bernameyên Şevê", "en": "Evening Talk & Night Replays" }, "desc": { "ckb": "گفتوگۆ و دووبارەپەخشی بەرنامەکان", "kmr": "Gotûbêj û dubareweşana bernameyan", "en": "Talk shows and overnight replays" }, "category": "General" }
+      ]
+    },
+    "AlJazeeraArabic.qa": {
+      "display_names": { "ckb": "ئەلجەزیرە", "kmr": "Al Jazeera Arabic", "en": "Al Jazeera Arabic" },
+      "slots": [
+        { "start": "06:00", "end": "12:00", "title": { "ckb": "ئەلجەزیرە ئەم بەیانییە و هەواڵ", "kmr": "Al Jazeera Sibeh û Nûçe", "en": "Al Jazeera Morning & Headlines" }, "desc": { "ckb": "ڕووماڵی ڕاستەوخۆ و گەشتی هەواڵی بەیانی", "kmr": "Weşana zindî û nûçeyên sibehê", "en": "Live morning bulletins and press review" }, "category": "News" },
+        { "start": "12:00", "end": "19:00", "title": { "ckb": "ڕووماڵی ڕاستەوخۆی هەواڵەکان", "kmr": "Weşana Zindî ya Nûçeyan", "en": "Continuous Live News Coverage" }, "desc": { "ckb": "هەواڵەکانی سەر کاتژمێر و پەیامنێران", "kmr": "Nûçeyên saetane û nûçegihanên qadê", "en": "Hourly bulletins and breaking world news" }, "category": "News" },
+        { "start": "19:00", "end": "23:00", "title": { "ckb": "حەصاد و گفتوگۆی ئێوارە", "kmr": "Nûçeyên Sereke û Analîz", "en": "Evening News & In-Depth Debate" }, "desc": { "ckb": "گەشتی سەرەکی و بەرنامە شیکارییەکانی شەو", "kmr": "Bultena sereke û bernameyên analîzê", "en": "Prime bulletins and evening debates" }, "category": "News" },
+        { "start": "23:00", "end": "06:00", "title": { "ckb": "گەشتی هەواڵەکانی شەو و دۆکیومێنتاری", "kmr": "Nûçeyên Şevê û Belgefîlm", "en": "Overnight News & Documentaries" }, "desc": { "ckb": "ڕووماڵی بەردەوامی شەو و بەرنامەی بەڵگەنامەیی", "kmr": "Weşana şevê û belgefîlm", "en": "24/7 overnight news desk and documentaries" }, "category": "News" }
+      ]
+    },
+    "AlArabiya.ae": {
+      "display_names": { "ckb": "ئەلعەرەبییە", "kmr": "Al Arabiya", "en": "Al Arabiya" },
+      "slots": [
+        { "start": "07:00", "end": "12:00", "title": { "ckb": "سەباح ئەلعەرەبییە و هەواڵ", "kmr": "Sabah Al Arabiya û Nûçe", "en": "Sabah Al Arabiya & Morning News" }, "desc": { "ckb": "بەرنامەی بەیانی و هەواڵە ئابووری و سیاسییەکان", "kmr": "Bernameya sibehê û nûçeyên rojevê", "en": "Morning show, markets, and regional headlines" }, "category": "News" },
+        { "start": "12:00", "end": "19:00", "title": { "ckb": "گەشتی هەواڵ و بازاڕەکان", "kmr": "Nûçe û Aborî", "en": "Live News & Business Desk" }, "desc": { "ckb": "ڕووماڵی هەواڵەکانی ڕۆژهەڵاتی ناوەڕاست و جیهان", "kmr": "Nûçeyên Rojhilata Navîn û cîhanê", "en": "Middle East & global live bulletins" }, "category": "News" },
+        { "start": "19:00", "end": "23:00", "title": { "ckb": "گەشتی سەرەکی ئێوارە و بانۆراما", "kmr": "Bultena Êvarê û Panorama", "en": "Prime Evening News & Panorama" }, "desc": { "ckb": "هەواڵە سەرەکییەکان و شیکاری ڕۆژ", "kmr": "Nûçeyên sereke û şîroveya rojê", "en": "Flagship evening news and analysis" }, "category": "News" },
+        { "start": "23:00", "end": "07:00", "title": { "ckb": "ڕووماڵی بەردەوامی شەو", "kmr": "Weşana Zindî ya Şevê", "en": "24/7 Overnight News Desk" }, "desc": { "ckb": "هەواڵە خێراکان و ڕاپۆرتەکانی شەو", "kmr": "Nûçeyên lezgîn û raporên şevê", "en": "Breaking news and overnight coverage" }, "category": "News" }
+      ]
+    },
+    "AlHadath.sa": {
+      "display_names": { "ckb": "ئەلحەدەس", "kmr": "Al Hadath", "en": "Al Hadath" },
+      "slots": [
+        { "start": "06:00", "end": "18:00", "title": { "ckb": "ڕووماڵی ڕاستەوخۆی ئەلحەدەس", "kmr": "Weşana Zindî ya Al Hadath", "en": "Al Hadath Live Breaking Desk" }, "desc": { "ckb": "گواستنەوەی ڕاستەوخۆی هەواڵە گەرمەکان", "kmr": "Weşana zindî ya nûçeyên lezgîn", "en": "Continuous breaking news and live correspondents" }, "category": "News" },
+        { "start": "18:00", "end": "23:00", "title": { "ckb": "ستۆدیۆی ئەلحەدەس — ئێوارە", "kmr": "Stûdyoya Al Hadath (Êvar)", "en": "Al Hadath Evening Studio" }, "desc": { "ckb": "گەشتی سەرەکی و گفتوگۆی ڕاستەوخۆی ئێوارە", "kmr": "Bultena sereke û gotûbêja êvarê", "en": "Prime news bulletins and live political analysis" }, "category": "News" },
+        { "start": "23:00", "end": "06:00", "title": { "ckb": "گەشتی هەواڵەکانی شەو", "kmr": "Nûçeyên Şevê yên Al Hadath", "en": "Al Hadath Overnight Coverage" }, "desc": { "ckb": "بەدواداچوونی هەواڵەکان بەدرێژایی شەو", "kmr": "Şopandina nûçeyan di tevahiya şevê de", "en": "Overnight rolling headlines" }, "category": "News" }
+      ]
     }
   }
 }

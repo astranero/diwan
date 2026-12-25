@@ -31,7 +31,23 @@ MSX_TEMPLATE = {
     "icon": "msx-white-soft:live-tv",
 }
 
+TOP_FAMILY_IDS = (
+    "RudawTV.iq",
+    "Kurdistan24.iq",
+    "KurdistanTV.iq",
+    "Kurdsat.iq",
+    "Channel8.iq",
+    "AlJazeeraArabic.qa",
+    "AlArabiya.ae",
+    "AlHadath.sa",
+    "SkyNewsArabia.ae",
+    "AVAMedia.iq",
+    "MBC1.ae",
+    "MBCDrama.ae",
+)
+
 MENU_TABS = (
+    ("top.json", "favorite", "Top & Family · سەرەکی"),
     ("kurdish.json", "live-tv", "Kurdish · کوردی"),
     ("arabic.json", "public", "Arabic & MBC · عەرەبی"),
     ("turkish.json", "tv", "Turkish · تورکی"),
@@ -84,6 +100,19 @@ def _pack_channels_by_id(starter_packs: dict[str, Any] | None) -> dict[str, list
     return mapping
 
 
+def _select_top_family_channels(
+    kurdish_channels: list[dict[str, Any]],
+    arabic_channels: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Select curated top Kurdish + Arabic household channels for the MSX home tab."""
+    playable = [ch for ch in (*kurdish_channels, *arabic_channels) if ch.get("id") and _is_msx_playable(ch)]
+    by_id = {str(ch["id"]): ch for ch in reversed(playable)}
+    selected = [by_id[cid] for cid in TOP_FAMILY_IDS if cid in by_id]
+    seen = {str(ch["id"]) for ch in selected}
+    extras = [ch for ch in playable if str(ch["id"]) not in seen]
+    return (selected + extras)[:12]
+
+
 def build_msx_documents(
     catalog: dict[str, Any],
     starter_packs: dict[str, Any] | None,
@@ -97,11 +126,14 @@ def build_msx_documents(
 
     kurdish_channels = [ch for ch in core_channels if ch.get("source") != "extra"]
     extra_core = [ch for ch in core_channels if ch.get("source") == "extra"]
+    arabic_channels = packs.get("arabic_mbc_iraq", [])
     regional_and_extras = packs.get("kurdistan_regional", []) + extra_core
+    top_family = _select_top_family_channels(kurdish_channels, arabic_channels)
 
     pages = {
+        "top.json": _build_content_page("Diwan · Top & Family · سەرەکی", top_family),
         "kurdish.json": _build_content_page("Diwan · Kurdish · دیوان", kurdish_channels),
-        "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", packs.get("arabic_mbc_iraq", [])),
+        "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", arabic_channels),
         "turkish.json": _build_content_page("Turkish FTA", packs.get("turkish_fta", [])),
         "world.json": _build_content_page("World News, Kids & Docs", packs.get("world_news_kids_docs", [])),
         "extras.json": _build_content_page("Kurdistan Regional & Extras", regional_and_extras),

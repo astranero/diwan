@@ -23,9 +23,9 @@ https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8
 https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="ZarokTV.tr" tvg-name="Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="kmr" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)
 https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ZarokTVSorani.tr" tvg-name="Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)" tvg-logo="" tvg-language="ckb" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)
+#EXTINF:-1 tvg-id="ZarokTVSorani.tr" tvg-name="Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="ckb" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)
 https://zindisorani.zaroktv.com.tr/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ZarokTVZazaki.tr" tvg-name="Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)" tvg-logo="" tvg-language="zza" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)
+#EXTINF:-1 tvg-id="ZarokTVZazaki.tr" tvg-name="Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="zza" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)
 https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8
 #EXTINF:-1 tvg-id="GaliKurdistan.iq" tvg-name="Gali Kurdistan | گەلی کوردستان" tvg-logo="https://i.imgur.com/Jd9DywP.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",Gali Kurdistan | گەلی کوردستان
 https://live.host247.net/gk/gksat/playlist.m3u8
@@ -47,7 +47,7 @@ https://live.jintv.org/medialive/jintv.m3u8
 https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8
 #EXTINF:-1 tvg-id="RojhelatTV.se" tvg-name="Rojhelat TV | ڕۆژهەڵات تیڤی" tvg-logo="" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Rojhelat TV | ڕۆژهەڵات تیڤی
 https://hlspackager.akamaized.net/live/DB/ROJHELAT/HLS/ROJHELAT.m3u8
-#EXTINF:-1 tvg-id="MedyaHaber.be" tvg-name="Medya Haber | میدیا هەبەر" tvg-logo="" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Medya Haber | میدیا هەبەر
+#EXTINF:-1 tvg-id="MedyaHaber.be" tvg-name="Medya Haber | میدیا هەبەر" tvg-logo="https://i.imgur.com/l1E2Pha.png" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Medya Haber | میدیا هەبەر
 https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8
 #EXTINF:-1 tvg-id="KomalaTV.se" tvg-name="Komala TV | کۆمەڵە تیڤی" tvg-logo="https://i.imgur.com/D6KBLB8.png" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Komala TV | کۆمەڵە تیڤی
 https://komhls.wns.live/hls/stream.m3u8
