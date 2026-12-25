@@ -304,6 +304,7 @@ function cinemaHudCreateSettingsSub(els, hudState) {
   const onKeydown = cinemaHudMakeDialogKeyHandler(() => hudState.settingsOpen, els.settingsPopover, close);
   const open = () => {
     if (els.settingsPopover && !hudState.settingsOpen) {
+      cinemaHudCloseQuality(els, hudState);
       cinemaHudToggleSettingsPopover(els, hudState, true, onKeydown, focusMgr);
     }
   };
@@ -317,15 +318,23 @@ function cinemaHudApplyTheater(els, hudState, enabled, persist) {
   hudState.theaterMode = userPrefsApplyBodyMode("theater-mode", els.theaterBtn, USER_PREF_KEYS.theaterMode, enabled, persist);
 }
 
+function cinemaHudToggleQuality(els, hudState, settings) {
+  if (!els.qualityPopover || els.qualityWrap?.hidden) { return false; }
+  hudState.qualityOpen = !hudState.qualityOpen;
+  if (hudState.qualityOpen) { settings?.close?.(); }
+  els.qualityPopover.hidden = !hudState.qualityOpen;
+  els.qualityBtn?.setAttribute?.("aria-expanded", String(hudState.qualityOpen));
+  if (hudState.qualityOpen) {
+    els.qualityPopover.querySelector?.(".quality-option")?.focus?.();
+  }
+  return hudState.qualityOpen;
+}
+
 function cinemaHudBindControls(els, hudState, opts, settings) {
-  els.qualityBtn?.addEventListener("click", () => {
-    hudState.qualityOpen = !hudState.qualityOpen;
-    if (els.qualityPopover) { els.qualityPopover.hidden = !hudState.qualityOpen; }
-    els.qualityBtn.setAttribute("aria-expanded", String(hudState.qualityOpen));
-  });
+  els.qualityBtn?.addEventListener("click", () => cinemaHudToggleQuality(els, hudState, settings));
   if (typeof document !== "undefined" && document.addEventListener) {
     document.addEventListener("click", (evt) => {
-      if (hudState.qualityOpen && !els.qualityWrap?.contains?.(evt.target)) {
+      if (hudState.qualityOpen && !els.qualityWrap?.contains?.(evt.target) && !els.qualityPopover?.contains?.(evt.target)) {
         cinemaHudCloseQuality(els, hudState);
       }
       if (hudState.settingsOpen && !els.settingsPopover?.contains?.(evt.target) && !els.settingsBtn?.contains?.(evt.target)) {
@@ -404,6 +413,7 @@ export function cinemaHudCreateController(opts) {
   return {
     showHud, hideHud,
     syncAll: () => cinemaHudSyncState(els, hudState, opts, guide),
+    toggleQualityMenu: () => cinemaHudToggleQuality(els, hudState, settings),
     closeQualityMenu: () => cinemaHudCloseQuality(els, hudState),
     openGuideDrawer: guide.open, closeGuideDrawer: guide.close,
     openSettings: settings.open, closeSettings: settings.close, toggleSettings: settings.toggle,

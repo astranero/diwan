@@ -93,6 +93,7 @@ function tvRemoteApplyBrowserFullscreen(targetActive) {
 
 function tvRemoteSetFullscreen(targetActive, opts) {
   if (!targetActive && !tvRemoteIsFullscreen()) { return false; }
+  if (targetActive && typeof opts.canFullscreen === "function" && !opts.canFullscreen()) { return false; }
   if (targetActive && typeof document !== "undefined" && tvRemoteIsEditable(document.activeElement)) {
     document.activeElement.blur?.();
   }

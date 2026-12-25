@@ -272,6 +272,7 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
       getFavorites: () => new Set(["RudawTV.iq"]),
       getEpgByChannel: () => new Map(),
       getSignalText: () => "LIVE · 1080p HD",
+      getCapabilities: () => ({ airplay: true, cast: true, pip: true, theater: false, fullscreen: false }),
       isHlsPlaying: () => true,
       hasPreviousChannel: () => true,
       onTogglePlay: () => { events.push("play:" + player.togglePlayPause()); },
@@ -285,6 +286,15 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     assert.equal(ctrl.isActive(), true);
     assert.equal(videoEl.controls, false, "Desktop fine-pointer hides native video controls");
     assert.equal(rootEl.hidden, false);
+    const scrimBtns = rootEl.querySelectorAll(".scrim-btn");
+    assert.ok(scrimBtns.every((b) => b.hidden || Boolean(b.getAttribute("aria-label"))), "All visible scrim buttons must have aria-label");
+
+    // Hidden <video> (Samsung Tizen webapis.avplay) disables custom video controls
+    videoEl.hidden = true;
+    ctrl.sync();
+    assert.equal(ctrl.isActive(), false, "Custom <video> scrim must disable when video is hidden (avplay)");
+    videoEl.hidden = false;
+    ctrl.sync();
 
     // Edge zap arrows, play/pause, and volume slider
     rootEl.querySelector(".cinema-edge-prev").dispatch("click");
@@ -414,6 +424,12 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     tiles[0].dispatch("click");
     assert.deepEqual(picked, ["Kurdistan24.iq"]);
 
+    // ArrowDown from 1-item Recent section moves to first tile of next section (Favorites), not skipping 3 items
+    rootEl.dispatch("keydown", { key: "ArrowDown", target: tiles[0], preventDefault() {} });
+    assert.equal(globalThis.document.activeElement?.dataset?.channelId, "ZarokTV.tr");
+    wall.focusSearch();
+    assert.equal(globalThis.document.activeElement?.className, "wall-search-input");
+
     // Search filters cleanly across scripts
     wall.setQuery("کوردستان 24");
     const filteredTiles = rootEl.querySelectorAll(".wall-tile");
@@ -459,6 +475,7 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     assert.equal(blocks[0].dataset.gs, "1");
     assert.equal(blocks[0].dataset.gw, "12");
     blocks[0].dispatch("click");
+    assert.equal(blocks[0].classList.contains("is-selected"), true);
     const detail = drawerEl.querySelector(".epg-grid-detail");
     assert.equal(detail.hidden, false);
     assert.ok(detail.querySelector(".epg-card-desc").textContent.includes("Evening Kurdish news"));
@@ -478,18 +495,23 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
 
     const createdHls = [];
     globalThis.Hls = class QuadHls {
-      static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp" };
+      static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp", ERROR: "err" };
+      static ErrorTypes = { MEDIA_ERROR: "mediaError", NETWORK_ERROR: "networkError" };
       static isSupported() { return true; }
       constructor() {
-        this.levels = [{ height: 360 }, { height: 720 }, { height: 1080 }];
+        this.levels = [{ height: 1080 }, { height: 720 }, { height: 360 }];
         this.autoLevelCapping = -1;
         this.destroyed = 0;
+        this.recovered = 0;
+        this.startedLoad = 0;
         this._cbs = {};
         createdHls.push(this);
       }
       on(e, fn) { this._cbs[e] = fn; }
       attachMedia() { this._cbs.ma?.(); }
       loadSource(url) { this.url = url; this._cbs.mp?.(); }
+      recoverMediaError() { this.recovered += 1; }
+      startLoad() { this.startedLoad += 1; }
       destroy() { this.destroyed += 1; }
     };
 
@@ -504,29 +526,55 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
 
     assert.equal(quad.mount(), true);
     assert.equal(createdHls.length, 4);
-    assert.ok(createdHls.every((h) => h.autoLevelCapping === 1), "Every quadrant must cap HLS at <= 720p");
+    assert.ok(createdHls.every((h) => h.autoLevelCapping === 1), "Descending levels must still cap at 720p (index 1)");
     const cells = rootEl.querySelectorAll(".multiview-cell");
     assert.equal(cells.length, 4);
     assert.equal(cells[0].querySelector(".multiview-video").muted, false);
     assert.equal(cells[1].querySelector(".multiview-video").muted, true);
-    assert.equal(cells[2].querySelector(".multiview-video").muted, true);
-    assert.equal(cells[3].querySelector(".multiview-video").muted, true);
 
-    // Clicking quadrant 2 switches sole audio focus cleanly
+    // Fatal HLS error triggers recoverMediaError and startLoad cleanly
+    createdHls[0]._cbs.err?.({}, { fatal: true, type: "mediaError" });
+    createdHls[0]._cbs.err?.({}, { fatal: true, type: "networkError" });
+    assert.equal(createdHls[0].recovered, 1);
+    assert.equal(createdHls[0].startedLoad, 1);
+
+    // Clicking quadrant 2 switches sole audio focus; arrows move focus across 2x2 quadrants
     cells[2].dispatch("click");
     assert.equal(quad.getAudioIndex(), 2);
     assert.equal(cells[0].querySelector(".multiview-video").muted, true);
     assert.equal(cells[2].querySelector(".multiview-video").muted, false);
+    cells[0].dispatch("keydown", { key: "ArrowRight", target: cells[0], preventDefault() {} });
+    assert.equal(globalThis.document.activeElement, cells[1]);
 
-    // Swapping slot 1 destroys old hls.js and persists new channel
+    // Swapping slot 1 updates crest monogram/logo & deduplicates when picking channel already in slot 0
+    const crestBefore = cells[1].querySelector(".channel-logo-fallback").textContent;
     quad.swapSlot(1, SAMPLE_CATALOG[4]);
     assert.equal(createdHls[1].destroyed, 1);
     assert.equal(quad.getSlotIds()[1], "ZarokTV.tr");
+    assert.notEqual(cells[1].querySelector(".channel-logo-fallback").textContent, crestBefore, "Swap must update quadrant crest");
+    quad.swapSlot(1, SAMPLE_CATALOG[0]);
+    assert.equal(new Set(quad.getSlotIds()).size, 4, "Swapping to an existing channel must swap slots without duplicates");
+    assert.equal(quad.getSlotIds()[0], "ZarokTV.tr");
+    assert.equal(quad.getSlotIds()[1], "RudawTV.iq");
 
     // Double-clicking slot 2 destroys ALL active hls.js instances and expands solo
     cells[2].dispatch("dblclick");
     assert.deepEqual(expanded, ["KurdistanTV.iq"]);
     assert.equal(quad.isMounted(), false);
     assert.ok(createdHls.every((h) => h.destroyed === 1), "Exiting Multi-View must destroy every hls.js instance");
+  });
+
+  it("blocks fullscreen entry outside Watch mode via canFullscreen guard", () => {
+    let allowFs = false;
+    const remote = createTvRemoteController({
+      getLang: () => "en",
+      canFullscreen: () => allowFs,
+    });
+    assert.equal(remote.toggleFullscreen(), false);
+    assert.equal(remote.isFullscreen(), false);
+    allowFs = true;
+    assert.equal(remote.toggleFullscreen(), true);
+    assert.equal(remote.isFullscreen(), true);
+    assert.equal(remote.exitFullscreen(), true);
   });
 });

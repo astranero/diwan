@@ -590,6 +590,7 @@ html[dir="rtl"] .settings-dot {
 }
 
 .cinema-scrim-bottom {
+  margin-top: auto;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -661,12 +662,34 @@ body.has-custom-controls.tv-fullscreen .cinema-scrim-top {
 body.has-custom-controls:not(.tv-fullscreen) .dock-zap-group,
 body.has-custom-controls:not(.tv-fullscreen) #fav-active-btn,
 body.has-custom-controls:not(.tv-fullscreen) #epg-guide-btn,
+body.has-custom-controls:not(.tv-fullscreen) #quality-btn,
 body.has-custom-controls:not(.tv-fullscreen) #airplay-btn,
 body.has-custom-controls:not(.tv-fullscreen) #cast-btn,
 body.has-custom-controls:not(.tv-fullscreen) #pip-btn,
 body.has-custom-controls:not(.tv-fullscreen) #theater-btn,
 body.has-custom-controls:not(.tv-fullscreen) #fullscreen-btn {
   display: none;
+}
+
+body.has-custom-controls .quality-popover {
+  position: fixed;
+  z-index: 58;
+  bottom: 4.25rem;
+  right: 1rem;
+  left: auto;
+}
+
+html[dir="rtl"] body.has-custom-controls .quality-popover {
+  right: auto;
+  left: 1rem;
+}
+
+body.has-custom-controls:not(.tv-fullscreen) .unmute-pill {
+  top: 3.6rem;
+}
+
+body.has-custom-controls .tv-osd {
+  bottom: 4.5rem;
 }
 
 .unmute-pill {
@@ -2156,6 +2179,7 @@ html[dir="rtl"] .epg-grid-ch-btn {
   text-align: start;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
   min-width: 0;
   margin-inline: 2px;
@@ -2177,6 +2201,11 @@ html[dir="rtl"] .epg-grid-ch-btn {
 .epg-grid-block.is-now {
   background: var(--accent-soft);
   border-color: var(--accent);
+}
+
+.epg-grid-block.is-selected {
+  border-color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent-strong);
 }
 
 .epg-grid-block-title {
@@ -3147,11 +3176,32 @@ html[dir="rtl"] .settings-btn-row > * {
     height: 100%;
     min-height: 0;
   }
+
+  body.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    bottom: 8.8rem;
+    right: 332px;
+    left: auto;
+  }
+
+  html[dir="rtl"] body.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    right: auto;
+    left: 332px;
+  }
 }
 
 @media (min-width: 1440px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) 336px;
+  }
+
+  body.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    right: 348px;
+    left: auto;
+  }
+
+  html[dir="rtl"] body.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    right: auto;
+    left: 348px;
   }
 }
 
@@ -3460,6 +3510,16 @@ body.tv-mode .quality-popover {
   body.tv-mode.theater-mode .layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  body.tv-mode.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    right: 482px;
+    left: auto;
+  }
+
+  html[dir="rtl"] body.tv-mode.has-custom-controls:not(.tv-fullscreen):not(.theater-mode) .quality-popover {
+    right: auto;
+    left: 482px;
+  }
 }
 
 body.tv-mode .brand h1 {
@@ -3542,7 +3602,8 @@ body.tv-fullscreen .channel-panel,
 body.tv-fullscreen .footer,
 body.tv-fullscreen .quick-switcher,
 body.tv-fullscreen .now-info,
-body.tv-fullscreen .player-controls > :not(#fullscreen-btn) {
+body.tv-fullscreen .player-controls > :not(#fullscreen-btn):not(#quality-wrap),
+body.tv-fullscreen #quality-btn {
   display: none;
 }
 

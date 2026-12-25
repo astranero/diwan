@@ -35,7 +35,7 @@ const MESSAGES = {
     streamError: "کێشە لە پەخشەکەدا هەیە. تکایە دووبارە هەوڵبدەرەوە.",
     youtubeOffline: "پەخشی ڕاستەوخۆی یوتیوب لەم ساتەدا ناچالاکە.",
     nativeOnlyNote: "ئەم کەناڵە تەنها لە Dispatcharr/Jellyfin/VLC کاردەکات.",
-    keyboardHint: "↑↓ هەڵبژاردن • Enter پەخش • [ ] یان ١–٩ گۆڕین • L پێشوو • G خشتە",
+    keyboardHint: "↑↓ هەڵبژاردن • ←→ گۆڕین • W دیوار • Q ٤ شاشە • L پێشوو • G خشتە",
     m3uLink: "M3U8", epgLink: "XMLTV",
     footerNote: "تەنها بۆ سەیرکردنی خێزانی · پەخشی ڕاستەوخۆی HLS و یوتیوبی فەرمی",
     footerAllPacksM3u: "هەموو پاکێجەکان M3U8",
@@ -119,7 +119,7 @@ const MESSAGES = {
     streamError: "Di weşanê de çewtî çêbû. Ji kerema xwe dîsa biceribîne.",
     youtubeOffline: "Weşana zindî ya YouTube niha neçalak e.",
     nativeOnlyNote: "Ev qenal tenê di Dispatcharr/Jellyfin/VLC de dixebite.",
-    keyboardHint: "↑↓ hilbijêre • Enter lêde • [ ] an 1–9 biguherîne • L berê • G bername",
+    keyboardHint: "↑↓ hilbijêre • ←→ biguherîne • W dîwar • Q 4 dîmen • L berê • G bername",
     m3uLink: "M3U8", epgLink: "XMLTV",
     footerNote: "Tenê ji bo temaşekirina malbatî · HLS rasterast û YouTube Live fermî",
     footerAllPacksM3u: "Hemû Pakêt M3U8",
@@ -203,7 +203,7 @@ const MESSAGES = {
     streamError: "Stream playback failed. Please try another channel or backup.",
     youtubeOffline: "YouTube Live stream is currently offline.",
     nativeOnlyNote: "This stream requires Dispatcharr, Jellyfin, or VLC (HTTP/expired TLS).",
-    keyboardHint: "↑↓ browse • Enter play • [ ] or 1–9 switch • L last • G guide",
+    keyboardHint: "↑↓ browse • ←→ zap • W wall • Q 2×2 • L last • G guide • 1–9 tune",
     m3uLink: "M3U8", epgLink: "XMLTV",
     footerNote: "Personal household viewing only · Direct origin HLS & official YouTube Live",
     footerAllPacksM3u: "All Packs M3U8",
@@ -408,7 +408,8 @@ export function applyChromeLabels(dom, lang, isIdle) {
   dom.searchInput.setAttribute("aria-label", t(cfg.code, "searchPlaceholder"));
   dom.dialectSelect.setAttribute("aria-label", t(cfg.code, "allDialects"));
   dom.categorySelect.setAttribute("aria-label", t(cfg.code, "allCategories"));
-  ktvIconSetButton(dom.favToggle, "star", "", {
+  const favActive = Boolean(dom.favToggle?.classList?.contains?.("active"));
+  ktvIconSetButton(dom.favToggle, favActive ? "starFilled" : "star", "", {
     iconOnly: true, title: t(cfg.code, "favoritesOnly"), ariaLabel: t(cfg.code, "favoritesOnly"),
   });
   dom.webOnlyToggle.textContent = t(cfg.code, "browserReadyOnly");

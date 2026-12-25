@@ -143,19 +143,45 @@ function channelWallEstimateCols(gridEl) {
   return Math.max(1, cols);
 }
 
+function channelWallStepVertical(tile, rootEl, dir) {
+  const grids = [...(rootEl.querySelectorAll?.(".wall-grid") || [])];
+  const grid = tile.parentNode;
+  const gIdx = grids.indexOf(grid);
+  if (gIdx === -1) { return false; }
+  const curTiles = [...grid.querySelectorAll(".wall-tile")];
+  const localIdx = curTiles.indexOf(tile);
+  const cols = channelWallEstimateCols(grid);
+  const targetLocal = localIdx + dir * cols;
+  if (targetLocal >= 0 && targetLocal < curTiles.length) {
+    curTiles[targetLocal]?.focus?.();
+    return true;
+  }
+  const nextGrid = grids[gIdx + dir];
+  if (!nextGrid) { return false; }
+  const nextTiles = [...nextGrid.querySelectorAll(".wall-tile")];
+  if (!nextTiles.length) { return false; }
+  const col = localIdx % cols;
+  const nextIdx = dir > 0
+    ? Math.min(col, nextTiles.length - 1)
+    : Math.max(0, nextTiles.length - 1 - Math.max(0, (channelWallEstimateCols(nextGrid) - 1) - col));
+  nextTiles[nextIdx]?.focus?.();
+  return true;
+}
+
 function channelWallHandleGridKeydown(event, rootEl) {
   const tile = event?.target?.closest?.(".wall-tile");
   if (!tile) { return false; }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault?.();
+    return channelWallStepVertical(tile, rootEl, event.key === "ArrowDown" ? 1 : -1);
+  }
   const tiles = [...rootEl.querySelectorAll(".wall-tile")];
   const idx = tiles.indexOf(tile);
   if (idx === -1) { return false; }
   const isRtl = typeof document !== "undefined" && document.documentElement?.dir === "rtl";
-  const cols = channelWallEstimateCols(tile.parentNode);
   const deltas = {
     ArrowRight: isRtl ? -1 : 1,
     ArrowLeft: isRtl ? 1 : -1,
-    ArrowDown: cols,
-    ArrowUp: -cols,
     Home: -idx,
     End: tiles.length - 1 - idx,
   };
@@ -267,7 +293,7 @@ function channelWallRenderView(shell, wallQuery, opts) {
 export function channelWallCreateController(opts = {}) {
   const rootEl = opts.rootEl || null;
   if (!rootEl) {
-    return { render() {}, focusFirst() {}, setQuery() {} };
+    return { render() {}, focusFirst() {}, focusSearch() {}, setQuery() {} };
   }
   const state = { query: "", shell: null };
   const render = () => {
@@ -281,5 +307,6 @@ export function channelWallCreateController(opts = {}) {
     render,
     setQuery: (q) => { state.query = String(q || ""); render(); },
     focusFirst: () => { rootEl.querySelector?.(".wall-tile")?.focus?.(); },
+    focusSearch: () => { state.shell?.input?.focus?.(); state.shell?.input?.select?.(); },
   };
 }

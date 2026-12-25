@@ -329,7 +329,7 @@ export class StreamPlayer {
       this.videoEl.crossOrigin = "anonymous";
     } else if (this.videoEl.crossOrigin) {
       this.videoEl.crossOrigin = null;
-      this.videoEl.removeAttribute?.("crossOrigin");
+      this.videoEl.removeAttribute?.("crossorigin");
     }
   }
 

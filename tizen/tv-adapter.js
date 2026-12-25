@@ -229,10 +229,13 @@ function ktvLaunchSamsungYouTube(channelId) {
 }
 
 function ktvToggleFullscreen() {
+  var app = window.__KTV_APP__;
+  if (!ktvState.isFullscreen && app && typeof app.canFullscreen === "function" && !app.canFullscreen()) {
+    return;
+  }
   ktvState.isFullscreen = !ktvState.isFullscreen;
   document.body.classList.toggle("tv-fullscreen", ktvState.isFullscreen);
   ktvSyncDisplayRect();
-  var app = window.__KTV_APP__;
   if (app && app.syncFullscreenButton) {
     app.syncFullscreenButton();
   }

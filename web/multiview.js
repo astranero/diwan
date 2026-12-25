@@ -8,8 +8,9 @@
 
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { channelDisplayName, t } from "./i18n.js";
-import { createChannelCrest } from "./channel-grid.js";
+import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
 import { ktvIconSetButton } from "./icons.js";
+import { modalA11yCreateFocusManager, modalA11yTrapFocus } from "./modal-a11y.js";
 import { userPrefsLoadMultiviewSlots, userPrefsSaveMultiviewSlots } from "./user-prefs.js";
 
 export const MULTIVIEW_DEFAULT_IDS = [
@@ -52,12 +53,22 @@ export function multiviewResolveSlots(channels, savedIds = []) {
 function multiviewCap720p(hls) {
   const levels = hls?.levels;
   if (!Array.isArray(levels) || !levels.length) { return; }
-  let bestIdx = 0;
+  let bestIdx = -1;
+  let bestHeight = -1;
+  let lowestIdx = 0;
+  let lowestHeight = Infinity;
   for (let i = 0; i < levels.length; i += 1) {
     const h = Number(levels[i]?.height || 0);
-    if (h > 0 && h <= 720) { bestIdx = i; }
+    if (h > 0 && h <= 720 && h >= bestHeight) {
+      bestHeight = h;
+      bestIdx = i;
+    }
+    if (h > 0 && h < lowestHeight) {
+      lowestHeight = h;
+      lowestIdx = i;
+    }
   }
-  hls.autoLevelCapping = bestIdx;
+  hls.autoLevelCapping = bestIdx >= 0 ? bestIdx : lowestIdx;
 }
 
 function multiviewSafePlay(videoEl) {
@@ -82,9 +93,31 @@ function multiviewDestroySlotMedia(slot) {
   }
 }
 
-function multiviewAttachStream(slot, channel) {
+function multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls) {
+  if (slot.hls !== hls || !data?.fatal) { return; }
+  const mediaType = HlsCtor.ErrorTypes?.MEDIA_ERROR || "mediaError";
+  const netType = HlsCtor.ErrorTypes?.NETWORK_ERROR || "networkError";
+  if (data.type === mediaType && slot.mediaRecoveries < 1 && typeof hls.recoverMediaError === "function") {
+    slot.mediaRecoveries += 1;
+    hls.recoverMediaError();
+    return;
+  }
+  if (data.type === netType && slot.netRecoveries < 1 && typeof hls.startLoad === "function") {
+    slot.netRecoveries += 1;
+    hls.startLoad();
+    return;
+  }
+  if (restUrls.length > 0) {
+    multiviewAttachUrlQueue(slot, channel, restUrls);
+  }
+}
+
+function multiviewAttachUrlQueue(slot, channel, urls) {
   multiviewDestroySlotMedia(slot);
-  if (!slot?.video || !channel?.hls_url) { return; }
+  const [url, ...restUrls] = urls;
+  if (!slot?.video || !url) { return; }
+  slot.mediaRecoveries = 0;
+  slot.netRecoveries = 0;
   const HlsCtor = globalThis.Hls;
   if (HlsCtor && typeof HlsCtor.isSupported === "function" && HlsCtor.isSupported()) {
     const hls = new HlsCtor({
@@ -95,21 +128,29 @@ function multiviewAttachStream(slot, channel) {
     });
     slot.hls = hls;
     const maEvt = HlsCtor.Events?.MEDIA_ATTACHED;
-    if (maEvt) { hls.on(maEvt, () => hls.loadSource(channel.hls_url)); }
+    if (maEvt) { hls.on(maEvt, () => hls.loadSource(url)); }
     if (HlsCtor.Events?.MANIFEST_PARSED) {
       hls.on(HlsCtor.Events.MANIFEST_PARSED, () => {
         multiviewCap720p(hls);
         multiviewSafePlay(slot.video);
       });
     }
+    if (HlsCtor.Events?.ERROR) {
+      hls.on(HlsCtor.Events.ERROR, (_evt, data) => multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls));
+    }
     hls.attachMedia(slot.video);
-    if (!maEvt) { hls.loadSource(channel.hls_url); }
+    if (!maEvt) { hls.loadSource(url); }
     return;
   }
   if (typeof slot.video.canPlayType === "function" && slot.video.canPlayType("application/vnd.apple.mpegurl")) {
-    slot.video.src = channel.hls_url;
+    slot.video.src = url;
     multiviewSafePlay(slot.video);
   }
+}
+
+function multiviewAttachStream(slot, channel) {
+  const urls = [channel?.hls_url, ...(channel?.backup_hls || [])].filter(Boolean);
+  multiviewAttachUrlQueue(slot, channel, urls);
 }
 
 function multiviewSyncAudioState(state, lang) {
@@ -149,8 +190,11 @@ function multiviewRenderPickerList(listEl, playable, query, lang, onChoose) {
 }
 
 function multiviewBuildPicker(rootEl, state, slotIndex, opts, onPick) {
+  multiviewClosePickerState(state);
   const lang = opts.getLang ? opts.getLang() : "ckb";
   const playable = (opts.getChannels ? opts.getChannels() : []).filter(multiviewIsHlsCandidate);
+  const focusMgr = modalA11yCreateFocusManager();
+  focusMgr.capture();
   const backdrop = document.createElement("div");
   backdrop.className = "multiview-picker-backdrop";
   const card = document.createElement("div");
@@ -158,7 +202,11 @@ function multiviewBuildPicker(rootEl, state, slotIndex, opts, onPick) {
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-modal", "true");
 
-  const close = () => { backdrop.remove?.(); state.pickerEl = null; };
+  const close = () => multiviewClosePickerState(state);
+  const onKeydown = (evt) => {
+    if (evt.key === "Escape") { evt.preventDefault?.(); close(); return; }
+    modalA11yTrapFocus(evt, card);
+  };
   const head = document.createElement("div");
   head.className = "drawer-head";
   const h2 = document.createElement("h2");
@@ -184,12 +232,31 @@ function multiviewBuildPicker(rootEl, state, slotIndex, opts, onPick) {
   card.append(head, search, list);
   backdrop.appendChild(card);
   rootEl.appendChild(backdrop);
+  document.addEventListener("keydown", onKeydown);
   state.pickerEl = backdrop;
+  state.pickerCleanup = () => {
+    document.removeEventListener("keydown", onKeydown);
+    focusMgr.restore(state.slots[slotIndex]?.swapBtn || state.slots[slotIndex]?.cell);
+  };
   search.focus?.();
 }
 
+function multiviewHandleCellArrows(evt, idx, slots) {
+  const key = evt.key;
+  if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "ArrowUp" && key !== "ArrowDown") {
+    return false;
+  }
+  const nextIdx = key === "ArrowLeft" || key === "ArrowRight" ? (idx ^ 1) : (idx ^ 2);
+  if (nextIdx >= 0 && nextIdx < slots.length) {
+    evt.preventDefault?.();
+    slots[nextIdx].cell?.focus?.();
+    return true;
+  }
+  return false;
+}
+
 function multiviewBuildCell(ch, idx, ctx) {
-  const { lang, onFocusAudio, onSwapClick, onExpandClick } = ctx;
+  const { lang, getSlots, onFocusAudio, onSwapClick, onExpandClick } = ctx;
   const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
   const cell = document.createElement("div");
   cell.className = "multiview-cell";
@@ -208,12 +275,13 @@ function multiviewBuildCell(ch, idx, ctx) {
   overlay.className = "multiview-overlay";
   const labelWrap = document.createElement("div");
   labelWrap.className = "multiview-label";
+  const crestEl = createChannelCrest(ch, primary, "scrim-crest");
   const audioBadge = document.createElement("span");
   audioBadge.className = "multiview-audio-badge";
   const nameEl = document.createElement("bdi");
   nameEl.className = "multiview-ch-name";
   nameEl.textContent = primary;
-  labelWrap.append(createChannelCrest(ch, primary, "scrim-crest"), nameEl, audioBadge);
+  labelWrap.append(crestEl, nameEl, audioBadge);
 
   const actions = document.createElement("div");
   actions.className = "multiview-cell-actions";
@@ -235,9 +303,11 @@ function multiviewBuildCell(ch, idx, ctx) {
   cell.addEventListener("click", () => onFocusAudio(idx));
   cell.addEventListener("dblclick", () => onExpandClick(idx));
   cell.addEventListener("keydown", (evt) => {
-    if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault?.(); onFocusAudio(idx); }
+    if (evt.target !== cell) { return; }
+    if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault?.(); onFocusAudio(idx); return; }
+    multiviewHandleCellArrows(evt, idx, getSlots());
   });
-  return { cell, video, audioBadge, nameEl, channel: ch, hls: null };
+  return { cell, video, crestEl, audioBadge, nameEl, swapBtn, channel: ch, hls: null, mediaRecoveries: 0, netRecoveries: 0 };
 }
 
 function multiviewMountGrid(rootEl, state, opts, handlers) {
@@ -254,7 +324,7 @@ function multiviewMountGrid(rootEl, state, opts, handlers) {
   const grid = document.createElement("div");
   grid.className = "multiview-grid";
   state.slots = resolved.map((ch, idx) => {
-    const slot = multiviewBuildCell(ch, idx, { lang, ...handlers });
+    const slot = multiviewBuildCell(ch, idx, { lang, getSlots: () => state.slots, ...handlers });
     grid.appendChild(slot.cell);
     return slot;
   });
@@ -270,6 +340,9 @@ function multiviewClosePickerState(state) {
   if (!state.pickerEl) { return false; }
   state.pickerEl.remove?.();
   state.pickerEl = null;
+  const cleanup = state.pickerCleanup;
+  state.pickerCleanup = null;
+  cleanup?.();
   return true;
 }
 
@@ -281,16 +354,28 @@ function multiviewUnmountState(rootEl, state) {
   rootEl?.replaceChildren?.();
 }
 
+function multiviewApplySlotChannel(slot, channel, lang) {
+  const primary = normalizeSoraniDisplay(channelDisplayName(channel, lang));
+  slot.channel = channel;
+  slot.cell.dataset.channelId = channel.id;
+  slot.nameEl.textContent = primary;
+  if (slot.crestEl) { populateChannelCrest(slot.crestEl, channel, primary, "scrim-crest"); }
+  multiviewAttachStream(slot, channel);
+}
+
 function multiviewSwapSlotState(state, idx, channel, opts) {
   const slot = state.slots[idx];
-  if (!slot || !channel) { return; }
+  if (!slot || !channel || slot.channel?.id === channel.id) { return; }
   const lang = opts.getLang ? opts.getLang() : "ckb";
-  slot.channel = channel;
+  const dupIdx = state.slots.findIndex((s, i) => i !== idx && s.channel?.id === channel.id);
+  if (dupIdx >= 0) {
+    const prevChannel = slot.channel;
+    state.slotIds[dupIdx] = prevChannel.id;
+    multiviewApplySlotChannel(state.slots[dupIdx], prevChannel, lang);
+  }
   state.slotIds[idx] = channel.id;
   userPrefsSaveMultiviewSlots(state.slotIds);
-  slot.cell.dataset.channelId = channel.id;
-  slot.nameEl.textContent = normalizeSoraniDisplay(channelDisplayName(channel, lang));
-  multiviewAttachStream(slot, channel);
+  multiviewApplySlotChannel(slot, channel, lang);
   multiviewSyncAudioState(state, lang);
 }
 

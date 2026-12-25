@@ -163,6 +163,20 @@ function cinemaCtrlSyncAudioNodes(nodes, videoEl, lang) {
   nodes.volSlider.setAttribute("aria-label", t(lang, "volumeLabel"));
 }
 
+function cinemaCtrlSyncCapButtons(nodes, caps, lang) {
+  nodes.airplayBtn.hidden = !caps.airplay;
+  nodes.castBtn.hidden = !caps.cast;
+  nodes.pipBtn.hidden = !caps.pip;
+  ktvIconSetButton(nodes.airplayBtn, "airplay", "", { iconOnly: true, title: t(lang, "airplayBtn"), ariaLabel: t(lang, "airplayBtn") });
+  ktvIconSetButton(nodes.castBtn, "cast", "", { iconOnly: true, title: t(lang, "castBtn"), ariaLabel: t(lang, "castBtn") });
+  ktvIconSetButton(nodes.pipBtn, "pip", "", { iconOnly: true, title: t(lang, "pipBtn"), ariaLabel: t(lang, "pipBtn") });
+  ktvIconSetButton(nodes.theaterBtn, "theater", "", { iconOnly: true, title: t(lang, "theaterBtn"), ariaLabel: t(lang, "theaterBtn") });
+  nodes.theaterBtn.classList?.toggle("active", Boolean(caps.theater));
+  ktvIconSetButton(nodes.settingsBtn, "settings", "", { iconOnly: true, title: t(lang, "settingsBtn"), ariaLabel: t(lang, "settingsBtn") });
+  const fsLabel = t(lang, caps.fullscreen ? "fullscreenExit" : "fullscreenEnter");
+  ktvIconSetButton(nodes.fsBtn, caps.fullscreen ? "exitFullscreen" : "fullscreen", "", { iconOnly: true, title: fsLabel, ariaLabel: fsLabel });
+}
+
 function cinemaCtrlSyncRightNodes(nodes, opts, lang) {
   const ch = opts.getActiveChannel?.();
   const isFav = Boolean(ch && opts.getFavorites?.()?.has(ch.id));
@@ -175,17 +189,9 @@ function cinemaCtrlSyncRightNodes(nodes, opts, lang) {
   if (levels.length) {
     const activeLv = levels.find((l) => l.active) || levels[0];
     const qText = activeLv.height > 0 ? `${activeLv.height}p` : "HD";
-    ktvIconSetButton(nodes.qualityBtn, "quality", qText, { title: t(lang, "qualityBtn") });
+    ktvIconSetButton(nodes.qualityBtn, "quality", qText, { title: t(lang, "qualityBtn"), ariaLabel: t(lang, "qualityBtn") });
   }
-  const caps = opts.getCapabilities?.() || {};
-  nodes.airplayBtn.hidden = !caps.airplay;
-  nodes.castBtn.hidden = !caps.cast;
-  nodes.pipBtn.hidden = !caps.pip;
-  ktvIconSetButton(nodes.theaterBtn, "theater", "", { iconOnly: true, title: t(lang, "theaterBtn"), ariaLabel: t(lang, "theaterBtn") });
-  nodes.theaterBtn.classList?.toggle("active", Boolean(caps.theater));
-  ktvIconSetButton(nodes.settingsBtn, "settings", "", { iconOnly: true, title: t(lang, "settingsBtn"), ariaLabel: t(lang, "settingsBtn") });
-  const fsLabel = t(lang, caps.fullscreen ? "fullscreenExit" : "fullscreenEnter");
-  ktvIconSetButton(nodes.fsBtn, caps.fullscreen ? "exitFullscreen" : "fullscreen", "", { iconOnly: true, title: fsLabel, ariaLabel: fsLabel });
+  cinemaCtrlSyncCapButtons(nodes, opts.getCapabilities?.() || {}, lang);
 }
 
 function cinemaCtrlSyncTopNodes(nodes, opts, lang) {
@@ -230,8 +236,10 @@ function cinemaCtrlBindStageEvents(ctx) {
   const { stageEl, rootEl, videoEl, nodes, state, actions, opts } = ctx;
   stageEl?.addEventListener?.("mousemove", () => actions.reveal(), { passive: true });
   stageEl?.addEventListener?.("mouseleave", () => { state.hoveringControls = false; actions.scheduleHide(); });
-  nodes.bottom.addEventListener("mouseenter", () => { state.hoveringControls = true; actions.reveal(); });
-  nodes.bottom.addEventListener("mouseleave", () => { state.hoveringControls = false; actions.scheduleHide(); });
+  for (const el of [nodes.top, nodes.bottom, nodes.edgePrev, nodes.edgeNext]) {
+    el.addEventListener("mouseenter", () => { state.hoveringControls = true; actions.reveal(); });
+    el.addEventListener("mouseleave", () => { state.hoveringControls = false; actions.scheduleHide(); });
+  }
   rootEl.addEventListener("focusin", () => { state.hoveringControls = true; actions.reveal(); });
   rootEl.addEventListener("focusout", () => { state.hoveringControls = false; actions.scheduleHide(); });
   stageEl?.addEventListener?.("click", (evt) => {
@@ -288,7 +296,8 @@ function cinemaCtrlScheduleHide(rootEl, videoEl, state, hideDelayMs) {
 
 function cinemaCtrlSyncAll(ctx) {
   const { rootEl, stageEl, videoEl, nodes, state, finePointer, opts } = ctx;
-  const useCustom = Boolean(finePointer() && opts.isHlsPlaying?.());
+  const videoVisible = !videoEl || !videoEl.hidden;
+  const useCustom = Boolean(finePointer() && opts.isHlsPlaying?.() && videoVisible);
   state.active = useCustom;
   cinemaCtrlApplyNativeControls(videoEl, stageEl, rootEl, useCustom);
   if (!useCustom) {

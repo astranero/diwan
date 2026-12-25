@@ -216,7 +216,12 @@ function epgGuideBuildTimeHeader(gridData, lang) {
   return headRow;
 }
 
-function epgGuideBuildGridRow(rowData, nowCol, lang, onSelectBlock, onWatchChannel) {
+function epgGuideIsSameProg(selected, channelId, prog) {
+  return Boolean(selected && selected.channel?.id === channelId && selected.prog?.startMs === prog?.startMs);
+}
+
+function epgGuideBuildGridRow(rowData, gridCtx) {
+  const { nowCol, lang, selectedProg, onSelectBlock, onWatchChannel } = gridCtx;
   const row = document.createElement("div");
   row.className = "epg-grid-row";
   const chBtn = document.createElement("button");
@@ -234,7 +239,8 @@ function epgGuideBuildGridRow(rowData, nowCol, lang, onSelectBlock, onWatchChann
   for (const blk of rowData.blocks) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = blk.isNow ? "epg-grid-block is-now" : "epg-grid-block";
+    const isSel = epgGuideIsSameProg(selectedProg, rowData.channel.id, blk.prog);
+    btn.className = `epg-grid-block${blk.isNow ? " is-now" : ""}${isSel ? " is-selected" : ""}`;
     btn.dataset.gs = String(blk.startCol);
     btn.dataset.gw = String(blk.spanCols);
     const titleEl = document.createElement("bdi");
@@ -245,7 +251,7 @@ function epgGuideBuildGridRow(rowData, nowCol, lang, onSelectBlock, onWatchChann
     timeEl.setAttribute("dir", "ltr");
     timeEl.textContent = formatLocalTime(blk.prog.startMs);
     btn.append(titleEl, timeEl);
-    btn.addEventListener("click", () => onSelectBlock({ channel: rowData.channel, prog: blk.prog }));
+    btn.addEventListener("click", () => onSelectBlock({ channel: rowData.channel, prog: blk.prog }, btn));
     track.appendChild(btn);
   }
   const needle = document.createElement("span");
@@ -276,12 +282,20 @@ function epgGuideRenderGridTab(bodyEl, guideState, opts, nowMs, closeAndSelect) 
   const matrix = document.createElement("div");
   matrix.className = "epg-grid-matrix";
   matrix.appendChild(epgGuideBuildTimeHeader(gridData, lang));
+  const onSelectBlock = (picked, clickedBtn) => {
+    guideState.selectedGridProg = picked;
+    for (const el of matrix.querySelectorAll?.(".epg-grid-block") || []) {
+      el.classList?.remove("is-selected");
+    }
+    clickedBtn?.classList?.add("is-selected");
+    epgGuideRenderGridDetail(detailEl, picked, lang, closeAndSelect);
+  };
   for (const rowData of gridData.rows) {
     matrix.appendChild(
-      epgGuideBuildGridRow(rowData, gridData.nowCol, lang, (picked) => {
-        guideState.selectedGridProg = picked;
-        epgGuideRenderGridDetail(detailEl, picked, lang, closeAndSelect);
-      }, closeAndSelect)
+      epgGuideBuildGridRow(rowData, {
+        nowCol: gridData.nowCol, lang, selectedProg: guideState.selectedGridProg,
+        onSelectBlock, onWatchChannel: closeAndSelect,
+      })
     );
   }
   wrap.appendChild(matrix);

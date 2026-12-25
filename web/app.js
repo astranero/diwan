@@ -65,10 +65,10 @@ const player = new StreamPlayer({
   castBtn: dom.castBtn, unmuteBtn: dom.unmuteBtn,
   onError: (key) => cinemaStage.showError(key, state.activeChannel),
   onStateChange: (phase, detail) => {
-    cinemaStage.setPlaybackState(phase, detail?.channel || detail || state.activeChannel);
     cinemaHud.syncAll();
+    cinemaStage.setPlaybackState(phase, detail?.channel || detail || state.activeChannel);
   },
-  onTelemetry: (info) => { cinemaStage.updateTelemetry(info); cinemaHud.syncAll(); },
+  onTelemetry: (info) => { cinemaHud.syncAll(); cinemaStage.updateTelemetry(info); },
   onYoutubeOffline: (ch) => {
     if (ch?.youtube) { ch.youtube.live_now = false; }
     state.activeMode = "none";
@@ -82,7 +82,7 @@ const cinemaStage = cinemaStageCreateController({
   getLang: () => state.lang, getChannels: () => state.channels,
   getFavorites: () => state.favorites, getEpgByChannel: () => state.epgByChannel,
   getResumeChannel: () => state.activeChannel, getQualityLevels: () => player.getQualityLevels(),
-  isHlsPlaying: () => state.activeMode === "hls",
+  isHlsPlaying: () => player.activeMode === "hls",
   hasPreviousChannel: () => Boolean(state.previousChannelId && state.previousChannelId !== state.activeChannel?.id),
   getCapabilities: () => ({
     airplay: !dom.airplayBtn?.hidden, cast: !dom.castBtn?.hidden, pip: !dom.pipBtn?.hidden,
@@ -94,7 +94,7 @@ const cinemaStage = cinemaStageCreateController({
   onTogglePlay: () => { player.togglePlayPause(); cinemaStage.syncControls(); },
   onToggleMute: toggleMuteShortcut, onSetVolume: (v) => { player.setVolume(v); cinemaStage.syncControls(); },
   onToggleFavorite: () => dom.favActiveBtn?.click(), onOpenGuide: () => { cinemaHud.closeQualityMenu(); epgGuide.toggle(); },
-  onToggleQuality: () => dom.qualityBtn?.click(), onAirPlay: () => player.showAirPlayPicker(),
+  onToggleQuality: () => cinemaHud.toggleQualityMenu(), onAirPlay: () => player.showAirPlayPicker(),
   onCast: () => player.castCurrentStream(), onTogglePip: () => dom.pipBtn?.click(),
   onToggleTheater: () => { dom.theaterBtn?.click(); cinemaStage.syncControls(); },
   onOpenSettings: () => cinemaHud.toggleSettings(), onToggleFullscreen: () => tvRemote?.toggleFullscreen(),
@@ -112,7 +112,7 @@ const cinemaHud = cinemaHudCreateController({
   getLang: () => state.lang, getActiveChannel: () => state.activeChannel,
   getChannels: getFilteredChannels, getEpgByChannel: () => state.epgByChannel,
   getTelemetry: () => cinemaStage.getLastTelemetry(), getQualityLevels: () => player.getQualityLevels(),
-  getVideoEl: () => dom.video, isHlsPlaying: () => state.activeMode === "hls",
+  getVideoEl: () => dom.video, isHlsPlaying: () => player.activeMode === "hls",
   isFullscreen: () => Boolean(tvRemote?.isFullscreen()),
   hasPreviousChannel: () => Boolean(state.previousChannelId && state.previousChannelId !== state.activeChannel?.id),
   onZap: (d) => zapWithOsd(d), onLastChannel: () => recallLastChannel(),
@@ -122,8 +122,8 @@ const cinemaHud = cinemaHudCreateController({
   onSelectQuality: (idx) => player.setQualityLevel(idx), onAirPlay: () => player.showAirPlayPicker(),
   onSleepExpire: () => {
     if (tvRemote?.isFullscreen()) { tvRemote.exitFullscreen(); }
-    player.stop(true); state.activeMode = "none";
-    renderActiveHeader(); syncListActiveRow(dom.grid, null, false); cinemaHud.syncAll();
+    state.activeMode = "none"; player.stop(true);
+    renderActiveHeader(); syncListActiveRow(dom.grid, null, false); cinemaHud.syncAll(); cinemaStage.syncControls();
     tvRemoteShowOsd(t(state.lang, "sleepBtn"));
   },
 });
@@ -206,11 +206,12 @@ function syncViewContainers(next) {
 function setViewMode(mode) {
   const requested = mode === "wall" || mode === "quad" ? mode : "watch";
   const next = requested === "quad" && !multiviewIsSupported() ? "watch" : requested;
+  if (next !== "watch" && tvRemote?.isFullscreen()) { tvRemote.exitFullscreen(); }
   if (state.viewMode === "quad" && next !== "quad") { multiview.unmount(); }
   state.viewMode = next;
   syncViewContainers(next);
   if (next === "wall") { channelWall.render(); }
-  if (next === "quad") { player.stop(true); cinemaStage.stopAmbient(); state.activeMode = "none"; renderActiveHeader(); syncListActiveRow(dom.grid, null, false); multiview.mount(); }
+  if (next === "quad") { state.activeMode = "none"; player.stop(true); cinemaStage.stopAmbient(); renderActiveHeader(); syncListActiveRow(dom.grid, null, false); cinemaHud.syncAll(); cinemaStage.syncControls(); multiview.mount(); }
 }
 
 function renderChannelGrid(forcePicker = true) {
@@ -254,7 +255,7 @@ function renderActiveHeader() {
 
 function applyLanguageDirection(lang) {
   state.lang = applyChromeLabels(dom, lang, state.activeMode === "none");
-  userPrefsSaveLang(state.lang);
+  syncFavToggleButton(); userPrefsSaveLang(state.lang);
   state.category = renderFilterControls(dom.dialectSelect, dom.categorySelect, state.channels, state).category;
   renderActiveHeader();
   renderChannelGrid();
@@ -267,19 +268,16 @@ function applyLanguageDirection(lang) {
 }
 
 function selectChannel(channel, mode, shouldScrollList = false) {
+  if (state.viewMode !== "watch") { setViewMode("watch"); }
   const prevActiveId = state.activeMode !== "none" ? state.activeChannel?.id || "" : "";
   const switched = userPrefsRecordSwitch(prevActiveId, channel.id, state.previousChannelId);
   state.previousChannelId = switched.previousChannelId;
   state.recentIds = userPrefsRecordRecent(state.recentIds, channel.id);
   state.activeChannel = channel;
-  cinemaStage.hideError();
-  dom.playerStatus.hidden = true;
+  cinemaStage.hideError(); dom.playerStatus.hidden = true;
   state.activeMode = player.play(channel, mode);
-  renderActiveHeader();
-  syncListActiveRow(dom.grid, state.activeMode !== "none" ? state.activeChannel?.id : null, shouldScrollList);
-  syncQuickSwitcher(getFilteredChannels(), true);
-  renderDiscovery();
-  cinemaHud.syncAll();
+  renderActiveHeader(); syncListActiveRow(dom.grid, state.activeMode !== "none" ? state.activeChannel?.id : null, shouldScrollList);
+  syncQuickSwitcher(getFilteredChannels(), true); renderDiscovery(); cinemaHud.syncAll(); cinemaStage.syncControls();
   if (tvRemote?.isFullscreen()) { cinemaHud.showHud(); }
 }
 
@@ -393,7 +391,7 @@ function bindPlayerEvents() {
 function bindRemoteControllers() {
   quickTune = tvRemoteCreateQuickTune({
     getChannels: getFilteredChannels, isBlocked: hasOpenOverlay,
-    focusSearch: () => { dom.searchInput.focus(); dom.searchInput.select(); },
+    focusSearch: () => { if (state.viewMode === "wall") { channelWall.focusSearch(); } else if (state.viewMode === "watch") { dom.searchInput.focus(); dom.searchInput.select(); } },
     showNotice: tvRemoteShowOsd, hideNotice: tvRemoteHideOsd, onZap: zapWithOsd,
     onLastChannel: recallLastChannel, onToggleMute: toggleMuteShortcut,
     onToggleGuide: toggleGuideShortcut, onToggleInfo: toggleInfoShortcut,
@@ -404,7 +402,8 @@ function bindRemoteControllers() {
   document.addEventListener("keydown", quickTune.handleKeydown, true);
   tvRemote = createTvRemoteController({
     fullscreenBtn: dom.fullscreenBtn, getLang: () => state.lang, getVideoEl: () => dom.video,
-    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay, canArrowZap: () => state.viewMode !== "wall" && state.viewMode !== "quad",
+    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay,
+    canArrowZap: () => state.viewMode === "watch", canFullscreen: () => state.viewMode === "watch",
     hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: clearPendingQuickTune,
     onZap: zapWithOsd, onLastChannel: recallLastChannel, onToggleMute: toggleMuteShortcut,
     onToggleGuide: toggleGuideShortcut, onToggleInfo: toggleInfoShortcut,
@@ -437,7 +436,7 @@ async function init() {
     zapChannel, recallLastChannel, closeTopOverlay,
     toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),
     getActiveChannel: () => state.activeChannel, getLang: () => state.lang,
-    isModalOpen: hasOpenOverlay, canArrowZap: () => state.viewMode !== "wall" && state.viewMode !== "quad",
+    isModalOpen: hasOpenOverlay, canArrowZap: () => state.viewMode === "watch", canFullscreen: () => state.viewMode === "watch",
     closeModal: closeTopOverlay, hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()),
     clearPendingDigits: clearPendingQuickTune, onFullscreenChange: handleFullscreenChange,
     onTvPlaybackState: (phase, ch) => cinemaStage.setPlaybackState(phase, ch || state.activeChannel),
