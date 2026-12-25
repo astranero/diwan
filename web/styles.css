@@ -3935,3 +3935,7 @@ body.tv-fullscreen .player-stage {
   max-height: 100vh;
   z-index: 40;
 }
+
+body.tv-avplay-active .player-stage {
+  background: transparent;
+}

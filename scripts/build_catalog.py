@@ -263,7 +263,11 @@ def _evaluate_channel(
     fetcher: Fetcher,
 ) -> dict[str, Any]:
     """Evaluate candidate HLS URLs and YouTube live state for one channel."""
-    opts = ProbeOptions(timeout=timeout, allow_expired_tls=bool(channel.get("allow_expired_tls", False)))
+    opts = ProbeOptions(
+        timeout=timeout,
+        allow_expired_tls=bool(channel.get("allow_expired_tls", False)),
+        retries=1 if (not skip_probe and fetcher is http_fetch) else 0,
+    )
     chosen_hls, backup_hls, probe = _probe_candidates(
         channel.get("candidate_hls", []), blocklist, opts, skip_probe, fetcher
     )
@@ -478,9 +482,31 @@ CATALOG_CLI_SPEC = BuilderCliSpec(
         FlagSpec("--skip-iptv-org", help="Do not fetch iptv-org API datasets", action="store_true"),
         FlagSpec("--skip-probe", help="Skip live 3-hop HLS probing", action="store_true"),
         FlagSpec("--workers", help="Concurrent probe worker count", arg_type=positive_int, default=12),
+        FlagSpec("--min-core", help="Abort if live core Kurdish channels fall below this floor", arg_type=int, default=0),
+        FlagSpec("--min-arabic", help="Abort if live Arabic pack channels fall below this floor", arg_type=int, default=0),
     ),
 )
 parse_catalog_args = CATALOG_CLI_SPEC.parse
+
+
+def validate_catalog_safety_floor(
+    catalog: dict[str, Any],
+    starter_packs: dict[str, Any] | None,
+    *,
+    min_core: int = 0,
+    min_arabic: int = 0,
+) -> list[str]:
+    """Return human-readable safety-floor errors if live channel counts collapsed."""
+    errors: list[str] = []
+    core_live = len(catalog.get("channels") or [])
+    if min_core > 0 and core_live < min_core:
+        errors.append(f"Core Kurdish live count {core_live} dropped below --min-core {min_core}")
+    if min_arabic > 0 and starter_packs is not None:
+        arabic_pack = next((p for p in starter_packs.get("packs") or [] if p.get("id") == "arabic_mbc_iraq"), None)
+        arabic_live = len((arabic_pack or {}).get("channels") or [])
+        if arabic_live < min_arabic:
+            errors.append(f"Arabic pack live count {arabic_live} dropped below --min-arabic {min_arabic}")
+    return errors
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -522,6 +548,14 @@ def main(argv: list[str] | None = None) -> int:
                 batch, blocklist, skip_probe=args.skip_probe, timeout=args.timeout, max_workers=args.workers, fetcher=http_fetch
             ),
         )
+
+    floor_errors = validate_catalog_safety_floor(
+        catalog, starter_packs, min_core=args.min_core, min_arabic=args.min_arabic
+    )
+    if floor_errors:
+        for msg in floor_errors:
+            print(f"[error] Catalog safety floor tripped: {msg}", file=sys.stderr)
+        return 2
 
     write_catalog_outputs(catalog, args.out_dir, args.sync_web_dir, starter_packs)
     stats = catalog["stats"]

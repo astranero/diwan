@@ -5,12 +5,13 @@
  */
 
 import { applyChromeLabels, syncFavToggleChrome, t } from "./i18n.js";
-import { errLogAttachGlobalHandlers, errLogMountSettingsPanel } from "./error-log.js";
+import { errLogAttachGlobalHandlers, errLogMountSettingsPanel, errLogRecord } from "./error-log.js";
 import {
   USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsGetTopViewedIds, userPrefsLoadFavorites, userPrefsLoadFlag,
   userPrefsLoadInitialDatasets, userPrefsLoadLang, userPrefsLoadLastChannel,
   userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsLoadViewCounts, userPrefsQueryAppDom,
-  userPrefsRecordRecent, userPrefsRecordSwitch, userPrefsRecordView, userPrefsSaveFavorites, userPrefsSaveLang,
+  userPrefsRecordRecent, userPrefsRecordSwitch, userPrefsRecordView, userPrefsRefreshDatasets,
+  userPrefsSaveFavorites, userPrefsSaveLang,
 } from "./user-prefs.js";
 import { StreamPlayer } from "./player.js";
 import {
@@ -441,6 +442,37 @@ function bindRemoteControllers() {
   document.addEventListener("mousemove", () => { if (tvRemote.isFullscreen()) { cinemaHud.showHud(); } }, { passive: true });
 }
 
+const DATASET_REFRESH_MS = 6 * 60 * 60 * 1000;
+let lastDatasetRefreshAt = Date.now();
+let datasetRefreshInFlight = false;
+
+async function refreshDatasetsSilently() {
+  if (datasetRefreshInFlight) { return; }
+  datasetRefreshInFlight = true;
+  try {
+    const next = await userPrefsRefreshDatasets({
+      coreChannels: state.coreChannels, starterPacks: state.starterPacks,
+      epgByChannel: state.epgByChannel, syncedChannels: state.syncedChannels,
+      authActive: state.authActive, remoteSyncUrl: state.remoteSyncUrl,
+      parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels,
+    });
+    lastDatasetRefreshAt = Date.now();
+    if (!next.updated) { return; }
+    state.coreChannels = next.coreChannels;
+    state.starterPacks = next.starterPacks;
+    state.epgByChannel = next.epgByChannel;
+    state.syncedChannels = next.syncedChannels;
+    rebuildVisibleCatalog();
+    if (state.activeChannel) {
+      const updatedActive = state.channels.find((c) => c.id === state.activeChannel.id);
+      if (updatedActive) { state.activeChannel = updatedActive; }
+      renderActiveHeader();
+    }
+  } finally {
+    datasetRefreshInFlight = false;
+  }
+}
+
 function startPeriodicRefresh() {
   setInterval(() => {
     if (state.activeChannel) { cinemaStageRenderDockEpg(dom, state.epgByChannel, state.activeChannel.id, state.lang); }
@@ -451,11 +483,34 @@ function startPeriodicRefresh() {
     if (epgGuide.isOpen()) { epgGuide.refresh(); }
     if (state.viewMode === "wall") { channelWall.render(); }
     if (tvRemote?.isFullscreen() && !dom.hudBar?.classList?.contains("is-hidden")) { cinemaHud.showHud(); }
+    if (Date.now() - lastDatasetRefreshAt >= DATASET_REFRESH_MS) { refreshDatasetsSilently(); }
   }, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - lastDatasetRefreshAt >= DATASET_REFRESH_MS) {
+      refreshDatasetsSilently();
+    }
+  });
 }
 
-async function init() {
-  if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
+function registerGlobalAppBridge() {
+  globalThis.__KTV_APP__ = {
+    zapChannel, recallLastChannel, closeTopOverlay,
+    toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),
+    togglePlayPause: () => player.togglePlayPause(),
+    getActiveChannel: () => state.activeChannel, getLang: () => state.lang,
+    isModalOpen: hasOpenOverlay, canArrowZap: () => state.viewMode === "watch", canFullscreen: () => state.viewMode === "watch",
+    closeModal: closeTopOverlay, hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()),
+    clearPendingDigits: clearPendingQuickTune, onFullscreenChange: handleFullscreenChange,
+    onTvPlaybackState: (phase, ch) => cinemaStage.setPlaybackState(phase, ch || state.activeChannel),
+    onTvTelemetry: (info) => { cinemaStage.updateTelemetry(info); cinemaHud.syncAll(); },
+    onTvError: (errorType, ch, url) => errLogRecord("tizen_avplay_error", String(errorType || "AVPLAY_ERROR"), {
+      fatal: true, channelId: ch?.id || state.activeChannel?.id || "",
+      channelName: ch?.name_en || state.activeChannel?.name_en || "", url: url || "",
+    }),
+  };
+}
+
+function mountDiagnosticsSupport() {
   const diagPanel = errLogMountSettingsPanel({
     list: dom.diagLogList, count: dom.settingsDiagCount, status: dom.diagStatus,
     copyBtn: dom.diagCopyBtn, downloadBtn: dom.diagDownloadBtn, clearBtn: dom.diagClearBtn,
@@ -469,19 +524,16 @@ async function init() {
   errLogAttachGlobalHandlers(() => ({
     channelId: state.activeChannel?.id || "", channelName: state.activeChannel?.name_en || "",
   }));
+  return diagPanel;
+}
+
+async function init() {
+  if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
+  const diagPanel = mountDiagnosticsSupport();
   bindFilterEvents(); bindPlayerEvents(); bindRemoteControllers();
   applyTvMode(state.tvMode, false); applyLanguageDirection(state.lang);
   diagPanel.render();
-  globalThis.__KTV_APP__ = {
-    zapChannel, recallLastChannel, closeTopOverlay,
-    toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),
-    getActiveChannel: () => state.activeChannel, getLang: () => state.lang,
-    isModalOpen: hasOpenOverlay, canArrowZap: () => state.viewMode === "watch", canFullscreen: () => state.viewMode === "watch",
-    closeModal: closeTopOverlay, hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()),
-    clearPendingDigits: clearPendingQuickTune, onFullscreenChange: handleFullscreenChange,
-    onTvPlaybackState: (phase, ch) => cinemaStage.setPlaybackState(phase, ch || state.activeChannel),
-    onTvTelemetry: (info) => { cinemaStage.updateTelemetry(info); cinemaHud.syncAll(); },
-  };
+  registerGlobalAppBridge();
   Object.assign(state, await userPrefsLoadInitialDatasets({
     remoteSyncUrl: state.remoteSyncUrl, parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels,
   }));

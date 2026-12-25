@@ -312,6 +312,46 @@ class TestHlsProbeEdgeCases(unittest.TestCase):
         segs = hp.parse_media_segments(decoded, "https://cdn.example.org/huge.m3u8")
         self.assertEqual(segs[-1], "https://cdn.example.org/seg_complete.ts")
 
+    def test_probe_retries_transient_failure_and_catalog_safety_floor(self) -> None:
+        import build_catalog as bc
+        calls = 0
+        media = b"#EXTM3U\n#EXTINF:4.0,\nseg1.ts\n"
+
+        def flaky_fetch(url: str, headers: dict[str, str], timeout: float, max_bytes: int) -> hp.HttpResponse:
+            nonlocal calls
+            if url.endswith(".m3u8"):
+                calls += 1
+                if calls == 1:
+                    raise TimeoutError("transient 04:00 UTC timeout")
+                return hp.HttpResponse(200, {"access-control-allow-origin": "*"}, media, url)
+            return hp.HttpResponse(206, {"access-control-allow-origin": "*"}, b"\x47\x40\x11", url)
+
+        res = hp.probe_hls_stream(
+            "https://cdn.example.org/flaky.m3u8",
+            hp.Blocklist(),
+            options=hp.ProbeOptions(retries=1, retry_delay=0.0),
+            fetcher=flaky_fetch,
+        )
+        self.assertTrue(res.native_ok)
+        self.assertEqual(calls, 2)
+
+        errs = bc.validate_catalog_safety_floor(
+            {"channels": [{"id": "A"}]},
+            {"packs": [{"id": "arabic_mbc_iraq", "channels": [{"id": "B"}]}]},
+            min_core=20,
+            min_arabic=15,
+        )
+        self.assertEqual(len(errs), 2)
+        self.assertEqual(
+            bc.validate_catalog_safety_floor(
+                {"channels": [{"id": f"C{i}"} for i in range(25)]},
+                {"packs": [{"id": "arabic_mbc_iraq", "channels": [{"id": f"A{i}"} for i in range(18)]}]},
+                min_core=20,
+                min_arabic=15,
+            ),
+            [],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

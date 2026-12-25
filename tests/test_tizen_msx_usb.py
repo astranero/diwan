@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zipfile
 
 sys.dont_write_bytecode = True
 
@@ -129,10 +130,29 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
                 out_wgt,
                 work_dir=root / "work",
                 hls_js_override=fake_hls,
+                remote_origin="https://kurdish-tv.pages.dev",
+                sync_token="demo-token",
             )
             summary = build_tizen.verify_tizen_widget(out_wgt)
             self.assertGreaterEqual(summary["core_channels"], 30)
             self.assertGreaterEqual(summary["starter_pack_channels"], 40)
+            with zipfile.ZipFile(out_wgt, "r") as zf:
+                inline_js = zf.read("inline-data.js").decode("utf-8")
+                self.assertIn('"remoteOrigin": "https://kurdish-tv.pages.dev"', inline_js)
+                self.assertIn('"remoteSyncToken": "demo-token"', inline_js)
+
+    def test_check_forbidden_js_rejects_chromium63_runtime_apis(self) -> None:
+        bad_snippets = [
+            "var x = Object.fromEntries([['a', 1]]);",
+            "var y = arr.flat(1);",
+            "var z = s.replaceAll('a', 'b');",
+            "Promise.allSettled([p]);",
+            "var c = structuredClone(obj);",
+        ]
+        for snippet in bad_snippets:
+            with self.subTest(snippet=snippet):
+                with self.assertRaises(ValueError):
+                    build_tizen._check_forbidden_js("bundle.js", f"/* END_TIZEN_POLYFILLS */\n{snippet}")
 
 
 class TestMsxMultiTabGenerator(unittest.TestCase):

@@ -547,6 +547,56 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     assert.equal(loadCount, 2);
     player.stop();
   });
+
+  it("auto-fails over to verified live YouTube backup and schedules bounded backoff reconnect on HLS loss", async () => {
+    globalThis.document = { createElement: (tag) => ({ tagName: tag }) };
+    let loads = 0;
+    globalThis.Hls = class ReconnectFakeHls {
+      static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp", ERROR: "err" };
+      static ErrorTypes = { NETWORK_ERROR: "networkError", MEDIA_ERROR: "mediaError" };
+      static isSupported() { return true; }
+      on(evt, fn) { if (evt === "ma") { this._ma = fn; } }
+      attachMedia() { this._ma?.(); }
+      loadSource() { loads += 1; }
+      destroy() {}
+    };
+
+    const dom = createFakeDom("");
+    const states = [];
+    const player = new StreamPlayer({
+      ...dom,
+      onError: () => {},
+      onStateChange: (st, meta) => states.push({ st, meta }),
+      hlsStallTimeoutMs: 0,
+      reconnectDelaysMs: [20],
+    });
+
+    // Live YouTube backup engages automatically on HLS exhaustion
+    const ytBackupCh = {
+      id: "Kurdistan24.iq", name_en: "Kurdistan 24", hls_url: "https://down.example.org/k24.m3u8",
+      native_ok: true, browser_ok: true,
+      youtube: { channel_id: "UC3RHl2mbrQbHeXdY15NmXZw", mode: "backup", live_now: true },
+    };
+    player.play(ytBackupCh, "auto");
+    player._failoverHls(ytBackupCh, []);
+    assert.equal(player.activeMode, "youtube");
+    assert.equal(dom.youtubeHostEl.hidden, false);
+
+    // Without live YouTube backup, emits compact errorCode and auto-reconnects after backoff
+    const hlsOnlyCh = {
+      id: "Zagros24.eu", name_en: "Zagros 24", hls_url: "https://down.example.org/z24.m3u8",
+      native_ok: true, browser_ok: true,
+    };
+    loads = 0;
+    player.play(hlsOnlyCh, "auto");
+    player.lastErrorDetail = "HTTP 500";
+    player._failoverHls(hlsOnlyCh, []);
+    const errEvt = states.find((s) => s.st === "error");
+    assert.equal(errEvt?.meta?.errorCode, "ZAGR · HTTP 500");
+    await new Promise((r) => setTimeout(r, 45));
+    assert.equal(loads, 2, "Bounded backoff must retry HLS automatically once");
+    player.stop();
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {

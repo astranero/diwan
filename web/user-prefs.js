@@ -16,6 +16,7 @@ export const USER_PREF_KEYS = {
   theaterMode: "kurdish_tv_theater_mode",
   multiviewSlots: "kurdish_tv_multiview_slots",
   viewCounts: "kurdish_tv_view_counts",
+  datasetCache: "kurdish_tv_dataset_cache",
 };
 
 const USER_PREFS_MAX_RECENT = 6;
@@ -200,7 +201,10 @@ export function userPrefsRecordView(currentCounts, channelId) {
   const entries = Object.entries(base)
     .sort((a, b) => b[1] - a[1])
     .slice(0, USER_PREFS_MAX_VIEW_KEYS);
-  const trimmed = Object.fromEntries(entries);
+  const trimmed = {};
+  for (const [k, v] of entries) {
+    trimmed[k] = v;
+  }
   userPrefsWrite(USER_PREF_KEYS.viewCounts, JSON.stringify(trimmed));
   return trimmed;
 }
@@ -243,10 +247,14 @@ export function userPrefsApplyBodyMode(className, btnEl, prefKey, enabled, persi
   return active;
 }
 
-async function userPrefsFetchFallback(paths) {
+async function userPrefsFetchFallback(paths, fetchOpts = { cache: "no-cache" }) {
   for (const url of paths) {
     try {
-      const resp = await fetch(url, { cache: "no-cache" });
+      const resp = await fetch(url, fetchOpts);
+      if (resp.status === 401 && typeof window !== "undefined" && window.location?.protocol?.startsWith("http")) {
+        window.location.assign("/_auth/login");
+        return null;
+      }
       if (resp.redirected && new URL(resp.url).pathname.startsWith("/_auth/")) {
         window.location.assign(resp.url);
         return null;
@@ -261,28 +269,54 @@ async function userPrefsFetchFallback(paths) {
   return null;
 }
 
-async function userPrefsReadJsonArray(resp, fieldName) {
-  if (!resp) {
-    return null;
-  }
+function userPrefsLoadCachedDatasets(out) {
+  const raw = userPrefsRead(USER_PREF_KEYS.datasetCache);
+  if (!raw) { return; }
   try {
-    const payload = await resp.json();
-    return Array.isArray(payload[fieldName]) ? payload[fieldName] : null;
+    const cached = JSON.parse(raw);
+    if (Array.isArray(cached?.coreChannels) && cached.coreChannels.length > 0) {
+      out.coreChannels = cached.coreChannels;
+    }
+    if (Array.isArray(cached?.starterPacks) && cached.starterPacks.length > 0) {
+      out.starterPacks = cached.starterPacks;
+    }
   } catch {
-    return null;
+    // Ignore corrupt offline snapshot.
   }
 }
 
-function userPrefsReadInlineDatasets(out, parseXmltv) {
-  const inline = globalThis.__KTV_INLINE_DATA__;
-  if (!inline) {
-    return;
+function userPrefsSaveCachedDatasets(coreChannels, starterPacks) {
+  if (!Array.isArray(coreChannels) || coreChannels.length === 0) { return; }
+  userPrefsWrite(USER_PREF_KEYS.datasetCache, JSON.stringify({
+    savedAt: Date.now(),
+    coreChannels,
+    starterPacks: Array.isArray(starterPacks) ? starterPacks : [],
+  }));
+}
+
+function userPrefsBuildRemoteDataUrl(origin, relPath, token) {
+  const base = String(origin || "").replace(/\/+$/, "");
+  if (!/^https:\/\//i.test(base)) { return ""; }
+  const qs = token ? `?token=${encodeURIComponent(token)}` : "";
+  return `${base}${relPath}${qs}`;
+}
+
+async function userPrefsApplyDatasetResponses(out, parseXmltv, catResp, packsResp, epgResp) {
+  if (catResp && catResp.headers && typeof catResp.headers.get === "function") {
+    out.authActive = catResp.headers.get("X-KTV-Auth") === "active";
   }
-  out.coreChannels = Array.isArray(inline.catalog?.channels) ? inline.catalog.channels : [];
-  out.starterPacks = Array.isArray(inline.starterPacks?.packs) ? inline.starterPacks.packs : [];
-  if (typeof inline.epgXml === "string") {
-    out.epgByChannel = parseXmltv(inline.epgXml);
+  const freshCore = await userPrefsReadJsonArray(catResp, "channels");
+  const freshPacks = await userPrefsReadJsonArray(packsResp, "packs");
+  let updated = false;
+  if (freshCore && freshCore.length > 0) { out.coreChannels = freshCore; updated = true; }
+  if (freshPacks && freshPacks.length > 0) { out.starterPacks = freshPacks; updated = true; }
+  if (epgResp) {
+    try { out.epgByChannel = parseXmltv(await epgResp.text()); updated = true; } catch { /* keep prior */ }
   }
+  if (updated) {
+    userPrefsSaveCachedDatasets(out.coreChannels, out.starterPacks);
+  }
+  return updated;
 }
 
 async function userPrefsMergeNetworkDatasets(out, parseXmltv) {
@@ -291,14 +325,20 @@ async function userPrefsMergeNetworkDatasets(out, parseXmltv) {
     userPrefsFetchFallback(["./data/starter-packs.json", "../dist/starter-packs.json"]),
     userPrefsFetchFallback(["./data/epg.xml", "../dist/epg.xml"]),
   ]);
-  if (catResp && catResp.headers && typeof catResp.headers.get === "function") {
-    out.authActive = catResp.headers.get("X-KTV-Auth") === "active";
-  }
-  out.coreChannels = (await userPrefsReadJsonArray(catResp, "channels")) || out.coreChannels;
-  out.starterPacks = (await userPrefsReadJsonArray(packsResp, "packs")) || out.starterPacks;
-  if (epgResp) {
-    try { out.epgByChannel = parseXmltv(await epgResp.text()); } catch { /* keep inline */ }
-  }
+  return userPrefsApplyDatasetResponses(out, parseXmltv, catResp, packsResp, epgResp);
+}
+
+async function userPrefsMergeRemoteOriginDatasets(out, parseXmltv, inline) {
+  const origin = String(inline?.remoteOrigin || "").trim();
+  if (!/^https:\/\//i.test(origin)) { return false; }
+  const token = String(inline?.remoteSyncToken || "").trim();
+  const fetchOpts = { mode: "cors", cache: "no-store" };
+  const [catResp, packsResp, epgResp] = await Promise.all([
+    userPrefsFetchFallback([userPrefsBuildRemoteDataUrl(origin, "/data/catalog.json", token)], fetchOpts),
+    userPrefsFetchFallback([userPrefsBuildRemoteDataUrl(origin, "/data/starter-packs.json", token)], fetchOpts),
+    userPrefsFetchFallback([userPrefsBuildRemoteDataUrl(origin, "/data/epg.xml", token)], fetchOpts),
+  ]);
+  return userPrefsApplyDatasetResponses(out, parseXmltv, catResp, packsResp, epgResp);
 }
 
 const USER_PREFS_DOM_ID_MAP = {
@@ -345,16 +385,45 @@ export function userPrefsQueryAppDom(doc = document) {
 
 /**
  * Load core catalog, starter packs, EPG XML, and optional Remote Auto-Sync channels
- * with inline Tizen file:// fallback support.
+ * with inline Tizen file:// + localStorage offline fallback support.
  */
 export async function userPrefsLoadInitialDatasets(opts) {
   const out = { coreChannels: [], starterPacks: [], epgByChannel: new Map(), syncedChannels: [], authActive: false };
   userPrefsReadInlineDatasets(out, opts.parseXmltv);
-  if (!(globalThis.location?.protocol === "file:" && out.coreChannels.length > 0)) {
+  userPrefsLoadCachedDatasets(out);
+  const inline = globalThis.__KTV_INLINE_DATA__;
+  if (globalThis.location?.protocol === "file:") {
+    await userPrefsMergeRemoteOriginDatasets(out, opts.parseXmltv, inline);
+  } else {
     await userPrefsMergeNetworkDatasets(out, opts.parseXmltv);
   }
   if (opts.remoteSyncUrl) {
     out.syncedChannels = await opts.fetchRemote(opts.remoteSyncUrl).catch(() => []);
+  }
+  return out;
+}
+
+/** Silently refresh catalog, starter packs, and EPG in the background for always-on TVs. */
+export async function userPrefsRefreshDatasets(opts) {
+  const out = {
+    coreChannels: Array.isArray(opts.coreChannels) ? opts.coreChannels : [],
+    starterPacks: Array.isArray(opts.starterPacks) ? opts.starterPacks : [],
+    epgByChannel: opts.epgByChannel instanceof Map ? opts.epgByChannel : new Map(),
+    syncedChannels: Array.isArray(opts.syncedChannels) ? opts.syncedChannels : [],
+    authActive: Boolean(opts.authActive),
+    updated: false,
+  };
+  if (globalThis.location?.protocol === "file:") {
+    out.updated = await userPrefsMergeRemoteOriginDatasets(out, opts.parseXmltv, globalThis.__KTV_INLINE_DATA__);
+  } else {
+    out.updated = await userPrefsMergeNetworkDatasets(out, opts.parseXmltv);
+  }
+  if (opts.remoteSyncUrl) {
+    const synced = await opts.fetchRemote(opts.remoteSyncUrl).catch(() => null);
+    if (Array.isArray(synced) && synced.length > 0) {
+      out.syncedChannels = synced;
+      out.updated = true;
+    }
   }
   return out;
 }

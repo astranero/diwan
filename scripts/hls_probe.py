@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import ssl
 import sys
+import time
 from urllib.error import URLError
 from urllib.parse import urlsplit
 
@@ -111,6 +112,8 @@ class ProbeOptions:
     origin: str = DEFAULT_ORIGIN
     timeout: float = 8.0
     allow_expired_tls: bool = False
+    retries: int = 0
+    retry_delay: float = 1.5
 
 
 @dataclass(frozen=True)
@@ -422,18 +425,11 @@ def _evaluate_latest_segment(ctx: _ProbeContext, stage: _MediaPlaylistStage, lat
     return _finalize_segment_probe(ctx, stage, latest_seg, seg_res)
 
 
-def probe_hls_stream(
-    url: str,
-    blocklist: Blocklist,
-    *,
-    options: ProbeOptions | None = None,
-    fetcher: Fetcher = http_fetch,
-) -> ProbeResult:
-    """Run a 3-hop HLS probe: master -> variant + demuxed audio -> segs[-1]."""
-    if is_url_blocked(url, blocklist):
-        return _fail_probe(url, "blocked")
+NON_RETRYABLE_PROBE_STATUSES = frozenset({"blocked", "hop2_blocked", "hop3_blocked", "expired_tls"})
 
-    opts = options or ProbeOptions()
+
+def _run_single_hls_probe(url: str, blocklist: Blocklist, opts: ProbeOptions, fetcher: Fetcher) -> ProbeResult:
+    """Execute one 3-hop HLS probe attempt."""
     ctx = _ProbeContext(
         root_url=url,
         blocklist=blocklist,
@@ -449,6 +445,29 @@ def probe_hls_stream(
     if not segments:
         return _fail_probe(url, "no_segments", variant_count=stage.variant_count, hevc_only=stage.hevc_only)
     return _evaluate_latest_segment(ctx, stage, segments[-1])
+
+
+def probe_hls_stream(
+    url: str,
+    blocklist: Blocklist,
+    *,
+    options: ProbeOptions | None = None,
+    fetcher: Fetcher = http_fetch,
+) -> ProbeResult:
+    """Run a 3-hop HLS probe with optional bounded retries on transient failures."""
+    if is_url_blocked(url, blocklist):
+        return _fail_probe(url, "blocked")
+
+    opts = options or ProbeOptions()
+    attempts = max(1, 1 + int(opts.retries))
+    result = _fail_probe(url, "hop1_error")
+    for attempt in range(attempts):
+        result = _run_single_hls_probe(url, blocklist, opts, fetcher)
+        if result.native_ok or result.status in NON_RETRYABLE_PROBE_STATUSES or attempt + 1 >= attempts:
+            return result
+        if opts.retry_delay > 0:
+            time.sleep(opts.retry_delay)
+    return result
 
 
 def probe_youtube_live(

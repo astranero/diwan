@@ -16,6 +16,7 @@ const SHELL_ASSETS = [
   "./epg.js",
   "./user-prefs.js",
   "./modal-a11y.js",
+  "./player-recovery.js",
   "./player.js",
   "./ambient-glow.js",
   "./cinema-controls.js",

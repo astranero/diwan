@@ -46,6 +46,7 @@ ORDERED_WEB_MODULES = (
     "epg.js",
     "user-prefs.js",
     "modal-a11y.js",
+    "player-recovery.js",
     "player.js",
     "channel-grid.js",
     "channel-wall.js",
@@ -70,6 +71,13 @@ FORBIDDEN_TIZEN_JS_PATTERNS = (
 FORBIDDEN_TIZEN_CODE_TOKENS = (
     ("optional-chaining", "?."),
     ("nullish-coalescing", "??"),
+)
+FORBIDDEN_TIZEN_RUNTIME_PATTERNS = (
+    ("Object.fromEntries", re.compile(r"\bObject\.fromEntries\s*\(")),
+    ("Array.prototype.flat", re.compile(r"\.(?:flat|flatMap)\s*\(")),
+    ("String.prototype.replaceAll", re.compile(r"\.replaceAll\s*\(")),
+    ("Promise.allSettled", re.compile(r"\bPromise\.allSettled\s*\(")),
+    ("structuredClone", re.compile(r"\bstructuredClone\s*\(")),
 )
 CSS_COMMENT_RE = re.compile(r"/\*[\s\S]*?\*/")
 CSS_FLEX_RE = re.compile(r"\bdisplay\s*:\s*(?:inline-)?flex\b", re.IGNORECASE)
@@ -110,14 +118,26 @@ def _ensure_hls_js(cache_path: Path, override_path: Path | None = None) -> bytes
     return resp.body
 
 
-def _build_inline_data_js(data_dir: Path) -> str:
-    """Inline verified catalog, starter packs, and EPG into window.__KTV_INLINE_DATA__."""
+def _build_inline_data_js(
+    data_dir: Path,
+    *,
+    remote_origin: str = "",
+    sync_token: str = "",
+) -> str:
+    """Inline verified catalog, starter packs, EPG, and optional remote auto-sync origin."""
     catalog = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
     packs_path = data_dir / "starter-packs.json"
     starter_packs = json.loads(packs_path.read_text(encoding="utf-8")) if packs_path.exists() else {"packs": []}
     epg_path = data_dir / "epg.xml"
     epg_xml = epg_path.read_text(encoding="utf-8") if epg_path.exists() else ""
-    payload = {"catalog": catalog, "starterPacks": starter_packs, "epgXml": epg_xml}
+    payload: dict[str, Any] = {"catalog": catalog, "starterPacks": starter_packs, "epgXml": epg_xml}
+    origin = remote_origin.strip().rstrip("/")
+    if origin:
+        if not origin.startswith("https://"):
+            raise ValueError(f"--remote-origin must be an https:// origin: {origin}")
+        payload["remoteOrigin"] = origin
+        if sync_token.strip():
+            payload["remoteSyncToken"] = sync_token.strip()
     encoded = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f"window.__KTV_INLINE_DATA__ = {encoded};\n"
 
@@ -162,6 +182,8 @@ def build_tizen_widget(
     *,
     work_dir: Path = DEFAULT_WORK_DIR,
     hls_js_override: Path | None = None,
+    remote_origin: str = "",
+    sync_token: str = "",
 ) -> Path:
     """Assemble and zip the Samsung Tizen 5.0+ .wgt package."""
     web_dir = project_root / "web"
@@ -182,7 +204,10 @@ def build_tizen_widget(
 
     module_sources = [(name, (web_dir / name).read_text(encoding="utf-8")) for name in ORDERED_WEB_MODULES]
     (stage_dir / "app.bundle.js").write_text(bundle_modules_for_tizen(module_sources), encoding="utf-8")
-    (stage_dir / "inline-data.js").write_text(_build_inline_data_js(data_dir), encoding="utf-8")
+    (stage_dir / "inline-data.js").write_text(
+        _build_inline_data_js(data_dir, remote_origin=remote_origin, sync_token=sync_token),
+        encoding="utf-8",
+    )
 
     css_text = (web_dir / "styles.css").read_text(encoding="utf-8")
     (stage_dir / "styles.css").write_text(add_physical_css_fallbacks(css_text), encoding="utf-8")
@@ -220,13 +245,18 @@ def _verify_config_xml(xml_text: str) -> None:
 
 
 def _check_forbidden_js(label: str, js_code: str) -> None:
-    """Assert js_code contains no Tizen 5.0-incompatible syntax or tokens."""
+    """Assert js_code contains no Tizen 5.0-incompatible syntax, tokens, or ES2019+ runtime APIs."""
     for name, pat in FORBIDDEN_TIZEN_JS_PATTERNS:
         if pat.search(js_code):
             raise ValueError(f"{label} contains Tizen 5.0 incompatible syntax: {name}")
     for name, token in FORBIDDEN_TIZEN_CODE_TOKENS:
         if find_code_token(js_code, token) != -1:
             raise ValueError(f"{label} contains Tizen 5.0 incompatible token: {name}")
+    marker = "/* END_TIZEN_POLYFILLS */"
+    body = js_code.split(marker, 1)[1] if marker in js_code else js_code
+    for name, pat in FORBIDDEN_TIZEN_RUNTIME_PATTERNS:
+        if pat.search(body):
+            raise ValueError(f"{label} calls Tizen 5.0 (Chromium 63) unsupported runtime API: {name}")
 
 
 def _check_node_parse(node_bin: str, label: str, js_code: str) -> None:
@@ -398,6 +428,8 @@ def parse_tizen_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_WGT)
     parser.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR)
     parser.add_argument("--hls-js", type=Path, default=None, help="Optional local hls.min.js path")
+    parser.add_argument("--remote-origin", type=str, default="", help="Optional HTTPS origin for automatic TV dataset sync (e.g. https://kurdish-tv.pages.dev)")
+    parser.add_argument("--sync-token", type=str, default="", help="Optional TV_SYNC_TOKEN for --remote-origin")
     parser.add_argument("--verify", action="store_true", help="Verify built .wgt structure, JS, CSS, and data")
     return parser.parse_args(argv)
 
@@ -410,6 +442,8 @@ def main(argv: list[str] | None = None) -> int:
         args.out,
         work_dir=args.work_dir,
         hls_js_override=args.hls_js,
+        remote_origin=args.remote_origin,
+        sync_token=args.sync_token,
     )
     if args.verify:
         summary = verify_tizen_widget(wgt_path)

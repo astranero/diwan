@@ -82,7 +82,19 @@ function __nc(left, right) {
       });
     };
   }
+  if (typeof Object.fromEntries !== "function") {
+    Object.fromEntries = function (entries) {
+      var out = {};
+      if (!entries) { return out; }
+      for (var i = 0; i < entries.length; i += 1) {
+        var pair = entries[i];
+        if (pair && pair.length >= 2) { out[pair[0]] = pair[1]; }
+      }
+      return out;
+    };
+  }
 })();
+/* END_TIZEN_POLYFILLS */
 """
 
 IMPORT_BLOCK_RE = re.compile(r"^\s*import\s+[\s\S]*?\s+from\s+['\"][^'\"]+['\"];?\s*$", re.MULTILINE)

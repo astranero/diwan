@@ -434,6 +434,7 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     assert.equal(player.showAirPlayPicker(), true);
     assert.equal(videoEl.airplayOpened, true);
     assert.equal(player.retry(), "hls");
+    player.stop();
 
     // Verify tizen/tv-adapter.js ES5 execution: hardware keys, overlay-first Return, syncDisplayRect
     const adapterSrc = fs.readFileSync(path.resolve(import.meta.dirname, "../tizen/tv-adapter.js"), "utf-8");

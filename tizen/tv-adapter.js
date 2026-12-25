@@ -25,17 +25,49 @@ var KTV_KEY_LEFT = 37;
 var KTV_KEY_RIGHT = 39;
 var KTV_KEY_RETURN = 10009;
 var KTV_KEY_RED = 403;
+var KTV_KEY_PLAY = 415;
+var KTV_KEY_PAUSE = 19;
+var KTV_KEY_PLAY_PAUSE = 179;
+var KTV_KEY_STOP = 413;
+var KTV_PREPARE_TIMEOUT_MS = 12000;
 var KTV_ARROW_BLOCKED_CLASSES = [
   "category-chips", "recent-strip", "mode-switcher", "lang-switcher",
   "channel-wall-view", "multiview-stage",
+  "cinema-hero", "cinema-error-card", "cinema-hud-bar", "player-controls", "cinema-controls-overlay",
 ];
 
 var ktvState = {
   avplayActive: false,
   isFullscreen: false,
   activeUrl: "",
+  activeChannel: null,
+  activeOnFail: null,
+  completedRetries: 0,
+  prepareTimer: null,
   osdTimer: null,
 };
+
+function ktvSetScreenSaver(prevent) {
+  try {
+    var ac = window.webapis && window.webapis.appcommon;
+    if (!ac || typeof ac.setScreenSaver !== "function" || !ac.AppCommonScreenSaverState) {
+      return;
+    }
+    var state = prevent
+      ? ac.AppCommonScreenSaverState.SCREEN_SAVER_OFF
+      : ac.AppCommonScreenSaverState.SCREEN_SAVER_ON;
+    ac.setScreenSaver(state);
+  } catch (_err) {
+    // Ignore screensaver API errors on simulators or older firmware.
+  }
+}
+
+function ktvClearTimer(key) {
+  if (ktvState[key]) {
+    clearTimeout(ktvState[key]);
+    ktvState[key] = null;
+  }
+}
 
 function ktvGetAvPlay() {
   if (window.webapis && window.webapis.avplay) {
@@ -46,7 +78,7 @@ function ktvGetAvPlay() {
 
 function ktvApplyRect(obj, avplay, cssRect, tvRect) {
   obj.style.display = "block";
-  obj.style.zIndex = ktvState.isFullscreen ? "45" : "5";
+  obj.style.zIndex = ktvState.isFullscreen ? "35" : "5";
   obj.style.left = cssRect.left + "px";
   obj.style.top = cssRect.top + "px";
   obj.style.width = cssRect.width + "px";
@@ -86,8 +118,15 @@ function ktvSyncDisplayRect() {
 function ktvStopAvPlay() {
   var avplay = ktvGetAvPlay();
   var obj = document.getElementById("av-player");
+  ktvClearTimer("prepareTimer");
+  ktvSetScreenSaver(false);
   ktvState.avplayActive = false;
   ktvState.activeUrl = "";
+  ktvState.activeChannel = null;
+  ktvState.activeOnFail = null;
+  if (document.body && document.body.classList) {
+    document.body.classList.remove("tv-avplay-active");
+  }
   if (obj) {
     obj.style.display = "none";
   }
@@ -120,9 +159,7 @@ function ktvShowOsd(channel) {
   var kmr = channel.name_kmr || channel.name_en || channel.id;
   osd.textContent = ckb && ckb !== kmr ? ckb + " · " + kmr : kmr;
   osd.hidden = false;
-  if (ktvState.osdTimer) {
-    clearTimeout(ktvState.osdTimer);
-  }
+  ktvClearTimer("osdTimer");
   ktvState.osdTimer = setTimeout(function hideOsd() {
     osd.hidden = true;
   }, 4000);
@@ -162,51 +199,91 @@ function ktvReportAvPlayTelemetry(avplay) {
   }
 }
 
-function ktvFailPlayback(onFail) {
+function ktvReportAvPlayError(errorType, channel, url) {
+  var app = window.__KTV_APP__;
+  if (app && typeof app.onTvError === "function") {
+    app.onTvError(String(errorType || "AVPLAY_ERROR"), channel, url);
+  }
+}
+
+function ktvFailPlayback(onFail, errorType, channel, url) {
+  ktvReportAvPlayError(errorType, channel, url);
   ktvStopAvPlay();
   if (typeof onFail === "function") {
     onFail();
   }
 }
 
+function ktvHandleStreamCompleted(url, channel, onFail) {
+  if (ktvState.completedRetries < 1 && url) {
+    ktvState.completedRetries += 1;
+    ktvPlayWithAvPlay(url, channel, onFail);
+    return;
+  }
+  ktvFailPlayback(onFail, "STREAM_COMPLETED", channel, url);
+}
+
+function ktvCreateAvPlayListeners(avplay, url, channel, onFail) {
+  return {
+    onbufferingstart: function onAvBufferingStart() { ktvNotifyPlaybackState("buffering", channel); },
+    onbufferingcomplete: function onAvBufferingComplete() {
+      ktvState.completedRetries = 0;
+      ktvNotifyPlaybackState("playing", channel);
+      ktvReportAvPlayTelemetry(avplay);
+    },
+    onerror: function onAvError(errorType) { ktvFailPlayback(onFail, errorType || "AVPLAY_ERROR", channel, url); },
+    onstreamcompleted: function onAvStreamCompleted() { ktvHandleStreamCompleted(url, channel, onFail); },
+  };
+}
+
+function ktvArmPrepareWatchdog(url, channel, onFail) {
+  ktvState.prepareTimer = setTimeout(function onPrepareTimeout() {
+    ktvState.prepareTimer = null;
+    if (ktvState.avplayActive && ktvState.activeUrl === url) {
+      ktvFailPlayback(onFail, "PREPARE_TIMEOUT", channel, url);
+    }
+  }, KTV_PREPARE_TIMEOUT_MS);
+}
+
+function ktvActivateAvPlaySession(url, channel, onFail) {
+  ktvState.avplayActive = true;
+  ktvState.activeUrl = url;
+  ktvState.activeChannel = channel;
+  ktvState.activeOnFail = onFail;
+  if (document.body && document.body.classList) {
+    document.body.classList.add("tv-avplay-active");
+  }
+  ktvSyncDisplayRect();
+  ktvArmPrepareWatchdog(url, channel, onFail);
+}
+
 function ktvPlayWithAvPlay(url, channel, onFail) {
   var avplay = ktvGetAvPlay();
-  if (!avplay || !url) {
-    return false;
-  }
+  if (!avplay || !url) { return false; }
+  var prevUrl = ktvState.activeUrl;
   ktvStopAvPlay();
+  if (prevUrl !== url) { ktvState.completedRetries = 0; }
   try {
     avplay.open(url);
     avplay.setDisplayMethod("PLAYER_DISPLAY_MODE_LETTER_BOX");
-    avplay.setListener({
-      onbufferingstart: function onAvBufferingStart() {
-        ktvNotifyPlaybackState("buffering", channel);
-      },
-      onbufferingcomplete: function onAvBufferingComplete() {
-        ktvNotifyPlaybackState("playing", channel);
-        ktvReportAvPlayTelemetry(avplay);
-      },
-      onerror: function onAvError() {
-        ktvFailPlayback(onFail);
-      },
-      onstreamcompleted: ktvStopAvPlay,
-    });
-    ktvState.avplayActive = true;
-    ktvState.activeUrl = url;
-    ktvSyncDisplayRect();
+    avplay.setListener(ktvCreateAvPlayListeners(avplay, url, channel, onFail));
+    ktvActivateAvPlaySession(url, channel, onFail);
     avplay.prepareAsync(
       function onPrepared() {
+        ktvClearTimer("prepareTimer");
         avplay.play();
+        ktvSetScreenSaver(true);
         ktvNotifyPlaybackState("playing", channel);
         ktvReportAvPlayTelemetry(avplay);
         ktvShowOsd(channel);
       },
-      function onPrepareErr() {
-        ktvFailPlayback(onFail);
+      function onPrepareErr(err) {
+        ktvFailPlayback(onFail, err && err.name ? err.name : "PREPARE_ERROR", channel, url);
       }
     );
     return true;
-  } catch (_err) {
+  } catch (err) {
+    ktvReportAvPlayError(err && err.name ? err.name : "AVPLAY_OPEN_ERROR", channel, url);
     ktvStopAvPlay();
     return false;
   }
@@ -329,23 +406,57 @@ function ktvHandleZapKey(app, delta) {
   return true;
 }
 
-function ktvHandleRemoteKeydown(event) {
-  var code = event.keyCode;
-  var app = window.__KTV_APP__;
-  if (code === KTV_KEY_CH_UP) {
-    if (ktvHandleZapKey(app, 1)) { event.preventDefault(); }
-  } else if (code === KTV_KEY_CH_DOWN) {
-    if (ktvHandleZapKey(app, -1)) { event.preventDefault(); }
-  } else if (code === KTV_KEY_LEFT || code === KTV_KEY_RIGHT) {
-    if (ktvCanArrowZap(event, app) && ktvHandleZapKey(app, code === KTV_KEY_RIGHT ? 1 : -1)) {
-      event.preventDefault();
+function ktvIsMediaKey(code) {
+  return code === KTV_KEY_PLAY || code === KTV_KEY_PAUSE || code === KTV_KEY_PLAY_PAUSE || code === KTV_KEY_STOP;
+}
+
+function ktvApplyAvPlayMediaKey(avplay, code) {
+  var st = typeof avplay.getState === "function" ? avplay.getState() : "";
+  if (code === KTV_KEY_STOP) {
+    ktvStopAvPlay();
+    return true;
+  }
+  var shouldPause = code === KTV_KEY_PAUSE || (code === KTV_KEY_PLAY_PAUSE && st === "PLAYING");
+  if (shouldPause) {
+    if (typeof avplay.pause === "function") { avplay.pause(); }
+    ktvSetScreenSaver(false);
+    return true;
+  }
+  if (typeof avplay.play === "function") { avplay.play(); }
+  ktvSetScreenSaver(true);
+  return true;
+}
+
+function ktvHandleMediaKey(code, app) {
+  var avplay = ktvGetAvPlay();
+  if (!avplay || !ktvState.avplayActive) {
+    if (code !== KTV_KEY_STOP && app && typeof app.togglePlayPause === "function") {
+      app.togglePlayPause();
+      return true;
     }
-  } else if (code === KTV_KEY_RED) {
+    return false;
+  }
+  try {
+    return ktvApplyAvPlayMediaKey(avplay, code);
+  } catch (_err) {
+    return false;
+  }
+}
+
+function ktvDispatchRemoteKey(event, code, app) {
+  if (code === KTV_KEY_CH_UP) { return ktvHandleZapKey(app, 1); }
+  if (code === KTV_KEY_CH_DOWN) { return ktvHandleZapKey(app, -1); }
+  if (code === KTV_KEY_LEFT || code === KTV_KEY_RIGHT) {
+    return ktvCanArrowZap(event, app) && ktvHandleZapKey(app, code === KTV_KEY_RIGHT ? 1 : -1);
+  }
+  if (code === KTV_KEY_RED) { ktvToggleFullscreen(); return true; }
+  if (code === KTV_KEY_RETURN) { ktvHandleReturnKey(app); return true; }
+  return ktvIsMediaKey(code) ? ktvHandleMediaKey(code, app) : false;
+}
+
+function ktvHandleRemoteKeydown(event) {
+  if (ktvDispatchRemoteKey(event, event.keyCode, window.__KTV_APP__)) {
     event.preventDefault();
-    ktvToggleFullscreen();
-  } else if (code === KTV_KEY_RETURN) {
-    event.preventDefault();
-    ktvHandleReturnKey(app);
   }
 }
 
@@ -354,15 +465,22 @@ function ktvHandleVisibilityChange() {
   if (!avplay || !ktvState.avplayActive || !ktvState.activeUrl) {
     return;
   }
+  var url = ktvState.activeUrl;
+  var ch = ktvState.activeChannel;
+  var onFail = ktvState.activeOnFail;
   try {
     if (document.hidden) {
+      ktvSetScreenSaver(false);
       avplay.suspend();
     } else {
-      avplay.restore(ktvState.activeUrl, 0, false);
+      avplay.restore(url, 0, false);
+      ktvSetScreenSaver(true);
       ktvSyncDisplayRect();
     }
   } catch (_err) {
-    // Ignore suspend/restore errors when player is idle.
+    if (!document.hidden && url) {
+      ktvPlayWithAvPlay(url, ch, onFail);
+    }
   }
 }
 
