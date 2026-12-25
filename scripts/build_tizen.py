@@ -59,6 +59,12 @@ FORBIDDEN_TIZEN_CODE_TOKENS = (
     ("optional-chaining", "?."),
     ("nullish-coalescing", "??"),
 )
+CSS_COMMENT_RE = re.compile(r"/\*[\s\S]*?\*/")
+CSS_FLEX_RE = re.compile(r"\bdisplay\s*:\s*(?:inline-)?flex\b", re.IGNORECASE)
+CSS_GRID_RE = re.compile(r"\bdisplay\s*:\s*(?:inline-)?grid\b", re.IGNORECASE)
+CSS_UNPREFIXED_GAP_RE = re.compile(r"(?<![a-zA-Z-])(?:row-|column-)?gap\s*:", re.IGNORECASE)
+CSS_GRID_GAP_RE = re.compile(r"\bgrid-(?:row-|column-)?gap\s*:", re.IGNORECASE)
+CSS_SUPPORTS_FV_RE = re.compile(r"@supports\b[^{]*selector\(\s*:focus-visible\s*\)", re.IGNORECASE)
 
 
 def _ensure_hls_js(cache_path: Path, override_path: Path | None = None) -> bytes:
@@ -246,6 +252,76 @@ def _verify_inline_data(inline_js: str) -> dict[str, int]:
     return {"core_channels": len(channels), "starter_pack_channels": pack_total}
 
 
+def _consume_css_block(
+    cleaned: str,
+    idx: int,
+    prelude: str,
+    at_stack: list[bool],
+    rules: list[tuple[str, str, bool]],
+) -> int:
+    """Handle '{' at idx; update at_stack or append a leaf style rule, returning next cursor."""
+    if prelude.startswith("@"):
+        at_stack.append(bool(CSS_SUPPORTS_FV_RE.search(prelude)))
+        return idx + 1
+    end = cleaned.find("}", idx + 1)
+    if end == -1:
+        return len(cleaned)
+    rules.append((prelude, cleaned[idx + 1:end], any(at_stack)))
+    return end + 1
+
+
+def _iter_css_style_rules(css_text: str) -> list[tuple[str, str, bool]]:
+    """Yield (selector_list, declarations, inside_focus_visible_supports) for CSS rules."""
+    cleaned = CSS_COMMENT_RE.sub("", css_text)
+    rules: list[tuple[str, str, bool]] = []
+    at_stack: list[bool] = []
+    idx = 0
+    buf_start = 0
+    n = len(cleaned)
+    while idx < n:
+        ch = cleaned[idx]
+        if ch == "{":
+            idx = _consume_css_block(cleaned, idx, cleaned[buf_start:idx].strip(), at_stack, rules)
+            buf_start = idx
+            continue
+        if ch == "}":
+            at_stack.pop() if at_stack else None
+            buf_start = idx + 1
+        elif ch == ";" and not at_stack:
+            buf_start = idx + 1
+        idx += 1
+    return rules
+
+
+def _check_tizen_css_selector(selector_list: str, in_fv_supports: bool) -> None:
+    """Reject combined :focus/:focus-visible or combined vendor progress pseudo-elements."""
+    if ":focus-visible" in selector_list:
+        parts = [part.strip() for part in selector_list.split(",") if part.strip()]
+        if any(":focus-visible" not in part for part in parts):
+            raise ValueError(f"Chromium 63 drops combined :focus-visible selector list: {selector_list}")
+        if not in_fv_supports:
+            raise ValueError(f"Chromium 63 requires :focus-visible inside @supports selector(:focus-visible): {selector_list}")
+    if "::-webkit-progress-" in selector_list and "::-moz-progress-" in selector_list:
+        raise ValueError(f"Combined vendor progress pseudo-elements invalidate CSS rule: {selector_list}")
+
+
+def _check_tizen_css_declarations(selector_list: str, declarations: str) -> None:
+    """Reject flexbox gap and unprefixed gap rules unsupported by Chromium 63."""
+    if not CSS_UNPREFIXED_GAP_RE.search(declarations):
+        return
+    if CSS_FLEX_RE.search(declarations):
+        raise ValueError(f"Flex container uses Chromium-63-unsupported gap property: {selector_list}")
+    if not (CSS_GRID_RE.search(declarations) and CSS_GRID_GAP_RE.search(declarations)):
+        raise ValueError(f"CSS rule uses unprefixed gap without grid-gap fallback: {selector_list}")
+
+
+def validate_tizen_css(css_text: str) -> None:
+    """Validate CSS compatibility with Samsung Tizen 5.0 (Chromium 63)."""
+    for selector_list, declarations, in_fv_supports in _iter_css_style_rules(css_text):
+        _check_tizen_css_selector(selector_list, in_fv_supports)
+        _check_tizen_css_declarations(selector_list, declarations)
+
+
 def verify_tizen_widget(wgt_path: Path) -> dict[str, int]:
     """Run comprehensive verification on a built .wgt archive."""
     with zipfile.ZipFile(wgt_path, "r") as zf:
@@ -265,6 +341,7 @@ def verify_tizen_widget(wgt_path: Path) -> dict[str, int]:
         css_text = zf.read("styles.css").decode("utf-8")
         if "height: 56.25vw" not in css_text or "padding-left:" not in css_text:
             raise ValueError("styles.css missing physical CSS fallbacks for Tizen 5.0")
+        validate_tizen_css(css_text)
         _verify_js_syntax_and_compat(
             zf.read("app.bundle.js").decode("utf-8"),
             zf.read("tv-adapter.js").decode("utf-8"),

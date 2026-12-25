@@ -84,6 +84,35 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
         self.assertIn("margin-left: auto;", out)
         self.assertIn("height: 56.25vw;", out)
 
+    def test_validate_tizen_css_rejects_chromium63_regressions_and_accepts_web_styles(self) -> None:
+        real_css = (PROJECT_ROOT / "web" / "styles.css").read_text(encoding="utf-8")
+        build_tizen.validate_tizen_css(real_css)
+
+        good_css = (
+            ".row { display: grid; grid-gap: 0.5rem; }\n"
+            "button:focus { outline: 3px solid #f5b818; }\n"
+            "@supports selector(:focus-visible) {\n"
+            "  button:focus:not(:focus-visible) { outline: none; }\n"
+            "  button:focus-visible { outline: 3px solid #f5b818; }\n"
+            "}\n"
+            ".bar::-webkit-progress-value { background: #f5b818; }\n"
+            ".bar::-moz-progress-bar { background: #f5b818; }\n"
+        )
+        build_tizen.validate_tizen_css(good_css)
+
+        bad_cases = [
+            ".bar { display: flex; gap: 0.5rem; }",
+            ".bar { display: inline-flex; column-gap: 8px; }",
+            ".override { gap: 0; }",
+            "button:focus, button:focus-visible { outline: 2px solid gold; }",
+            "button:focus-visible { outline: 2px solid gold; }",
+            ".p::-webkit-progress-value, .p::-moz-progress-bar { background: gold; }",
+        ]
+        for snippet in bad_cases:
+            with self.subTest(snippet=snippet):
+                with self.assertRaises(ValueError):
+                    build_tizen.validate_tizen_css(snippet)
+
     def test_build_and_verify_tizen_wgt_end_to_end(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
