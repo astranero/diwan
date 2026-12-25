@@ -435,6 +435,19 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     const filteredTiles = rootEl.querySelectorAll(".wall-tile");
     assert.equal(filteredTiles.length, 1);
     assert.equal(filteredTiles[0].dataset.channelId, "Kurdistan24.iq");
+
+    // Browse Wall cleanly splits Arabic News from Arabic General / MBC
+    const withArabicNews = [
+      ...SAMPLE_CATALOG,
+      { id: "AlJazeeraArabic.qa", name_ckb: "ئەلجەزیرە", name_kmr: "Al Jazeera Arabic", name_en: "Al Jazeera Arabic", category: "news", dialect: "multi", pack_id: "arabic_mbc_iraq", hls_url: "https://cdn.example.org/aja.m3u8", native_ok: true, browser_ok: true },
+    ];
+    const arabicSplit = channelWallGroupChannels(withArabicNews);
+    assert.deepEqual(
+      arabicSplit.map((s) => s.id),
+      ["kurdishNews", "kurdishGeneral", "arabicNews", "arabic", "turkish", "world"]
+    );
+    assert.deepEqual(arabicSplit.find((s) => s.id === "arabicNews").channels.map((c) => c.id), ["AlJazeeraArabic.qa"]);
+    assert.deepEqual(arabicSplit.find((s) => s.id === "arabic").channels.map((c) => c.id), ["MBC1.ae"]);
   });
 
   it("renders CSP-safe Horizontal Time-Grid EPG with hourly headers, live Now needle, and clickable programme detail", () => {

@@ -40,7 +40,7 @@
       </div>
       <span class="settings-trigger-wrap">
         <button type="button" id="settings-btn" class="icon-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-popover" aria-label="Settings"></button>
-        <span id="settings-dot" class="settings-dot" dir="ltr" aria-hidden="true">+56</span>
+        <span id="settings-dot" class="settings-dot" dir="ltr" aria-hidden="true">+26</span>
       </span>
     </div>
   </header>
@@ -163,7 +163,7 @@
           <button type="button" id="tv-mode-btn" class="pill-btn compact-pill" aria-pressed="false">TV</button>
           <span class="add-channels-wrap">
             <button type="button" id="add-channels-btn" class="pill-btn add-channels-btn">زیادکردنی کەناڵ</button>
-            <span id="packs-count-badge" class="packs-badge" dir="ltr" aria-hidden="true">+56</span>
+            <span id="packs-count-badge" class="packs-badge" dir="ltr" aria-hidden="true">+26</span>
           </span>
         </div>
       </section>
@@ -196,6 +196,14 @@
       <section class="settings-section">
         <h3 id="settings-shortcuts-title" class="settings-section-title">کورتکراوەکان</h3>
         <p id="keyboard-hint" class="settings-hint"></p>
+      </section>
+
+      <section id="settings-auth-section" class="settings-section" hidden>
+        <h3 id="settings-session-title" class="settings-section-title">دانیشتنی ئەم ئامێرە</h3>
+        <p id="settings-session-note" class="settings-note">ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا چوونەدەرەوە بکەیت یان بیرگەی وێبگەڕ بسڕیتەوە.</p>
+        <form method="POST" action="/_auth/logout" class="settings-logout-form">
+          <button type="submit" id="sign-out-btn" class="action-btn sign-out-btn">چوونەدەرەوە</button>
+        </form>
       </section>
     </div>
   </aside>

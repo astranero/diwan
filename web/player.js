@@ -11,6 +11,7 @@ const CAST_DEFAULT_RECEIVER_ID = "CC1AD845";
 const YOUTUBE_ORIGINS = new Set(["https://www.youtube.com", "https://www.youtube-nocookie.com"]);
 const YOUTUBE_FATAL_ERRORS = new Set([100, 101, 150, 153]);
 const NONFATAL_RECOVERABLE_DETAILS = new Set(["bufferAddCodecError", "bufferAppendError", "fragParsingError"]);
+const NATIVE_HLS_STALL_TIMEOUT_MS = 8000;
 
 export class StreamPlayer {
   constructor(refs) {
@@ -23,6 +24,7 @@ export class StreamPlayer {
     this.onYoutubeOffline = refs.onYoutubeOffline || null;
     this.onStateChange = refs.onStateChange || null;
     this.onTelemetry = refs.onTelemetry || null;
+    this.nativeStallTimeoutMs = Number(refs.nativeStallTimeoutMs || NATIVE_HLS_STALL_TIMEOUT_MS);
     this.hlsInstance = null;
     this.activeHlsUrl = null;
     this.activeChannel = null;
@@ -30,6 +32,8 @@ export class StreamPlayer {
     this.lastRequestedMode = "auto";
     this.castConfigured = false;
     this.nativeErrorHandler = null;
+    this.nativeReadyHandler = null;
+    this.nativeStallTimer = null;
     this.ytMessageHandler = null;
     this.mediaRecoveryCount = 0;
     this.audioSwapCount = 0;
@@ -180,6 +184,18 @@ export class StreamPlayer {
     return Boolean(this.videoEl.canPlayType("application/vnd.apple.mpegurl"));
   }
 
+  _isAppleSafari() {
+    const ua = String(globalThis.navigator?.userAgent || "");
+    return /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Odin|Android/i.test(ua);
+  }
+
+  _shouldPreferNativeHls() {
+    const HlsCtor = globalThis.Hls;
+    const hasHlsJs = Boolean(HlsCtor && HlsCtor.isSupported());
+    if (!this._supportsNativeHls()) { return false; }
+    return !hasHlsJs || this._isAppleSafari();
+  }
+
   _isNativeOnlyHlsBrowser() {
     const HlsCtor = globalThis.Hls;
     return !Boolean(HlsCtor && HlsCtor.isSupported()) && this._supportsNativeHls();
@@ -241,6 +257,15 @@ export class StreamPlayer {
   }
 
   _clearNativeErrorHandler() {
+    if (this.nativeStallTimer) {
+      clearTimeout(this.nativeStallTimer);
+      this.nativeStallTimer = null;
+    }
+    if (this.nativeReadyHandler) {
+      this.videoEl.removeEventListener("loadedmetadata", this.nativeReadyHandler);
+      this.videoEl.removeEventListener("playing", this.nativeReadyHandler);
+      this.nativeReadyHandler = null;
+    }
     if (this.nativeErrorHandler) {
       this.videoEl.removeEventListener("error", this.nativeErrorHandler);
       this.nativeErrorHandler = null;
@@ -275,9 +300,10 @@ export class StreamPlayer {
       return;
     }
     this.videoEl.hidden = false;
-    if (this._supportsNativeHls()) { this._attachNativeHls(channel, currentUrl, restUrls); return; }
+    if (this._shouldPreferNativeHls()) { this._attachNativeHls(channel, currentUrl, restUrls); return; }
     const HlsCtor = globalThis.Hls;
     if (HlsCtor && HlsCtor.isSupported()) { this._attachHlsJs(HlsCtor, channel, currentUrl, restUrls); return; }
+    if (this._supportsNativeHls()) { this._attachNativeHls(channel, currentUrl, restUrls); return; }
     this.onStateChange?.("error", { key: "streamError", channel });
     this.onError("streamError");
   }
@@ -324,17 +350,7 @@ export class StreamPlayer {
     this._failoverHls(channel, restUrls);
   }
 
-  _syncVideoCors(channel, allowCors = true) {
-    if (allowCors && channel?.browser_ok) {
-      this.videoEl.crossOrigin = "anonymous";
-    } else if (this.videoEl.crossOrigin) {
-      this.videoEl.crossOrigin = null;
-      this.videoEl.removeAttribute?.("crossorigin");
-    }
-  }
-
   _attachHlsJs(HlsCtor, channel, currentUrl, restUrls) {
-    this._syncVideoCors(channel, true);
     const hls = new HlsCtor({
       enableWorker: true, lowLatencyMode: false, startFragPrefetch: true, backBufferLength: 30,
     });
@@ -353,29 +369,41 @@ export class StreamPlayer {
     if (!mediaAttachedEvt) { hls.loadSource(currentUrl); }
   }
 
-  _attachNativeHls(channel, currentUrl, restUrls, allowCors = true) {
+  _fallbackNativeToHlsJs(channel, currentUrl, restUrls) {
+    const HlsCtor = globalThis.Hls;
+    if (!HlsCtor || !HlsCtor.isSupported() || !channel?.browser_ok) { return false; }
+    if (this.hlsInstance) { this.hlsInstance.destroy(); this.hlsInstance = null; }
+    this.videoEl.removeAttribute("src");
+    this.videoEl.load();
+    this._attachHlsJs(HlsCtor, channel, currentUrl, restUrls);
+    return true;
+  }
+
+  _attachNativeHls(channel, currentUrl, restUrls) {
     this._clearNativeErrorHandler();
     this.videoEl.disableRemotePlayback = false;
-    this._syncVideoCors(channel, allowCors);
+    const clearStallWatchdog = () => {
+      if (this.nativeStallTimer) { clearTimeout(this.nativeStallTimer); this.nativeStallTimer = null; }
+    };
     const onNativeError = () => {
       this._clearNativeErrorHandler();
       if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
-      const HlsCtor = globalThis.Hls;
-      if (HlsCtor && HlsCtor.isSupported() && channel?.browser_ok) {
-        if (this.hlsInstance) { this.hlsInstance.destroy(); this.hlsInstance = null; }
-        this.videoEl.removeAttribute("src");
-        this.videoEl.load();
-        this._attachHlsJs(HlsCtor, channel, currentUrl, restUrls);
-        return;
-      }
-      if (allowCors && channel?.browser_ok && this.videoEl.crossOrigin) {
-        this._attachNativeHls(channel, currentUrl, restUrls, false);
-        return;
-      }
+      if (this._fallbackNativeToHlsJs(channel, currentUrl, restUrls)) { return; }
       this._failoverHls(channel, restUrls);
     };
     this.nativeErrorHandler = onNativeError;
+    this.nativeReadyHandler = clearStallWatchdog;
     this.videoEl.addEventListener("error", onNativeError);
+    this.videoEl.addEventListener("loadedmetadata", clearStallWatchdog);
+    this.videoEl.addEventListener("playing", clearStallWatchdog);
+    if (globalThis.Hls?.isSupported?.() && channel?.browser_ok && this.nativeStallTimeoutMs > 0) {
+      this.nativeStallTimer = setTimeout(() => {
+        this.nativeStallTimer = null;
+        if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
+        this._clearNativeErrorHandler();
+        this._fallbackNativeToHlsJs(channel, currentUrl, restUrls);
+      }, this.nativeStallTimeoutMs);
+    }
     this.videoEl.src = currentUrl;
     this._playVideoWithRecovery(currentUrl);
   }

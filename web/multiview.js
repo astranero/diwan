@@ -287,8 +287,8 @@ function multiviewBuildCell(ch, idx, ctx) {
   actions.className = "multiview-cell-actions";
   const swapBtn = document.createElement("button");
   swapBtn.type = "button";
-  swapBtn.className = "scrim-btn";
-  ktvIconSetButton(swapBtn, "swap", "", { iconOnly: true, title: t(lang, "quadSwapBtn"), ariaLabel: t(lang, "quadSwapBtn") });
+  swapBtn.className = "scrim-btn multiview-swap-btn";
+  ktvIconSetButton(swapBtn, "swap", t(lang, "quadSwapBtn"), { title: t(lang, "quadSwapBtn"), ariaLabel: t(lang, "quadSwapBtn") });
   swapBtn.addEventListener("click", (evt) => { evt?.stopPropagation?.(); onSwapClick(idx); });
 
   const expandBtn = document.createElement("button");

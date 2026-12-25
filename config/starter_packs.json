@@ -47,108 +47,32 @@
     },
     {
       "id": "arabic_mbc_iraq",
-      "name_ckb": "ئێم بی سی فەرمی، عێراقی و عەرەبی",
-      "name_kmr": "MBC Fermî, Iraqî û Erebî",
-      "name_en": "Official MBC, Iraqi & Arabic FTA",
-      "description_ckb": "کەناڵە خۆڕاییە فەرمییەکانی MBC، جەزیرە، عەرەبییە و کەناڵە عێراقییەکان",
-      "description_kmr": "Weşanên belaş ên fermî yên MBC, Al Jazeera, Al Arabiya û Iraqê",
-      "description_en": "Official free-to-air MBC family, Iraqi national, and Arabic news channels",
+      "name_ckb": "عەرەبی، هەواڵ و ئێم بی سی فەرمی",
+      "name_kmr": "Erebî, Nûçe, Iraqî û MBC Fermî",
+      "name_en": "Arabic News, Iraqi & Official MBC",
+      "description_ckb": "ئەلجەزیرە، ئەلعەرەبییە، ئەلحەدەس، سکای نیوز، DW و فڕانس ٢٤ عەرەبی، کەناڵە عێراقییەکان و MBC فەرمی",
+      "description_kmr": "Al Jazeera, Al Arabiya, Al Hadath, Sky News, DW & France 24 Erebî, qenalên Iraqê û MBC fermî",
+      "description_en": "Al Jazeera, Al Arabiya, Al Hadath, Sky News Arabia, DW/France 24 Arabic, Iraqi national & official MBC FTA",
       "channels": [
-        {
-          "id": "MBC1.ae",
-          "name_ckb": "ئێم بی سی ١",
-          "name_kmr": "MBC 1",
-          "name_en": "MBC 1",
-          "dialect": "multi",
-          "category": "arabic",
-          "country": "AE",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBC3.ae",
-          "name_ckb": "ئێم بی سی ٣ (منداڵان)",
-          "name_kmr": "MBC 3 (Zarok)",
-          "name_en": "MBC 3 (Kids)",
-          "dialect": "multi",
-          "category": "kids",
-          "country": "AE",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBC4.ae",
-          "name_ckb": "ئێم بی سی ٤",
-          "name_kmr": "MBC 4",
-          "name_en": "MBC 4",
-          "dialect": "multi",
-          "category": "entertainment",
-          "country": "AE",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBCDrama.ae",
-          "name_ckb": "ئێم بی سی دراما",
-          "name_kmr": "MBC Drama",
-          "name_en": "MBC Drama",
-          "dialect": "multi",
-          "category": "entertainment",
-          "country": "AE",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBCBollywood.ae",
-          "name_ckb": "ئێم بی سی بۆلیوود",
-          "name_kmr": "MBC Bollywood",
-          "name_en": "MBC Bollywood",
-          "dialect": "multi",
-          "category": "movies",
-          "country": "AE",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBCIraq.iq",
-          "name_ckb": "ئێم بی سی عێراق",
-          "name_kmr": "MBC Iraq",
-          "name_en": "MBC Iraq",
-          "dialect": "multi",
-          "category": "arabic",
-          "country": "IQ",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBCMasr.eg",
-          "name_ckb": "ئێم بی سی میسر",
-          "name_kmr": "MBC Masr",
-          "name_en": "MBC Masr",
-          "dialect": "multi",
-          "category": "arabic",
-          "country": "EG",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "MBCPlusDrama.sa",
-          "name_ckb": "ئێم بی سی پڵەس دراما",
-          "name_kmr": "MBC Plus Drama",
-          "name_en": "MBC Plus Drama",
-          "dialect": "multi",
-          "category": "movies",
-          "country": "SA",
-          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
-          "backup_hls": []
-        },
         {
           "id": "AlJazeeraArabic.qa",
           "name_ckb": "ئەلجەزیرە",
           "name_kmr": "Al Jazeera Arabic",
           "name_en": "Al Jazeera Arabic",
+          "aliases": [
+            "Aljazeera",
+            "Al-Jazeera",
+            "Al Jazeera",
+            "Jazeera",
+            "Aljazira",
+            "Al-Jazira",
+            "Jazira",
+            "AJA",
+            "الجزيرة",
+            "قناة الجزيرة"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "QA",
           "primary_hls": "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8",
           "backup_hls": [
@@ -160,8 +84,16 @@
           "name_ckb": "ئەلجەزیرە مباشر",
           "name_kmr": "Al Jazeera Mubasher",
           "name_en": "Al Jazeera Mubasher",
+          "aliases": [
+            "Aljazeera Mubasher",
+            "Al-Jazeera Mubasher",
+            "Mubasher",
+            "AJM",
+            "الجزيرة مباشر",
+            "مباشر"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "QA",
           "primary_hls": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
           "backup_hls": [
@@ -173,8 +105,21 @@
           "name_ckb": "ئەلعەرەبییە",
           "name_kmr": "Al Arabiya",
           "name_en": "Al Arabiya",
+          "aliases": [
+            "Al-Arabiya",
+            "Alarabiya",
+            "Al-Arabia",
+            "Alarabia",
+            "Al Arabia",
+            "Arabiya",
+            "Arabia",
+            "ئەلعەرەبیە",
+            "عەرەبیە",
+            "العربية",
+            "قناة العربية"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "AE",
           "primary_hls": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
           "backup_hls": [
@@ -186,8 +131,20 @@
           "name_ckb": "ئەلحەدەس",
           "name_kmr": "Al Hadath",
           "name_en": "Al Hadath",
+          "aliases": [
+            "Hadath",
+            "Al-Hadath",
+            "Alhadath",
+            "Hadass",
+            "Al-Hadass",
+            "Alhadass",
+            "Hadas",
+            "Al-Hadas",
+            "الحدث",
+            "العربية الحدث"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "SA",
           "primary_hls": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
           "backup_hls": [
@@ -199,8 +156,15 @@
           "name_ckb": "سکای نیوز عەرەبییە",
           "name_kmr": "Sky News Arabia",
           "name_en": "Sky News Arabia",
+          "aliases": [
+            "Sky News",
+            "SkyNews Arabia",
+            "Sky Arabia",
+            "سكاي نيوز عربية",
+            "سكاي نيوز"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "AE",
           "primary_hls": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
           "backup_hls": [
@@ -212,8 +176,17 @@
           "name_ckb": "ئەلشەرق نیوز",
           "name_kmr": "Asharq News",
           "name_en": "Asharq News",
+          "aliases": [
+            "Asharq",
+            "Al-Sharq",
+            "Alsharq",
+            "Sharq News",
+            "الشرق",
+            "الشرق للأخبار",
+            "الشرق نيوز"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "SA",
           "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
           "backup_hls": [
@@ -225,8 +198,15 @@
           "name_ckb": "ئەلعەرەبی تیڤی",
           "name_kmr": "Al Araby TV",
           "name_en": "Al Araby TV",
+          "aliases": [
+            "Al-Araby",
+            "Alaraby",
+            "Araby TV",
+            "التلفزيون العربي",
+            "العربي"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "QA",
           "primary_hls": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
           "backup_hls": []
@@ -236,6 +216,13 @@
           "name_ckb": "ئەلعەرەبی ٢",
           "name_kmr": "Al Araby 2",
           "name_en": "Al Araby 2",
+          "aliases": [
+            "Al-Araby 2",
+            "Alaraby 2",
+            "Araby 2",
+            "العربي 2",
+            "العربي ٢"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "QA",
@@ -243,12 +230,57 @@
           "backup_hls": []
         },
         {
+          "id": "DWArabic.de",
+          "name_ckb": "دی دەبلیو عەرەبی",
+          "name_kmr": "DW Arabic",
+          "name_en": "DW Arabic",
+          "aliases": [
+            "Deutsche Welle Arabic",
+            "DW Arabiya",
+            "DW Arabia",
+            "دويتشه فيله",
+            "دويتشه فيله عربية",
+            "DW عربي"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "DE",
+          "primary_hls": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "France24AR.fr",
+          "name_ckb": "فڕانس ٢٤ عەرەبی",
+          "name_kmr": "France 24 Arabic",
+          "name_en": "France 24 Arabic",
+          "aliases": [
+            "France24 Arabic",
+            "France 24 Arabe",
+            "F24 Arabic",
+            "فرانس 24",
+            "فرانس ٢٤",
+            "فرانس 24 عربي"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "FR",
+          "primary_hls": "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8",
+          "backup_hls": [
+            "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+          ]
+        },
+        {
           "id": "TRTArabi.tr",
           "name_ckb": "تی ئاڕ تی عەرەبی",
           "name_kmr": "TRT Arabi",
           "name_en": "TRT Arabi",
+          "aliases": [
+            "TRT Arabic",
+            "تي آر تي عربي",
+            "TRT عربي"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "TR",
           "primary_hls": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
           "backup_hls": []
@@ -258,6 +290,12 @@
           "name_ckb": "ئەلشەرقییە",
           "name_kmr": "Al Sharqiya",
           "name_en": "Al Sharqiya",
+          "aliases": [
+            "Al-Sharqiya",
+            "Alsharqiya",
+            "Sharqiya",
+            "الشرقية"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -269,8 +307,13 @@
           "name_ckb": "ئەلشەرقییە نیوز",
           "name_kmr": "Al Sharqiya News",
           "name_en": "Al Sharqiya News",
+          "aliases": [
+            "Al-Sharqiya News",
+            "Sharqiya News",
+            "الشرقية نيوز"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "IQ",
           "primary_hls": "https://indexforce.com/newshighres/mystream/playlist.m3u8",
           "backup_hls": []
@@ -280,6 +323,13 @@
           "name_ckb": "العراقیة",
           "name_kmr": "Al Iraqia",
           "name_en": "Al Iraqia",
+          "aliases": [
+            "Al-Iraqia",
+            "Aliraqia",
+            "Al-Iraqiya",
+            "Iraqiya",
+            "العراقية"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -291,8 +341,14 @@
           "name_ckb": "العراقیة نیوز",
           "name_kmr": "Al Iraqia News",
           "name_en": "Al Iraqia News",
+          "aliases": [
+            "Al-Iraqia News",
+            "Iraqiya News",
+            "العراقية الإخبارية",
+            "العراقية نيوز"
+          ],
           "dialect": "multi",
-          "category": "arabic",
+          "category": "news",
           "country": "IQ",
           "primary_hls": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
           "backup_hls": []
@@ -302,6 +358,11 @@
           "name_ckb": "العراقیة وەرزشی",
           "name_kmr": "Al Iraqia Sport",
           "name_en": "Al Iraqia Sport",
+          "aliases": [
+            "Al-Iraqia Sport",
+            "Iraqiya Sport",
+            "العراقية الرياضية"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "IQ",
@@ -313,6 +374,12 @@
           "name_ckb": "دیجلە تیڤی",
           "name_kmr": "Dijlah TV",
           "name_en": "Dijlah TV",
+          "aliases": [
+            "Dijlah",
+            "Dijla",
+            "دجلة",
+            "قناة دجلة"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -324,6 +391,11 @@
           "name_ckb": "یو تی ڤی عێراق",
           "name_kmr": "UTV Iraq",
           "name_en": "UTV Iraq",
+          "aliases": [
+            "UTV",
+            "يو تي في",
+            "UTV العراق"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -335,6 +407,13 @@
           "name_ckb": "ئەلڕەشید تیڤی",
           "name_kmr": "Al Rasheed TV",
           "name_en": "Al Rasheed TV",
+          "aliases": [
+            "Al-Rasheed",
+            "Alrasheed",
+            "Rasheed TV",
+            "الرشيد",
+            "قناة الرشيد"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -346,6 +425,12 @@
           "name_ckb": "سامەڕا تیڤی",
           "name_kmr": "Samarra TV",
           "name_en": "Samarra TV",
+          "aliases": [
+            "Samarra",
+            "Samara",
+            "سامراء",
+            "قناة سامراء"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "IQ",
@@ -355,10 +440,138 @@
           ]
         },
         {
+          "id": "MBC1.ae",
+          "name_ckb": "ئێم بی سی ١",
+          "name_kmr": "MBC 1",
+          "name_en": "MBC 1",
+          "aliases": [
+            "MBC1",
+            "إم بي سي 1",
+            "إم بي سي ١"
+          ],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "AE",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBC3.ae",
+          "name_ckb": "ئێم بی سی ٣ (منداڵان)",
+          "name_kmr": "MBC 3 (Zarok)",
+          "name_en": "MBC 3 (Kids)",
+          "aliases": [
+            "MBC3",
+            "إم بي سي 3",
+            "إم بي سي ٣"
+          ],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "AE",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBC4.ae",
+          "name_ckb": "ئێم بی سی ٤",
+          "name_kmr": "MBC 4",
+          "name_en": "MBC 4",
+          "aliases": [
+            "MBC4",
+            "إم بي سي 4",
+            "إم بي سي ٤"
+          ],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "AE",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCDrama.ae",
+          "name_ckb": "ئێم بی سی دراما",
+          "name_kmr": "MBC Drama",
+          "name_en": "MBC Drama",
+          "aliases": [
+            "إم بي سي دراما"
+          ],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "AE",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCBollywood.ae",
+          "name_ckb": "ئێم بی سی بۆلیوود",
+          "name_kmr": "MBC Bollywood",
+          "name_en": "MBC Bollywood",
+          "aliases": [
+            "إم بي سي بوليوود"
+          ],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "AE",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCIraq.iq",
+          "name_ckb": "ئێم بی سی عێراق",
+          "name_kmr": "MBC Iraq",
+          "name_en": "MBC Iraq",
+          "aliases": [
+            "إم بي سي العراق"
+          ],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "IQ",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCMasr.eg",
+          "name_ckb": "ئێم بی سی میسر",
+          "name_kmr": "MBC Masr",
+          "name_en": "MBC Masr",
+          "aliases": [
+            "MBC Egypt",
+            "إم بي سي مصر"
+          ],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "EG",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCPlusDrama.sa",
+          "name_ckb": "ئێم بی سی پڵەس دراما",
+          "name_kmr": "MBC Plus Drama",
+          "name_en": "MBC Plus Drama",
+          "aliases": [
+            "MBC+ Drama",
+            "إم بي سي بلس دراما"
+          ],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
+          "backup_hls": []
+        },
+        {
           "id": "MakkahQuranTV.sa",
           "name_ckb": "قورئانی پیرۆز (مەککە)",
           "name_kmr": "Makkah Quran TV",
           "name_en": "Makkah Quran TV",
+          "aliases": [
+            "Quran TV",
+            "Saudi Quran",
+            "Makkah",
+            "Mecca",
+            "القرآن الكريم",
+            "مكة"
+          ],
           "dialect": "multi",
           "category": "religious",
           "country": "SA",
@@ -370,6 +583,14 @@
           "name_ckb": "سوننەتی پێغەمبەر (مەدینە)",
           "name_kmr": "Madinah Sunnah TV",
           "name_en": "Madinah Sunnah TV",
+          "aliases": [
+            "Sunnah TV",
+            "Saudi Sunnah",
+            "Madinah",
+            "Medina",
+            "السنة النبوية",
+            "المدينة"
+          ],
           "dialect": "multi",
           "category": "religious",
           "country": "SA",
@@ -473,7 +694,7 @@
       "name_ckb": "هەواڵی جیهانی، منداڵان و دۆکیومێنتاری",
       "name_kmr": "Nûçeyên Cîhanê, Zarok û Belgefîlm",
       "name_en": "World News, Kids & Docs",
-      "description_ckb": "کەناڵە نێودەوڵەتییە فەرمییە خۆڕاییەکان (ئینگلیزی، عەرەبی، فەرەنسی)",
+      "description_ckb": "کەناڵە نێودەوڵەتییە فەرمییە خۆڕاییەکان (ئینگلیزی، فەرەنسی، جیهانی)",
       "description_kmr": "Qenalên navneteweyî yên fermî û belaş",
       "description_en": "Official free global news, kids, and documentary streams",
       "channels": [
@@ -482,6 +703,11 @@
           "name_ckb": "ئەلجەزیرە ئینگلیزی",
           "name_kmr": "Al Jazeera English",
           "name_en": "Al Jazeera English",
+          "aliases": [
+            "Aljazeera English",
+            "Al-Jazeera English",
+            "AJE"
+          ],
           "dialect": "multi",
           "category": "world",
           "country": "QA",
@@ -524,17 +750,6 @@
           "backup_hls": []
         },
         {
-          "id": "DWArabic.de",
-          "name_ckb": "دی دەبلیو عەرەبی",
-          "name_kmr": "DW Arabic",
-          "name_en": "DW Arabic",
-          "dialect": "multi",
-          "category": "arabic",
-          "country": "DE",
-          "primary_hls": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
-          "backup_hls": []
-        },
-        {
           "id": "France24EN.fr",
           "name_ckb": "فڕانس ٢٤ ئینگلیزی",
           "name_kmr": "France 24 English",
@@ -546,19 +761,6 @@
           "backup_hls": [
             "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
             "https://france24.lls.pbs.org/index.m3u8"
-          ]
-        },
-        {
-          "id": "France24AR.fr",
-          "name_ckb": "فڕانس ٢٤ عەرەبی",
-          "name_kmr": "France 24 Arabic",
-          "name_en": "France 24 Arabic",
-          "dialect": "multi",
-          "category": "arabic",
-          "country": "FR",
-          "primary_hls": "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8",
-          "backup_hls": [
-            "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
           ]
         },
         {

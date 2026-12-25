@@ -243,6 +243,9 @@ async function userPrefsMergeNetworkDatasets(out, parseXmltv) {
     userPrefsFetchFallback(["./data/starter-packs.json", "../dist/starter-packs.json"]),
     userPrefsFetchFallback(["./data/epg.xml", "../dist/epg.xml"]),
   ]);
+  if (catResp && catResp.headers && typeof catResp.headers.get === "function") {
+    out.authActive = catResp.headers.get("X-KTV-Auth") === "active";
+  }
   out.coreChannels = (await userPrefsReadJsonArray(catResp, "channels")) || out.coreChannels;
   out.starterPacks = (await userPrefsReadJsonArray(packsResp, "packs")) || out.starterPacks;
   if (epgResp) {
@@ -273,7 +276,9 @@ const USER_PREFS_DOM_ID_MAP = {
   settingsPopover: "settings-popover", settingsCloseBtn: "settings-close-btn",
   settingsTitle: "settings-title", settingsPlaybackTitle: "settings-playback-title",
   settingsFiltersTitle: "settings-filters-title", settingsExportsTitle: "settings-exports-title",
-  settingsShortcutsTitle: "settings-shortcuts-title",
+  settingsShortcutsTitle: "settings-shortcuts-title", settingsAuthSection: "settings-auth-section",
+  settingsSessionTitle: "settings-session-title", settingsSessionNote: "settings-session-note",
+  signOutBtn: "sign-out-btn",
   watchView: "watch-view", channelWallView: "channel-wall-view", multiviewStage: "multiview-stage",
   searchIconSlot: "search-icon-slot",
 };
@@ -292,7 +297,7 @@ export function userPrefsQueryAppDom(doc = document) {
  * with inline Tizen file:// fallback support.
  */
 export async function userPrefsLoadInitialDatasets(opts) {
-  const out = { coreChannels: [], starterPacks: [], epgByChannel: new Map(), syncedChannels: [] };
+  const out = { coreChannels: [], starterPacks: [], epgByChannel: new Map(), syncedChannels: [], authActive: false };
   userPrefsReadInlineDatasets(out, opts.parseXmltv);
   if (!(globalThis.location?.protocol === "file:" && out.coreChannels.length > 0)) {
     await userPrefsMergeNetworkDatasets(out, opts.parseXmltv);

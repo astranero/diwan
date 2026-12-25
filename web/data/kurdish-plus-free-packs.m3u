@@ -79,64 +79,66 @@ https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8
 https://hlspackager.akamaized.net/live/DB/SUROYO_TV/HLS/SUROYO_TV.m3u8
 #EXTINF:-1 tvg-id="SuryoyoSat.se" tvg-name="Suryoyo Sat | سوریۆیۆ سات" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/c/c5/Suryoyo-sat-se.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Kurdistan Regional (Ankawa / Syriac-Assyrian)",Suryoyo Sat | سوریۆیۆ سات
 https://hlspackager.akamaized.net/live/DB/SURYOYO_SAT/HLS/SURYOYO_SAT.m3u8
-#EXTINF:-1 tvg-id="MBC1.ae" tvg-name="MBC 1 | ئێم بی سی ١" tvg-logo="https://i.imgur.com/CiA3plN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC 1 | ئێم بی سی ١
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
-#EXTINF:-1 tvg-id="MBC3.ae" tvg-name="MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)" tvg-logo="https://i.imgur.com/PVt8OPN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8
-#EXTINF:-1 tvg-id="MBC4.ae" tvg-name="MBC 4 | ئێم بی سی ٤" tvg-logo="https://i.imgur.com/BcXASJp.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC 4 | ئێم بی سی ٤
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
-#EXTINF:-1 tvg-id="MBCDrama.ae" tvg-name="MBC Drama | ئێم بی سی دراما" tvg-logo="https://i.imgur.com/g5PWnqp.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC Drama | ئێم بی سی دراما
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
-#EXTINF:-1 tvg-id="MBCBollywood.ae" tvg-name="MBC Bollywood | ئێم بی سی بۆلیوود" tvg-logo="https://i.imgur.com/TTAGFHG.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC Bollywood | ئێم بی سی بۆلیوود
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8
-#EXTINF:-1 tvg-id="MBCIraq.iq" tvg-name="MBC Iraq | ئێم بی سی عێراق" tvg-logo="https://i.imgur.com/D0LxiPE.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC Iraq | ئێم بی سی عێراق
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8
-#EXTINF:-1 tvg-id="MBCMasr.eg" tvg-name="MBC Masr | ئێم بی سی میسر" tvg-logo="https://i.imgur.com/o2elx0u.png" tvg-language="multi" tvg-country="EG" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC Masr | ئێم بی سی میسر
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
-#EXTINF:-1 tvg-id="MBCPlusDrama.sa" tvg-name="MBC Plus Drama | ئێم بی سی پڵەس دراما" tvg-logo="https://i.imgur.com/lxWdjXG.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",MBC Plus Drama | ئێم بی سی پڵەس دراما
-https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8
-#EXTINF:-1 tvg-id="AlJazeeraArabic.qa" tvg-name="Al Jazeera Arabic | ئەلجەزیرە" tvg-logo="" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Jazeera Arabic | ئەلجەزیرە
+#EXTINF:-1 tvg-id="AlJazeeraArabic.qa" tvg-name="Al Jazeera Arabic | ئەلجەزیرە" tvg-logo="" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Jazeera Arabic | ئەلجەزیرە
 https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8
-#EXTINF:-1 tvg-id="AlJazeeraMubasher.qa" tvg-name="Al Jazeera Mubasher | ئەلجەزیرە مباشر" tvg-logo="https://i.imgur.com/DfJI4t5.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Jazeera Mubasher | ئەلجەزیرە مباشر
+#EXTINF:-1 tvg-id="AlJazeeraMubasher.qa" tvg-name="Al Jazeera Mubasher | ئەلجەزیرە مباشر" tvg-logo="https://i.imgur.com/DfJI4t5.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Jazeera Mubasher | ئەلجەزیرە مباشر
 https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
-#EXTINF:-1 tvg-id="AlArabiya.ae" tvg-name="Al Arabiya | ئەلعەرەبییە" tvg-logo="" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Arabiya | ئەلعەرەبییە
+#EXTINF:-1 tvg-id="AlArabiya.ae" tvg-name="Al Arabiya | ئەلعەرەبییە" tvg-logo="" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Arabiya | ئەلعەرەبییە
 https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlHadath.sa" tvg-name="Al Hadath | ئەلحەدەس" tvg-logo="https://i.imgur.com/De4SEWE.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Hadath | ئەلحەدەس
+#EXTINF:-1 tvg-id="AlHadath.sa" tvg-name="Al Hadath | ئەلحەدەس" tvg-logo="https://i.imgur.com/De4SEWE.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Hadath | ئەلحەدەس
 https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="SkyNewsArabia.ae" tvg-name="Sky News Arabia | سکای نیوز عەرەبییە" tvg-logo="https://i.imgur.com/SvjU4h6.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Sky News Arabia | سکای نیوز عەرەبییە
+#EXTINF:-1 tvg-id="SkyNewsArabia.ae" tvg-name="Sky News Arabia | سکای نیوز عەرەبییە" tvg-logo="https://i.imgur.com/SvjU4h6.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Sky News Arabia | سکای نیوز عەرەبییە
 https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8
-#EXTINF:-1 tvg-id="AsharqNews.sa" tvg-name="Asharq News | ئەلشەرق نیوز" tvg-logo="https://i.imgur.com/bqRC3sl.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Asharq News | ئەلشەرق نیوز
+#EXTINF:-1 tvg-id="AsharqNews.sa" tvg-name="Asharq News | ئەلشەرق نیوز" tvg-logo="https://i.imgur.com/bqRC3sl.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Asharq News | ئەلشەرق نیوز
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8
-#EXTINF:-1 tvg-id="AlArabyTV.qa" tvg-name="Al Araby TV | ئەلعەرەبی تیڤی" tvg-logo="https://i.imgur.com/YMqWEe4.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Araby TV | ئەلعەرەبی تیڤی
+#EXTINF:-1 tvg-id="AlArabyTV.qa" tvg-name="Al Araby TV | ئەلعەرەبی تیڤی" tvg-logo="https://i.imgur.com/YMqWEe4.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Araby TV | ئەلعەرەبی تیڤی
 https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8
-#EXTINF:-1 tvg-id="AlArabyTV2.qa" tvg-name="Al Araby 2 | ئەلعەرەبی ٢" tvg-logo="https://i.imgur.com/Gp5mNea.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Araby 2 | ئەلعەرەبی ٢
+#EXTINF:-1 tvg-id="AlArabyTV2.qa" tvg-name="Al Araby 2 | ئەلعەرەبی ٢" tvg-logo="https://i.imgur.com/Gp5mNea.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Araby 2 | ئەلعەرەبی ٢
 https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TRTArabi.tr" tvg-name="TRT Arabi | تی ئاڕ تی عەرەبی" tvg-logo="https://i.imgur.com/dEfI2M9.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",TRT Arabi | تی ئاڕ تی عەرەبی
+#EXTINF:-1 tvg-id="DWArabic.de" tvg-name="DW Arabic | دی دەبلیو عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="DE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",DW Arabic | دی دەبلیو عەرەبی
+https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
+#EXTINF:-1 tvg-id="France24AR.fr" tvg-name="France 24 Arabic | فڕانس ٢٤ عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Arabic News, Iraqi & Official MBC",France 24 Arabic | فڕانس ٢٤ عەرەبی
+https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="TRTArabi.tr" tvg-name="TRT Arabi | تی ئاڕ تی عەرەبی" tvg-logo="https://i.imgur.com/dEfI2M9.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Arabic News, Iraqi & Official MBC",TRT Arabi | تی ئاڕ تی عەرەبی
 https://tv-trtarabi.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="AlSharqiya.iq" tvg-name="Al Sharqiya | ئەلشەرقییە" tvg-logo="https://i.imgur.com/mJIG5IV.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Sharqiya | ئەلشەرقییە
+#EXTINF:-1 tvg-id="AlSharqiya.iq" tvg-name="Al Sharqiya | ئەلشەرقییە" tvg-logo="https://i.imgur.com/mJIG5IV.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Sharqiya | ئەلشەرقییە
 https://indexforce.com/tvhighres/mystream/playlist.m3u8
-#EXTINF:-1 tvg-id="AlSharqiyaNews.iq" tvg-name="Al Sharqiya News | ئەلشەرقییە نیوز" tvg-logo="https://i.imgur.com/PeAcXB9.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Sharqiya News | ئەلشەرقییە نیوز
+#EXTINF:-1 tvg-id="AlSharqiyaNews.iq" tvg-name="Al Sharqiya News | ئەلشەرقییە نیوز" tvg-logo="https://i.imgur.com/PeAcXB9.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Sharqiya News | ئەلشەرقییە نیوز
 https://indexforce.com/newshighres/mystream/playlist.m3u8
-#EXTINF:-1 tvg-id="AlIraqia.iq" tvg-name="Al Iraqia | العراقیة" tvg-logo="https://i.imgur.com/8qQouTW.jpg" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Iraqia | العراقیة
+#EXTINF:-1 tvg-id="AlIraqia.iq" tvg-name="Al Iraqia | العراقیة" tvg-logo="https://i.imgur.com/8qQouTW.jpg" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Iraqia | العراقیة
 https://imn-live.esite-lab.com/hls/iraqia-general.m3u8
-#EXTINF:-1 tvg-id="AlIraqiaSport.iq" tvg-name="Al Iraqia Sport | العراقیة وەرزشی" tvg-logo="https://i.imgur.com/DrrlxTO.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Iraqia Sport | العراقیة وەرزشی
+#EXTINF:-1 tvg-id="AlIraqiaSport.iq" tvg-name="Al Iraqia Sport | العراقیة وەرزشی" tvg-logo="https://i.imgur.com/DrrlxTO.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Iraqia Sport | العراقیة وەرزشی
 https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
-#EXTINF:-1 tvg-id="DijlahTV.iq" tvg-name="Dijlah TV | دیجلە تیڤی" tvg-logo="https://i.imgur.com/kyzH3G5.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Dijlah TV | دیجلە تیڤی
+#EXTINF:-1 tvg-id="DijlahTV.iq" tvg-name="Dijlah TV | دیجلە تیڤی" tvg-logo="https://i.imgur.com/kyzH3G5.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Dijlah TV | دیجلە تیڤی
 https://ghaasiflu.online/Dijlah/index.m3u8
-#EXTINF:-1 tvg-id="UTV.iq" tvg-name="UTV Iraq | یو تی ڤی عێراق" tvg-logo="https://i.imgur.com/9qFHjnu.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",UTV Iraq | یو تی ڤی عێراق
+#EXTINF:-1 tvg-id="UTV.iq" tvg-name="UTV Iraq | یو تی ڤی عێراق" tvg-logo="https://i.imgur.com/9qFHjnu.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",UTV Iraq | یو تی ڤی عێراق
 https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8
-#EXTINF:-1 tvg-id="AlRasheedTV.iq" tvg-name="Al Rasheed TV | ئەلڕەشید تیڤی" tvg-logo="https://i.imgur.com/ltyRjPK.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Al Rasheed TV | ئەلڕەشید تیڤی
+#EXTINF:-1 tvg-id="AlRasheedTV.iq" tvg-name="Al Rasheed TV | ئەلڕەشید تیڤی" tvg-logo="https://i.imgur.com/ltyRjPK.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Rasheed TV | ئەلڕەشید تیڤی
 https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8
-#EXTINF:-1 tvg-id="SamarraTV.iq" tvg-name="Samarra TV | سامەڕا تیڤی" tvg-logo="https://i.imgur.com/7uQoIXi.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Samarra TV | سامەڕا تیڤی
+#EXTINF:-1 tvg-id="SamarraTV.iq" tvg-name="Samarra TV | سامەڕا تیڤی" tvg-logo="https://i.imgur.com/7uQoIXi.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Samarra TV | سامەڕا تیڤی
 https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8
-#EXTINF:-1 tvg-id="MakkahQuranTV.sa" tvg-name="Makkah Quran TV | قورئانی پیرۆز (مەککە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Makkah Quran TV | قورئانی پیرۆز (مەککە)
+#EXTINF:-1 tvg-id="MBC1.ae" tvg-name="MBC 1 | ئێم بی سی ١" tvg-logo="https://i.imgur.com/CiA3plN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 1 | ئێم بی سی ١
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
+#EXTINF:-1 tvg-id="MBC3.ae" tvg-name="MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)" tvg-logo="https://i.imgur.com/PVt8OPN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8
+#EXTINF:-1 tvg-id="MBC4.ae" tvg-name="MBC 4 | ئێم بی سی ٤" tvg-logo="https://i.imgur.com/BcXASJp.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 4 | ئێم بی سی ٤
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
+#EXTINF:-1 tvg-id="MBCDrama.ae" tvg-name="MBC Drama | ئێم بی سی دراما" tvg-logo="https://i.imgur.com/g5PWnqp.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Drama | ئێم بی سی دراما
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
+#EXTINF:-1 tvg-id="MBCBollywood.ae" tvg-name="MBC Bollywood | ئێم بی سی بۆلیوود" tvg-logo="https://i.imgur.com/TTAGFHG.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Bollywood | ئێم بی سی بۆلیوود
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8
+#EXTINF:-1 tvg-id="MBCIraq.iq" tvg-name="MBC Iraq | ئێم بی سی عێراق" tvg-logo="https://i.imgur.com/D0LxiPE.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Iraq | ئێم بی سی عێراق
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8
+#EXTINF:-1 tvg-id="MBCMasr.eg" tvg-name="MBC Masr | ئێم بی سی میسر" tvg-logo="https://i.imgur.com/o2elx0u.png" tvg-language="multi" tvg-country="EG" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Masr | ئێم بی سی میسر
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
+#EXTINF:-1 tvg-id="MBCPlusDrama.sa" tvg-name="MBC Plus Drama | ئێم بی سی پڵەس دراما" tvg-logo="https://i.imgur.com/lxWdjXG.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Plus Drama | ئێم بی سی پڵەس دراما
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8
+#EXTINF:-1 tvg-id="MakkahQuranTV.sa" tvg-name="Makkah Quran TV | قورئانی پیرۆز (مەککە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Makkah Quran TV | قورئانی پیرۆز (مەککە)
 https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
-#EXTINF:-1 tvg-id="MadinahSunnahTV.sa" tvg-name="Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Official MBC, Iraqi & Arabic FTA",Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)
+#EXTINF:-1 tvg-id="MadinahSunnahTV.sa" tvg-name="Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)" tvg-logo="" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)
 https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
 #EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk | تی ئاڕ تی منداڵان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Çocuk | تی ئاڕ تی منداڵان
-https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik | تی ئاڕ تی میوزیک" tvg-logo="https://i.imgur.com/JgUzRH8.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Müzik | تی ئاڕ تی میوزیک
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk | تی ئاڕ تی تورک" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Türk | تی ئاڕ تی تورک
@@ -155,12 +157,8 @@ https://tv-trtworld.medya.trt.com.tr/master.m3u8
 https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
 #EXTINF:-1 tvg-id="DWEnglish.de" tvg-name="DW English | دی دەبلیو ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="DE" group-title="Free Pack - World News, Kids & Docs",DW English | دی دەبلیو ئینگلیزی
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
-#EXTINF:-1 tvg-id="DWArabic.de" tvg-name="DW Arabic | دی دەبلیو عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="DE" group-title="Free Pack - World News, Kids & Docs",DW Arabic | دی دەبلیو عەرەبی
-https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
 #EXTINF:-1 tvg-id="France24EN.fr" tvg-name="France 24 English | فڕانس ٢٤ ئینگلیزی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 English | فڕانس ٢٤ ئینگلیزی
 https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-id="France24AR.fr" tvg-name="France 24 Arabic | فڕانس ٢٤ عەرەبی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 Arabic | فڕانس ٢٤ عەرەبی
-https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="France24FR.fr" tvg-name="France 24 Français | فڕانس ٢٤ فەرەنسی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - World News, Kids & Docs",France 24 Français | فڕانس ٢٤ فەرەنسی
 https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="NHKWorldJapan.jp" tvg-name="NHK World-Japan | ئێن ئێچ کەی جیهانی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/960px-PBS_Kids_logo_%282022%29.svg.png" tvg-language="multi" tvg-country="JP" group-title="Free Pack - World News, Kids & Docs",NHK World-Japan | ئێن ئێچ کەی جیهانی

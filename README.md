@@ -50,11 +50,13 @@ Click **+ Add Channels** in the header:
 3. **Import M3U / M3U8:** Paste text, enter an HTTPS M3U URL, or choose a local `.m3u`/`.m3u8` file -> probes concurrently with live progress and imports **only LIVE verified channels**.
 4. **Remote Auto-Sync & Backup:** Point to your token-gated `https://<site>.pages.dev/data/catalog.json?token=...` (or `starter-packs.json?token=...`) so parents' TVs pick up new channels automatically, plus JSON settings export/import.
 
-#### Private Cloudflare Pages Deployment (No Credit Card)
+#### Private Cloudflare Pages Deployment & Indefinite TV Login Page (No Credit Card)
 1. Push this repo to a **private** GitHub repository and connect a Cloudflare Pages project (`Build output directory`: `web`, empty build command).
 2. Under **Settings -> Environment variables**, set:
-   - `ACCESS_PASSPHRASE` (enables HMAC-SHA256 Signed `HttpOnly; Secure; SameSite=Lax` cookie gate)
-   - `SESSION_SIGNING_SECRET` *(optional separate HMAC signing key)*
+   - `ACCESS_PASSPHRASE` — **turns on the Cinema v2 trilingual login page immediately** (`/_auth/login`) with **indefinite Smart TV persistence**:
+     - After entering the household passphrase once on a TV, `functions/_middleware.js` mints an HMAC-SHA256 signed persistent TV session token (`0.<nonce>.<sig>`) and stores it as a disk-persisted `HttpOnly; SameSite=Lax; Secure` cookie with **both** `Max-Age=34560000` (400 days — RFC 6265bis / Chromium 111 / Safari max) and an explicit `Expires=<UTC +400d>` attribute for older TV browsers.
+     - Every authenticated visit (`GET /` or `/index.html`) automatically slides the cookie window forward by another 400 days, so TV power-offs, stops, and restarts **never** reset the login until TV browser memory/cookies are cleared, **Sign Out** (`POST /_auth/logout`) is clicked inside the **Settings (`⚙`)** popover, or `ACCESS_PASSPHRASE` / `SESSION_SIGNING_SECRET` is rotated.
+   - `SESSION_SIGNING_SECRET` *(optional separate HMAC signing key; rotating this immediately signs out all devices)*
    - `TV_SYNC_TOKEN` *(optional constant-time token unlocking `/msx/*` and `/data/*` with `Access-Control-Allow-Origin: *` and zero 302 redirects for Media Station X and Tizen Remote Auto-Sync)*
 3. Keep `web/_headers` deployed (`Referrer-Policy: strict-origin-when-cross-origin` prevents YouTube iframe `Error 153`).
 

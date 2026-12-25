@@ -44,7 +44,7 @@ const state = {
   favorites: userPrefsLoadFavorites(), recentIds: userPrefsLoadRecent(),
   previousChannelId: userPrefsLoadPreviousChannel(),
   query: "", dialect: "all", category: "all", favoritesOnly: false, browserReadyOnly: false,
-  activeChannel: null, activeMode: "none", viewMode: "watch",
+  activeChannel: null, activeMode: "none", viewMode: "watch", authActive: false,
   tvMode: savedTvFlag !== null ? savedTvFlag : detectTvEnvironment(),
 };
 
@@ -171,16 +171,34 @@ function getFilteredChannels() {
 
 function syncFavToggleButton() { syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang); }
 
+function selectCategoryFilter(cat, clearFavs = false) {
+  state.category = cat;
+  if (clearFavs && state.favoritesOnly) { state.favoritesOnly = false; syncFavToggleButton(); }
+  if ((cat === "arabic" || cat === "turkish" || cat === "world") && state.dialect !== "all" && state.dialect !== "multi") {
+    state.dialect = "all";
+    if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
+  }
+  if (dom.categorySelect) { dom.categorySelect.value = cat; }
+  renderChannelGrid();
+}
+
+function toggleFavoritesFilter() {
+  state.favoritesOnly = !state.favoritesOnly;
+  if (state.favoritesOnly) {
+    state.category = "all";
+    state.dialect = "all";
+    if (dom.categorySelect) { dom.categorySelect.value = "all"; }
+    if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
+  }
+  syncFavToggleButton();
+  renderChannelGrid();
+}
+
 function renderDiscovery() {
   discoveryRenderCategoryChips(dom.categoryChips, state.channels, {
     lang: state.lang, category: state.category, favoritesOnly: state.favoritesOnly, favoritesCount: state.favorites.size,
-    onSelectCategory: (cat, clearFavs) => {
-      state.category = cat;
-      if (clearFavs && state.favoritesOnly) { state.favoritesOnly = false; syncFavToggleButton(); }
-      if (dom.categorySelect) { dom.categorySelect.value = cat; }
-      renderChannelGrid();
-    },
-    onToggleFavorites: () => { state.favoritesOnly = !state.favoritesOnly; syncFavToggleButton(); renderChannelGrid(); },
+    onSelectCategory: selectCategoryFilter,
+    onToggleFavorites: toggleFavoritesFilter,
   });
   discoveryRenderRecentStrip(dom.recentStrip, state.recentIds, state.channels, {
     lang: state.lang, activeChannelId: state.activeChannel?.id || null, isPlaying: state.activeMode !== "none", onSelectChannel: selectAndReveal,
@@ -231,9 +249,11 @@ function renderChannelGrid(forcePicker = true) {
 }
 
 function syncPackBadges() {
-  const packTotal = state.starterPacks.reduce((sum, p) => sum + (p.channels?.length || 0), 0);
+  const remaining = state.starterPacks
+    .filter((p) => !state.enabledPacks.has(p.id))
+    .reduce((sum, p) => sum + (p.channels?.length || 0), 0);
   for (const el of [dom.packsCountBadge, dom.settingsDot]) {
-    if (el) { el.textContent = `+${packTotal}`; el.hidden = packTotal <= 0; }
+    if (el) { el.textContent = `+${remaining}`; el.hidden = remaining <= 0; }
   }
 }
 
@@ -359,8 +379,8 @@ function bindFilterEvents() {
     getChannels: getFilteredChannels, onSelectChannel: (ch) => selectChannel(ch, "auto", true),
   }));
   dom.dialectSelect.addEventListener("change", (e) => { state.dialect = e.target.value; renderChannelGrid(); });
-  dom.categorySelect.addEventListener("change", (e) => { state.category = e.target.value; renderChannelGrid(); });
-  dom.favToggle.addEventListener("click", () => { state.favoritesOnly = !state.favoritesOnly; syncFavToggleButton(); renderChannelGrid(); });
+  dom.categorySelect.addEventListener("change", (e) => selectCategoryFilter(e.target.value, false));
+  dom.favToggle.addEventListener("click", toggleFavoritesFilter);
   dom.webOnlyToggle.addEventListener("click", () => {
     state.browserReadyOnly = !state.browserReadyOnly;
     dom.webOnlyToggle.classList.toggle("active", state.browserReadyOnly);
@@ -445,6 +465,7 @@ async function init() {
   Object.assign(state, await userPrefsLoadInitialDatasets({
     remoteSyncUrl: state.remoteSyncUrl, parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels,
   }));
+  if (dom.settingsAuthSection) { dom.settingsAuthSection.hidden = !state.authActive; }
   rebuildVisibleCatalog();
   const initial = state.channels.find((c) => c.id === userPrefsLoadLastChannel());
   if (initial) { state.activeChannel = initial; renderActiveHeader(); syncQuickSwitcher(getFilteredChannels(), true); renderDiscovery(); }

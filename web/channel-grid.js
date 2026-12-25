@@ -6,6 +6,34 @@
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 
+export const CHANNEL_REGION_ORDER = ["kurdish", "arabic", "turkish", "world"];
+const CHANNEL_REGION_SET = new Set(CHANNEL_REGION_ORDER);
+
+/** Classify a channel into its primary regional/language group (`kurdish`, `arabic`, `turkish`, `world`). */
+export function classifyChannelRegion(ch) {
+  const cat = String(ch?.category || "").toLowerCase();
+  const pack = String(ch?.pack_id || "").toLowerCase();
+  if (cat === "arabic" || pack.includes("arabic")) {
+    return "arabic";
+  }
+  if (cat === "turkish" || pack.includes("turkish")) {
+    return "turkish";
+  }
+  if (cat === "world" || pack.includes("world")) {
+    return "world";
+  }
+  return "kurdish";
+}
+
+/** Return ordered regional groups present in `channels`. */
+export function listPresentChannelRegions(channels) {
+  const present = new Set();
+  for (const ch of channels || []) {
+    present.add(classifyChannelRegion(ch));
+  }
+  return CHANNEL_REGION_ORDER.filter((region) => present.has(region));
+}
+
 /** Format 0-based channel index as 1-based zero-padded TV channel number ("01"). */
 export function formatChannelNumber(index) {
   const num = index + 1;
@@ -426,13 +454,24 @@ export function renderFilterControls(dialectSelect, categorySelect, channels, ct
   ];
   populateFilterSelect(dialectSelect, dialectOptions, ctx.dialect);
 
-  const cats = [...new Set(channels.map((c) => c.category).filter(Boolean))].sort();
+  const regions = listPresentChannelRegions(channels);
+  const showRegions = regions.length > 1;
+  const rawCats = [...new Set(channels.map((c) => c.category).filter(Boolean))].sort();
+  const cats = showRegions ? rawCats.filter((c) => !CHANNEL_REGION_SET.has(c)) : rawCats;
+  const orderedKeys = showRegions ? [...regions, ...cats] : cats;
   const catOptions = [["all", t(ctx.lang, "allCategories")]].concat(
-    cats.map((cat) => [cat, categoryLabel(ctx.lang, cat)])
+    orderedKeys.map((cat) => [cat, categoryLabel(ctx.lang, cat)])
   );
-  const validCategory = ctx.category === "all" || cats.includes(ctx.category) ? ctx.category : "all";
+  const validCategory = ctx.category === "all" || orderedKeys.includes(ctx.category) ? ctx.category : "all";
   populateFilterSelect(categorySelect, catOptions, validCategory);
   return { dialect: ctx.dialect, category: validCategory };
+}
+
+function channelMatchesCategoryFilter(ch, category) {
+  if (CHANNEL_REGION_SET.has(category)) {
+    return classifyChannelRegion(ch) === category;
+  }
+  return ch.category === category;
 }
 
 /** Filter channels by favorites, browser HLS capability, dialect, category, and search query. */
@@ -447,7 +486,7 @@ export function filterChannelList(channels, opts) {
     if (opts.dialect !== "all" && ch.dialect !== opts.dialect) {
       return false;
     }
-    if (opts.category !== "all" && ch.category !== opts.category) {
+    if (opts.category !== "all" && !channelMatchesCategoryFilter(ch, opts.category)) {
       return false;
     }
     return matchesChannelQuery(ch, opts.query);

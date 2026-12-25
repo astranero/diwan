@@ -268,7 +268,9 @@ def _evaluate_channel(
         channel.get("candidate_hls", []), blocklist, opts, skip_probe, fetcher
     )
     youtube = _evaluate_youtube(channel.get("youtube"), skip_probe=skip_probe, timeout=timeout, fetcher=fetcher)
-    return {
+    raw_aliases = channel.get("aliases")
+    aliases = [a.strip() for a in raw_aliases if isinstance(a, str) and a.strip()] if isinstance(raw_aliases, list) else []
+    item = {
         "id": channel["id"],
         "name_ckb": channel["name_ckb"],
         "name_kmr": channel["name_kmr"],
@@ -294,6 +296,9 @@ def _evaluate_channel(
         "notes": channel.get("notes", ""),
         "curated": bool(channel.get("curated", False)),
     }
+    if aliases:
+        item["aliases"] = aliases
+    return item
 
 
 def _is_playable_channel(item: dict[str, Any]) -> bool:

@@ -101,7 +101,7 @@ def build_msx_documents(
 
     pages = {
         "kurdish.json": _build_content_page("Kurdish Live TV · کورد تیڤی", kurdish_channels),
-        "arabic.json": _build_content_page("Official MBC, Iraqi & Arabic FTA", packs.get("arabic_mbc_iraq", [])),
+        "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", packs.get("arabic_mbc_iraq", [])),
         "turkish.json": _build_content_page("Turkish FTA", packs.get("turkish_fta", [])),
         "world.json": _build_content_page("World News, Kids & Docs", packs.get("world_news_kids_docs", [])),
         "extras.json": _build_content_page("Kurdistan Regional & Extras", regional_and_extras),

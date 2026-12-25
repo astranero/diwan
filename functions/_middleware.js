@@ -12,7 +12,11 @@
  */
 
 const COOKIE_NAME = "ktv_session";
-const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
+export const COOKIE_MAX_AGE_SECONDS = 400 * 24 * 60 * 60; // 34,560,000s (400 days — RFC 6265bis / Chromium 111 / Safari max)
+const LEGACY_SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days for explicit finite-TTL tokens
+const EXP_STR_RE = /^(?:0|[1-9]\d*)$/;
+const NONCE_RE = /^[A-Za-z0-9_-]{16,64}$/;
+const SESSION_RENEW_PATHS = new Set(["/", "/index.html"]);
 const PUBLIC_EXACT_PATHS = new Set([
   "/manifest.webmanifest",
   "/sw.js",
@@ -102,15 +106,41 @@ export async function verifyPassphraseConstantTime(submitted, expected) {
   return crypto.subtle.verify("HMAC", key, expectedMac, encoder.encode(submitted));
 }
 
+function resolveTokenExpiry(nowSec, ttlSeconds) {
+  if (ttlSeconds !== null && ttlSeconds !== undefined) {
+    if (typeof ttlSeconds !== "number" || !Number.isFinite(ttlSeconds) || ttlSeconds < 0) {
+      throw new RangeError("ttlSeconds must be 0 or a positive finite number");
+    }
+    if (ttlSeconds === 0) {
+      return 0;
+    }
+    const baseSec = typeof nowSec === "number" && Number.isFinite(nowSec)
+      ? nowSec
+      : Math.floor(Date.now() / 1000);
+    return Math.floor(baseSec + ttlSeconds);
+  }
+  if (typeof nowSec === "number" && Number.isFinite(nowSec)) {
+    return Math.floor(nowSec + LEGACY_SESSION_TTL_SECONDS);
+  }
+  return 0;
+}
+
 /**
  * Mint an HMAC-SHA256 signed session cookie token.
  *
+ * Defaults to an indefinite persistent TV token (`0.<nonce>.<sig>`) when called
+ * without a finite timestamp/TTL so Smart TVs stay signed in across stops and
+ * restarts until cookies are cleared, logout is called, or secrets are rotated.
+ * Passing `nowSec` (with optional `ttlSeconds`, defaulting to 30 days) mints a
+ * finite-TTL token (`<exp>.<nonce>.<sig>`).
+ *
  * @param {string} secret
- * @param {number} [nowSec]
+ * @param {number | null} [nowSec]
+ * @param {number | null} [ttlSeconds]
  * @returns {Promise<string>}
  */
-export async function signSessionToken(secret, nowSec = Math.floor(Date.now() / 1000)) {
-  const exp = nowSec + SESSION_TTL_SECONDS;
+export async function signSessionToken(secret, nowSec = null, ttlSeconds = null) {
+  const exp = resolveTokenExpiry(nowSec, ttlSeconds);
   const nonceBytes = new Uint8Array(16);
   crypto.getRandomValues(nonceBytes);
   const payload = `${exp}.${bytesToBase64Url(nonceBytes)}`;
@@ -121,6 +151,10 @@ export async function signSessionToken(secret, nowSec = Math.floor(Date.now() / 
 
 /**
  * Verify an HMAC-SHA256 signed session cookie token and its expiration timestamp.
+ *
+ * Tokens with `exp === 0` (`0.<nonce>.<sig>`) are indefinite persistent TV tokens
+ * and remain valid until signed out, cleared from TV storage, or secrets rotate.
+ * Finite tokens (`exp > 0`) are enforced strictly against `nowSec`.
  *
  * @param {string} token
  * @param {string} secret
@@ -136,8 +170,14 @@ export async function verifySessionToken(token, secret, nowSec = Math.floor(Date
     return false;
   }
   const [expStr, nonce, sigB64] = parts;
+  if (!EXP_STR_RE.test(expStr) || !NONCE_RE.test(nonce) || !sigB64) {
+    return false;
+  }
   const exp = Number(expStr);
-  if (!Number.isInteger(exp) || exp <= nowSec || exp > nowSec + SESSION_TTL_SECONDS + 300) {
+  if (!Number.isSafeInteger(exp)) {
+    return false;
+  }
+  if (exp > 0 && (exp <= nowSec || exp > nowSec + COOKIE_MAX_AGE_SECONDS + 300)) {
     return false;
   }
   let sigBytes;
@@ -214,12 +254,15 @@ function rewriteMsxNavigationPayload(text, pathname, origin, queryToken) {
   return JSON.stringify(doc, null, 2);
 }
 
-async function withTvCorsHeaders(resp, url, queryToken) {
+async function withTvCorsHeaders(resp, url, queryToken, authActive = false) {
   const headers = new Headers(resp.headers);
   headers.set("Access-Control-Allow-Origin", "*");
   headers.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
   headers.set("Access-Control-Allow-Headers", "Authorization, X-TV-Sync-Token");
-  headers.set("Cache-Control", "no-cache");
+  headers.set("Cache-Control", authActive ? "private, no-cache" : "no-cache");
+  if (authActive) {
+    headers.set("X-KTV-Auth", "active");
+  }
   if (resp.ok && MSX_NAV_PATHS.has(url.pathname)) {
     const text = await resp.text();
     const rewritten = rewriteMsxNavigationPayload(text, url.pathname, url.origin, queryToken);
@@ -230,11 +273,16 @@ async function withTvCorsHeaders(resp, url, queryToken) {
   return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
 }
 
-function buildCookieHeader(value, maxAge, isHttps) {
+function buildCookieHeader(value, maxAge, isHttps, nowMs = Date.now()) {
+  const safeMaxAge = Math.max(0, Math.floor(maxAge));
+  const expiresUtc = safeMaxAge === 0
+    ? new Date(0).toUTCString()
+    : new Date(nowMs + safeMaxAge * 1000).toUTCString();
   const attrs = [
     `${COOKIE_NAME}=${value}`,
     "Path=/",
-    `Max-Age=${maxAge}`,
+    `Max-Age=${safeMaxAge}`,
+    `Expires=${expiresUtc}`,
     "HttpOnly",
     "SameSite=Lax",
   ];
@@ -244,29 +292,79 @@ function buildCookieHeader(value, maxAge, isHttps) {
   return attrs.join("; ");
 }
 
+function withRenewedSessionCookie(resp, token, isHttps) {
+  if (!resp.ok && resp.status !== 304) {
+    return resp;
+  }
+  const headers = new Headers(resp.headers);
+  headers.append("Set-Cookie", buildCookieHeader(token, COOKIE_MAX_AGE_SECONDS, isHttps));
+  headers.set("Cache-Control", "private, no-cache");
+  return new Response(resp.body, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers,
+  });
+}
+
+function handleLogoutRequest(request, isHttps, hasPassphrase) {
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+  }
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: hasPassphrase ? "/_auth/login" : "/",
+      "Set-Cookie": buildCookieHeader("", 0, isHttps),
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 function renderLoginHtml(hasError) {
   const errBlock = hasError
-    ? '<p class="login-error" role="alert">Passphrase incorrect · وشەی نهێنی هەڵەیە</p>'
+    ? '<p class="login-error" role="alert">وشەی نهێنی هەڵەیە · <span dir="ltr">Şîfre çewt e · Passphrase incorrect</span></p>'
     : "";
   return `<!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Kurd TV — Household Access</title>
+  <meta name="theme-color" content="#06080e">
+  <title>کورد تیڤی · Kurd TV — Household Access</title>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="login-shell">
   <main class="login-card">
+    <img class="login-crest" src="/icons/icon.svg" width="64" height="64" alt="Kurd TV">
     <h1>کورد تیڤی · Kurd TV</h1>
-    <p>Personal household login · چوونەژوورەوەی تایبەتی خێزانی</p>
+    <p class="login-subtitle">چوونەژوورەوەی تایبەتی خێزانی<span class="login-subtitle-ltr" dir="ltr">Têketina malbatî · Household Access</span></p>
     ${errBlock}
-    <form method="POST" action="/_auth/login">
-      <input class="login-input" type="password" name="passphrase" autocomplete="current-password" placeholder="Passphrase" required autofocus>
-      <button class="login-submit" type="submit">Unlock · کردنەوە</button>
+    <form class="login-form" method="POST" action="/_auth/login">
+      <label class="sr-only" for="login-passphrase">وشەی نهێنی · Şîfre · Passphrase</label>
+      <input
+        id="login-passphrase"
+        class="login-input"
+        type="password"
+        name="passphrase"
+        autocomplete="current-password"
+        enterkeyhint="go"
+        placeholder="وشەی نهێنی · Şîfre · Passphrase"
+        required
+        autofocus
+      >
+      <button class="login-submit" type="submit">کردنەوە · Veke · Unlock</button>
     </form>
+    <div class="login-persist-note">
+      <p>ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.</p>
+      <p dir="ltr">Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.</p>
+      <p dir="ltr">Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.</p>
+    </div>
   </main>
 </body>
 </html>`;
@@ -283,7 +381,7 @@ async function handleLoginRequest(request, env, isHttps) {
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
-        "Content-Security-Policy": "default-src 'self'; style-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'",
+        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
       },
     });
   }
@@ -300,7 +398,7 @@ async function handleLoginRequest(request, env, isHttps) {
   const expected = String(env.ACCESS_PASSPHRASE || "");
   const valid = await verifyPassphraseConstantTime(submitted, expected);
   if (!valid) {
-    return new Response(null, { status: 303, headers: { Location: "/_auth/login?err=1" } });
+    return new Response(null, { status: 303, headers: { Location: "/_auth/login?err=1", "Cache-Control": "no-store" } });
   }
   const signingSecret = String(env.SESSION_SIGNING_SECRET || expected);
   const token = await signSessionToken(signingSecret);
@@ -308,7 +406,7 @@ async function handleLoginRequest(request, env, isHttps) {
     status: 303,
     headers: {
       Location: "/",
-      "Set-Cookie": buildCookieHeader(token, SESSION_TTL_SECONDS, isHttps),
+      "Set-Cookie": buildCookieHeader(token, COOKIE_MAX_AGE_SECONDS, isHttps),
       "Cache-Control": "no-store",
     },
   });
@@ -330,17 +428,17 @@ async function handleTvSyncRequest(request, url, env, next) {
   const { token, fromQuery } = extractTvSyncToken(request, url);
 
   if (expectedToken && (await verifyPassphraseConstantTime(token, expectedToken))) {
-    return withTvCorsHeaders(await next(), url, fromQuery ? token : "");
+    return withTvCorsHeaders(await next(), url, fromQuery ? token : "", false);
   }
   if (passphrase) {
     const signingSecret = String(env.SESSION_SIGNING_SECRET || passphrase);
     const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
     if (await verifySessionToken(cookieToken, signingSecret)) {
-      return withTvCorsHeaders(await next(), url, "");
+      return withTvCorsHeaders(await next(), url, "", true);
     }
   }
   if (!expectedToken && !passphrase) {
-    return withTvCorsHeaders(await next(), url, "");
+    return withTvCorsHeaders(await next(), url, "", false);
   }
   return new Response(JSON.stringify({ error: "Unauthorized TV sync token" }), {
     status: 401,
@@ -366,26 +464,15 @@ export async function onRequest(context) {
   }
 
   const passphrase = env?.ACCESS_PASSPHRASE;
+  const isHttps = url.protocol === "https:";
+  if (url.pathname === "/_auth/logout") {
+    return handleLogoutRequest(request, isHttps, Boolean(passphrase));
+  }
   if (!passphrase) {
     return next();
   }
-
-  const isHttps = url.protocol === "https:";
   if (url.pathname === "/_auth/login") {
     return handleLoginRequest(request, env, isHttps);
-  }
-  if (url.pathname === "/_auth/logout") {
-    if (request.method !== "POST") {
-      return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
-    }
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: "/_auth/login",
-        "Set-Cookie": buildCookieHeader("", 0, isHttps),
-        "Cache-Control": "no-store",
-      },
-    });
   }
   if (isPublicPath(url.pathname)) {
     return next();
@@ -394,7 +481,14 @@ export async function onRequest(context) {
   const signingSecret = String(env.SESSION_SIGNING_SECRET || passphrase);
   const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
   if (await verifySessionToken(cookieToken, signingSecret)) {
-    return next();
+    const resp = await next();
+    if (request.method === "GET" && SESSION_RENEW_PATHS.has(url.pathname)) {
+      const renewalToken = cookieToken.startsWith("0.")
+        ? cookieToken
+        : await signSessionToken(signingSecret);
+      return withRenewedSessionCookie(resp, renewalToken, isHttps);
+    }
+    return resp;
   }
   return new Response(null, {
     status: 302,

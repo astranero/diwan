@@ -65,6 +65,21 @@ function createFakeHlsClass(supported) {
   };
 }
 
+const SAFARI_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+const CHROME_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
+
+function setNavigatorUa(ua) {
+  const prev = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { value: { userAgent: ua }, configurable: true });
+  return () => {
+    if (prev) {
+      Object.defineProperty(globalThis, "navigator", prev);
+    } else {
+      delete globalThis.navigator;
+    }
+  };
+}
+
 describe("StreamPlayer browser capability, failover, and Cast initialization", () => {
   afterEach(() => {
     delete globalThis.Hls;
@@ -263,40 +278,94 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
       destroy() {}
     };
 
-    // Safari (canPlayType === "maybe") must prioritize native HLS for AirPlay
-    const safariDom = createFakeDom("maybe");
-    const safariPlayer = new StreamPlayer({ ...safariDom, onError: () => {} });
-    safariPlayer.play({
-      id: "RudawTV.iq",
-      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
-      native_ok: true,
-      browser_ok: true,
-      probe_status: "ok",
-    });
-    assert.equal(safariDom.videoEl.src, "https://live.rudaw.net/hls/rudaw-tv/master.m3u8");
-    assert.equal(createdConfigs.length, 0);
+    // Genuine Apple Safari (canPlayType === "maybe") prioritizes native HLS for AirPlay without forced crossOrigin
+    const restoreSafari = setNavigatorUa(SAFARI_UA);
+    try {
+      const safariDom = createFakeDom("maybe");
+      const safariPlayer = new StreamPlayer({ ...safariDom, onError: () => {} });
+      safariPlayer.play({
+        id: "RudawTV.iq",
+        hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+        native_ok: true,
+        browser_ok: true,
+        probe_status: "ok",
+      });
+      assert.equal(safariDom.videoEl.src, "https://live.rudaw.net/hls/rudaw-tv/master.m3u8");
+      assert.equal(safariDom.videoEl.disableRemotePlayback, false);
+      assert.equal(safariDom.videoEl.crossOrigin, undefined);
+      assert.equal(createdConfigs.length, 0);
+      safariPlayer.stop();
+    } finally {
+      restoreSafari();
+    }
 
-    // Chrome (canPlayType === "") uses hls.js with listeners before attachMedia and recovery
-    const chromeDom = createFakeDom("");
-    const chromePlayer = new StreamPlayer({ ...chromeDom, onError: () => {} });
-    chromePlayer.play({
-      id: "RudawTV.iq",
-      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
-      native_ok: true,
-      browser_ok: true,
-      probe_status: "ok",
-    });
-    assert.equal(createdConfigs[0].lowLatencyMode, false);
-    assert.ok(callOrder.indexOf("on:mediaAttached") < callOrder.indexOf("attachMedia"));
-    assert.ok(callOrder.indexOf("attachMedia") < callOrder.indexOf("loadSource:https://live.rudaw.net/hls/rudaw-tv/master.m3u8"));
+    // Chrome/Chromium returning "maybe" for canPlayType MUST STILL route to hls.js first (fixes Zagros 24!)
+    const restoreChrome = setNavigatorUa(CHROME_UA);
+    try {
+      const chromeDom = createFakeDom("maybe");
+      const chromePlayer = new StreamPlayer({ ...chromeDom, onError: () => {} });
+      chromePlayer.play({
+        id: "Zagros24.eu",
+        hls_url: "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8",
+        native_ok: true,
+        browser_ok: true,
+        probe_status: "ok",
+      });
+      assert.equal(chromeDom.videoEl.src, "", "Chrome must NOT assign raw m3u8 src when hls.js is supported");
+      assert.equal(chromeDom.videoEl.crossOrigin, undefined, "hls.js must not force crossOrigin on video element");
+      assert.equal(createdConfigs[0].lowLatencyMode, false);
+      assert.ok(callOrder.indexOf("on:mediaAttached") < callOrder.indexOf("attachMedia"));
+      assert.ok(callOrder.indexOf("attachMedia") < callOrder.indexOf("loadSource:https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8"));
 
-    errorCb({}, { fatal: false, type: "mediaError", details: "bufferStalledError" });
-    assert.equal(recoverCalls, 0, "Benign bufferStalledError must not trigger recoverMediaError");
+      errorCb({}, { fatal: false, type: "mediaError", details: "bufferStalledError" });
+      assert.equal(recoverCalls, 0, "Benign bufferStalledError must not trigger recoverMediaError");
 
-    errorCb({}, { fatal: true, type: "mediaError" });
-    errorCb({}, { fatal: true, type: "mediaError" });
-    assert.equal(recoverCalls, 2);
-    assert.equal(swapCalls, 1);
+      errorCb({}, { fatal: true, type: "mediaError" });
+      errorCb({}, { fatal: true, type: "mediaError" });
+      assert.equal(recoverCalls, 2);
+      assert.equal(swapCalls, 1);
+      chromePlayer.stop();
+    } finally {
+      restoreChrome();
+    }
+  });
+
+  it("falls back to hls.js if native Safari HLS stalls silently past watchdog timeout and cancels on playing/stop", async () => {
+    const loadedUrls = [];
+    globalThis.Hls = class WatchdogHls {
+      static Events = { MEDIA_ATTACHED: "mediaAttached", MANIFEST_PARSED: "manifestParsed", ERROR: "error" };
+      static isSupported() { return true; }
+      on(evt, fn) { if (evt === "mediaAttached") { this._onAttached = fn; } }
+      attachMedia() { this._onAttached?.(); }
+      loadSource(url) { loadedUrls.push(url); }
+      destroy() {}
+    };
+    const restoreSafari = setNavigatorUa(SAFARI_UA);
+    try {
+      const dom = createFakeDom("maybe");
+      const player = new StreamPlayer({ ...dom, nativeStallTimeoutMs: 25, onError: () => {} });
+      const ch = {
+        id: "Zagros24.eu",
+        hls_url: "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8",
+        native_ok: true,
+        browser_ok: true,
+      };
+      player.play(ch);
+      assert.equal(dom.videoEl.src, ch.hls_url);
+      assert.deepEqual(loadedUrls, []);
+      await new Promise((r) => setTimeout(r, 45));
+      assert.deepEqual(loadedUrls, [ch.hls_url], "Silent native stall must fall back to hls.js on same URL");
+
+      // Watchdog must cancel cleanly when playing fires before timeout
+      loadedUrls.length = 0;
+      player.play(ch);
+      dom.videoEl.emit("playing");
+      await new Promise((r) => setTimeout(r, 45));
+      assert.deepEqual(loadedUrls, [], "Watchdog must not trigger after playing fires");
+      player.stop();
+    } finally {
+      restoreSafari();
+    }
   });
 
   it("ignores stale async play() errors after channel switch and reports error when file:// YouTube launch fails", async () => {

@@ -9,12 +9,13 @@
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 import { epgFormatNowSnippet, epgGetNowProgress } from "./epg.js";
-import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
+import { classifyChannelRegion, createChannelCrest, formatChannelNumber } from "./channel-grid.js";
 import { createIconSvg } from "./icons.js";
 
 const CHANNEL_WALL_BUCKETS = [
   { id: "kurdishNews", titleKey: "wallSectionKurdishNews" },
   { id: "kurdishGeneral", titleKey: "wallSectionKurdishGeneral" },
+  { id: "arabicNews", titleKey: "wallSectionArabicNews" },
   { id: "arabic", titleKey: "wallSectionArabic" },
   { id: "turkish", titleKey: "wallSectionTurkish" },
   { id: "world", titleKey: "wallSectionWorld" },
@@ -26,11 +27,10 @@ const CHANNEL_WALL_KURDISH_GENERAL_CATS = new Set([
 ]);
 
 function channelWallClassifyBucket(ch) {
+  const region = classifyChannelRegion(ch);
   const cat = String(ch?.category || "").toLowerCase();
-  const pack = String(ch?.pack_id || "").toLowerCase();
-  if (cat === "arabic" || pack.includes("arabic")) { return "arabic"; }
-  if (cat === "turkish" || pack.includes("turkish")) { return "turkish"; }
-  if (cat === "world" || pack.includes("world")) { return "world"; }
+  if (region === "arabic") { return cat === "news" ? "arabicNews" : "arabic"; }
+  if (region !== "kurdish") { return region; }
   if (cat === "news") { return "kurdishNews"; }
   return CHANNEL_WALL_KURDISH_GENERAL_CATS.has(cat) ? "kurdishGeneral" : "other";
 }

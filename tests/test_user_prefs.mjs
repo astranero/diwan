@@ -20,6 +20,10 @@ import {
   discoverySyncLastButton,
 } from "../web/discovery-bar.js";
 import {
+  filterChannelList,
+  renderFilterControls,
+} from "../web/channel-grid.js";
+import {
   modalA11yBindTablist,
   modalA11yCreateFocusManager,
   modalA11yGetFocusable,
@@ -246,5 +250,59 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
 
     mgr.restore();
     assert.equal(globalThis.document.activeElement, opener);
+  });
+
+  it("renders 1-click All / Kurdish / Arabic quick filter pills and filters full Arabic pack cleanly", () => {
+    const mixed = [
+      { id: "RudawTV.iq", name_en: "Rudaw TV", category: "news", dialect: "multi", browser_ok: true },
+      { id: "ZarokTV.tr", name_en: "Zarok TV", category: "kids", dialect: "kmr", browser_ok: true },
+      { id: "AlJazeeraArabic.qa", name_en: "Al Jazeera Arabic", category: "news", dialect: "multi", pack_id: "arabic_mbc_iraq", browser_ok: true },
+      { id: "MBC3.ae", name_en: "MBC 3 (Kids)", category: "kids", dialect: "multi", pack_id: "arabic_mbc_iraq", browser_ok: true },
+      { id: "AlIraqiaSport.iq", name_en: "Al Iraqia Sport", category: "sports", dialect: "multi", pack_id: "arabic_mbc_iraq", browser_ok: true },
+    ];
+    const chipsEl = createEl("div");
+    const picked = [];
+    discoveryRenderCategoryChips(chipsEl, mixed, {
+      lang: "en",
+      category: "arabic",
+      favoritesOnly: false,
+      favoritesCount: 0,
+      onSelectCategory: (cat, clear) => picked.push([cat, clear]),
+      onToggleFavorites: () => picked.push(["fav"]),
+    });
+
+    const buttons = chipsEl.children.filter((c) => c.tagName === "BUTTON");
+    assert.deepEqual(buttons.slice(0, 3).map((b) => b.textContent), ["All", "Kurdish", "Arabic"]);
+    assert.equal(buttons[2].classList.contains("active"), true);
+    assert.equal(buttons.filter((b) => b.textContent === "Arabic").length, 1, "Arabic chip must not duplicate");
+    assert.ok(chipsEl.children.some((c) => c.className === "chip-sep"));
+    buttons[1].dispatch("click");
+    buttons[2].dispatch("click");
+    assert.deepEqual(picked, [["kurdish", true], ["arabic", true]]);
+
+    const baseOpts = {
+      favorites: new Set(), favoritesOnly: false, browserReadyOnly: false,
+      dialect: "all", query: "", canPlayHls: () => true,
+    };
+    assert.deepEqual(
+      filterChannelList(mixed, { ...baseOpts, category: "kurdish" }).map((c) => c.id),
+      ["RudawTV.iq", "ZarokTV.tr"]
+    );
+    assert.deepEqual(
+      filterChannelList(mixed, { ...baseOpts, category: "arabic" }).map((c) => c.id),
+      ["AlJazeeraArabic.qa", "MBC3.ae", "AlIraqiaSport.iq"],
+      "Arabic filter must include all channels in arabic_mbc_iraq (including news/kids/sports/MBC)"
+    );
+    assert.deepEqual(
+      filterChannelList(mixed, { ...baseOpts, category: "news" }).map((c) => c.id),
+      ["RudawTV.iq", "AlJazeeraArabic.qa"],
+      "News filter must include both Kurdish and Arabic news channels"
+    );
+
+    const dialectSel = createEl("select");
+    const catSel = createEl("select");
+    const res = renderFilterControls(dialectSel, catSel, mixed, { lang: "en", dialect: "all", category: "kurdish" });
+    assert.equal(res.category, "kurdish");
+    assert.deepEqual(catSel.children.slice(0, 3).map((o) => o.value), ["all", "kurdish", "arabic"]);
   });
 });

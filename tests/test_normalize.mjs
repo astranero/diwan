@@ -172,4 +172,34 @@ describe("Dual-script normalization regressions (decomposed NFD Latin & Arabic p
   it("strips Arabic/Kurdish punctuation marks cleanly in search", () => {
     assert.equal(normalizeForSearch("کوردستان، ٢٤؟ «ڕووداو»"), "کوردستان 24 ڕووداو");
   });
+
+  it("matches Arabic channel search aliases across Latin transliterations and Arabic script", () => {
+    const alArabiya = {
+      id: "AlArabiya.ae",
+      name_ckb: "ئەلعەرەبییە",
+      name_kmr: "Al Arabiya",
+      name_en: "Al Arabiya",
+      aliases: ["Al-Arabiya", "Alarabiya", "Al-Arabia", "العربية"],
+    };
+    const alHadath = {
+      id: "AlHadath.sa",
+      name_ckb: "ئەلحەدەس",
+      name_kmr: "Al Hadath",
+      name_en: "Al Hadath",
+      aliases: ["Hadath", "Hadass", "الحدث"],
+    };
+    assert.equal(matchesChannelQuery(alArabiya, "al-arabia"), true);
+    assert.equal(matchesChannelQuery(alArabiya, "Alarabiya"), true);
+    assert.equal(matchesChannelQuery(alArabiya, "العربية"), true);
+    assert.equal(matchesChannelQuery(alArabiya, "العربيه"), true);
+    assert.equal(matchesChannelQuery(alHadath, "hadass"), true);
+    assert.equal(matchesChannelQuery(alHadath, "الحدث"), true);
+    assert.equal(matchesChannelQuery(alHadath, "al-arabia"), false);
+
+    // Regional search indexing ensures Arabic news & MBC channels match 'arabic', 'عەرەبی', 'عربي'
+    const arabicNewsCh = { ...alHadath, category: "news", pack_id: "arabic_mbc_iraq" };
+    assert.equal(matchesChannelQuery(arabicNewsCh, "arabic"), true);
+    assert.equal(matchesChannelQuery(arabicNewsCh, "عەرەبی"), true);
+    assert.equal(matchesChannelQuery(arabicNewsCh, "عربي"), true);
+  });
 });

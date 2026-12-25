@@ -97,6 +97,21 @@ export function toCompactSearchKey(input) {
   return normalizeForSearch(input).replace(/\s+/g, "");
 }
 
+function normalizeRegionSearchTokens(channel) {
+  const cat = String(channel?.category || "").toLowerCase();
+  const pack = String(channel?.pack_id || "").toLowerCase();
+  if (cat === "arabic" || pack.includes("arabic")) {
+    return ["arabic", "عەرەبی", "عربي", "erebi"];
+  }
+  if (cat === "turkish" || pack.includes("turkish")) {
+    return ["turkish", "تورکی", "tirki"];
+  }
+  if (cat === "world" || pack.includes("world")) {
+    return ["world", "جیهانی", "cihani"];
+  }
+  return [];
+}
+
 /**
  * Build searchable fields for a catalog channel object.
  *
@@ -104,6 +119,9 @@ export function toCompactSearchKey(input) {
  * @returns {{ standard: string, compact: string }}
  */
 export function buildChannelSearchIndex(channel) {
+  const aliasList = Array.isArray(channel?.aliases)
+    ? channel.aliases
+    : (typeof channel?.aliases === "string" ? [channel.aliases] : []);
   const parts = [
     channel?.name_ckb,
     channel?.name_kmr,
@@ -112,6 +130,8 @@ export function buildChannelSearchIndex(channel) {
     channel?.category,
     channel?.dialect,
     channel?.youtube?.handle,
+    ...normalizeRegionSearchTokens(channel),
+    ...aliasList,
   ].filter(Boolean);
   const joined = parts.join(" ");
   return {

@@ -6,8 +6,10 @@
 
 import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, t } from "./i18n.js";
+import { CHANNEL_REGION_ORDER, listPresentChannelRegions } from "./channel-grid.js";
 import { ktvIconSetButton } from "./icons.js";
 
+const DISCOVERY_REGION_SET = new Set(CHANNEL_REGION_ORDER);
 const DISCOVERY_CATEGORY_ORDER = [
   "news", "general", "kids", "culture", "entertainment",
   "music", "sports", "movies", "documentary", "religious",
@@ -26,14 +28,37 @@ function discoveryOrderedCategories(channels) {
   return [...ordered, ...extras];
 }
 
-function discoveryCreateChip(label, isActive, onClick) {
+function discoveryCreateChip(label, isActive, onClick, extraClass = "", filterKey = "") {
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = isActive ? "chip-btn active" : "chip-btn";
+  const base = extraClass ? `chip-btn ${extraClass}` : "chip-btn";
+  btn.className = isActive ? `${base} active` : base;
   btn.setAttribute("aria-pressed", String(Boolean(isActive)));
+  if (filterKey) {
+    btn.dataset.filterChip = filterKey;
+  }
   btn.textContent = label;
   btn.addEventListener("click", onClick);
   return btn;
+}
+
+function discoveryAppendRegionChips(fragment, regions, opts, lang) {
+  for (const region of regions) {
+    const active = opts.category === region && !opts.favoritesOnly;
+    fragment.appendChild(
+      discoveryCreateChip(
+        categoryLabel(lang, region),
+        active,
+        () => opts.onSelectCategory(region, true),
+        "chip-group",
+        region
+      )
+    );
+  }
+  const sep = document.createElement("span");
+  sep.className = "chip-sep";
+  sep.setAttribute("aria-hidden", "true");
+  fragment.appendChild(sep);
 }
 
 /**
@@ -46,22 +71,34 @@ export function discoveryRenderCategoryChips(containerEl, channels, opts) {
   const lang = opts.lang || "ckb";
   const fragment = document.createDocumentFragment();
   const isAllActive = opts.category === "all" && !opts.favoritesOnly;
+  const regions = listPresentChannelRegions(channels);
+  const showRegions = regions.length > 1;
 
   fragment.appendChild(
-    discoveryCreateChip(t(lang, "allChip"), isAllActive, () => opts.onSelectCategory("all", true))
+    discoveryCreateChip(
+      t(lang, "allChip"),
+      isAllActive,
+      () => opts.onSelectCategory("all", true),
+      showRegions ? "chip-group" : "",
+      "all"
+    )
   );
+  if (showRegions) {
+    discoveryAppendRegionChips(fragment, regions, opts, lang);
+  }
 
   const favCount = typeof opts.favoritesCount === "number" ? opts.favoritesCount : 0;
   const favLabel = favCount > 0 ? `★ ${t(lang, "favoritesOnly")} (${favCount})` : `★ ${t(lang, "favoritesOnly")}`;
   fragment.appendChild(
-    discoveryCreateChip(favLabel, Boolean(opts.favoritesOnly), () => opts.onToggleFavorites())
+    discoveryCreateChip(favLabel, Boolean(opts.favoritesOnly), () => opts.onToggleFavorites(), "", "favorites")
   );
 
-  const categories = discoveryOrderedCategories(channels);
+  const rawCategories = discoveryOrderedCategories(channels);
+  const categories = showRegions ? rawCategories.filter((cat) => !DISCOVERY_REGION_SET.has(cat)) : rawCategories;
   for (const cat of categories) {
     const active = opts.category === cat && !opts.favoritesOnly;
     fragment.appendChild(
-      discoveryCreateChip(categoryLabel(lang, cat), active, () => opts.onSelectCategory(cat, true))
+      discoveryCreateChip(categoryLabel(lang, cat), active, () => opts.onSelectCategory(cat, true), "", cat)
     );
   }
   containerEl.replaceChildren(fragment);

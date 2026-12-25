@@ -1,5 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   isAllowedCustomUrl,
   parseM3uPlaylist,
@@ -8,7 +10,15 @@ import {
   exportCustomBackup,
   parseCustomBackup,
 } from "../web/stream-probe.js";
-import { mergeAllChannels, fetchRemoteSyncChannels, mountChannelManager } from "../web/custom-channels.js";
+import {
+  DEFAULT_ENABLED_PACKS,
+  fetchRemoteSyncChannels,
+  loadEnabledPacks,
+  mergeAllChannels,
+  mountChannelManager,
+  saveEnabledPacks,
+} from "../web/custom-channels.js";
+import { matchesChannelQuery } from "../web/normalize.js";
 
 function makeFakeResponse({ ok = true, status = 200, url = "", text = "", bytes = null, contentType = "video/mp2t" }) {
   return {
@@ -297,6 +307,71 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
       assert.equal(globalThis.document.activeElement, triggerEl);
     } finally {
       if (prevDoc === undefined) { delete globalThis.document; } else { globalThis.document = prevDoc; }
+    }
+  });
+
+  it("enables arabic_mbc_iraq by default, respects explicit opt-out, orders Kurdish first, and searches Aljazeera/al-arabia/hadass", () => {
+    const store = new Map();
+    const prevStorage = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => { store.set(k, String(v)); },
+    };
+
+    try {
+      // Fresh user with no saved preference gets arabic_mbc_iraq enabled by default
+      const defaults = loadEnabledPacks();
+      assert.deepEqual([...defaults], DEFAULT_ENABLED_PACKS);
+      assert.equal(defaults.has("arabic_mbc_iraq"), true);
+
+      // Corrupted storage falls back to default pack; explicit empty opt-out is respected
+      store.set("kurdish_tv_enabled_packs", "{bad-json");
+      assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true);
+      saveEnabledPacks(new Set());
+      assert.deepEqual([...loadEnabledPacks()], []);
+      saveEnabledPacks(new Set(["arabic_mbc_iraq", "turkish_fta"]));
+      assert.deepEqual([...loadEnabledPacks()], ["arabic_mbc_iraq", "turkish_fta"]);
+
+      // Reset to fresh open and verify real bundled catalog + starter packs
+      store.clear();
+      const dataDir = path.resolve(import.meta.dirname, "../web/data");
+      const catalog = JSON.parse(fs.readFileSync(path.join(dataDir, "catalog.json"), "utf-8"));
+      const packsPayload = JSON.parse(fs.readFileSync(path.join(dataDir, "starter-packs.json"), "utf-8"));
+      const merged = mergeAllChannels(catalog.channels, packsPayload.packs, loadEnabledPacks(), []);
+
+      assert.equal(catalog.channels.length, 37);
+      assert.equal(new Set(merged.map((c) => c.id)).size, merged.length, "Merged channels must have zero duplicate IDs");
+      assert.deepEqual(
+        merged.slice(0, 37).map((c) => c.id),
+        catalog.channels.map((c) => c.id),
+        "Kurdish core channels must stay ordered first (01-37)"
+      );
+
+      const ids = new Set(merged.map((c) => c.id));
+      for (const expectedId of ["AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "DWArabic.de", "France24AR.fr", "MBC1.ae"]) {
+        assert.equal(ids.has(expectedId), true, `Expected ${expectedId} visible by default`);
+      }
+      assert.equal(ids.has("AlIraqiaNews.iq"), false, "Dead stream AlIraqiaNews.iq must stay omitted");
+
+      // Search queries: Latin variants, Sorani variants, Arabic script & regional tokens
+      const findIds = (q) => merged.filter((ch) => matchesChannelQuery(ch, q)).map((ch) => ch.id);
+      assert.ok(findIds("Aljazeera").includes("AlJazeeraArabic.qa"));
+      assert.ok(findIds("الجزيرة").includes("AlJazeeraArabic.qa"));
+      assert.ok(findIds("al-arabia").includes("AlArabiya.ae"));
+      assert.ok(findIds("العربية").includes("AlArabiya.ae"));
+      assert.ok(findIds("عەرەبیە").includes("AlArabiya.ae"));
+      assert.equal(findIds("alarabiya").includes("TRTArabi.tr"), false, "alarabiya search must not falsely match TRT Arabi");
+      assert.ok(findIds("hadass").includes("AlHadath.sa"));
+      assert.ok(findIds("الحدث").includes("AlHadath.sa"));
+      assert.ok(findIds("فرانس 24").includes("France24AR.fr"));
+      assert.ok(findIds("دويتشه فيله").includes("DWArabic.de"));
+      assert.ok(findIds("mecca").includes("MakkahQuranTV.sa"));
+      assert.ok(findIds("medina").includes("MadinahSunnahTV.sa"));
+      assert.equal(findIds("arabic").length, 29, "Searching 'arabic' must match all 29 Arabic pack channels");
+      assert.equal(findIds("عەرەبی").length, 29, "Searching 'عەرەبی' must match all 29 Arabic pack channels");
+      assert.equal(findIds("عربي").length, 29, "Searching 'عربي' must match all 29 Arabic pack channels");
+    } finally {
+      if (prevStorage === undefined) { delete globalThis.localStorage; } else { globalThis.localStorage = prevStorage; }
     }
   });
 });

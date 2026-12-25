@@ -144,6 +144,46 @@ class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
         self.assertIn("LiveOne.ae", combined)
         self.assertNotIn("DeadOne.ae", combined)
 
+    def test_arabic_starter_pack_includes_dw_france24_aliases_and_zero_duplicates(self) -> None:
+        packs_cfg = json.loads((PROJECT_ROOT / "config/starter_packs.json").read_text(encoding="utf-8"))
+        all_ids = [ch["id"] for p in packs_cfg["packs"] for ch in p["channels"]]
+        self.assertEqual(len(all_ids), len(set(all_ids)), "starter_packs.json must have zero duplicate IDs")
+
+        by_pack = {p["id"]: {ch["id"]: ch for ch in p["channels"]} for p in packs_cfg["packs"]}
+        arabic_pack = by_pack["arabic_mbc_iraq"]
+        world_pack = by_pack["world_news_kids_docs"]
+        for req in ("AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "DWArabic.de", "France24AR.fr"):
+            self.assertIn(req, arabic_pack)
+            self.assertNotIn(req, world_pack)
+        self.assertIn("Aljazeera", arabic_pack["AlJazeeraArabic.qa"]["aliases"])
+        self.assertIn("Al-Arabia", arabic_pack["AlArabiya.ae"]["aliases"])
+        self.assertIn("Hadass", arabic_pack["AlHadath.sa"]["aliases"])
+
+        # _evaluate_channel must forward non-empty aliases into built output
+        built = bc.build_starter_packs(
+            {"packs": [{"id": "arabic_mbc_iraq", "name_en": "Arabic", "channels": [arabic_pack["AlHadath.sa"]]}]},
+            self.blocklist,
+            {},
+            lambda batch: bc._evaluate_all(batch, self.blocklist, skip_probe=True, timeout=2.0, max_workers=1, fetcher=bc.http_fetch),
+        )
+        self.assertIn("Hadass", built["packs"][0]["channels"][0].get("aliases", []))
+
+        # Built web/data/starter-packs.json matches dist/starter-packs.json with zero dead entries
+        dist_packs = json.loads((PROJECT_ROOT / "dist/starter-packs.json").read_text(encoding="utf-8"))
+        web_packs = json.loads((PROJECT_ROOT / "web/data/starter-packs.json").read_text(encoding="utf-8"))
+        self.assertEqual(dist_packs, web_packs)
+        built_arabic = next(p for p in web_packs["packs"] if p["id"] == "arabic_mbc_iraq")
+        built_ids = [c["id"] for c in built_arabic["channels"]]
+        self.assertIn("AlJazeeraArabic.qa", built_ids)
+        self.assertIn("AlArabiya.ae", built_ids)
+        self.assertIn("AlHadath.sa", built_ids)
+        self.assertIn("DWArabic.de", built_ids)
+        self.assertIn("France24AR.fr", built_ids)
+        self.assertNotIn("AlIraqiaNews.iq", built_ids)
+        for p in web_packs["packs"]:
+            for ch in p["channels"]:
+                self.assertTrue(ch["native_ok"] and ch["browser_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

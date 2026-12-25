@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  COOKIE_MAX_AGE_SECONDS,
   isPublicPath,
   signSessionToken,
   verifySessionToken,
@@ -139,6 +140,182 @@ describe("Cloudflare Pages Signed HttpOnly Cookie Middleware", () => {
     assert.equal(await verifySessionToken(`${token}tampered`, SECRET, nowSec + 10), false);
     assert.equal(await verifySessionToken(token, "other-secret", nowSec + 10), false);
     assert.equal(await verifySessionToken(token, SECRET, nowSec + 31 * 24 * 3600), false);
+  });
+
+  it("mints indefinite persistent TV tokens (0.<nonce>.<sig>) valid 10+ years later while rejecting tampering, forgery, and expired finite tokens", async () => {
+    const nowSec = 1_800_000_000;
+    const persistent = await signSessionToken(SECRET);
+    const persistentZeroTtl = await signSessionToken(SECRET, nowSec, 0);
+    assert.ok(persistent.startsWith("0."));
+    assert.ok(persistentZeroTtl.startsWith("0."));
+
+    // Valid immediately and 10+ years later (no server-side expiry)
+    assert.equal(await verifySessionToken(persistent, SECRET, nowSec), true);
+    assert.equal(await verifySessionToken(persistent, SECRET, nowSec + 10 * 365 * 86400), true);
+    assert.equal(await verifySessionToken(persistentZeroTtl, SECRET, nowSec + 10 * 365 * 86400), true);
+
+    // Tampered signature/nonce, rotated secret, malformed expStr, and finite->persistent downgrade fail
+    const [, pNonce, pSig] = persistent.split(".");
+    assert.equal(await verifySessionToken(`0.${pNonce}x.${pSig}`, SECRET, nowSec), false);
+    assert.equal(await verifySessionToken(`${persistent}x`, SECRET, nowSec), false);
+    assert.equal(await verifySessionToken(persistent, "rotated-secret", nowSec), false);
+    for (const badExp of ["", "-0", "00", " 0", "-1"]) {
+      assert.equal(await verifySessionToken(`${badExp}.${pNonce}.${pSig}`, SECRET, nowSec), false);
+    }
+
+    const finite = await signSessionToken(SECRET, nowSec, 3600);
+    assert.equal(await verifySessionToken(finite, SECRET, nowSec + 100), true);
+    assert.equal(await verifySessionToken(finite, SECRET, nowSec + 3600), false);
+    const [, fNonce, fSig] = finite.split(".");
+    assert.equal(await verifySessionToken(`0.${fNonce}.${fSig}`, SECRET, nowSec), false);
+
+    await assert.rejects(() => signSessionToken(SECRET, nowSec, -60), RangeError);
+  });
+
+  it("sets 400-day Max-Age + Expires persistent TV cookies on login and renews them automatically on GET / and /index.html", async () => {
+    assert.equal(COOKIE_MAX_AGE_SECONDS, 34560000);
+    const beforeMs = Date.now();
+    const loginResp = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ passphrase: SECRET }),
+      }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    assert.equal(loginResp.status, 303);
+    const setCookie = loginResp.headers.get("Set-Cookie") || "";
+    const cookiePair = setCookie.split(";")[0];
+    const tokenVal = cookiePair.slice("ktv_session=".length);
+    assert.ok(tokenVal.startsWith("0."), "Login must mint an indefinite persistent TV token");
+    assert.ok(setCookie.includes("Path=/"));
+    assert.ok(setCookie.includes("Max-Age=34560000"));
+    assert.ok(setCookie.includes("HttpOnly"));
+    assert.ok(setCookie.includes("SameSite=Lax"));
+    assert.ok(setCookie.includes("Secure"));
+    const expiresMatch = /Expires=([^;]+)/.exec(setCookie);
+    assert.ok(expiresMatch, "Set-Cookie must include explicit Expires attribute for older TV browsers");
+    const expiresMs = Date.parse(expiresMatch[1]);
+    const expectedMs = beforeMs + COOKIE_MAX_AGE_SECONDS * 1000;
+    assert.ok(Math.abs(expiresMs - expectedMs) < 60_000, "Expires must be ~400 days ahead");
+
+    // Local HTTP login omits Secure so LAN/local testing persists cookies cleanly
+    const httpLogin = await onRequest({
+      request: new Request("http://127.0.0.1:8080/_auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ passphrase: SECRET }),
+      }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    const httpCookie = httpLogin.headers.get("Set-Cookie") || "";
+    assert.ok(httpCookie.includes("Max-Age=34560000"));
+    assert.ok(httpCookie.includes("Expires="));
+    assert.ok(httpCookie.includes("HttpOnly"));
+    assert.ok(httpCookie.includes("SameSite=Lax"));
+    assert.ok(!httpCookie.includes("Secure"));
+
+    // Authenticated GET / and GET /index.html perform sliding 400-day renewal even with immutable headers
+    for (const entryPath of ["/", "/index.html"]) {
+      const authed = await onRequest({
+        request: new Request(`https://kurd.example.pages.dev${entryPath}`, {
+          headers: { Cookie: cookiePair },
+        }),
+        env: { ACCESS_PASSPHRASE: SECRET },
+        next: async () => Response.json({ ok: true }),
+      });
+      assert.equal(authed.status, 200);
+      const renewed = authed.headers.get("Set-Cookie") || "";
+      assert.ok(renewed.startsWith(`${cookiePair};`), `Expected sliding renewal on ${entryPath}`);
+      assert.ok(renewed.includes("Max-Age=34560000"));
+      assert.ok(renewed.includes("Expires="));
+      assert.ok(renewed.includes("HttpOnly"));
+      assert.ok(renewed.includes("SameSite=Lax"));
+      assert.ok(renewed.includes("Secure"));
+      assert.equal(authed.headers.get("Cache-Control"), "private, no-cache");
+    }
+
+    // Subresource requests (e.g. /app.js) do not spam redundant Set-Cookie headers
+    const assetResp = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/app.js", {
+        headers: { Cookie: cookiePair },
+      }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("console.log('ok')", { status: 200 }),
+    });
+    assert.equal(assetResp.status, 200);
+    assert.equal(assetResp.headers.get("Set-Cookie"), null);
+
+    // Unexpired legacy finite-TTL cookie seamlessly upgrades to a persistent 0.<nonce>.<sig> token on GET /
+    const legacyToken = await signSessionToken(SECRET, Math.floor(Date.now() / 1000), 3600);
+    assert.ok(!legacyToken.startsWith("0."));
+    const upgraded = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/", {
+        headers: { Cookie: `ktv_session=${legacyToken}` },
+      }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("app-shell", { status: 200 }),
+    });
+    const upgradedCookie = upgraded.headers.get("Set-Cookie") || "";
+    assert.ok(upgradedCookie.startsWith("ktv_session=0."), "Legacy finite cookie must upgrade to persistent 0.<nonce>.<sig>");
+    assert.ok(upgradedCookie.includes("Max-Age=34560000"));
+
+    // Cookie-authenticated /data/catalog.json emits X-KTV-Auth: active so Settings can show Sign Out cleanly
+    const dataCookieResp = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/data/catalog.json", {
+        headers: { Cookie: cookiePair },
+      }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response('{"channels":[]}', { status: 200 }),
+    });
+    assert.equal(dataCookieResp.status, 200);
+    assert.equal(dataCookieResp.headers.get("X-KTV-Auth"), "active");
+    assert.equal(dataCookieResp.headers.get("Cache-Control"), "private, no-cache");
+  });
+
+  it("renders Cinema v2 trilingual TV-friendly login HTML and handles logout cleanly with or without ACCESS_PASSPHRASE", async () => {
+    const loginPage = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/login?err=1"),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    assert.equal(loginPage.status, 200);
+    const csp = loginPage.headers.get("Content-Security-Policy") || "";
+    assert.ok(csp.includes("img-src 'self'"));
+    assert.ok(csp.includes("form-action 'self'"));
+    const html = await loginPage.text();
+    assert.ok(html.includes('/icons/icon.svg'), "Login page must render Kurdish Sun crest");
+    assert.ok(html.includes('action="/_auth/login"'));
+    assert.ok(html.includes("وشەی نهێنی هەڵەیە"));
+    assert.ok(html.includes("Şîfre çewt e"));
+    assert.ok(html.includes("Passphrase incorrect"));
+    assert.ok(html.includes("Stays signed in on this TV across stops"));
+    assert.ok(!/<script\b/i.test(html), "Login HTML must have zero scripts");
+    assert.ok(!/\bstyle\s*=/i.test(html), "Login HTML must have zero inline style= attributes");
+
+    // Logout sets both Max-Age=0 and Expires=Thu, 01 Jan 1970 00:00:00 GMT
+    const logoutWithAuth = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/logout", { method: "POST" }),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    assert.equal(logoutWithAuth.status, 303);
+    assert.equal(logoutWithAuth.headers.get("Location"), "/_auth/login");
+    const clearedCookie = logoutWithAuth.headers.get("Set-Cookie") || "";
+    assert.ok(clearedCookie.includes("Max-Age=0"));
+    assert.ok(clearedCookie.includes("Expires=Thu, 01 Jan 1970 00:00:00 GMT"));
+
+    // Harmless redirect to / if POST /_auth/logout is invoked when ACCESS_PASSPHRASE is unset
+    const logoutNoAuth = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/logout", { method: "POST" }),
+      env: {},
+      next: async () => new Response("unreachable", { status: 404 }),
+    });
+    assert.equal(logoutNoAuth.status, 303);
+    assert.equal(logoutNoAuth.headers.get("Location"), "/");
+    assert.ok((logoutNoAuth.headers.get("Set-Cookie") || "").includes("Max-Age=0"));
   });
 
   it("supports TV_SYNC_TOKEN CORS unlocking on /msx/* and /data/* without 302 redirects", async () => {

@@ -442,14 +442,21 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
       destroy() {}
     };
 
+    const origNavDesc = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    Object.defineProperty(globalThis, "navigator", {
+      value: { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" },
+      configurable: true,
+    });
     const errors = [];
     const player = new StreamPlayer({
       videoEl,
       youtubeHostEl: { hidden: true, replaceChildren() {} },
       statusEl: { hidden: true, textContent: "" },
       castBtn: { hidden: true, addEventListener() {} },
+      nativeStallTimeoutMs: 0,
       onError: (k) => errors.push(k),
     });
+    try {
 
     const channel = {
       id: "VidaaTest.iq",
@@ -490,12 +497,19 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     staleCb({}, { fatal: true, type: "networkError" });
     assert.equal(videoEl.src, "https://primary.example.org/master.m3u8");
     assert.deepEqual(errors, ["streamError"]);
+    } finally {
+      if (origNavDesc) {
+        Object.defineProperty(globalThis, "navigator", origNavDesc);
+      } else {
+        delete globalThis.navigator;
+      }
+    }
   });
 
-  it("includes all Cinema modules & fonts in Service Worker shell cache v8 and keeps #fullscreen-btn accessible in fullscreen CSS", () => {
+  it("includes all Cinema modules & fonts in Service Worker shell cache v9 and keeps #fullscreen-btn accessible in fullscreen CSS", () => {
     const swPath = path.resolve(import.meta.dirname, "../web/sw.js");
     const swText = fs.readFileSync(swPath, "utf-8");
-    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v8"'));
+    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v9"'));
     for (const asset of [
       "./icons.js",
       "./ambient-glow.js",

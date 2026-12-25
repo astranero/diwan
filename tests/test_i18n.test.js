@@ -53,5 +53,9 @@ describe("Dual-script Kurdish i18n helpers", () => {
     assert.ok(t("kmr", "fullscreenExit").includes("Dîmendera"));
     assert.ok(t("en", "fullscreenEnter").includes("Fullscreen"));
     assert.ok(t("en", "fullscreenExit").includes("Exit"));
+    assert.ok(t("ckb", "signOutBtn").length > 0);
+    assert.equal(t("kmr", "signOutBtn"), "Derkeve");
+    assert.equal(t("en", "signOutBtn"), "Sign Out");
+    assert.ok(t("en", "settingsSessionNote").includes("restarts"));
   });
 });

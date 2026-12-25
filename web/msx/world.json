@@ -36,22 +36,10 @@
       "action": "video:https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
     },
     {
-      "title": "DW Arabic · دی دەبلیو عەرەبی",
-      "playerLabel": "DW Arabic",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
-    },
-    {
       "title": "France 24 English · فڕانس ٢٤ ئینگلیزی",
       "playerLabel": "France 24 English",
       "label": "WORLD · MULTI",
       "action": "video:https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8"
-    },
-    {
-      "title": "France 24 Arabic · فڕانس ٢٤ عەرەبی",
-      "playerLabel": "France 24 Arabic",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
     },
     {
       "title": "France 24 Français · فڕانس ٢٤ فەرەنسی",

@@ -23,7 +23,7 @@ const KEYS = {
 };
 
 const CUSTOM_CATEGORIES = [
-  "general", "news", "kids", "culture", "entertainment", "music", "sports", "documentary", "movies",
+  "general", "news", "arabic", "turkish", "world", "kids", "culture", "entertainment", "music", "sports", "documentary", "movies",
 ];
 
 export function safeGetStorage(key) {
@@ -42,12 +42,20 @@ export function safeSetStorage(key, value) {
   }
 }
 
+export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq"];
+
 export function loadEnabledPacks() {
+  const raw = safeGetStorage(KEYS.packs);
+  if (raw === null) {
+    return new Set(DEFAULT_ENABLED_PACKS);
+  }
   try {
-    const parsed = JSON.parse(safeGetStorage(KEYS.packs) || "[]");
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : []);
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? new Set(parsed.filter((x) => typeof x === "string"))
+      : new Set(DEFAULT_ENABLED_PACKS);
   } catch {
-    return new Set();
+    return new Set(DEFAULT_ENABLED_PACKS);
   }
 }
 

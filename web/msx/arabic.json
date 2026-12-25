@@ -1,6 +1,6 @@
 {
   "type": "pages",
-  "headline": "Official MBC, Iraqi & Arabic FTA",
+  "headline": "Arabic News, Iraqi & Official MBC",
   "template": {
     "type": "separate",
     "layout": "0,0,3,3",
@@ -9,6 +9,135 @@
     "icon": "msx-white-soft:live-tv"
   },
   "items": [
+    {
+      "title": "Al Jazeera Arabic · ئەلجەزیرە",
+      "playerLabel": "Al Jazeera Arabic",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8"
+    },
+    {
+      "title": "Al Jazeera Mubasher · ئەلجەزیرە مباشر",
+      "playerLabel": "Al Jazeera Mubasher",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
+      "image": "https://i.imgur.com/DfJI4t5.png"
+    },
+    {
+      "title": "Al Arabiya · ئەلعەرەبییە",
+      "playerLabel": "Al Arabiya",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Hadath · ئەلحەدەس",
+      "playerLabel": "Al Hadath",
+      "label": "NEWS · MULTI",
+      "action": "video:https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/De4SEWE.png"
+    },
+    {
+      "title": "Sky News Arabia · سکای نیوز عەرەبییە",
+      "playerLabel": "Sky News Arabia",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
+      "image": "https://i.imgur.com/SvjU4h6.png"
+    },
+    {
+      "title": "Asharq News · ئەلشەرق نیوز",
+      "playerLabel": "Asharq News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
+      "image": "https://i.imgur.com/bqRC3sl.png"
+    },
+    {
+      "title": "Al Araby TV · ئەلعەرەبی تیڤی",
+      "playerLabel": "Al Araby TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
+      "image": "https://i.imgur.com/YMqWEe4.png"
+    },
+    {
+      "title": "Al Araby 2 · ئەلعەرەبی ٢",
+      "playerLabel": "Al Araby 2",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/Gp5mNea.png"
+    },
+    {
+      "title": "DW Arabic · دی دەبلیو عەرەبی",
+      "playerLabel": "DW Arabic",
+      "label": "NEWS · MULTI",
+      "action": "video:https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
+    },
+    {
+      "title": "France 24 Arabic · فڕانس ٢٤ عەرەبی",
+      "playerLabel": "France 24 Arabic",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "title": "TRT Arabi · تی ئاڕ تی عەرەبی",
+      "playerLabel": "TRT Arabi",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+      "image": "https://i.imgur.com/dEfI2M9.png"
+    },
+    {
+      "title": "Al Sharqiya · ئەلشەرقییە",
+      "playerLabel": "Al Sharqiya",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://indexforce.com/tvhighres/mystream/playlist.m3u8",
+      "image": "https://i.imgur.com/mJIG5IV.png"
+    },
+    {
+      "title": "Al Sharqiya News · ئەلشەرقییە نیوز",
+      "playerLabel": "Al Sharqiya News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://indexforce.com/newshighres/mystream/playlist.m3u8",
+      "image": "https://i.imgur.com/PeAcXB9.png"
+    },
+    {
+      "title": "Al Iraqia · العراقیة",
+      "playerLabel": "Al Iraqia",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
+      "image": "https://i.imgur.com/8qQouTW.jpg"
+    },
+    {
+      "title": "Al Iraqia Sport · العراقیة وەرزشی",
+      "playerLabel": "Al Iraqia Sport",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+      "image": "https://i.imgur.com/DrrlxTO.png"
+    },
+    {
+      "title": "Dijlah TV · دیجلە تیڤی",
+      "playerLabel": "Dijlah TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://ghaasiflu.online/Dijlah/index.m3u8",
+      "image": "https://i.imgur.com/kyzH3G5.png"
+    },
+    {
+      "title": "UTV Iraq · یو تی ڤی عێراق",
+      "playerLabel": "UTV Iraq",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8",
+      "image": "https://i.imgur.com/9qFHjnu.png"
+    },
+    {
+      "title": "Al Rasheed TV · ئەلڕەشید تیڤی",
+      "playerLabel": "Al Rasheed TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8",
+      "image": "https://i.imgur.com/ltyRjPK.png"
+    },
+    {
+      "title": "Samarra TV · سامەڕا تیڤی",
+      "playerLabel": "Samarra TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
+      "image": "https://i.imgur.com/7uQoIXi.png"
+    },
     {
       "title": "MBC 1 · ئێم بی سی ١",
       "playerLabel": "MBC 1",
@@ -64,123 +193,6 @@
       "label": "MOVIES · MULTI",
       "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
       "image": "https://i.imgur.com/lxWdjXG.png"
-    },
-    {
-      "title": "Al Jazeera Arabic · ئەلجەزیرە",
-      "playerLabel": "Al Jazeera Arabic",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8"
-    },
-    {
-      "title": "Al Jazeera Mubasher · ئەلجەزیرە مباشر",
-      "playerLabel": "Al Jazeera Mubasher",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
-      "image": "https://i.imgur.com/DfJI4t5.png"
-    },
-    {
-      "title": "Al Arabiya · ئەلعەرەبییە",
-      "playerLabel": "Al Arabiya",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
-    },
-    {
-      "title": "Al Hadath · ئەلحەدەس",
-      "playerLabel": "Al Hadath",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
-      "image": "https://i.imgur.com/De4SEWE.png"
-    },
-    {
-      "title": "Sky News Arabia · سکای نیوز عەرەبییە",
-      "playerLabel": "Sky News Arabia",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
-      "image": "https://i.imgur.com/SvjU4h6.png"
-    },
-    {
-      "title": "Asharq News · ئەلشەرق نیوز",
-      "playerLabel": "Asharq News",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
-      "image": "https://i.imgur.com/bqRC3sl.png"
-    },
-    {
-      "title": "Al Araby TV · ئەلعەرەبی تیڤی",
-      "playerLabel": "Al Araby TV",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
-      "image": "https://i.imgur.com/YMqWEe4.png"
-    },
-    {
-      "title": "Al Araby 2 · ئەلعەرەبی ٢",
-      "playerLabel": "Al Araby 2",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
-      "image": "https://i.imgur.com/Gp5mNea.png"
-    },
-    {
-      "title": "TRT Arabi · تی ئاڕ تی عەرەبی",
-      "playerLabel": "TRT Arabi",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
-      "image": "https://i.imgur.com/dEfI2M9.png"
-    },
-    {
-      "title": "Al Sharqiya · ئەلشەرقییە",
-      "playerLabel": "Al Sharqiya",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://indexforce.com/tvhighres/mystream/playlist.m3u8",
-      "image": "https://i.imgur.com/mJIG5IV.png"
-    },
-    {
-      "title": "Al Sharqiya News · ئەلشەرقییە نیوز",
-      "playerLabel": "Al Sharqiya News",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://indexforce.com/newshighres/mystream/playlist.m3u8",
-      "image": "https://i.imgur.com/PeAcXB9.png"
-    },
-    {
-      "title": "Al Iraqia · العراقیة",
-      "playerLabel": "Al Iraqia",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
-      "image": "https://i.imgur.com/8qQouTW.jpg"
-    },
-    {
-      "title": "Al Iraqia Sport · العراقیة وەرزشی",
-      "playerLabel": "Al Iraqia Sport",
-      "label": "SPORTS · MULTI",
-      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
-      "image": "https://i.imgur.com/DrrlxTO.png"
-    },
-    {
-      "title": "Dijlah TV · دیجلە تیڤی",
-      "playerLabel": "Dijlah TV",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://ghaasiflu.online/Dijlah/index.m3u8",
-      "image": "https://i.imgur.com/kyzH3G5.png"
-    },
-    {
-      "title": "UTV Iraq · یو تی ڤی عێراق",
-      "playerLabel": "UTV Iraq",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8",
-      "image": "https://i.imgur.com/9qFHjnu.png"
-    },
-    {
-      "title": "Al Rasheed TV · ئەلڕەشید تیڤی",
-      "playerLabel": "Al Rasheed TV",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8",
-      "image": "https://i.imgur.com/ltyRjPK.png"
-    },
-    {
-      "title": "Samarra TV · سامەڕا تیڤی",
-      "playerLabel": "Samarra TV",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
-      "image": "https://i.imgur.com/7uQoIXi.png"
     },
     {
       "title": "Makkah Quran TV · قورئانی پیرۆز (مەککە)",
