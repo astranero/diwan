@@ -68,6 +68,7 @@
         </div>
         <div id="player-status" class="player-status" role="status" hidden></div>
         <div id="cinema-error-card" class="cinema-error-card" role="alert" hidden>
+          <span id="cinema-error-code" class="cinema-error-code" dir="ltr" hidden></span>
           <p id="cinema-error-text" class="cinema-error-text"></p>
           <div id="cinema-error-actions" class="cinema-error-actions"></div>
         </div>
@@ -161,6 +162,7 @@
         <div class="settings-btn-row">
           <button type="button" id="sleep-btn" class="action-btn" aria-pressed="false"></button>
           <button type="button" id="tv-mode-btn" class="pill-btn compact-pill" aria-pressed="false">TV</button>
+          <button type="button" id="autoplay-tv-btn" class="pill-btn compact-pill" aria-pressed="false">Auto-play on TV</button>
           <span class="add-channels-wrap">
             <button type="button" id="add-channels-btn" class="pill-btn add-channels-btn">زیادکردنی کەناڵ</button>
             <span id="packs-count-badge" class="packs-badge" dir="ltr" aria-hidden="true">+26</span>
@@ -178,6 +180,7 @@
           <select id="category-filter" class="filter-select" aria-label="Category filter"></select>
         </div>
         <div class="settings-btn-row">
+          <button type="button" id="pin-favorites-btn" class="pill-btn compact-pill" aria-pressed="true">Pin Favorites</button>
           <button type="button" id="web-only-toggle" class="pill-btn compact-pill" aria-pressed="false">Web</button>
         </div>
         <div id="recent-strip" class="recent-strip" hidden></div>

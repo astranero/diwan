@@ -34,34 +34,58 @@ export function modalA11yGetFocusable(container) {
   return [...container.querySelectorAll(MODAL_A11Y_FOCUSABLE_SELECTOR)].filter(modalA11yIsVisibleFocusable);
 }
 
-/**
- * Trap Tab / Shift+Tab navigation inside an open modal or drawer.
- */
-export function modalA11yTrapFocus(event, container) {
-  if (!event || event.key !== "Tab" || !container) {
+const MODAL_A11Y_NATIVE_ARROW_TAGS = new Set(["INPUT", "SELECT", "TEXTAREA"]);
+
+function modalA11yStepVertical(event, container) {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+    return false;
+  }
+  const active = typeof document !== "undefined" ? document.activeElement : null;
+  if (active && MODAL_A11Y_NATIVE_ARROW_TAGS.has(String(active.tagName || "").toUpperCase())) {
     return false;
   }
   const focusables = modalA11yGetFocusable(container);
   if (!focusables.length) {
     return false;
   }
+  const curIdx = focusables.indexOf(active);
+  const delta = event.key === "ArrowDown" ? 1 : -1;
+  const nextIdx = curIdx === -1 ? (delta > 0 ? 0 : focusables.length - 1) : (curIdx + delta + focusables.length) % focusables.length;
+  event.preventDefault?.();
+  focusables[nextIdx].focus();
+  focusables[nextIdx].scrollIntoView?.({ block: "nearest" });
+  return true;
+}
+
+function modalA11yStepTab(event, container) {
+  const focusables = modalA11yGetFocusable(container);
+  if (!focusables.length) { return false; }
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
   const active = typeof document !== "undefined" ? document.activeElement : null;
-  if (event.shiftKey) {
-    if (active === first || !container.contains?.(active)) {
-      event.preventDefault?.();
-      last.focus();
-      return true;
-    }
-    return false;
+  const outside = !container.contains?.(active);
+  if (event.shiftKey && (active === first || outside)) {
+    event.preventDefault?.();
+    last.focus();
+    return true;
   }
-  if (active === last || !container.contains?.(active)) {
+  if (!event.shiftKey && (active === last || outside)) {
     event.preventDefault?.();
     first.focus();
     return true;
   }
   return false;
+}
+
+/**
+ * Trap Tab / Shift+Tab and Smart TV D-pad ArrowUp/ArrowDown navigation inside an open modal or drawer.
+ */
+export function modalA11yTrapFocus(event, container) {
+  if (!event || !container) { return false; }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    return modalA11yStepVertical(event, container);
+  }
+  return event.key === "Tab" ? modalA11yStepTab(event, container) : false;
 }
 
 /**

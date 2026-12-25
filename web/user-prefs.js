@@ -17,7 +17,23 @@ export const USER_PREF_KEYS = {
   multiviewSlots: "kurdish_tv_multiview_slots",
   viewCounts: "kurdish_tv_view_counts",
   datasetCache: "kurdish_tv_dataset_cache",
+  autoPlayTv: "kurdish_tv_autoplay_tv",
+  pinFavorites: "kurdish_tv_pin_favorites",
+  favPresetV1: "kurdish_tv_fav_preset_v1",
 };
+
+export const USER_PREFS_DEFAULT_FAVORITES = [
+  "RudawTV.iq",
+  "Kurdistan24.iq",
+  "KurdistanTV.iq",
+  "Kurdsat.iq",
+  "Channel8.iq",
+  "AlJazeeraArabic.qa",
+  "AlArabiya.ae",
+  "AlHadath.sa",
+  "MBC1.ae",
+  "MBCDrama.ae",
+];
 
 const USER_PREFS_MAX_RECENT = 6;
 const USER_PREFS_MAX_VIEW_KEYS = 200;
@@ -73,7 +89,41 @@ export function userPrefsLoadFavorites() {
 }
 
 export function userPrefsSaveFavorites(favSet) {
+  if (!favSet) { return; }
+  userPrefsWrite(USER_PREF_KEYS.favPresetV1, "1");
   userPrefsWrite(USER_PREF_KEYS.favorites, JSON.stringify([...favSet]));
+}
+
+/** Bind two-step confirmation on the Settings Sign Out button to prevent accidental TV logouts. */
+export function userPrefsBindSignOutConfirm(btn, getLabel, getConfirmLabel) {
+  if (!btn) { return; }
+  let armed = false;
+  let timer = null;
+  const reset = () => {
+    armed = false;
+    if (timer) { clearTimeout(timer); timer = null; }
+    btn.classList?.remove("is-confirming");
+    btn.textContent = getLabel();
+  };
+  btn.addEventListener("click", (evt) => {
+    if (armed) { reset(); return; }
+    evt.preventDefault();
+    armed = true;
+    btn.classList?.add("is-confirming");
+    btn.textContent = getConfirmLabel();
+    timer = setTimeout(reset, 5000);
+  });
+}
+
+/** Seed starter Kurdish + Arabic favorites once on a brand-new TV/device so #01-#10 stay familiar. */
+export function userPrefsSeedDefaultFavorites(currentFavs, availableChannels) {
+  if ((currentFavs && currentFavs.size > 0) || userPrefsRead(USER_PREF_KEYS.favPresetV1) === "1") {
+    return currentFavs;
+  }
+  const ids = new Set((availableChannels || []).map((c) => c.id));
+  const seeded = new Set(USER_PREFS_DEFAULT_FAVORITES.filter((id) => ids.has(id)));
+  userPrefsSaveFavorites(seeded);
+  return seeded;
 }
 
 function userPrefsReadId(key) {
@@ -351,7 +401,7 @@ const USER_PREFS_DOM_ID_MAP = {
   ambientCanvas: "ambient-canvas", cinemaControlsRoot: "cinema-controls-root",
   signalPill: "cinema-signal-pill", signalText: "cinema-signal-text", tuningOverlay: "cinema-tuning-overlay", tuningText: "cinema-tuning-text",
   cinemaHero: "cinema-hero", heroActions: "cinema-hero-actions", playerPlaceholder: "player-placeholder", playerStatus: "player-status",
-  errorCard: "cinema-error-card", errorText: "cinema-error-text", errorActions: "cinema-error-actions", nowChannelCrest: "now-channel-crest",
+  errorCard: "cinema-error-card", errorCode: "cinema-error-code", errorText: "cinema-error-text", errorActions: "cinema-error-actions", nowChannelCrest: "now-channel-crest",
   nowTitle: "now-channel-title", nowSecondary: "now-channel-secondary", nowEpg: "now-epg-line", nextEpg: "next-epg-line",
   nowEpgProgress: "now-epg-progress", nowEpgDesc: "now-epg-desc", favActiveBtn: "fav-active-btn", epgGuideBtn: "epg-guide-btn",
   epgDrawer: "epg-drawer", qualityWrap: "quality-wrap", qualityBtn: "quality-btn", qualityPopover: "quality-popover",
@@ -366,7 +416,7 @@ const USER_PREFS_DOM_ID_MAP = {
   settingsFiltersTitle: "settings-filters-title", settingsExportsTitle: "settings-exports-title",
   settingsShortcutsTitle: "settings-shortcuts-title", settingsAuthSection: "settings-auth-section",
   settingsSessionTitle: "settings-session-title", settingsSessionNote: "settings-session-note",
-  signOutBtn: "sign-out-btn",
+  signOutBtn: "sign-out-btn", autoPlayTvBtn: "autoplay-tv-btn", pinFavoritesBtn: "pin-favorites-btn",
   settingsDiagTitle: "settings-diag-title", settingsDiagCount: "settings-diag-count",
   diagCopyBtn: "diag-copy-btn", diagDownloadBtn: "diag-download-btn",
   diagClearBtn: "diag-clear-btn", diagStatus: "diag-status", diagLogList: "diag-log-list",
@@ -426,4 +476,23 @@ export async function userPrefsRefreshDatasets(opts) {
     }
   }
   return out;
+}
+
+/** Run a guarded 6-hour & visibilitychange background refresh loop for always-on TVs. */
+export function userPrefsCreateBackgroundRefresher(opts) {
+  const intervalMs = Number(opts.intervalMs || 6 * 60 * 60 * 1000);
+  let lastAt = Date.now();
+  let inFlight = false;
+  const runIfStale = async () => {
+    if (inFlight || Date.now() - lastAt < intervalMs) { return; }
+    inFlight = true;
+    try {
+      const next = await userPrefsRefreshDatasets(opts.getState());
+      lastAt = Date.now();
+      if (next.updated) { opts.onUpdated(next); }
+    } finally {
+      inFlight = false;
+    }
+  };
+  return { runIfStale };
 }

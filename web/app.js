@@ -7,11 +7,12 @@
 import { applyChromeLabels, syncFavToggleChrome, t } from "./i18n.js";
 import { errLogAttachGlobalHandlers, errLogMountSettingsPanel, errLogRecord } from "./error-log.js";
 import {
-  USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsGetTopViewedIds, userPrefsLoadFavorites, userPrefsLoadFlag,
-  userPrefsLoadInitialDatasets, userPrefsLoadLang, userPrefsLoadLastChannel,
-  userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsLoadViewCounts, userPrefsQueryAppDom,
-  userPrefsRecordRecent, userPrefsRecordSwitch, userPrefsRecordView, userPrefsRefreshDatasets,
-  userPrefsSaveFavorites, userPrefsSaveLang,
+  USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsBindSignOutConfirm, userPrefsCreateBackgroundRefresher,
+  userPrefsGetTopViewedIds, userPrefsLoadFavorites, userPrefsLoadFlag, userPrefsLoadInitialDatasets,
+  userPrefsLoadLang, userPrefsLoadLastChannel, userPrefsLoadMultiviewSlots, userPrefsLoadPreviousChannel,
+  userPrefsLoadRecent, userPrefsLoadViewCounts, userPrefsQueryAppDom, userPrefsRecordRecent,
+  userPrefsRecordSwitch, userPrefsRecordView, userPrefsSaveFavorites, userPrefsSaveFlag,
+  userPrefsSaveLang, userPrefsSaveMultiviewSlots, userPrefsSeedDefaultFavorites, userPrefsWrite,
 } from "./user-prefs.js";
 import { StreamPlayer } from "./player.js";
 import {
@@ -38,6 +39,8 @@ import {
 const dom = userPrefsQueryAppDom(document);
 
 const savedTvFlag = userPrefsLoadFlag(USER_PREF_KEYS.tvMode);
+const savedAutoPlayTv = userPrefsLoadFlag(USER_PREF_KEYS.autoPlayTv);
+const savedPinFavs = userPrefsLoadFlag(USER_PREF_KEYS.pinFavorites);
 const state = {
   lang: userPrefsLoadLang(), coreChannels: [], starterPacks: [],
   enabledPacks: loadEnabledPacks(), customChannels: loadCustomChannels(),
@@ -49,6 +52,8 @@ const state = {
   query: "", dialect: "all", category: "all", favoritesOnly: false, browserReadyOnly: false,
   activeChannel: null, activeMode: "none", viewMode: "watch", authActive: false,
   tvMode: savedTvFlag !== null ? savedTvFlag : detectTvEnvironment(),
+  autoPlayTv: savedAutoPlayTv === true,
+  pinFavorites: savedPinFavs !== false,
 };
 
 let quickTune = null;
@@ -66,9 +71,13 @@ function selectAndReveal(ch) {
 const player = new StreamPlayer({
   videoEl: dom.video, youtubeHostEl: dom.ytHost, statusEl: dom.playerStatus,
   castBtn: dom.castBtn, unmuteBtn: dom.unmuteBtn,
-  onError: (key) => cinemaStage.showError(key, state.activeChannel),
+  onError: (key) => cinemaStage.showError(key, state.activeChannel, player.lastErrorDetail ? `${String(state.activeChannel?.name_en || state.activeChannel?.id || "TV").replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase()} · ${player.lastErrorDetail}` : ""),
   onStateChange: (phase, detail) => {
     cinemaHud.syncAll();
+    if (phase === "error" && detail?.errorCode) {
+      cinemaStage.showError(detail.key || "streamError", detail.channel || state.activeChannel, detail.errorCode);
+      return;
+    }
     cinemaStage.setPlaybackState(phase, detail?.channel || detail || state.activeChannel);
   },
   onTelemetry: (info) => { cinemaHud.syncAll(); cinemaStage.updateTelemetry(info); },
@@ -94,6 +103,10 @@ const cinemaStage = cinemaStageCreateController({
   onSelectChannel: selectAndReveal, onZap: (d) => zapWithOsd(d), onLastChannel: () => recallLastChannel(),
   onRetry: () => { if (state.activeChannel) { state.activeMode = player.retry(); } },
   onTryYoutube: (ch) => selectChannel(ch, "youtube", false),
+  onReportBroken: (ch, code) => errLogRecord("user_report", `User reported broken stream (${code || "unknown"})`, {
+    fatal: true, channelId: ch?.id || "", channelName: ch?.name_en || ch?.name_kmr || ch?.id || "",
+    url: ch?.hls_url || "",
+  }),
   onTogglePlay: () => { player.togglePlayPause(); cinemaStage.syncControls(); },
   onToggleMute: toggleMuteShortcut, onSetVolume: (v) => { player.setVolume(v); cinemaStage.syncControls(); },
   onToggleFavorite: () => dom.favActiveBtn?.click(), onOpenGuide: () => { cinemaHud.closeQualityMenu(); epgGuide.toggle(); },
@@ -150,6 +163,11 @@ const channelManager = mountChannelManager({
   rootEl: dom.modalRoot, triggerEl: dom.addChannelsBtn, getLang: () => state.lang,
   getStarterPacks: () => state.starterPacks, getEnabledPacks: () => state.enabledPacks,
   getCustomChannels: () => state.customChannels, getRemoteSyncUrl: () => state.remoteSyncUrl,
+  getBackupPrefs: () => ({
+    favorites: [...state.favorites], lang: state.lang, tvMode: state.tvMode,
+    autoPlayTv: state.autoPlayTv, pinFavorites: state.pinFavorites,
+    multiviewSlots: userPrefsLoadMultiviewSlots(), viewCounts: state.viewCounts,
+  }),
   onTogglePack: (id, en) => { if (en) { state.enabledPacks.add(id); } else { state.enabledPacks.delete(id); } saveEnabledPacks(state.enabledPacks); rebuildVisibleCatalog(); },
   onAddCustomChannels: (added) => {
     const map = new Map(state.customChannels.map((c) => [c.id, c]));
@@ -164,15 +182,39 @@ const channelManager = mountChannelManager({
   onRestoreBackup: async (b) => {
     state.enabledPacks = new Set(b.enabledPacks); state.customChannels = b.customChannels; state.remoteSyncUrl = b.remoteSyncUrl;
     saveEnabledPacks(state.enabledPacks); saveCustomChannels(state.customChannels); saveRemoteSyncUrl(state.remoteSyncUrl);
+    applyRestoredPrefs(b);
     state.syncedChannels = state.remoteSyncUrl ? await fetchRemoteSyncChannels(state.remoteSyncUrl).catch(() => []) : []; rebuildVisibleCatalog();
   },
 });
 
+function applyRestoredPrefs(b) {
+  if (Array.isArray(b.favorites)) { state.favorites = new Set(b.favorites); userPrefsSaveFavorites(state.favorites); }
+  if (b.lang) { applyLanguageDirection(b.lang); }
+  if (typeof b.tvMode === "boolean") { applyTvMode(b.tvMode, true); }
+  if (typeof b.autoPlayTv === "boolean") { applyAutoPlayTv(b.autoPlayTv, true); }
+  if (typeof b.pinFavorites === "boolean") { applyPinFavorites(b.pinFavorites, true); }
+  if (Array.isArray(b.multiviewSlots)) { userPrefsSaveMultiviewSlots(b.multiviewSlots); }
+  if (b.viewCounts) { state.viewCounts = b.viewCounts; userPrefsWrite(USER_PREF_KEYS.viewCounts, JSON.stringify(b.viewCounts)); }
+}
+
 function getFilteredChannels() {
   return filterChannelList(state.channels, {
     favorites: state.favorites, favoritesOnly: state.favoritesOnly, browserReadyOnly: state.browserReadyOnly,
-    dialect: state.dialect, category: state.category, query: state.query, canPlayHls: (ch) => player.canPlayHls(ch),
+    dialect: state.dialect, category: state.category, query: state.query, pinFavorites: state.pinFavorites,
+    canPlayHls: (ch) => player.canPlayHls(ch),
   });
+}
+
+function resetAllFilters() {
+  state.query = ""; state.dialect = "all"; state.category = "all";
+  state.favoritesOnly = false; state.browserReadyOnly = false;
+  if (dom.searchInput) { dom.searchInput.value = ""; }
+  if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
+  if (dom.categorySelect) { dom.categorySelect.value = "all"; }
+  dom.webOnlyToggle?.classList?.remove("active");
+  dom.webOnlyToggle?.setAttribute?.("aria-pressed", "false");
+  syncFavToggleButton();
+  renderChannelGrid();
 }
 
 function syncFavToggleButton() { syncFavToggleChrome(dom.favToggle, state.favoritesOnly, state.lang); }
@@ -248,6 +290,7 @@ function renderChannelGrid(forcePicker = true) {
     formatNowEpg: (id) => epgGuideFormatNow(state.epgByChannel, id, state.lang),
     getEpgProgress: (id) => epgGuideGetProgress(state.epgByChannel, id),
     onSelect: selectAndReveal,
+    onResetFilters: resetAllFilters,
   });
   syncQuickSwitcher(list, forcePicker);
   renderDiscovery();
@@ -330,6 +373,26 @@ function zapWithOsd(delta) {
 
 function applyTvMode(enabled, persist = false) {
   state.tvMode = userPrefsApplyBodyMode("tv-mode", dom.tvModeBtn, USER_PREF_KEYS.tvMode, enabled, persist);
+  cinemaStage.syncControls();
+}
+
+function applyAutoPlayTv(enabled, persist = false) {
+  state.autoPlayTv = Boolean(enabled);
+  dom.autoPlayTvBtn?.classList?.toggle("active", state.autoPlayTv);
+  dom.autoPlayTvBtn?.setAttribute?.("aria-pressed", String(state.autoPlayTv));
+  if (persist) { userPrefsSaveFlag(USER_PREF_KEYS.autoPlayTv, state.autoPlayTv); }
+}
+
+function applyPinFavorites(enabled, persist = false) {
+  state.pinFavorites = Boolean(enabled);
+  dom.pinFavoritesBtn?.classList?.toggle("active", state.pinFavorites);
+  dom.pinFavoritesBtn?.setAttribute?.("aria-pressed", String(state.pinFavorites));
+  if (persist) { userPrefsSaveFlag(USER_PREF_KEYS.pinFavorites, state.pinFavorites); }
+  renderChannelGrid();
+}
+
+function bindSignOutConfirmation() {
+  userPrefsBindSignOutConfirm(dom.signOutBtn, () => t(state.lang, "signOutBtn"), () => t(state.lang, "signOutConfirmBtn"));
 }
 
 function hasOpenOverlay() {
@@ -376,6 +439,9 @@ function bindFilterEvents() {
   dom.modeQuadBtn?.addEventListener("click", () => setViewMode("quad"));
   dom.wallShortcutBtn?.addEventListener("click", () => setViewMode("wall"));
   dom.tvModeBtn?.addEventListener("click", () => applyTvMode(!state.tvMode, true));
+  dom.autoPlayTvBtn?.addEventListener("click", () => applyAutoPlayTv(!state.autoPlayTv, true));
+  dom.pinFavoritesBtn?.addEventListener("click", () => applyPinFavorites(!state.pinFavorites, true));
+  bindSignOutConfirmation();
   dom.addChannelsBtn.addEventListener("click", () => {
     clearPendingQuickTune(); cinemaHud.closeQualityMenu(); cinemaHud.closeSettings(); epgGuide.close(); channelManager.open();
   });
@@ -442,36 +508,23 @@ function bindRemoteControllers() {
   document.addEventListener("mousemove", () => { if (tvRemote.isFullscreen()) { cinemaHud.showHud(); } }, { passive: true });
 }
 
-const DATASET_REFRESH_MS = 6 * 60 * 60 * 1000;
-let lastDatasetRefreshAt = Date.now();
-let datasetRefreshInFlight = false;
-
-async function refreshDatasetsSilently() {
-  if (datasetRefreshInFlight) { return; }
-  datasetRefreshInFlight = true;
-  try {
-    const next = await userPrefsRefreshDatasets({
-      coreChannels: state.coreChannels, starterPacks: state.starterPacks,
-      epgByChannel: state.epgByChannel, syncedChannels: state.syncedChannels,
-      authActive: state.authActive, remoteSyncUrl: state.remoteSyncUrl,
-      parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels,
-    });
-    lastDatasetRefreshAt = Date.now();
-    if (!next.updated) { return; }
-    state.coreChannels = next.coreChannels;
-    state.starterPacks = next.starterPacks;
-    state.epgByChannel = next.epgByChannel;
-    state.syncedChannels = next.syncedChannels;
+const bgRefresher = userPrefsCreateBackgroundRefresher({
+  getState: () => ({
+    coreChannels: state.coreChannels, starterPacks: state.starterPacks,
+    epgByChannel: state.epgByChannel, syncedChannels: state.syncedChannels,
+    authActive: state.authActive, remoteSyncUrl: state.remoteSyncUrl,
+    parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels,
+  }),
+  onUpdated: (next) => {
+    state.coreChannels = next.coreChannels; state.starterPacks = next.starterPacks;
+    state.epgByChannel = next.epgByChannel; state.syncedChannels = next.syncedChannels;
     rebuildVisibleCatalog();
     if (state.activeChannel) {
-      const updatedActive = state.channels.find((c) => c.id === state.activeChannel.id);
-      if (updatedActive) { state.activeChannel = updatedActive; }
+      state.activeChannel = state.channels.find((c) => c.id === state.activeChannel.id) || state.activeChannel;
       renderActiveHeader();
     }
-  } finally {
-    datasetRefreshInFlight = false;
-  }
-}
+  },
+});
 
 function startPeriodicRefresh() {
   setInterval(() => {
@@ -483,13 +536,9 @@ function startPeriodicRefresh() {
     if (epgGuide.isOpen()) { epgGuide.refresh(); }
     if (state.viewMode === "wall") { channelWall.render(); }
     if (tvRemote?.isFullscreen() && !dom.hudBar?.classList?.contains("is-hidden")) { cinemaHud.showHud(); }
-    if (Date.now() - lastDatasetRefreshAt >= DATASET_REFRESH_MS) { refreshDatasetsSilently(); }
+    bgRefresher.runIfStale();
   }, 60000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && Date.now() - lastDatasetRefreshAt >= DATASET_REFRESH_MS) {
-      refreshDatasetsSilently();
-    }
-  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { bgRefresher.runIfStale(); } });
 }
 
 function registerGlobalAppBridge() {
@@ -531,7 +580,7 @@ async function init() {
   if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
   const diagPanel = mountDiagnosticsSupport();
   bindFilterEvents(); bindPlayerEvents(); bindRemoteControllers();
-  applyTvMode(state.tvMode, false); applyLanguageDirection(state.lang);
+  applyTvMode(state.tvMode, false); applyAutoPlayTv(state.autoPlayTv, false); applyLanguageDirection(state.lang);
   diagPanel.render();
   registerGlobalAppBridge();
   Object.assign(state, await userPrefsLoadInitialDatasets({
@@ -539,9 +588,17 @@ async function init() {
   }));
   if (dom.settingsAuthSection) { dom.settingsAuthSection.hidden = !state.authActive; }
   rebuildVisibleCatalog();
+  state.favorites = userPrefsSeedDefaultFavorites(state.favorites, state.channels);
+  applyPinFavorites(state.pinFavorites, false);
   const initial = state.channels.find((c) => c.id === userPrefsLoadLastChannel());
   if (initial) { state.activeChannel = initial; renderActiveHeader(); syncQuickSwitcher(getFilteredChannels(), true); renderDiscovery(); }
   cinemaStage.renderHero();
+  if (state.tvMode && state.autoPlayTv && initial) {
+    selectChannel(initial, "auto", false);
+  } else {
+    const startFocus = dom.heroActions?.querySelector?.("button") || dom.grid?.querySelector?.(".channel-row");
+    startFocus?.focus?.();
+  }
   startPeriodicRefresh();
   if ("serviceWorker" in navigator && window.location.protocol === "https:") { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
 }

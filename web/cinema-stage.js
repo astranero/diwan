@@ -175,6 +175,14 @@ function cinemaStageBuildErrorButtons(channel, lang, actions, msgKey) {
     frag.appendChild(makeBtn("play", t(lang, "tryYoutubeBtn"), "action-btn", () => actions.onTryYoutube?.(channel)));
   }
   frag.appendChild(makeBtn("chevronRight", t(lang, "nextChannelShort"), "action-btn", () => actions.onNext?.()));
+  if (typeof actions.onReportBroken === "function" && channel) {
+    const reportBtn = makeBtn("info", t(lang, "reportBrokenBtn"), "action-btn", () => {
+      actions.onReportBroken(channel, actions.errorCode || "");
+      reportBtn.disabled = true;
+      reportBtn.textContent = t(lang, "reportSentBtn");
+    });
+    frag.appendChild(reportBtn);
+  }
   return frag;
 }
 
@@ -228,21 +236,28 @@ function cinemaStageApplyPlaying(els, stageState, lang, scheduleFade) {
   }
 }
 
-function cinemaStageRenderErrorCard(els, msgKey, channel, opts) {
+function cinemaStageRenderErrorCard(els, msgKey, channel, opts, errorCode = "") {
   if (els.tuningOverlay) { els.tuningOverlay.hidden = true; }
   if (els.signalPill) { els.signalPill.hidden = true; }
   if (els.status) { els.status.hidden = true; }
   if (!els.errorCard || !els.errorText || !els.errorActions) { return; }
   const lang = opts.getLang();
+  if (els.errorCode) {
+    els.errorCode.textContent = errorCode || "";
+    els.errorCode.hidden = !errorCode;
+  }
   els.errorText.textContent = t(lang, msgKey || "streamError");
   els.errorActions.replaceChildren(
     cinemaStageBuildErrorButtons(channel, lang, {
       onRetry: opts.onRetry,
       onTryYoutube: opts.onTryYoutube,
       onNext: () => opts.onZap?.(1),
+      onReportBroken: opts.onReportBroken,
+      errorCode,
     }, msgKey)
   );
   els.errorCard.hidden = false;
+  els.errorActions.querySelector?.("button")?.focus?.();
 }
 
 /** Render Now/Next EPG text, semantic `<progress>`, and localized `<desc>` in the player dock. */
@@ -357,7 +372,7 @@ function cinemaStageApplyPhase(els, stageState, phase, channel, opts) {
 function cinemaStageRefreshLocale(els, stageState, opts) {
   const lang = opts.getLang();
   if (stageState.errorKey && els.errorCard && !els.errorCard.hidden) {
-    cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts);
+    cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts, stageState.errorCode);
     return;
   }
   if (stageState.phase === "tuning" || stageState.phase === "buffering") {
@@ -406,7 +421,7 @@ function cinemaStageNormalizeEls(raw = {}) {
     heroActions: raw.heroActions, placeholder: raw.placeholder || raw.playerPlaceholder,
     tuningOverlay: raw.tuningOverlay, tuningText: raw.tuningText,
     signalPill: raw.signalPill, signalText: raw.signalText,
-    status: raw.status || raw.playerStatus, errorCard: raw.errorCard,
+    status: raw.status || raw.playerStatus, errorCard: raw.errorCard, errorCode: raw.errorCode,
     errorText: raw.errorText, errorActions: raw.errorActions,
     ambientCanvas: raw.ambientCanvas, controlsRoot: raw.controlsRoot || raw.cinemaControlsRoot,
     video: raw.video,
@@ -420,7 +435,7 @@ export function cinemaStageCreateController(opts) {
   const els = cinemaStageNormalizeEls(opts.els);
   const stageState = {
     signalTimer: null, lastTelemetry: null, isPlaying: false,
-    phase: "idle", channel: null, errorKey: "", errorChannel: null,
+    phase: "idle", channel: null, errorKey: "", errorChannel: null, errorCode: "",
   };
   const ambient = ambientGlowCreateController({ canvasEl: els.ambientCanvas, stageEl: els.stage, videoEl: els.video });
   const controls = cinemaStageBuildControls(els, stageState, opts);
@@ -447,14 +462,15 @@ export function cinemaStageCreateController(opts) {
       if (stageState.isPlaying) { cinemaStageApplyPlaying(els, stageState, opts.getLang(), scheduleFade); }
       controls.sync();
     },
-    showError: (msgKey, ch) => {
+    showError: (msgKey, ch, errorCode = "") => {
       stageState.isPlaying = false;
       stageState.phase = "error";
       stageState.errorKey = msgKey || "streamError";
       stageState.errorChannel = ch || null;
+      stageState.errorCode = errorCode || "";
       ambient.stop();
       controls.sync();
-      cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts);
+      cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts, stageState.errorCode);
     },
     hideError: () => { stageState.errorKey = ""; if (els.errorCard) { els.errorCard.hidden = true; } },
     refreshLocale: () => { cinemaStageRefreshLocale(els, stageState, opts); controls.sync(); },

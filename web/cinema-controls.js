@@ -14,10 +14,16 @@ import { ktvIconSetButton } from "./icons.js";
 
 const CINEMA_CTRL_HIDE_MS = 3000;
 
-/** Detect desktop / fine-pointer environments that use custom on-video controls. */
+/** Detect desktop / fine-pointer environments that use custom on-video controls (disabled on pointer:none / TV Mode). */
 export function cinemaCtrlIsFinePointer(win = typeof window !== "undefined" ? window : null) {
+  if (typeof document !== "undefined" && document.body?.classList?.contains?.("tv-mode")) {
+    return false;
+  }
   if (!win || typeof win.matchMedia !== "function") {
     return true;
+  }
+  if (win.matchMedia("(pointer: none)").matches) {
+    return false;
   }
   const coarse = Boolean(win.matchMedia("(pointer: coarse)").matches);
   const fine = Boolean(win.matchMedia("(pointer: fine)").matches);

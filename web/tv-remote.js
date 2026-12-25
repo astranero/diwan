@@ -18,7 +18,11 @@ export function tvRemoteHideOsd() { return hideQuickOsd(); }
 export function tvRemoteCreateQuickTune(opts) { return createQuickTuneController(opts); }
 
 const TV_TIZEN_OWNED = new Set([427, 428, 403, 10009, 37, 39, "ChannelUp", "ChannelDown", "ColorF0Red", "ArrowLeft", "ArrowRight"]);
-const TV_ARROW_ZAP_BLOCKED_SELECTOR = '[role="tablist"], .category-chips, .recent-strip, .mode-switcher, .lang-switcher, .channel-wall-view, .multiview-stage';
+const TV_ARROW_ZAP_BLOCKED_SELECTOR = [
+  '[role="tablist"]', ".category-chips", ".recent-strip", ".mode-switcher", ".lang-switcher",
+  ".channel-wall-view", ".multiview-stage", ".cinema-hero", ".cinema-error-card",
+  ".cinema-hud-bar", ".player-controls", ".cinema-controls-overlay",
+].join(", ");
 const TV_UA_RE = /Tizen|SMART-TV|VIDAA|Hisense|Web0S|WebOS|NetCast|Android TV|AFT|BRAVIA|Viera|Odin\//i;
 const TV_DIRECT_ACTIONS = new Map([
   [427, "zap_up"], [428, "zap_down"], [403, "fullscreen"], [461, "back"], [10009, "back"],
@@ -248,9 +252,32 @@ function tvRemoteTryArrowZap(event, opts) {
   return true;
 }
 
+function tvRemoteTryBodyEnterList(event, opts) {
+  if (event.key !== "ArrowDown" || opts.isModalOpen?.() || tvRemoteIsFullscreen()) {
+    return false;
+  }
+  if (typeof opts.canArrowZap === "function" && !opts.canArrowZap()) {
+    return false;
+  }
+  const tag = String(event.target?.tagName || "").toUpperCase();
+  if (tag && tag !== "BODY" && tag !== "HTML") {
+    return false;
+  }
+  const dest = opts.getListFocusTarget?.();
+  if (dest?.focus) {
+    dest.focus();
+    return true;
+  }
+  return false;
+}
+
 function tvRemoteProcessKey(event, opts) {
   if (!event || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) {
     return false;
+  }
+  if (tvRemoteTryBodyEnterList(event, opts)) {
+    event.preventDefault?.();
+    return true;
   }
   if (tvRemoteTryArrowZap(event, opts)) {
     event.preventDefault?.();

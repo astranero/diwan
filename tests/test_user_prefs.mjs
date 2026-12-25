@@ -24,8 +24,11 @@ import {
 } from "../web/discovery-bar.js";
 import {
   filterChannelList,
+  renderChannelList,
   renderFilterControls,
 } from "../web/channel-grid.js";
+import { cinemaCtrlIsFinePointer } from "../web/cinema-controls.js";
+import { exportCustomBackup, parseCustomBackup } from "../web/stream-probe.js";
 import {
   modalA11yBindTablist,
   modalA11yCreateFocusManager,
@@ -322,5 +325,56 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     const res = renderFilterControls(dialectSel, catSel, mixed, { lang: "en", dialect: "all", category: "kurdish" });
     assert.equal(res.category, "kurdish");
     assert.deepEqual(catSel.children.slice(0, 3).map((o) => o.value), ["all", "kurdish", "arabic"]);
+  });
+
+  it("supports D-pad ArrowUp/ArrowDown in drawers, Pin Favorites Top, empty-list reset, TV controls guard & v2 backup", () => {
+    // 1. D-pad vertical stepping in modalA11yTrapFocus
+    const dlg = createEl("aside");
+    const b1 = createEl("button");
+    const b2 = createEl("button");
+    dlg.append(b1, b2);
+    b1.focus();
+    const downEvt = { key: "ArrowDown", prevented: false, preventDefault() { this.prevented = true; } };
+    assert.equal(modalA11yTrapFocus(downEvt, dlg), true);
+    assert.equal(downEvt.prevented, true);
+    assert.equal(globalThis.document.activeElement, b2);
+
+    // 2. Pin Favorites to Top keeps starred channels at #01-#N
+    const list = [
+      { id: "A", name_en: "A", category: "news", dialect: "ckb", browser_ok: true },
+      { id: "B", name_en: "B", category: "news", dialect: "ckb", browser_ok: true },
+      { id: "C", name_en: "C", category: "arabic", dialect: "multi", browser_ok: true },
+    ];
+    const pinned = filterChannelList(list, {
+      favorites: new Set(["C"]), favoritesOnly: false, browserReadyOnly: false,
+      dialect: "all", category: "all", query: "", pinFavorites: true, canPlayHls: () => true,
+    });
+    assert.deepEqual(pinned.map((c) => c.id), ["C", "A", "B"]);
+
+    // 3. Empty list renders 1-click "Show All Channels" reset button
+    const gridEl = createEl("div");
+    let resetCalls = 0;
+    renderChannelList(gridEl, [], { lang: "en", onResetFilters: () => { resetCalls += 1; } });
+    const resetBtn = gridEl.children[0]?.children?.find((c) => c.tagName === "BUTTON");
+    assert.ok(resetBtn && resetBtn.textContent.includes("Show All"));
+    resetBtn.dispatch("click");
+    assert.equal(resetCalls, 1);
+
+    // 4. Smart TV (pointer: none) keeps persistent dock buttons visible (cinemaCtrlIsFinePointer = false)
+    assert.equal(cinemaCtrlIsFinePointer({ matchMedia: (q) => ({ matches: q === "(pointer: none)" }) }), false);
+
+    // 5. v2 backup preserves favorites, TV flags, Multi-View slots, and view counts
+    const raw = exportCustomBackup({
+      enabledPacks: ["arabic_mbc_iraq"], customChannels: [], remoteSyncUrl: "",
+      favorites: ["RudawTV.iq", "AlJazeeraArabic.qa"], lang: "en",
+      tvMode: true, autoPlayTv: true, pinFavorites: true,
+      multiviewSlots: ["RudawTV.iq"], viewCounts: { "RudawTV.iq": 7 },
+    });
+    const parsed = parseCustomBackup(raw);
+    assert.deepEqual(parsed.favorites, ["RudawTV.iq", "AlJazeeraArabic.qa"]);
+    assert.equal(parsed.lang, "en");
+    assert.equal(parsed.autoPlayTv, true);
+    assert.equal(parsed.pinFavorites, true);
+    assert.deepEqual(parsed.viewCounts, { "RudawTV.iq": 7 });
   });
 });

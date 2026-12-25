@@ -350,10 +350,12 @@ function buildBackupRow(ctx) {
   const exportBtn = el("button", "action-btn", t(lang, "exportJsonBtn"));
   exportBtn.type = "button";
   exportBtn.addEventListener("click", () => {
+    const extraPrefs = typeof ctx.opts.getBackupPrefs === "function" ? ctx.opts.getBackupPrefs() : {};
     const json = exportCustomBackup({
       enabledPacks: [...ctx.opts.getEnabledPacks()],
       customChannels: ctx.opts.getCustomChannels(),
       remoteSyncUrl: ctx.opts.getRemoteSyncUrl(),
+      ...extraPrefs,
     });
     const blob = new Blob([json], { type: "application/json" });
     const link = document.createElement("a");

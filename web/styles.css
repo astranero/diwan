@@ -3855,6 +3855,42 @@ body.tv-mode select:focus {
   box-shadow: 0 0 0 6px var(--accent-glow);
 }
 
+body.tv-mode .topbar,
+body.tv-mode .action-btn,
+body.tv-mode .pill-btn,
+body.tv-mode .channel-row-meta,
+body.tv-mode .epg-strip,
+body.tv-mode .settings-note {
+  font-size: 1rem;
+}
+
+.cinema-error-code {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 198, 70, 0.45);
+  background: rgba(255, 198, 70, 0.14);
+  color: var(--accent-strong);
+  margin-bottom: 0.35rem;
+}
+
+.channel-empty-msg {
+  margin: 0 0 0.75rem;
+}
+
+.channel-empty-reset {
+  margin-top: 0.25rem;
+}
+
+.sign-out-btn.is-confirming {
+  background: rgba(220, 38, 38, 0.28);
+  border-color: rgba(248, 113, 113, 0.85);
+  color: #fecaca;
+}
+
 /* ---------- Fullscreen Mode (body.tv-fullscreen) ---------- */
 body.tv-fullscreen .topbar,
 body.tv-fullscreen .channel-panel,

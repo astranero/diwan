@@ -438,15 +438,22 @@ export async function probeM3uBatch(candidates, options = {}) {
 }
 
 /**
- * Serialize user settings (enabled packs, custom channels, remote sync URL) as JSON.
+ * Serialize user settings (packs, custom channels, remote sync, favorites & TV prefs) as JSON.
  */
 export function exportCustomBackup(data) {
   return JSON.stringify(
     {
-      schema_version: 1,
+      schema_version: 2,
       enabled_packs: Array.isArray(data.enabledPacks) ? data.enabledPacks : [],
       custom_channels: Array.isArray(data.customChannels) ? data.customChannels : [],
       remote_sync_url: typeof data.remoteSyncUrl === "string" ? data.remoteSyncUrl : "",
+      favorites: Array.isArray(data.favorites) ? data.favorites : [],
+      lang: typeof data.lang === "string" ? data.lang : "",
+      tv_mode: typeof data.tvMode === "boolean" ? data.tvMode : null,
+      autoplay_tv: typeof data.autoPlayTv === "boolean" ? data.autoPlayTv : null,
+      pin_favorites: typeof data.pinFavorites === "boolean" ? data.pinFavorites : null,
+      multiview_slots: Array.isArray(data.multiviewSlots) ? data.multiviewSlots : [],
+      view_counts: data.viewCounts && typeof data.viewCounts === "object" ? data.viewCounts : {},
     },
     null,
     2
@@ -470,6 +477,31 @@ function normalizeBackupChannel(ch) {
   });
 }
 
+function parseStringArray(val, maxLen = 500) {
+  if (!Array.isArray(val)) { return null; }
+  return val.filter((id) => typeof id === "string" && id.trim()).slice(0, maxLen);
+}
+
+function parseBoolOrNull(val) {
+  return typeof val === "boolean" ? val : null;
+}
+
+function parseBackupPrefs(parsed) {
+  const lang = typeof parsed.lang === "string" && ["ckb", "kmr", "en"].includes(parsed.lang) ? parsed.lang : "";
+  const viewCounts = parsed.view_counts && typeof parsed.view_counts === "object" && !Array.isArray(parsed.view_counts)
+    ? parsed.view_counts
+    : null;
+  return {
+    favorites: parseStringArray(parsed.favorites),
+    lang,
+    tvMode: parseBoolOrNull(parsed.tv_mode),
+    autoPlayTv: parseBoolOrNull(parsed.autoplay_tv),
+    pinFavorites: parseBoolOrNull(parsed.pin_favorites),
+    multiviewSlots: parseStringArray(parsed.multiview_slots, 4),
+    viewCounts,
+  };
+}
+
 /**
  * Parse and validate an imported custom backup JSON payload (filters disallowed URLs).
  */
@@ -478,11 +510,10 @@ export function parseCustomBackup(jsonText) {
   if (!parsed || typeof parsed !== "object") {
     throw new Error("Invalid backup JSON");
   }
-  const rawPacks = Array.isArray(parsed.enabled_packs) ? parsed.enabled_packs : [];
-  const enabledPacks = rawPacks.filter((id) => typeof id === "string" && id.trim());
+  const enabledPacks = parseStringArray(parsed.enabled_packs) || [];
   const rawChannels = Array.isArray(parsed.custom_channels) ? parsed.custom_channels : [];
   const customChannels = rawChannels.map(normalizeBackupChannel).filter(Boolean);
   const rawSync = typeof parsed.remote_sync_url === "string" ? parsed.remote_sync_url.trim() : "";
   const remoteSyncUrl = isAllowedCustomUrl(rawSync) ? rawSync : "";
-  return { enabledPacks, customChannels, remoteSyncUrl };
+  return { enabledPacks, customChannels, remoteSyncUrl, ...parseBackupPrefs(parsed) };
 }

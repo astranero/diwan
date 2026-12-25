@@ -289,7 +289,19 @@ export function renderChannelList(listEl, channels, ctx) {
   if (!channels.length) {
     const empty = document.createElement("div");
     empty.className = "channel-empty";
-    empty.textContent = t(ctx.lang, "noMatchingChannels");
+    if (typeof ctx.onResetFilters === "function") {
+      const msg = document.createElement("p");
+      msg.className = "channel-empty-msg";
+      msg.textContent = t(ctx.lang, "noMatchingChannels");
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "pill-btn active channel-empty-reset";
+      resetBtn.textContent = t(ctx.lang, "showAllChannelsBtn");
+      resetBtn.addEventListener("click", () => ctx.onResetFilters());
+      empty.append(msg, resetBtn);
+    } else {
+      empty.textContent = t(ctx.lang, "noMatchingChannels");
+    }
     listEl.replaceChildren(empty);
     return;
   }
@@ -474,23 +486,27 @@ function channelMatchesCategoryFilter(ch, category) {
   return ch.category === category;
 }
 
+function pinFavoriteChannels(filtered, favorites) {
+  const pinned = [];
+  const rest = [];
+  for (const ch of filtered) {
+    if (favorites.has(ch.id)) { pinned.push(ch); } else { rest.push(ch); }
+  }
+  return [...pinned, ...rest];
+}
+
+function channelMatchesFilters(ch, opts) {
+  if (opts.favoritesOnly && !opts.favorites.has(ch.id)) { return false; }
+  if (opts.browserReadyOnly && !opts.canPlayHls(ch)) { return false; }
+  if (opts.dialect !== "all" && ch.dialect !== opts.dialect) { return false; }
+  if (opts.category !== "all" && !channelMatchesCategoryFilter(ch, opts.category)) { return false; }
+  return matchesChannelQuery(ch, opts.query);
+}
+
 /** Filter channels by favorites, browser HLS capability, dialect, category, and search query. */
 export function filterChannelList(channels, opts) {
-  return channels.filter((ch) => {
-    if (opts.favoritesOnly && !opts.favorites.has(ch.id)) {
-      return false;
-    }
-    if (opts.browserReadyOnly && !opts.canPlayHls(ch)) {
-      return false;
-    }
-    if (opts.dialect !== "all" && ch.dialect !== opts.dialect) {
-      return false;
-    }
-    if (opts.category !== "all" && !channelMatchesCategoryFilter(ch, opts.category)) {
-      return false;
-    }
-    return matchesChannelQuery(ch, opts.query);
-  });
+  const filtered = channels.filter((ch) => channelMatchesFilters(ch, opts));
+  return opts.pinFavorites && opts.favorites?.size ? pinFavoriteChannels(filtered, opts.favorites) : filtered;
 }
 
 /** Handle ArrowUp / ArrowDown / Home / End navigation inside the channel listbox. */
