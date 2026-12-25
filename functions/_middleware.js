@@ -11,6 +11,8 @@
  *   for Samsung Media Station X and Tizen Remote Auto-Sync without 302 redirects.
  */
 
+import { dispatchErrorWebhook, renderLoginHtml, resolveLoginLang } from "./auth-view.js";
+
 const COOKIE_NAME = "ktv_session";
 export const COOKIE_MAX_AGE_SECONDS = 400 * 24 * 60 * 60; // 34,560,000s (400 days — RFC 6265bis / Chromium 111 / Safari max)
 const LEGACY_SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days for explicit finite-TTL tokens
@@ -320,114 +322,13 @@ function handleLogoutRequest(request, isHttps, hasPassphrase) {
   });
 }
 
-const LOGIN_COPY = {
-  en: {
-    lang: "en", dir: "ltr", title: "Diwan — Family Access", badge: "LIVE TV · KURDISH & ARABIC",
-    heading: "Diwan", subtitle: "Private family live television",
-    placeholder: "Enter household passphrase", submit: "Sign In",
-    error: "Incorrect passphrase. Please try again.",
-    persist: "Stays signed in on this TV across stops & restarts until browser memory is cleared.",
-  },
-  ckb: {
-    lang: "ckb", dir: "rtl", title: "دیوان — چوونەژوورەوە", badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
-    heading: "دیوان", subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
-    placeholder: "وشەی نهێنی بنووسە", submit: "چوونەژوورەوە",
-    error: "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
-    persist: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
-  },
-  kmr: {
-    lang: "kmr", dir: "ltr", title: "Dîwan — Têketina Malbatî", badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
-    heading: "Dîwan", subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
-    placeholder: "Şîfreya malbatê binivîse", submit: "Têkeve",
-    error: "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
-    persist: "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
-  },
-};
-
-const LOGIN_LANG_TABS = [
-  ["en", "English"],
-  ["ckb", "سۆرانی"],
-  ["kmr", "Kurmancî"],
-];
-
-function resolveLoginLang(queryLang, acceptLangHeader) {
-  const q = String(queryLang || "").trim().toLowerCase();
-  if (q === "en" || q === "ckb" || q === "kmr") {
-    return q;
-  }
-  const accept = String(acceptLangHeader || "").toLowerCase();
-  if (accept.includes("ckb")) {
-    return "ckb";
-  }
-  if (accept.includes("kmr") || /\bku\b/.test(accept)) {
-    return "kmr";
-  }
-  return "en";
-}
-
-function renderLoginHtml(hasError, langCode = "en") {
-  const copy = LOGIN_COPY[langCode] || LOGIN_COPY.en;
-  const errBlock = hasError
-    ? `<p class="login-error" role="alert">${copy.error}</p>`
-    : "";
-  const langLinks = LOGIN_LANG_TABS.map(([code, label]) => {
-    const active = code === copy.lang ? ' active" aria-current="page' : "";
-    const href = hasError ? `/_auth/login?lang=${code}&amp;err=1` : `/_auth/login?lang=${code}`;
-    return `<a class="login-lang-link${active}" href="${href}">${label}</a>`;
-  }).join("");
-  return `<!DOCTYPE html>
-<html lang="${copy.lang}" dir="${copy.dir}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#05070d">
-  <title>${copy.title}</title>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body class="login-shell">
-  <main class="login-card">
-    <nav class="login-lang-nav" aria-label="Language">${langLinks}</nav>
-    <div class="login-crest-wrap">
-      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Diwan">
-    </div>
-    <p class="login-badge">${copy.badge}</p>
-    <h1>${copy.heading}</h1>
-    <p class="login-subtitle">${copy.subtitle}</p>
-    ${errBlock}
-    <form class="login-form" method="POST" action="/_auth/login">
-      <input type="hidden" name="lang" value="${copy.lang}">
-      <input
-        id="login-passphrase"
-        class="login-input"
-        type="password"
-        name="passphrase"
-        autocomplete="current-password"
-        enterkeyhint="go"
-        aria-label="${copy.placeholder}"
-        placeholder="${copy.placeholder}"
-        required
-        autofocus
-      >
-      <button class="login-submit" type="submit">${copy.submit}</button>
-    </form>
-    <p class="login-persist-note">${copy.persist}</p>
-  </main>
-</body>
-</html>`;
-}
-
 async function handleLoginRequest(request, env, isHttps) {
   if (request.method === "GET") {
     const reqUrl = new URL(request.url);
     const hasError = reqUrl.searchParams.get("err") === "1";
+    const showPass = reqUrl.searchParams.get("show") === "1";
     const langCode = resolveLoginLang(reqUrl.searchParams.get("lang"), request.headers.get("Accept-Language"));
-    return new Response(renderLoginHtml(hasError, langCode), {
+    return new Response(renderLoginHtml(hasError, langCode, showPass), {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
@@ -528,23 +429,46 @@ function sanitizeClientErrorEntry(body) {
   };
 }
 
-async function handleErrorLogRequest(request, env) {
-  if (request.method !== "POST") {
-    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+async function isAuthorizedErrorLogRequest(request, url, env) {
+  const expectedToken = String(env?.TV_SYNC_TOKEN || "");
+  const { token } = extractTvSyncToken(request, url);
+  if (expectedToken && (await verifyPassphraseConstantTime(token, expectedToken))) {
+    return true;
   }
   const passphrase = String(env?.ACCESS_PASSPHRASE || "");
-  if (passphrase) {
-    const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
-    if (!(await verifySessionToken(cookieToken, String(env.SESSION_SIGNING_SECRET || passphrase)))) {
-      return new Response("Unauthorized", { status: 401, headers: { "Cache-Control": "no-store" } });
-    }
+  if (!passphrase) { return true; }
+  const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
+  return verifySessionToken(cookieToken, String(env.SESSION_SIGNING_SECRET || passphrase));
+}
+
+async function handleErrorLogRequest(context, url) {
+  const { request, env } = context;
+  const corsHeaders = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-TV-Sync-Token",
+    "Cache-Control": "no-store",
+  };
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { ...corsHeaders, Allow: "POST, OPTIONS" } });
+  }
+  if (!(await isAuthorizedErrorLogRequest(request, url, env))) {
+    return new Response("Unauthorized", { status: 401, headers: corsHeaders });
   }
   const parsed = await parseBoundedJsonBody(request);
   if (!parsed.body) {
-    return new Response(parsed.status === 413 ? "Payload Too Large" : "Bad Request", { status: parsed.status, headers: { "Cache-Control": "no-store" } });
+    return new Response(parsed.status === 413 ? "Payload Too Large" : "Bad Request", { status: parsed.status, headers: corsHeaders });
   }
-  console.error("[KTV_CLIENT_ERROR]", JSON.stringify(sanitizeClientErrorEntry(parsed.body)));
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  const entry = sanitizeClientErrorEntry(parsed.body);
+  console.error("[KTV_CLIENT_ERROR]", JSON.stringify(entry));
+  if (env?.ERROR_WEBHOOK_URL) {
+    const task = dispatchErrorWebhook(entry, env, request);
+    if (typeof context.waitUntil === "function") { context.waitUntil(task); } else { await task; }
+  }
+  return new Response(null, { status: 204, headers: corsHeaders });
 }
 
 /**
@@ -557,7 +481,7 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   if (url.pathname === "/_logs/error") {
-    return handleErrorLogRequest(request, env);
+    return handleErrorLogRequest(context, url);
   }
   if (isTvSyncPath(url.pathname)) {
     return handleTvSyncRequest(request, url, env, next);

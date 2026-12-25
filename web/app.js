@@ -71,6 +71,7 @@ function selectAndReveal(ch) {
 const player = new StreamPlayer({
   videoEl: dom.video, youtubeHostEl: dom.ytHost, statusEl: dom.playerStatus,
   castBtn: dom.castBtn, unmuteBtn: dom.unmuteBtn,
+  onZap: (d) => zapWithOsd(d),
   onError: (key) => cinemaStage.showError(key, state.activeChannel, player.lastErrorDetail ? `${String(state.activeChannel?.name_en || state.activeChannel?.id || "TV").replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase()} · ${player.lastErrorDetail}` : ""),
   onStateChange: (phase, detail) => {
     cinemaHud.syncAll();

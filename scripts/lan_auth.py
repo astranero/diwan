@@ -139,6 +139,8 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "subtitle": "Private family live television",
         "placeholder": "Enter household passphrase",
         "submit": "Sign In",
+        "show_pass": "Show password",
+        "hide_pass": "Hide password",
         "error": "Incorrect passphrase. Please try again.",
         "persist": "Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.",
     },
@@ -151,6 +153,8 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "subtitle": "تەلەڤیزیۆنی تایبەتی خێزانی",
         "placeholder": "وشەی نهێنی بنووسە",
         "submit": "چوونەژوورەوە",
+        "show_pass": "پیشاندانی وشەی نهێنی",
+        "hide_pass": "شاردنەوەی وشەی نهێنی",
         "error": "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
         "persist": "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
     },
@@ -163,6 +167,8 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "subtitle": "Televîzyona zindî ya taybet ji bo malbatê",
         "placeholder": "Şîfreya malbatê binivîse",
         "submit": "Têkeve",
+        "show_pass": "Şîfreyê nîşan bide",
+        "hide_pass": "Şîfreyê veşêre",
         "error": "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
         "persist": "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
     },
@@ -183,15 +189,28 @@ def resolve_login_lang(query_lang: str | None, accept_lang: str | None) -> str:
     return "en"
 
 
-def render_login_html(has_error: bool, lang_code: str = "en") -> bytes:
-    """Render the clean Cinema v2 login HTML with EN / Sorani / Kurmanji switcher."""
+def _build_login_href(lang_code: str, has_error: bool, show_pass: bool) -> str:
+    """Build relative /_auth/login href preserving lang, err, and show flags."""
+    parts = [f"lang={lang_code}"]
+    if has_error:
+        parts.append("err=1")
+    if show_pass:
+        parts.append("show=1")
+    return "/_auth/login?" + "&amp;".join(parts)
+
+
+def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = False) -> bytes:
+    """Render the clean Cinema v2 login HTML with EN / Sorani / Kurmanji & Show/Hide switcher."""
     copy = LOGIN_COPY.get(lang_code, LOGIN_COPY["en"])
     err_block = f'<p class="login-error" role="alert">{copy["error"]}</p>' if has_error else ""
     tabs_html = "".join(
         f'<a class="login-lang-link{" active\" aria-current=\"page" if code == copy["lang"] else ""}" '
-        f'href="/_auth/login?lang={code}{"&amp;err=1" if has_error else ""}">{label}</a>'
+        f'href="{_build_login_href(code, has_error, show_pass)}">{label}</a>'
         for code, label in LOGIN_LANG_TABS
     )
+    input_type = "text" if show_pass else "password"
+    toggle_href = _build_login_href(copy["lang"], has_error, not show_pass)
+    toggle_label = copy["hide_pass"] if show_pass else copy["show_pass"]
     html = f"""<!DOCTYPE html>
 <html lang="{copy['lang']}" dir="{copy['dir']}">
 <head>
@@ -222,7 +241,7 @@ def render_login_html(has_error: bool, lang_code: str = "en") -> bytes:
       <input
         id="login-passphrase"
         class="login-input"
-        type="password"
+        type="{input_type}"
         name="passphrase"
         autocomplete="current-password"
         enterkeyhint="go"
@@ -231,6 +250,7 @@ def render_login_html(has_error: bool, lang_code: str = "en") -> bytes:
         required
         autofocus
       >
+      <a class="login-show-link" href="{toggle_href}">{toggle_label}</a>
       <button class="login-submit" type="submit">{copy['submit']}</button>
     </form>
     <p class="login-persist-note">{copy['persist']}</p>
@@ -319,8 +339,9 @@ def _serve_login_page(handler: Any) -> None:
     """Write the localized Cinema v2 login page with strict no-script CSP."""
     qs = parse_qs(urlsplit(handler.path).query or "", keep_blank_values=True)
     has_err = (qs.get("err") or [""])[0] == "1"
+    show_pass = (qs.get("show") or [""])[0] == "1"
     lang_code = resolve_login_lang((qs.get("lang") or [""])[0], handler.headers.get("Accept-Language"))
-    body = render_login_html(has_err, lang_code)
+    body = render_login_html(has_err, lang_code, show_pass)
     handler.send_response(HTTPStatus.OK)
     handler.send_header("Content-Type", "text/html; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))

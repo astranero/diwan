@@ -3891,6 +3891,20 @@ body.tv-mode .settings-note {
   color: #fecaca;
 }
 
+.login-show-link {
+  align-self: flex-end;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.15rem 0.25rem;
+}
+
+.login-show-link:hover,
+.login-show-link:focus {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
 /* ---------- Fullscreen Mode (body.tv-fullscreen) ---------- */
 body.tv-fullscreen .topbar,
 body.tv-fullscreen .channel-panel,

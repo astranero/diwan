@@ -98,15 +98,20 @@ CSS_SHORTHAND_FALLBACKS = {
 }
 
 
-def _ensure_hls_js(cache_path: Path, override_path: Path | None = None) -> bytes:
-    """Return verified hls.min.js bytes from override path, /tmp cache, or CDN."""
+def _ensure_hls_js(
+    cache_path: Path,
+    override_path: Path | None = None,
+    vendor_path: Path | None = None,
+) -> bytes:
+    """Return verified hls.min.js bytes from override, self-hosted web/vendor, /tmp cache, or CDN."""
     if override_path is not None:
         return override_path.read_bytes()
-    if cache_path.exists():
-        cached = cache_path.read_bytes()
-        digest = base64.b64encode(hashlib.sha384(cached).digest()).decode("ascii")
-        if digest == HLS_JS_SHA384:
-            return cached
+    for candidate in (vendor_path, cache_path):
+        if candidate is not None and candidate.exists():
+            cached = candidate.read_bytes()
+            digest = base64.b64encode(hashlib.sha384(cached).digest()).decode("ascii")
+            if digest == HLS_JS_SHA384:
+                return cached
     resp = http_fetch(HLS_JS_URL, {"User-Agent": USER_AGENT}, 15.0, 2 * 1024 * 1024)
     if resp.status != 200:
         raise RuntimeError(f"Failed to download hls.min.js: HTTP {resp.status}")
@@ -146,6 +151,7 @@ def _rewrite_tizen_index_html(html_text: str) -> str:
     """Rewrite web/index.html for offline Tizen file:// execution and avplay object."""
     out = re.sub(r"<link[^>]*rel=\"manifest\"[^>]*>\s*", "", html_text)
     out = re.sub(r"<script[^>]*cdn\.jsdelivr\.net[^>]*></script>\s*", "", out, flags=re.DOTALL)
+    out = re.sub(r"<script[^>]*vendor/hls\.min\.js[^>]*></script>\s*", "", out, flags=re.DOTALL)
     out = re.sub(r"<script[^>]*gstatic\.com[^>]*></script>\s*", "", out, flags=re.DOTALL)
     out = re.sub(r"<script[^>]*type=\"module\"[^>]*app\.js[^>]*></script>", "", out)
     av_tag = (
@@ -198,7 +204,11 @@ def build_tizen_widget(
     shutil.copy2(tizen_dir / "tv-adapter.js", stage_dir / "tv-adapter.js")
     _copy_static_web_assets(web_dir, stage_dir)
 
-    hls_bytes = _ensure_hls_js(work_dir / "vendor" / "hls.min.js", hls_js_override)
+    hls_bytes = _ensure_hls_js(
+        work_dir / "vendor" / "hls.min.js",
+        hls_js_override,
+        vendor_path=web_dir / "vendor" / "hls.min.js",
+    )
     (stage_dir / "vendor").mkdir(parents=True, exist_ok=True)
     (stage_dir / "vendor" / "hls.min.js").write_bytes(hls_bytes)
 

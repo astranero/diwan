@@ -144,6 +144,32 @@ export function playerRecHandleNonFatal(hls, data, mediaErrType, callbacks) {
   }
 }
 
+function playerRecBuildMediaMetadata(channel) {
+  if (typeof globalThis.MediaMetadata !== "function") { return null; }
+  const logo = typeof channel.logo === "string" && channel.logo.startsWith("https://") ? channel.logo : "";
+  return new globalThis.MediaMetadata({
+    title: channel.name_en || channel.name_kmr || channel.name_ckb || channel.id,
+    artist: "Diwan Live TV",
+    album: channel.category || "Live",
+    artwork: logo ? [{ src: logo, sizes: "512x512", type: "image/png" }] : [],
+  });
+}
+
+/** Sync lock-screen / AirPlay Media Session metadata and CH-/CH+ handlers when supported. */
+export function playerRecUpdateMediaSession(channel, handlers = {}) {
+  const ms = globalThis.navigator?.mediaSession;
+  if (!ms) { return; }
+  try {
+    ms.metadata = channel ? playerRecBuildMediaMetadata(channel) : null;
+    if (!channel) { return; }
+    for (const [name, fn] of [["previoustrack", handlers.onPrev], ["nexttrack", handlers.onNext], ["play", handlers.onPlay], ["pause", handlers.onPause]]) {
+      if (typeof fn === "function") { ms.setActionHandler(name, fn); }
+    }
+  } catch {
+    // Ignore unsupported MediaSession actions on Smart TV browsers.
+  }
+}
+
 /** Guarded Screen Wake Lock wrapper so TVs/tablets stay awake during live playback. */
 export function playerRecCreateWakeLock() {
   let sentinel = null;

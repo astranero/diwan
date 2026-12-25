@@ -411,6 +411,76 @@ describe("Cloudflare Pages Signed HttpOnly Cookie Middleware", () => {
     assert.equal(headerOk.status, 200);
     assert.equal(headerOk.headers.get("Access-Control-Allow-Origin"), "*");
   });
+
+  it("supports zero-JS Show/Hide password toggle, TV_SYNC_TOKEN on /_logs/error, and optional deduped ERROR_WEBHOOK_URL", async () => {
+    const shownPage = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/login?lang=en&show=1"),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    const shownHtml = await shownPage.text();
+    assert.ok(shownHtml.includes('type="text"'));
+    assert.ok(shownHtml.includes("Hide password"));
+    assert.ok(!/<script\b/i.test(shownHtml), "Show/Hide login toggle must remain zero-JS");
+
+    const origFetch = globalThis.fetch;
+    const webhookCalls = [];
+    globalThis.fetch = async (url, init) => {
+      webhookCalls.push({ url, init });
+      return new Response("ok", { status: 200 });
+    };
+    try {
+      const env = {
+        ACCESS_PASSPHRASE: SECRET,
+        TV_SYNC_TOKEN: "tv-sync-secret",
+        ERROR_WEBHOOK_URL: "https://ntfy.sh/diwan-family-alerts",
+      };
+      const payload = JSON.stringify({
+        kind: "hls_stall_failover",
+        channelId: "Kurdistan24.iq",
+        channelName: "Kurdistan 24",
+        detail: "Playback stalled permanently",
+        meta: { fatal: true, httpStatus: 503 },
+      });
+      const r1 = await onRequest({
+        request: new Request("https://kurd.example.pages.dev/_logs/error?token=tv-sync-secret", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: payload,
+        }),
+        env,
+        next: async () => new Response("unused"),
+      });
+      assert.equal(r1.status, 204);
+      assert.equal(r1.headers.get("Access-Control-Allow-Origin"), "*");
+      assert.equal(webhookCalls.length, 1);
+      assert.ok(webhookCalls[0].init.body.includes("Kurdistan 24"));
+
+      // Second identical error within 5 minutes is deduped cleanly
+      const r2 = await onRequest({
+        request: new Request("https://kurd.example.pages.dev/_logs/error?token=tv-sync-secret", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: payload,
+        }),
+        env,
+        next: async () => new Response("unused"),
+      });
+      assert.equal(r2.status, 204);
+      assert.equal(webhookCalls.length, 1, "Duplicate error webhook must be suppressed within cooldown");
+
+      // Explicit manual user_report always bypasses dedupe
+      const r3 = await onRequest({
+        request: new Request("https://kurd.example.pages.dev/_logs/error?token=tv-sync-secret", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: "user_report", channelId: "Kurdistan24.iq", channelName: "Kurdistan 24", detail: "Manual report" }),
+        }),
+        env,
+        next: async () => new Response("unused"),
+      });
+      assert.equal(r3.status, 204);
+      assert.equal(webhookCalls.length, 2);
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });
 
 describe("XMLTV EPG time & Now/Next lookup helpers", () => {

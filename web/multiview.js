@@ -8,6 +8,7 @@
 
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { channelDisplayName, t } from "./i18n.js";
+import { errLogRecord } from "./error-log.js";
 import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
 import { ktvIconSetButton } from "./icons.js";
 import { modalA11yCreateFocusManager, modalA11yTrapFocus } from "./modal-a11y.js";
@@ -122,8 +123,19 @@ function multiviewDestroySlotMedia(slot) {
   }
 }
 
+function multiviewLogFatalHlsError(data, channel) {
+  errLogRecord("multiview_hls_error", `${data.type || "unknown"}/${data.details || "error"}`, {
+    fatal: true,
+    channelId: channel?.id || "",
+    channelName: channel?.name_en || channel?.id || "",
+    httpStatus: data.response?.code,
+    url: data.frag?.url || data.url || channel?.hls_url || "",
+  });
+}
+
 function multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls) {
   if (slot.hls !== hls || !data?.fatal) { return; }
+  multiviewLogFatalHlsError(data, channel);
   const mediaType = HlsCtor.ErrorTypes?.MEDIA_ERROR || "mediaError";
   const netType = HlsCtor.ErrorTypes?.NETWORK_ERROR || "networkError";
   if (data.type === mediaType && slot.mediaRecoveries < 1 && typeof hls.recoverMediaError === "function") {

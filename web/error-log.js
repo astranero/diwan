@@ -10,8 +10,14 @@ import { t, tFormat } from "./i18n.js";
 export const ERR_LOG_STORAGE_KEY = "kurdish_tv_error_log";
 export const ERR_LOG_MAX_ENTRIES = 150;
 const ERR_LOG_BEACON_PATH = "/_logs/error";
+const ERR_LOG_BEACON_DEDUPE_MS = 15000;
+const ERR_LOG_ALWAYS_BEACON_KINDS = new Set([
+  "user_report", "runtime_error", "unhandledrejection", "hls_stall_failover",
+  "hls_youtube_failover", "tizen_avplay_error", "multiview_hls_error",
+]);
 
 const errLogListeners = new Set();
+const errLogLastBeaconByKey = new Map();
 
 /** Strip query strings and fragments from a URL before logging so tokens never leak. */
 export function errLogSanitizeUrl(rawUrl) {
@@ -45,16 +51,42 @@ function errLogWriteStorage(entries) {
   }
 }
 
-function errLogSendBeacon(entry) {
+function errLogResolveBeaconTarget() {
   const proto = globalThis.location?.protocol || "";
-  if (proto !== "http:" && proto !== "https:") { return; }
-  const payload = JSON.stringify(entry);
+  if (proto === "http:" || proto === "https:") {
+    return { url: ERR_LOG_BEACON_PATH, headers: { "Content-Type": "application/json" } };
+  }
+  const inline = globalThis.__KTV_INLINE_DATA__;
+  const origin = String(inline?.remoteOrigin || "").trim().replace(/\/+$/, "");
+  if (proto === "file:" && /^https:\/\//i.test(origin)) {
+    const token = String(inline?.remoteSyncToken || "").trim();
+    const qs = token ? `?token=${encodeURIComponent(token)}` : "";
+    return { url: `${origin}${ERR_LOG_BEACON_PATH}${qs}`, headers: { "Content-Type": "application/json" } };
+  }
+  return null;
+}
+
+function errLogShouldSendBeacon(entry) {
+  const critical = entry.meta?.fatal === true || ERR_LOG_ALWAYS_BEACON_KINDS.has(entry.kind);
+  if (!critical) { return false; }
+  if (entry.kind === "user_report") { return true; }
+  const key = `${entry.kind}:${entry.channelId || "global"}`;
+  const now = Date.now();
+  if (now - (errLogLastBeaconByKey.get(key) || 0) < ERR_LOG_BEACON_DEDUPE_MS) { return false; }
+  errLogLastBeaconByKey.set(key, now);
+  return true;
+}
+
+function errLogSendBeacon(entry) {
+  if (!errLogShouldSendBeacon(entry)) { return; }
+  const target = errLogResolveBeaconTarget();
+  if (!target) { return; }
   try {
     if (typeof globalThis.fetch === "function") {
-      Promise.resolve(globalThis.fetch(ERR_LOG_BEACON_PATH, {
+      Promise.resolve(globalThis.fetch(target.url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
+        headers: target.headers,
+        body: JSON.stringify(entry),
         keepalive: true,
       })).catch(() => {});
     }

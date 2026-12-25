@@ -3,11 +3,12 @@
  * live catalog/EPG/MSX feeds, and HLS media streams strictly network-first/live.
  */
 
-const SHELL_CACHE = "kurdish-tv-shell-v13";
+const SHELL_CACHE = "kurdish-tv-shell-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./vendor/hls.min.js",
   "./app.js",
   "./normalize.js",
   "./icons.js",
@@ -34,6 +35,7 @@ const SHELL_ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
+  "./icons/icon-512.png",
   "./assets/fonts/Vazirmatn-Regular.woff2",
   "./assets/fonts/Vazirmatn-Bold.woff2",
   "./assets/fonts/NotoSansArabic-Regular.woff2",

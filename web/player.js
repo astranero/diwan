@@ -11,7 +11,7 @@ import {
   PLAYER_REC_BACKOFF_MS, PLAYER_REC_YT_RE, playerRecBuildHlsConfig, playerRecBuildYouTubeEmbedUrl,
   playerRecCanAutoYoutube, playerRecCastStream, playerRecCreateReconnectGuard, playerRecCreateWakeLock,
   playerRecFormatErrorCode, playerRecHandleNonFatal, playerRecInitCast, playerRecIsAppleSafari,
-  playerRecIsYoutubeOfflineMessage, playerRecSeekToLiveEdge,
+  playerRecIsYoutubeOfflineMessage, playerRecSeekToLiveEdge, playerRecUpdateMediaSession,
 } from "./player-recovery.js";
 
 const NATIVE_HLS_STALL_TIMEOUT_MS = 8000;
@@ -28,6 +28,7 @@ export class StreamPlayer {
     this.onYoutubeOffline = refs.onYoutubeOffline || null;
     this.onStateChange = refs.onStateChange || null;
     this.onTelemetry = refs.onTelemetry || null;
+    this.onZap = refs.onZap || null;
     this.nativeStallTimeoutMs = Number(refs.nativeStallTimeoutMs || NATIVE_HLS_STALL_TIMEOUT_MS);
     this.hlsStallTimeoutMs = Number(refs.hlsStallTimeoutMs || HLS_STALL_TIMEOUT_MS);
     this.hlsInstance = null;
@@ -180,6 +181,12 @@ export class StreamPlayer {
     this.stop(mode !== "hls");
     this.activeChannel = channel;
     this.lastRequestedMode = requestedMode;
+    playerRecUpdateMediaSession(channel, {
+      onPrev: this.onZap ? () => this.onZap(-1) : null,
+      onNext: this.onZap ? () => this.onZap(1) : null,
+      onPlay: () => this.togglePlayPause(),
+      onPause: () => this.videoEl.pause(),
+    });
     this.onStateChange?.("tuning", channel);
     if (mode === "hls") {
       this._playHlsQueue(channel, [channel.hls_url, ...(channel.backup_hls || [])].filter(Boolean));
@@ -278,10 +285,7 @@ export class StreamPlayer {
   }
 
   _clearNativeErrorHandler() {
-    if (this.nativeStallTimer) {
-      clearTimeout(this.nativeStallTimer);
-      this.nativeStallTimer = null;
-    }
+    if (this.nativeStallTimer) { clearTimeout(this.nativeStallTimer); this.nativeStallTimer = null; }
     if (this.nativeReadyHandler) {
       this.videoEl.removeEventListener("loadedmetadata", this.nativeReadyHandler);
       this.videoEl.removeEventListener("playing", this.nativeReadyHandler);
@@ -294,10 +298,7 @@ export class StreamPlayer {
   }
 
   _clearHlsStallTimer() {
-    if (this.hlsStallTimer) {
-      clearTimeout(this.hlsStallTimer);
-      this.hlsStallTimer = null;
-    }
+    if (this.hlsStallTimer) { clearTimeout(this.hlsStallTimer); this.hlsStallTimer = null; }
   }
 
   _logPlayerEvent(kind, detail, extra = {}) {
