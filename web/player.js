@@ -56,6 +56,27 @@ export class StreamPlayer {
     return true;
   }
 
+  /** Set volume cleanly (0..1), unmuting when > 0 and muting when 0. */
+  setVolume(level) {
+    const clamped = Math.max(0, Math.min(1, Number(level)));
+    if (Number.isNaN(clamped)) { return 0; }
+    this.videoEl.volume = clamped;
+    this.videoEl.muted = clamped === 0;
+    this._updateUnmuteButton();
+    return clamped;
+  }
+
+  /** Toggle Play/Pause on the active HLS video element; returns true if playing. */
+  togglePlayPause() {
+    if (this.activeMode !== "hls" || this.videoEl.hidden) { return false; }
+    if (this.videoEl.paused) {
+      Promise.resolve(this.videoEl.play()).catch(() => {});
+      return true;
+    }
+    this.videoEl.pause();
+    return false;
+  }
+
   /** Retry active channel using its last requested playback mode. */
   retry() {
     return this.activeChannel ? this.play(this.activeChannel, this.lastRequestedMode || "auto") : "none";
@@ -303,7 +324,17 @@ export class StreamPlayer {
     this._failoverHls(channel, restUrls);
   }
 
+  _syncVideoCors(channel, allowCors = true) {
+    if (allowCors && channel?.browser_ok) {
+      this.videoEl.crossOrigin = "anonymous";
+    } else if (this.videoEl.crossOrigin) {
+      this.videoEl.crossOrigin = null;
+      this.videoEl.removeAttribute?.("crossOrigin");
+    }
+  }
+
   _attachHlsJs(HlsCtor, channel, currentUrl, restUrls) {
+    this._syncVideoCors(channel, true);
     const hls = new HlsCtor({
       enableWorker: true, lowLatencyMode: false, startFragPrefetch: true, backBufferLength: 30,
     });
@@ -322,9 +353,10 @@ export class StreamPlayer {
     if (!mediaAttachedEvt) { hls.loadSource(currentUrl); }
   }
 
-  _attachNativeHls(channel, currentUrl, restUrls) {
+  _attachNativeHls(channel, currentUrl, restUrls, allowCors = true) {
     this._clearNativeErrorHandler();
     this.videoEl.disableRemotePlayback = false;
+    this._syncVideoCors(channel, allowCors);
     const onNativeError = () => {
       this._clearNativeErrorHandler();
       if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
@@ -334,6 +366,10 @@ export class StreamPlayer {
         this.videoEl.removeAttribute("src");
         this.videoEl.load();
         this._attachHlsJs(HlsCtor, channel, currentUrl, restUrls);
+        return;
+      }
+      if (allowCors && channel?.browser_ok && this.videoEl.crossOrigin) {
+        this._attachNativeHls(channel, currentUrl, restUrls, false);
         return;
       }
       this._failoverHls(channel, restUrls);

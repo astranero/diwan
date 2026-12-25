@@ -21,8 +21,14 @@ var KTV_REMOTE_KEYS = [
 ];
 var KTV_KEY_CH_UP = 427;
 var KTV_KEY_CH_DOWN = 428;
+var KTV_KEY_LEFT = 37;
+var KTV_KEY_RIGHT = 39;
 var KTV_KEY_RETURN = 10009;
 var KTV_KEY_RED = 403;
+var KTV_ARROW_BLOCKED_CLASSES = [
+  "category-chips", "recent-strip", "mode-switcher", "lang-switcher",
+  "channel-wall-view", "multiview-stage",
+];
 
 var ktvState = {
   avplayActive: false,
@@ -270,6 +276,45 @@ function ktvHandleReturnKey(app) {
   }
 }
 
+function ktvIsEditableTarget(target) {
+  if (!target) {
+    return false;
+  }
+  var tag = String(target.tagName || "").toUpperCase();
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.isContentEditable);
+}
+
+function ktvHasBlockedArrowAncestor(target) {
+  var cur = target;
+  while (cur) {
+    if (typeof cur.getAttribute === "function" && cur.getAttribute("role") === "tablist") {
+      return true;
+    }
+    if (cur.classList && typeof cur.classList.contains === "function") {
+      for (var i = 0; i < KTV_ARROW_BLOCKED_CLASSES.length; i += 1) {
+        if (cur.classList.contains(KTV_ARROW_BLOCKED_CLASSES[i])) {
+          return true;
+        }
+      }
+    }
+    cur = cur.parentNode;
+  }
+  return false;
+}
+
+function ktvCanArrowZap(event, app) {
+  if (!event || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) {
+    return false;
+  }
+  if (!app || (app.isModalOpen && app.isModalOpen())) {
+    return false;
+  }
+  if (typeof app.canArrowZap === "function" && !app.canArrowZap()) {
+    return false;
+  }
+  return !ktvIsEditableTarget(event.target) && !ktvHasBlockedArrowAncestor(event.target);
+}
+
 function ktvHandleZapKey(app, delta) {
   if (!app || !app.zapChannel || (app.isModalOpen && app.isModalOpen())) {
     return false;
@@ -288,6 +333,10 @@ function ktvHandleRemoteKeydown(event) {
     if (ktvHandleZapKey(app, 1)) { event.preventDefault(); }
   } else if (code === KTV_KEY_CH_DOWN) {
     if (ktvHandleZapKey(app, -1)) { event.preventDefault(); }
+  } else if (code === KTV_KEY_LEFT || code === KTV_KEY_RIGHT) {
+    if (ktvCanArrowZap(event, app) && ktvHandleZapKey(app, code === KTV_KEY_RIGHT ? 1 : -1)) {
+      event.preventDefault();
+    }
   } else if (code === KTV_KEY_RED) {
     event.preventDefault();
     ktvToggleFullscreen();

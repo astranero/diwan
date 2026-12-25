@@ -77,13 +77,28 @@ const cinemaStage = cinemaStageCreateController({
     placeholder: dom.playerPlaceholder, tuningOverlay: dom.tuningOverlay,
     tuningText: dom.tuningText, signalPill: dom.signalPill, signalText: dom.signalText,
     status: dom.playerStatus, errorCard: dom.errorCard, errorText: dom.errorText,
-    errorActions: dom.errorActions,
+    errorActions: dom.errorActions, ambientCanvas: dom.ambientCanvas,
+    controlsRoot: dom.cinemaControlsRoot, video: dom.video,
   },
   getLang: () => state.lang, getChannels: () => state.channels,
   getFavorites: () => state.favorites, getEpgByChannel: () => state.epgByChannel,
-  getResumeChannel: () => state.activeChannel, onSelectChannel: selectAndReveal,
+  getResumeChannel: () => state.activeChannel, getQualityLevels: () => player.getQualityLevels(),
+  isHlsPlaying: () => state.activeMode === "hls",
+  hasPreviousChannel: () => Boolean(state.previousChannelId && state.previousChannelId !== state.activeChannel?.id),
+  getCapabilities: () => ({
+    airplay: !dom.airplayBtn?.hidden, cast: !dom.castBtn?.hidden, pip: !dom.pipBtn?.hidden,
+    theater: cinemaHud.isTheaterMode(), fullscreen: Boolean(tvRemote?.isFullscreen()),
+  }),
+  onSelectChannel: selectAndReveal, onZap: (d) => zapWithOsd(d), onLastChannel: () => recallLastChannel(),
   onRetry: () => { if (state.activeChannel) { state.activeMode = player.retry(); } },
-  onTryYoutube: (ch) => selectChannel(ch, "youtube", false), onZap: (d) => zapWithOsd(d),
+  onTryYoutube: (ch) => selectChannel(ch, "youtube", false),
+  onTogglePlay: () => { player.togglePlayPause(); cinemaStage.syncControls(); },
+  onToggleMute: toggleMuteShortcut, onSetVolume: (v) => { player.setVolume(v); cinemaStage.syncControls(); },
+  onToggleFavorite: () => dom.favActiveBtn?.click(), onOpenGuide: () => { cinemaHud.closeQualityMenu(); epgGuide.toggle(); },
+  onToggleQuality: () => dom.qualityBtn?.click(), onAirPlay: () => player.showAirPlayPicker(),
+  onCast: () => player.castCurrentStream(), onTogglePip: () => dom.pipBtn?.click(),
+  onToggleTheater: () => { dom.theaterBtn?.click(); cinemaStage.syncControls(); },
+  onOpenSettings: () => cinemaHud.toggleSettings(), onToggleFullscreen: () => tvRemote?.toggleFullscreen(),
 });
 
 const epgGuide = epgGuideCreateController({
@@ -319,8 +334,8 @@ function toggleMuteShortcut() {
 }
 
 function handleFullscreenChange(active) {
-  if (active) { cinemaHud.showHud(); return; }
-  cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll();
+  if (active) { cinemaHud.showHud(); cinemaStage.syncControls(); return; }
+  cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll(); cinemaStage.syncControls();
 }
 
 function clearPendingQuickTune() { quickTune?.clearBuffer(); hideQuickOsd(); }
@@ -367,6 +382,7 @@ function bindPlayerEvents() {
     userPrefsSaveFavorites(state.favorites);
     renderActiveHeader();
     renderChannelGrid();
+    cinemaStage.syncControls();
   });
   dom.grid.addEventListener("keydown", (event) => handleListKeydown(event, dom.grid));
 }
@@ -383,7 +399,7 @@ function bindRemoteControllers() {
   document.addEventListener("keydown", quickTune.handleKeydown, true);
   tvRemote = createTvRemoteController({
     fullscreenBtn: dom.fullscreenBtn, getLang: () => state.lang, getVideoEl: () => dom.video,
-    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay,
+    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay, canArrowZap: () => state.viewMode !== "wall" && state.viewMode !== "quad",
     hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: clearPendingQuickTune,
     onZap: zapWithOsd, onLastChannel: recallLastChannel, onToggleMute: toggleMuteShortcut,
     onToggleGuide: toggleGuideShortcut, onToggleInfo: toggleInfoShortcut,
@@ -405,7 +421,7 @@ async function init() {
     zapChannel, recallLastChannel, closeTopOverlay,
     toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),
     getActiveChannel: () => state.activeChannel, getLang: () => state.lang,
-    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay,
+    isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay, canArrowZap: () => state.viewMode !== "wall" && state.viewMode !== "quad",
     hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: clearPendingQuickTune,
     onTvPlaybackState: (phase, ch) => cinemaStage.setPlaybackState(phase, ch || state.activeChannel),
     onTvTelemetry: (info) => { cinemaStage.updateTelemetry(info); cinemaHud.syncAll(); },

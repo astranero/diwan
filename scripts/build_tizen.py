@@ -49,6 +49,8 @@ ORDERED_WEB_MODULES = (
     "channel-grid.js",
     "discovery-bar.js",
     "epg-guide.js",
+    "ambient-glow.js",
+    "cinema-controls.js",
     "cinema-stage.js",
     "cinema-hud.js",
     "quick-tune.js",

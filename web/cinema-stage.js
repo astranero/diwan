@@ -13,6 +13,8 @@ import { categoryLabel, channelDisplayName, channelSecondaryName, t, tFormat } f
 import { computeProgrammeProgress, findNowAndNext, formatLocalTime, pickLocalizedField } from "./epg.js";
 import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
 import { createIconSvg, ktvIconSetButton } from "./icons.js";
+import { ambientGlowCreateController } from "./ambient-glow.js";
+import { cinemaCtrlCreateController } from "./cinema-controls.js";
 
 const CINEMA_STAGE_FLAGSHIP_IDS = [
   "RudawTV.iq",
@@ -367,8 +369,39 @@ function cinemaStageRefreshLocale(els, stageState, opts) {
   }
 }
 
+function cinemaStageBuildControls(els, stageState, opts) {
+  return cinemaCtrlCreateController({
+    rootEl: els.controlsRoot, stageEl: els.stage, videoEl: els.video,
+    getLang: opts.getLang, getActiveChannel: opts.getResumeChannel,
+    getChannels: opts.getChannels, getFavorites: opts.getFavorites,
+    getEpgByChannel: opts.getEpgByChannel, getQualityLevels: opts.getQualityLevels,
+    getCapabilities: opts.getCapabilities, isHlsPlaying: opts.isHlsPlaying,
+    hasPreviousChannel: opts.hasPreviousChannel,
+    getSignalText: () => cinemaStageFormatSignal(stageState.lastTelemetry, opts.getLang()),
+    onTogglePlay: opts.onTogglePlay, onToggleMute: opts.onToggleMute,
+    onSetVolume: opts.onSetVolume, onZap: opts.onZap, onLastChannel: opts.onLastChannel,
+    onToggleFavorite: opts.onToggleFavorite, onOpenGuide: opts.onOpenGuide,
+    onToggleQuality: opts.onToggleQuality, onAirPlay: opts.onAirPlay,
+    onCast: opts.onCast, onTogglePip: opts.onTogglePip,
+    onToggleTheater: opts.onToggleTheater, onOpenSettings: opts.onOpenSettings,
+    onToggleFullscreen: opts.onToggleFullscreen,
+  });
+}
+
+function cinemaStageSyncOverlays(ambient, controls, phase, isHls) {
+  controls.sync();
+  if (phase === "playing" && isHls) {
+    ambient.start();
+    controls.reveal();
+    return;
+  }
+  if (phase !== "buffering") {
+    ambient.stop();
+  }
+}
+
 /**
- * Create the Cinema Stage controller for Hero, Spinner, Signal Pill, Error Card & Swipe.
+ * Create the Cinema Stage controller for Hero, Spinner, Signal Pill, Ambient Glow, Controls & Swipe.
  */
 export function cinemaStageCreateController(opts) {
   const els = opts.els || {};
@@ -376,9 +409,12 @@ export function cinemaStageCreateController(opts) {
     signalTimer: null, lastTelemetry: null, isPlaying: false,
     phase: "idle", channel: null, errorKey: "", errorChannel: null,
   };
+  const ambient = ambientGlowCreateController({ canvasEl: els.ambientCanvas, stageEl: els.stage, videoEl: els.video });
+  const controls = cinemaStageBuildControls(els, stageState, opts);
   const scheduleFade = () => cinemaStageScheduleFade(els, stageState, opts.signalHideMs);
   const revealSignal = () => {
     if (stageState.isPlaying && els.signalPill && !els.signalPill.hidden) { scheduleFade(); }
+    controls.reveal();
   };
 
   if (els.stage?.addEventListener) {
@@ -389,20 +425,28 @@ export function cinemaStageCreateController(opts) {
 
   return {
     renderHero: () => cinemaStageRenderHeroDom(els, opts),
-    setPlaybackState: (phase, ch) => cinemaStageApplyPhase(els, stageState, phase, ch, opts),
+    setPlaybackState: (phase, ch) => {
+      cinemaStageApplyPhase(els, stageState, phase, ch, opts);
+      cinemaStageSyncOverlays(ambient, controls, phase, Boolean(opts.isHlsPlaying?.()));
+    },
     updateTelemetry: (info) => {
       stageState.lastTelemetry = info || null;
       if (stageState.isPlaying) { cinemaStageApplyPlaying(els, stageState, opts.getLang(), scheduleFade); }
+      controls.sync();
     },
     showError: (msgKey, ch) => {
       stageState.isPlaying = false;
       stageState.phase = "error";
       stageState.errorKey = msgKey || "streamError";
       stageState.errorChannel = ch || null;
+      ambient.stop();
+      controls.sync();
       cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts);
     },
     hideError: () => { stageState.errorKey = ""; if (els.errorCard) { els.errorCard.hidden = true; } },
-    refreshLocale: () => cinemaStageRefreshLocale(els, stageState, opts),
+    refreshLocale: () => { cinemaStageRefreshLocale(els, stageState, opts); controls.sync(); },
+    syncControls: () => controls.sync(),
+    stopAmbient: () => ambient.stop(),
     revealSignal,
     getLastTelemetry: () => stageState.lastTelemetry,
   };

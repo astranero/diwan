@@ -454,6 +454,221 @@ html[dir="rtl"] .settings-dot {
   background: transparent;
 }
 
+/* ---------- Custom On-Video Broadcast Controls Overlay (Desktop / Fine Pointer) ---------- */
+.cinema-controls-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: auto;
+}
+
+.cinema-controls-overlay.is-visible {
+  opacity: 1;
+}
+
+.cinema-controls-overlay:not(.is-visible) .cinema-scrim-top,
+.cinema-controls-overlay:not(.is-visible) .cinema-scrim-bottom,
+.cinema-controls-overlay:not(.is-visible) .cinema-edge-zap {
+  pointer-events: none;
+}
+
+.cinema-scrim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem 1.4rem;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.88) 0%, rgba(4, 6, 12, 0.45) 60%, rgba(4, 6, 12, 0) 100%);
+  pointer-events: auto;
+}
+
+.cinema-scrim-identity {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  grid-gap: 0.48rem;
+  min-width: 0;
+}
+
+.scrim-crest {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  border-radius: 7px;
+}
+
+.cinema-scrim-num {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-scrim-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-scrim-live {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  grid-gap: 0.32rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(6, 8, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cinema-scrim-epg {
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 18rem;
+}
+
+.cinema-scrim-clock {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.cinema-edge-zap {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 38px;
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(6, 8, 14, 0.56);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.cinema-edge-prev {
+  left: 0.75rem;
+}
+
+.cinema-edge-next {
+  right: 0.75rem;
+}
+
+.cinema-edge-zap:hover {
+  background: rgba(245, 184, 24, 0.9);
+  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+}
+
+.cinema-edge-zap .ktv-ico {
+  width: 20px;
+  height: 20px;
+}
+
+.cinema-scrim-bottom {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0.95rem 0.65rem;
+  background: linear-gradient(0deg, rgba(4, 6, 12, 0.92) 0%, rgba(4, 6, 12, 0.52) 65%, rgba(4, 6, 12, 0) 100%);
+  pointer-events: auto;
+}
+
+.cinema-scrim-left,
+.cinema-scrim-right {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  grid-gap: 0.34rem;
+}
+
+.scrim-btn,
+.scrim-zap-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 19, 32, 0.68);
+  color: #ffffff;
+  border-radius: 999px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 0.48rem;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  grid-gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.scrim-btn:hover,
+.scrim-zap-btn:hover {
+  background: rgba(30, 40, 64, 0.94);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.scrim-btn.is-favorited,
+.scrim-btn.active {
+  color: var(--accent-strong);
+  border-color: rgba(245, 184, 24, 0.55);
+  background: rgba(245, 184, 24, 0.16);
+}
+
+.cinema-volume-slider {
+  width: 78px;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin-inline: 0.15rem;
+}
+
+body.has-custom-controls .cinema-signal-pill {
+  display: none;
+}
+
+body.has-custom-controls.tv-fullscreen .cinema-scrim-top {
+  display: none;
+}
+
+body.has-custom-controls:not(.tv-fullscreen) .dock-zap-group,
+body.has-custom-controls:not(.tv-fullscreen) #fav-active-btn,
+body.has-custom-controls:not(.tv-fullscreen) #epg-guide-btn,
+body.has-custom-controls:not(.tv-fullscreen) #airplay-btn,
+body.has-custom-controls:not(.tv-fullscreen) #cast-btn,
+body.has-custom-controls:not(.tv-fullscreen) #pip-btn,
+body.has-custom-controls:not(.tv-fullscreen) #theater-btn,
+body.has-custom-controls:not(.tv-fullscreen) #fullscreen-btn {
+  display: none;
+}
+
 .unmute-pill {
   position: absolute;
   top: 0.9rem;

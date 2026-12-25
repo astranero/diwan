@@ -8,7 +8,8 @@
 import { t } from "./i18n.js";
 import { ktvIconSetButton } from "./icons.js";
 
-const TV_TIZEN_OWNED = new Set([427, 428, 403, 10009, "ChannelUp", "ChannelDown", "ColorF0Red"]);
+const TV_TIZEN_OWNED = new Set([427, 428, 403, 10009, 37, 39, "ChannelUp", "ChannelDown", "ColorF0Red", "ArrowLeft", "ArrowRight"]);
+const TV_ARROW_ZAP_BLOCKED_SELECTOR = '[role="tablist"], .category-chips, .recent-strip, .mode-switcher, .lang-switcher, .channel-wall-view, .multiview-stage';
 const TV_UA_RE = /Tizen|SMART-TV|VIDAA|Hisense|Web0S|WebOS|NetCast|Android TV|AFT|BRAVIA|Viera|Odin\//i;
 const TV_DIRECT_ACTIONS = new Map([
   [427, "zap_up"], [428, "zap_down"], [403, "fullscreen"], [461, "back"], [10009, "back"],
@@ -207,9 +208,43 @@ function tvRemoteBindEvents(method, opts, handlers) {
   }
 }
 
+function tvRemoteResolveArrowDelta(event) {
+  const code = Number(event.keyCode || 0);
+  const key = String(event.key || "");
+  if (key === "ArrowLeft" || code === 37) { return -1; }
+  if (key === "ArrowRight" || code === 39) { return 1; }
+  return 0;
+}
+
+function tvRemoteCanArrowZap(event, opts) {
+  if (typeof opts.onZap !== "function" || opts.isModalOpen?.()) { return false; }
+  if (typeof opts.canArrowZap === "function" && !opts.canArrowZap()) { return false; }
+  const target = event.target;
+  if (tvRemoteIsEditable(target)) { return false; }
+  if (target?.closest?.(TV_ARROW_ZAP_BLOCKED_SELECTOR)) { return false; }
+  return true;
+}
+
+function tvRemoteTryArrowZap(event, opts) {
+  const delta = tvRemoteResolveArrowDelta(event);
+  if (!delta || tvRemoteIsTizenOwned(Number(event.keyCode || 0), String(event.key || ""))) {
+    return false;
+  }
+  if (!tvRemoteCanArrowZap(event, opts)) {
+    return false;
+  }
+  opts.clearPendingDigits?.();
+  opts.onZap(delta);
+  return true;
+}
+
 function tvRemoteProcessKey(event, opts) {
   if (!event || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) {
     return false;
+  }
+  if (tvRemoteTryArrowZap(event, opts)) {
+    event.preventDefault?.();
+    return true;
   }
   if (tvRemoteTryZoneJump(event, opts)) {
     event.preventDefault?.();
