@@ -208,3 +208,16 @@ export function getOnNowSnapshot(epgByChannel, channels, nowMs = Date.now()) {
   }
   return snapshot;
 }
+
+/** Format a compact "HH:MM Title" snippet for a channel's currently airing show. */
+export function epgFormatNowSnippet(epgByChannel, channelId, lang, nowMs = Date.now()) {
+  const { now } = findNowAndNext(epgByChannel?.get?.(channelId), nowMs);
+  const title = now ? pickLocalizedField(now.titles, lang) : "";
+  return title ? `${formatLocalTime(now.startMs)} ${title}` : "";
+}
+
+/** Return 0..100 elapsed percentage for a channel's currently airing show, or null. */
+export function epgGetNowProgress(epgByChannel, channelId, nowMs = Date.now()) {
+  const { now } = findNowAndNext(epgByChannel?.get?.(channelId), nowMs);
+  return computeProgrammeProgress(now, nowMs);
+}

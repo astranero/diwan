@@ -161,3 +161,86 @@ export function userPrefsLoadFlag(key) {
 export function userPrefsSaveFlag(key, enabled) {
   userPrefsWrite(key, enabled ? "1" : "0");
 }
+
+/** Toggle a body CSS mode class, sync its button state, and optionally persist the flag. */
+export function userPrefsApplyBodyMode(className, btnEl, prefKey, enabled, persist = false) {
+  const active = Boolean(enabled);
+  document.body?.classList?.toggle(className, active);
+  btnEl?.classList?.toggle("active", active);
+  btnEl?.setAttribute("aria-pressed", String(active));
+  if (persist && prefKey) {
+    userPrefsSaveFlag(prefKey, active);
+  }
+  return active;
+}
+
+async function userPrefsFetchFallback(paths) {
+  for (const url of paths) {
+    try {
+      const resp = await fetch(url, { cache: "no-cache" });
+      if (resp.redirected && new URL(resp.url).pathname.startsWith("/_auth/")) {
+        window.location.assign(resp.url);
+        return null;
+      }
+      if (resp.ok) {
+        return resp;
+      }
+    } catch {
+      // Try next fallback path.
+    }
+  }
+  return null;
+}
+
+async function userPrefsReadJsonArray(resp, fieldName) {
+  if (!resp) {
+    return null;
+  }
+  try {
+    const payload = await resp.json();
+    return Array.isArray(payload[fieldName]) ? payload[fieldName] : null;
+  } catch {
+    return null;
+  }
+}
+
+function userPrefsReadInlineDatasets(out, parseXmltv) {
+  const inline = globalThis.__KTV_INLINE_DATA__;
+  if (!inline) {
+    return;
+  }
+  out.coreChannels = Array.isArray(inline.catalog?.channels) ? inline.catalog.channels : [];
+  out.starterPacks = Array.isArray(inline.starterPacks?.packs) ? inline.starterPacks.packs : [];
+  if (typeof inline.epgXml === "string") {
+    out.epgByChannel = parseXmltv(inline.epgXml);
+  }
+}
+
+async function userPrefsMergeNetworkDatasets(out, parseXmltv) {
+  const [catResp, packsResp, epgResp] = await Promise.all([
+    userPrefsFetchFallback(["./data/catalog.json", "../dist/catalog.json"]),
+    userPrefsFetchFallback(["./data/starter-packs.json", "../dist/starter-packs.json"]),
+    userPrefsFetchFallback(["./data/epg.xml", "../dist/epg.xml"]),
+  ]);
+  out.coreChannels = (await userPrefsReadJsonArray(catResp, "channels")) || out.coreChannels;
+  out.starterPacks = (await userPrefsReadJsonArray(packsResp, "packs")) || out.starterPacks;
+  if (epgResp) {
+    try { out.epgByChannel = parseXmltv(await epgResp.text()); } catch { /* keep inline */ }
+  }
+}
+
+/**
+ * Load core catalog, starter packs, EPG XML, and optional Remote Auto-Sync channels
+ * with inline Tizen file:// fallback support.
+ */
+export async function userPrefsLoadInitialDatasets(opts) {
+  const out = { coreChannels: [], starterPacks: [], epgByChannel: new Map(), syncedChannels: [] };
+  userPrefsReadInlineDatasets(out, opts.parseXmltv);
+  if (!(globalThis.location?.protocol === "file:" && out.coreChannels.length > 0)) {
+    await userPrefsMergeNetworkDatasets(out, opts.parseXmltv);
+  }
+  if (opts.remoteSyncUrl) {
+    out.syncedChannels = await opts.fetchRemote(opts.remoteSyncUrl).catch(() => []);
+  }
+  return out;
+}

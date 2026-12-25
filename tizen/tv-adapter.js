@@ -1,18 +1,24 @@
 /**
  * Samsung Tizen 5.0+ Smart TV hardware playback & remote control adapter.
  *
- * Uses ES5/ES6-safe syntax compatible with Tizen 5.0 (Chromium 63):
+ * Uses strict ES5 syntax compatible with Tizen 5.0 (Chromium 63):
  * - Native hardware HLS decoding via `webapis.avplay` (<object type="application/avplayer">)
  *   with automatic fallback to hls.js when avplay is unavailable or fails.
  * - `visibilitychange` suspend/restore lifecycle for Samsung TV standby/multitasking.
- * - Remote control keys: Ch+ (427), Ch- (428), Return (10009), Red (403) fullscreen.
- * - Auto-hiding bilingual Sorani / Kurmanji channel OSD banner.
+ * - Remote control keys: Ch+ (427), Ch- (428), Return (10009), Red (403) fullscreen,
+ *   plus hardware registration for Info, Guide, and numeric 0-9 keys.
+ * - Overlay-first Return key handling, passive scroll display rect sync, and
+ *   avplay buffering/resolution telemetry forwarding.
  * - Launches native Samsung YouTube TV app (`111299001912`) on file:// builds.
  */
 "use strict";
 
 var KTV_YOUTUBE_TV_APP_ID = "111299001912";
-var KTV_REMOTE_KEYS = ["ChannelUp", "ChannelDown", "MediaPlay", "MediaPause", "MediaStop", "ColorF0Red"];
+var KTV_REMOTE_KEYS = [
+  "ChannelUp", "ChannelDown", "MediaPlay", "MediaPause", "MediaStop",
+  "ColorF0Red", "Info", "Guide",
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+];
 var KTV_KEY_CH_UP = 427;
 var KTV_KEY_CH_DOWN = 428;
 var KTV_KEY_RETURN = 10009;
@@ -116,6 +122,40 @@ function ktvShowOsd(channel) {
   }, 4000);
 }
 
+function ktvNotifyPlaybackState(phase, channel) {
+  var app = window.__KTV_APP__;
+  if (app && typeof app.onTvPlaybackState === "function") {
+    app.onTvPlaybackState(phase, channel);
+  }
+}
+
+function ktvExtractVideoHeight(track) {
+  if (!track || track.type !== "VIDEO" || !track.extra_info) {
+    return 0;
+  }
+  var meta = JSON.parse(track.extra_info);
+  return Number(meta.Height || meta.height || 0);
+}
+
+function ktvReportAvPlayTelemetry(avplay) {
+  var app = window.__KTV_APP__;
+  if (!avplay || !app || typeof app.onTvTelemetry !== "function" || typeof avplay.getCurrentStreamInfo !== "function") {
+    return;
+  }
+  try {
+    var tracks = avplay.getCurrentStreamInfo();
+    for (var i = 0; i < tracks.length; i += 1) {
+      var height = ktvExtractVideoHeight(tracks[i]);
+      if (height > 0) {
+        app.onTvTelemetry({ height: height, bitrate: 0, auto: true });
+        return;
+      }
+    }
+  } catch (_err) {
+    // Ignore unsupported stream info metadata on older TV firmware.
+  }
+}
+
 function ktvFailPlayback(onFail) {
   ktvStopAvPlay();
   if (typeof onFail === "function") {
@@ -133,6 +173,13 @@ function ktvPlayWithAvPlay(url, channel, onFail) {
     avplay.open(url);
     avplay.setDisplayMethod("PLAYER_DISPLAY_MODE_LETTER_BOX");
     avplay.setListener({
+      onbufferingstart: function onAvBufferingStart() {
+        ktvNotifyPlaybackState("buffering", channel);
+      },
+      onbufferingcomplete: function onAvBufferingComplete() {
+        ktvNotifyPlaybackState("playing", channel);
+        ktvReportAvPlayTelemetry(avplay);
+      },
       onerror: function onAvError() {
         ktvFailPlayback(onFail);
       },
@@ -144,6 +191,8 @@ function ktvPlayWithAvPlay(url, channel, onFail) {
     avplay.prepareAsync(
       function onPrepared() {
         avplay.play();
+        ktvNotifyPlaybackState("playing", channel);
+        ktvReportAvPlayTelemetry(avplay);
         ktvShowOsd(channel);
       },
       function onPrepareErr() {
@@ -177,15 +226,22 @@ function ktvToggleFullscreen() {
   ktvState.isFullscreen = !ktvState.isFullscreen;
   document.body.classList.toggle("tv-fullscreen", ktvState.isFullscreen);
   ktvSyncDisplayRect();
-  if (window.__KTV_APP__ && window.__KTV_APP__.syncFullscreenButton) {
-    window.__KTV_APP__.syncFullscreenButton();
+  var app = window.__KTV_APP__;
+  if (app && app.syncFullscreenButton) {
+    app.syncFullscreenButton();
   }
-  if (ktvState.isFullscreen && window.__KTV_APP__ && window.__KTV_APP__.getActiveChannel) {
-    ktvShowOsd(window.__KTV_APP__.getActiveChannel());
+  if (app && typeof app.onFullscreenChange === "function") {
+    app.onFullscreenChange(ktvState.isFullscreen);
+  }
+  if (ktvState.isFullscreen && app && app.getActiveChannel) {
+    ktvShowOsd(app.getActiveChannel());
   }
 }
 
 function ktvHandleReturnKey(app) {
+  if (app && typeof app.closeTopOverlay === "function" && app.closeTopOverlay()) {
+    return;
+  }
   if (app && app.isModalOpen && app.isModalOpen()) {
     app.closeModal();
     return;
@@ -262,6 +318,7 @@ ktvRegisterHardwareKeys();
 document.addEventListener("keydown", ktvHandleRemoteKeydown);
 document.addEventListener("visibilitychange", ktvHandleVisibilityChange);
 window.addEventListener("resize", ktvSyncDisplayRect);
+window.addEventListener("scroll", ktvSyncDisplayRect, { passive: true });
 
 window.__KTV_TV_ADAPTER__ = {
   canPlayHls: ktvCanPlayHls,
@@ -270,4 +327,5 @@ window.__KTV_TV_ADAPTER__ = {
   launchYouTube: ktvLaunchSamsungYouTube,
   toggleFullscreen: ktvToggleFullscreen,
   showOsd: ktvShowOsd,
+  syncDisplayRect: ktvSyncDisplayRect,
 };

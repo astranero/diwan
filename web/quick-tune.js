@@ -86,59 +86,58 @@ function isEditableTarget(target) {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.isContentEditable);
 }
 
+function executeDigitCommit(raw, opts) {
+  if (!raw || opts.isBlocked?.()) {
+    opts.hideNotice?.();
+    return false;
+  }
+  if (raw === "0") {
+    opts.hideNotice?.();
+    if (typeof opts.onLastChannel === "function") {
+      opts.onLastChannel();
+      return true;
+    }
+    return false;
+  }
+  const num = Number(raw);
+  const list = opts.getChannels();
+  if (num >= 1 && num <= list.length) {
+    opts.onSelectChannel(list[num - 1]);
+    return true;
+  }
+  opts.hideNotice?.();
+  return false;
+}
+
 function createDigitTuner(opts) {
   let buffer = "";
   let timer = null;
   const delayMs = typeof opts.commitDelayMs === "number" ? opts.commitDelayMs : 650;
 
-  function clear() {
+  const clear = () => {
     buffer = "";
-    if (timer) {
-      clearTimeout(timer);
-      timer = null;
-    }
-  }
-
-  function scheduleCommit() {
-    if (timer) {
-      clearTimeout(timer);
-    }
-    timer = setTimeout(commit, delayMs);
-  }
-
-  function commit() {
+    if (timer) { clearTimeout(timer); timer = null; }
+  };
+  const commit = () => {
     const raw = buffer;
     clear();
-    if (!raw || opts.isBlocked?.()) {
-      opts.hideNotice?.();
-      return false;
-    }
-    const num = Number(raw);
-    const list = opts.getChannels();
-    if (num >= 1 && num <= list.length) {
-      opts.onSelectChannel(list[num - 1]);
-      return true;
-    }
-    opts.hideNotice?.();
-    return false;
-  }
-
-  function pushDigit(digit) {
+    return executeDigitCommit(raw, opts);
+  };
+  const scheduleCommit = () => {
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(commit, delayMs);
+  };
+  const pushDigit = (digit) => {
     buffer = (buffer + digit).slice(-3);
     opts.showNotice?.(`CH ${buffer}`);
     scheduleCommit();
-  }
-
-  function popDigit() {
+  };
+  const popDigit = () => {
     buffer = buffer.slice(0, -1);
-    if (!buffer) {
-      clear();
-      opts.hideNotice?.();
-      return;
-    }
+    if (!buffer) { clear(); opts.hideNotice?.(); return; }
     opts.showNotice?.(`CH ${buffer}`);
     scheduleCommit();
-  }
+  };
 
   return { hasDigits: () => Boolean(buffer), clear, commit, pushDigit, popDigit };
 }
@@ -213,6 +212,26 @@ function handleDigitControlKey(event, tuner, opts) {
   return false;
 }
 
+function handleSingleLetterShortcut(event, tuner, opts) {
+  if (tuner.hasDigits()) {
+    return false;
+  }
+  const lower = String(event.key || "").toLowerCase();
+  const map = {
+    l: opts.onLastChannel,
+    m: opts.onToggleMute,
+    g: opts.onToggleGuide,
+    i: opts.onToggleInfo,
+  };
+  const handler = map[lower];
+  if (typeof handler !== "function") {
+    return false;
+  }
+  event.preventDefault?.();
+  handler();
+  return true;
+}
+
 /**
  * Create a global keyboard & direct-number quick-tune controller.
  */
@@ -234,6 +253,9 @@ export function createQuickTuneController(opts) {
       event.preventDefault();
       tuner.clear();
       opts.focusSearch?.();
+      return;
+    }
+    if (handleSingleLetterShortcut(event, tuner, opts)) {
       return;
     }
     handleDigitControlKey(event, tuner, opts);

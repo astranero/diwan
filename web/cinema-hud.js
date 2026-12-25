@@ -1,0 +1,341 @@
+/**
+ * Top-Anchored Fullscreen Broadcast HUD (`#cinema-hud-bar`, z-index: 52),
+ * Translucent Fullscreen Guide Drawer (`#cinema-guide-drawer`, z-index: 56),
+ * Quality level popover, Safari AirPlay, PiP, Sleep Timer, and Theater Mode.
+ * Unique top-level prefix (`cinemaHud*`) for single-IIFE Tizen 5.0 bundling.
+ */
+
+import { normalizeSoraniDisplay } from "./normalize.js";
+import { channelDisplayName, t, tFormat } from "./i18n.js";
+import { computeProgrammeProgress, findNowAndNext, formatLocalTime, pickLocalizedField } from "./epg.js";
+import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
+import { cinemaStageFormatSignal } from "./cinema-stage.js";
+import { USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFlag } from "./user-prefs.js";
+import { modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus } from "./modal-a11y.js";
+
+const CINEMA_HUD_SLEEP_STEPS = [0, 30, 60, 90];
+
+function cinemaHudMakeBtn(label, cls, onClick, title = "") {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = cls;
+  btn.textContent = label;
+  if (title) {
+    btn.title = title;
+    btn.setAttribute("aria-label", title);
+  }
+  btn.addEventListener("click", onClick);
+  return btn;
+}
+
+function cinemaHudBuildMainInfo(ch, opts, lang) {
+  const main = document.createElement("div");
+  main.className = "cinema-hud-main";
+  const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
+  const copy = document.createElement("div");
+  copy.className = "cinema-hud-copy";
+
+  const top = document.createElement("div");
+  top.className = "cinema-hud-top";
+  const titleEl = document.createElement("bdi");
+  titleEl.className = "cinema-hud-title";
+  titleEl.textContent = primary;
+  const badge = document.createElement("span");
+  badge.className = "cinema-hud-badge";
+  badge.textContent = cinemaStageFormatSignal(opts.getTelemetry?.(), lang);
+  const clock = document.createElement("span");
+  clock.className = "cinema-hud-clock";
+  clock.setAttribute("dir", "ltr");
+  clock.textContent = formatLocalTime(opts.getNowMs ? opts.getNowMs() : Date.now());
+  top.append(titleEl, badge, clock);
+  copy.appendChild(top);
+
+  const { now, next } = findNowAndNext(opts.getEpgByChannel?.().get(ch.id), opts.getNowMs?.());
+  if (now || next) {
+    const epgLine = document.createElement("div");
+    epgLine.className = "cinema-hud-epg";
+    const nowText = now ? `${formatLocalTime(now.startMs)}–${formatLocalTime(now.stopMs)} ${pickLocalizedField(now.titles, lang)}` : "";
+    const nextText = next ? ` · ${t(lang, "upNext")}: ${pickLocalizedField(next.titles, lang)}` : "";
+    epgLine.textContent = normalizeSoraniDisplay(`${nowText}${nextText}`.trim());
+    copy.appendChild(epgLine);
+    const pct = computeProgrammeProgress(now, opts.getNowMs?.());
+    if (pct !== null) {
+      const bar = document.createElement("progress");
+      bar.className = "epg-progress";
+      bar.max = 100;
+      bar.value = pct;
+      copy.appendChild(bar);
+    }
+  }
+  main.append(createChannelCrest(ch, primary), copy);
+  return main;
+}
+
+function cinemaHudRenderBar(hudEl, opts, actions) {
+  const ch = opts.getActiveChannel?.();
+  if (!hudEl || !ch) { return; }
+  const lang = opts.getLang();
+  const actionRow = document.createElement("div");
+  actionRow.className = "cinema-hud-actions";
+  actionRow.appendChild(cinemaHudMakeBtn("CH−", "zap-btn", () => opts.onZap?.(-1), t(lang, "prevChannel")));
+  if (opts.hasPreviousChannel?.()) {
+    actionRow.appendChild(cinemaHudMakeBtn("↩", "zap-btn", () => opts.onLastChannel?.(), t(lang, "lastChannel")));
+  }
+  actionRow.appendChild(cinemaHudMakeBtn("CH+", "zap-btn", () => opts.onZap?.(1), t(lang, "nextChannel")));
+  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "guideDrawerBtn"), "action-btn", actions.openGuide));
+  actionRow.appendChild(cinemaHudMakeBtn(t(lang, "epgGuideBtn"), "action-btn", () => opts.onOpenEpg?.()));
+  actionRow.appendChild(cinemaHudMakeBtn("✕", "action-btn", () => opts.onExitFullscreen?.(), t(lang, "fullscreenExit")));
+  hudEl.replaceChildren(cinemaHudBuildMainInfo(ch, opts, lang), actionRow);
+}
+
+function cinemaHudRenderGuideDrawer(drawerEl, opts, closeDrawer) {
+  if (!drawerEl) { return; }
+  const lang = opts.getLang();
+  const channels = opts.getChannels?.() || [];
+  const activeId = opts.getActiveChannel?.()?.id || "";
+
+  const head = document.createElement("div");
+  head.className = "drawer-head";
+  const h2 = document.createElement("h2");
+  h2.textContent = t(lang, "guideDrawerTitle");
+  head.append(h2, cinemaHudMakeBtn(t(lang, "closeBtn"), "action-btn", closeDrawer));
+
+  const body = document.createElement("div");
+  body.className = "drawer-body";
+  const frag = document.createDocumentFragment();
+  channels.forEach((ch, idx) => {
+    const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = ch.id === activeId ? "guide-drawer-row is-playing" : "guide-drawer-row";
+    btn.dataset.channelId = ch.id;
+    const num = document.createElement("span");
+    num.className = "channel-num";
+    num.setAttribute("dir", "ltr");
+    num.textContent = formatChannelNumber(idx);
+    const bodyCol = document.createElement("span");
+    bodyCol.className = "channel-row-body";
+    const nameEl = document.createElement("bdi");
+    nameEl.className = "channel-row-name";
+    nameEl.textContent = primary;
+    bodyCol.appendChild(nameEl);
+    btn.append(num, createChannelCrest(ch, primary), bodyCol);
+    btn.addEventListener("click", () => {
+      closeDrawer();
+      opts.onSelectChannel?.(ch);
+    });
+    frag.appendChild(btn);
+  });
+  body.appendChild(frag);
+  drawerEl.setAttribute("aria-label", t(lang, "guideDrawerTitle"));
+  drawerEl.replaceChildren(head, body);
+}
+
+function cinemaHudFormatLevelLabel(level, lang) {
+  if (level.index === -1) {
+    return t(lang, "qualityAuto");
+  }
+  if (level.height >= 720) {
+    return `${level.height}p HD`;
+  }
+  return level.height > 0 ? `${level.height}p` : `${Math.round((level.bitrate || 0) / 1000)} kbps`;
+}
+
+function cinemaHudRenderQualityMenu(els, levels, lang, onPick) {
+  if (!els.qualityWrap || !els.qualityBtn || !els.qualityPopover) { return; }
+  if (!levels.length) {
+    els.qualityWrap.hidden = true;
+    els.qualityPopover.hidden = true;
+    els.qualityBtn.setAttribute("aria-expanded", "false");
+    return;
+  }
+  els.qualityWrap.hidden = false;
+  const active = levels.find((l) => l.active) || levels[0];
+  els.qualityBtn.textContent = active.index === -1
+    ? `HD · ${t(lang, "qualityAuto")}`
+    : cinemaHudFormatLevelLabel(active, lang);
+
+  const frag = document.createDocumentFragment();
+  for (const lv of levels) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = lv.active ? "quality-option active" : "quality-option";
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", String(Boolean(lv.active)));
+    btn.textContent = cinemaHudFormatLevelLabel(lv, lang);
+    btn.addEventListener("click", () => onPick(lv.index));
+    frag.appendChild(btn);
+  }
+  els.qualityPopover.replaceChildren(frag);
+}
+
+function cinemaHudSyncSleepBtn(btn, remainingMins, lang) {
+  if (!btn) { return; }
+  const active = remainingMins > 0;
+  btn.classList.toggle("active", active);
+  btn.setAttribute("aria-pressed", String(active));
+  btn.textContent = active ? `🌙 ${tFormat(lang, "sleepMinutes", { mins: remainingMins })}` : `🌙 ${t(lang, "sleepBtn")}`;
+  btn.title = active
+    ? `${t(lang, "sleepBtn")}: ${tFormat(lang, "sleepMinutes", { mins: remainingMins })}`
+    : `${t(lang, "sleepBtn")}: ${t(lang, "sleepOff")}`;
+}
+
+function cinemaHudSyncDockCapabilities(els, videoEl, isHlsPlaying) {
+  if (els.airplayBtn) {
+    const canAirplay = Boolean(isHlsPlaying && typeof videoEl?.webkitShowPlaybackTargetPicker === "function");
+    els.airplayBtn.hidden = !canAirplay;
+  }
+  if (els.pipBtn) {
+    const canPip = Boolean(
+      isHlsPlaying &&
+      typeof document !== "undefined" &&
+      document.pictureInPictureEnabled &&
+      typeof videoEl?.requestPictureInPicture === "function"
+    );
+    els.pipBtn.hidden = !canPip;
+  }
+}
+
+function cinemaHudTogglePip(videoEl) {
+  if (!videoEl || typeof document === "undefined") { return; }
+  if (document.pictureInPictureElement && typeof document.exitPictureInPicture === "function") {
+    Promise.resolve(document.exitPictureInPicture()).catch(() => {});
+  } else if (typeof videoEl.requestPictureInPicture === "function") {
+    Promise.resolve(videoEl.requestPictureInPicture()).catch(() => {});
+  }
+}
+
+function cinemaHudCycleSleep(hudState, els, opts) {
+  if (hudState.sleepInterval) {
+    clearInterval(hudState.sleepInterval);
+    hudState.sleepInterval = null;
+  }
+  const curIdx = CINEMA_HUD_SLEEP_STEPS.indexOf(hudState.sleepStep);
+  const nextStep = CINEMA_HUD_SLEEP_STEPS[(curIdx + 1) % CINEMA_HUD_SLEEP_STEPS.length];
+  hudState.sleepStep = nextStep;
+  hudState.sleepRemaining = nextStep;
+  cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, opts.getLang());
+  if (nextStep <= 0) { return 0; }
+  hudState.sleepInterval = setInterval(() => {
+    hudState.sleepRemaining -= 1;
+    cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, opts.getLang());
+    if (hudState.sleepRemaining <= 0) {
+      clearInterval(hudState.sleepInterval);
+      hudState.sleepInterval = null;
+      hudState.sleepStep = 0;
+      opts.onSleepExpire?.();
+    }
+  }, opts.sleepTickMs || 60000);
+  return nextStep;
+}
+
+function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
+  const onKeydown = (evt) => {
+    if (!hudState.guideOpen) { return; }
+    if (evt.key === "Escape") { evt.preventDefault?.(); close(); return; }
+    modalA11yTrapFocus(evt, els.guideDrawer);
+  };
+  const close = () => {
+    if (!hudState.guideOpen) { return false; }
+    hudState.guideOpen = false;
+    if (els.guideDrawer) { els.guideDrawer.hidden = true; els.guideDrawer.replaceChildren(); }
+    document.removeEventListener("keydown", onKeydown);
+    focusMgr.restore(els.fullscreenBtn);
+    return true;
+  };
+  const open = () => {
+    if (!els.guideDrawer) { return; }
+    focusMgr.capture();
+    hudState.guideOpen = true;
+    els.guideDrawer.hidden = false;
+    cinemaHudRenderGuideDrawer(els.guideDrawer, opts, close);
+    document.addEventListener("keydown", onKeydown);
+    modalA11yGetFocusable(els.guideDrawer)[0]?.focus?.();
+  };
+  return { open, close };
+}
+
+function cinemaHudApplyTheater(els, hudState, enabled, persist) {
+  hudState.theaterMode = userPrefsApplyBodyMode("theater-mode", els.theaterBtn, USER_PREF_KEYS.theaterMode, enabled, persist);
+}
+
+function cinemaHudBindControls(els, hudState, opts) {
+  els.qualityBtn?.addEventListener("click", () => {
+    hudState.qualityOpen = !hudState.qualityOpen;
+    if (els.qualityPopover) { els.qualityPopover.hidden = !hudState.qualityOpen; }
+    els.qualityBtn.setAttribute("aria-expanded", String(hudState.qualityOpen));
+  });
+  els.airplayBtn?.addEventListener("click", () => opts.onAirPlay?.());
+  els.pipBtn?.addEventListener("click", () => cinemaHudTogglePip(opts.getVideoEl?.()));
+  els.sleepBtn?.addEventListener("click", () => cinemaHudCycleSleep(hudState, els, opts));
+  els.theaterBtn?.addEventListener("click", () => cinemaHudApplyTheater(els, hudState, !hudState.theaterMode, true));
+}
+
+function cinemaHudCloseQuality(els, hudState) {
+  if (!hudState.qualityOpen) { return false; }
+  hudState.qualityOpen = false;
+  if (els.qualityPopover) { els.qualityPopover.hidden = true; }
+  els.qualityBtn?.setAttribute("aria-expanded", "false");
+  return true;
+}
+
+function cinemaHudHideBar(els, hudState) {
+  if (hudState.hudTimer) { clearTimeout(hudState.hudTimer); hudState.hudTimer = null; }
+  els.hudBar?.classList?.add("is-hidden");
+}
+
+function cinemaHudDisplayBar(els, hudState, opts, guide) {
+  if (!els.hudBar || !opts.isFullscreen?.() || !opts.getActiveChannel?.()) { return; }
+  cinemaHudRenderBar(els.hudBar, opts, { openGuide: guide.open });
+  els.hudBar.hidden = false;
+  els.hudBar.classList.remove("is-hidden");
+  if (hudState.hudTimer) { clearTimeout(hudState.hudTimer); }
+  hudState.hudTimer = setTimeout(() => cinemaHudHideBar(els, hudState), opts.hudHideMs || 4500);
+}
+
+function cinemaHudSyncState(els, hudState, opts, guide) {
+  const lang = opts.getLang();
+  cinemaHudRenderQualityMenu(els, opts.getQualityLevels?.() || [], lang, (idx) => {
+    opts.onSelectQuality?.(idx);
+    cinemaHudCloseQuality(els, hudState);
+    cinemaHudSyncState(els, hudState, opts, guide);
+  });
+  cinemaHudSyncDockCapabilities(els, opts.getVideoEl?.(), opts.isHlsPlaying?.());
+  cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, lang);
+  if (els.hudBar && !opts.isFullscreen?.()) { els.hudBar.hidden = true; }
+  if (hudState.guideOpen) { cinemaHudRenderGuideDrawer(els.guideDrawer, opts, guide.close); }
+}
+
+/**
+ * Create the Fullscreen Broadcast HUD, Fullscreen Guide Drawer & Dock Controls controller.
+ */
+export function cinemaHudCreateController(opts) {
+  const els = opts.els || {};
+  const focusMgr = modalA11yCreateFocusManager();
+  const hudState = {
+    hudTimer: null, guideOpen: false, qualityOpen: false,
+    sleepStep: 0, sleepRemaining: 0, sleepInterval: null,
+    theaterMode: Boolean(userPrefsLoadFlag(USER_PREF_KEYS.theaterMode)),
+  };
+  const guide = cinemaHudCreateGuideSub(els, opts, hudState, focusMgr);
+  const showHud = () => cinemaHudDisplayBar(els, hudState, opts, guide);
+  const hideHud = () => cinemaHudHideBar(els, hudState);
+
+  cinemaHudBindControls(els, hudState, opts);
+  cinemaHudApplyTheater(els, hudState, hudState.theaterMode, false);
+
+  return {
+    showHud, hideHud,
+    syncAll: () => cinemaHudSyncState(els, hudState, opts, guide),
+    closeQualityMenu: () => cinemaHudCloseQuality(els, hudState),
+    openGuideDrawer: guide.open, closeGuideDrawer: guide.close,
+    applyTheater: (en, p = false) => cinemaHudApplyTheater(els, hudState, en, p),
+    toggleHud: () => (els.hudBar?.classList?.contains("is-hidden") || els.hudBar?.hidden ? showHud() : hideHud()),
+    toggleGuideDrawer: () => (hudState.guideOpen ? guide.close() : guide.open()),
+    isGuideDrawerOpen: () => hudState.guideOpen,
+    isQualityOpen: () => hudState.qualityOpen,
+    getSleepRemaining: () => hudState.sleepRemaining,
+    isTheaterMode: () => hudState.theaterMode,
+    cycleSleep: () => cinemaHudCycleSleep(hudState, els, opts),
+  };
+}
