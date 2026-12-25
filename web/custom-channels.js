@@ -504,10 +504,11 @@ export function mountChannelManager(opts) {
   };
   return {
     open() {
-      focusMgr.capture();
+      const wasOpen = modalState.isOpen;
+      if (!wasOpen) { focusMgr.capture(); }
       modalState.isOpen = true;
       modalState.statusText = "";
-      document.addEventListener("keydown", onKeydown);
+      if (!wasOpen) { document.addEventListener("keydown", onKeydown); }
       ctx.render();
     },
     close: ctx.close,

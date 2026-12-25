@@ -71,6 +71,17 @@ CSS_GRID_RE = re.compile(r"\bdisplay\s*:\s*(?:inline-)?grid\b", re.IGNORECASE)
 CSS_UNPREFIXED_GAP_RE = re.compile(r"(?<![a-zA-Z-])(?:row-|column-)?gap\s*:", re.IGNORECASE)
 CSS_GRID_GAP_RE = re.compile(r"\bgrid-(?:row-|column-)?gap\s*:", re.IGNORECASE)
 CSS_SUPPORTS_FV_RE = re.compile(r"@supports\b[^{]*selector\(\s*:focus-visible\s*\)", re.IGNORECASE)
+CSS_MATH_FN_RE = re.compile(r"(?<![a-zA-Z-])(?:min|max|clamp)\s*\(", re.IGNORECASE)
+CSS_SHORTHAND_FALLBACKS = {
+    "padding-top": ("padding", "padding-block"),
+    "padding-bottom": ("padding", "padding-block"),
+    "padding-left": ("padding", "padding-inline"),
+    "padding-right": ("padding", "padding-inline"),
+    "margin-top": ("margin", "margin-block"),
+    "margin-bottom": ("margin", "margin-block"),
+    "margin-left": ("margin", "margin-inline"),
+    "margin-right": ("margin", "margin-inline"),
+}
 
 
 def _ensure_hls_js(cache_path: Path, override_path: Path | None = None) -> bytes:
@@ -321,11 +332,30 @@ def _check_tizen_css_declarations(selector_list: str, declarations: str) -> None
         raise ValueError(f"CSS rule uses unprefixed gap without grid-gap fallback: {selector_list}")
 
 
+def _check_tizen_css_math_fallbacks(selector_list: str, declarations: str) -> None:
+    """Reject CSS min()/max()/clamp() values lacking an earlier Chromium-63 fallback."""
+    seen_fallbacks: set[str] = set()
+    for raw_decl in declarations.split(";"):
+        if ":" not in raw_decl:
+            continue
+        prop, val = raw_decl.split(":", 1)
+        prop_name = prop.strip().lower()
+        if not CSS_MATH_FN_RE.search(val):
+            seen_fallbacks.add(prop_name)
+            continue
+        allowed = (prop_name,) + CSS_SHORTHAND_FALLBACKS.get(prop_name, ())
+        if not any(name in seen_fallbacks for name in allowed):
+            raise ValueError(
+                f"CSS rule uses Chromium-63-unsupported min()/max()/clamp() on '{prop_name}' without fallback: {selector_list}"
+            )
+
+
 def validate_tizen_css(css_text: str) -> None:
     """Validate CSS compatibility with Samsung Tizen 5.0 (Chromium 63)."""
     for selector_list, declarations, in_fv_supports in _iter_css_style_rules(css_text):
         _check_tizen_css_selector(selector_list, in_fv_supports)
         _check_tizen_css_declarations(selector_list, declarations)
+        _check_tizen_css_math_fallbacks(selector_list, declarations)
 
 
 def verify_tizen_widget(wgt_path: Path) -> dict[str, int]:

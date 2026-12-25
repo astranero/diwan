@@ -9,7 +9,7 @@ import { epgFormatNowSnippet, epgGetNowProgress, parseXmltvDocument } from "./ep
 import {
   USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFavorites, userPrefsLoadFlag,
   userPrefsLoadInitialDatasets, userPrefsLoadLang, userPrefsLoadLastChannel,
-  userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsRecordRecent,
+  userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsQueryAppDom, userPrefsRecordRecent,
   userPrefsRecordSwitch, userPrefsSaveFavorites, userPrefsSaveLang,
 } from "./user-prefs.js";
 import { StreamPlayer } from "./player.js";
@@ -28,27 +28,7 @@ import {
   mergeAllChannels, mountChannelManager, saveCustomChannels, saveEnabledPacks, saveRemoteSyncUrl,
 } from "./custom-channels.js";
 
-const DOM_ID_MAP = {
-  appTitle: "app-title", appSubtitle: "app-subtitle", tvModeBtn: "tv-mode-btn", addChannelsBtn: "add-channels-btn",
-  packsCountBadge: "packs-count-badge", searchInput: "search-input", dialectSelect: "dialect-filter", categorySelect: "category-filter",
-  favToggle: "favorites-toggle", webOnlyToggle: "web-only-toggle", categoryChips: "category-chips", recentStrip: "recent-strip",
-  channelListHeading: "channel-list-heading", quickSwitcher: "quick-switcher", prevChannelBtn: "prev-channel-btn", lastChannelBtn: "last-channel-btn",
-  channelPicker: "channel-picker", nextChannelBtn: "next-channel-btn", channelCount: "channel-count", grid: "channel-grid",
-  playerStage: "player-stage", video: "hls-video", ytHost: "youtube-host", unmuteBtn: "unmute-btn",
-  signalPill: "cinema-signal-pill", signalText: "cinema-signal-text", tuningOverlay: "cinema-tuning-overlay", tuningText: "cinema-tuning-text",
-  cinemaHero: "cinema-hero", heroActions: "cinema-hero-actions", playerPlaceholder: "player-placeholder", playerStatus: "player-status",
-  errorCard: "cinema-error-card", errorText: "cinema-error-text", errorActions: "cinema-error-actions", nowChannelCrest: "now-channel-crest",
-  nowTitle: "now-channel-title", nowSecondary: "now-channel-secondary", nowEpg: "now-epg-line", nextEpg: "next-epg-line",
-  nowEpgProgress: "now-epg-progress", nowEpgDesc: "now-epg-desc", favActiveBtn: "fav-active-btn", epgGuideBtn: "epg-guide-btn",
-  epgDrawer: "epg-drawer", qualityWrap: "quality-wrap", qualityBtn: "quality-btn", qualityPopover: "quality-popover",
-  airplayBtn: "airplay-btn", switchSourceBtn: "switch-source-btn", openYoutubeLink: "open-youtube-link", castBtn: "cast-btn",
-  pipBtn: "pip-btn", sleepBtn: "sleep-btn", theaterBtn: "theater-btn", fullscreenBtn: "fullscreen-btn",
-  hudBar: "cinema-hud-bar", guideDrawer: "cinema-guide-drawer", keyboardHint: "keyboard-hint", modalRoot: "channel-modal-root",
-  footerNote: "footer-note", footerM3u: "footer-m3u", footerAllM3u: "footer-all-m3u", footerEpg: "footer-epg",
-};
-
-const dom = { langButtons: document.querySelectorAll("[data-lang-btn]") };
-for (const [key, id] of Object.entries(DOM_ID_MAP)) { dom[key] = document.getElementById(id); }
+const dom = userPrefsQueryAppDom(document);
 
 const savedTvFlag = userPrefsLoadFlag(USER_PREF_KEYS.tvMode);
 const state = {
@@ -114,12 +94,7 @@ const epgGuide = epgGuideCreateController({
 });
 
 const cinemaHud = cinemaHudCreateController({
-  els: {
-    hudBar: dom.hudBar, guideDrawer: dom.guideDrawer, qualityWrap: dom.qualityWrap,
-    qualityBtn: dom.qualityBtn, qualityPopover: dom.qualityPopover,
-    airplayBtn: dom.airplayBtn, pipBtn: dom.pipBtn, sleepBtn: dom.sleepBtn,
-    theaterBtn: dom.theaterBtn, fullscreenBtn: dom.fullscreenBtn,
-  },
+  els: dom,
   getLang: () => state.lang, getActiveChannel: () => state.activeChannel,
   getChannels: getFilteredChannels, getEpgByChannel: () => state.epgByChannel,
   getTelemetry: () => cinemaStage.getLastTelemetry(), getQualityLevels: () => player.getQualityLevels(),
@@ -132,10 +107,9 @@ const cinemaHud = cinemaHudCreateController({
   onSelectChannel: (ch) => selectChannel(ch, "auto", true),
   onSelectQuality: (idx) => player.setQualityLevel(idx), onAirPlay: () => player.showAirPlayPicker(),
   onSleepExpire: () => {
-    player.stop(true);
-    state.activeMode = "none";
-    renderActiveHeader();
-    syncListActiveRow(dom.grid, null, false);
+    if (tvRemote?.isFullscreen()) { tvRemote.exitFullscreen(); }
+    player.stop(true); state.activeMode = "none";
+    renderActiveHeader(); syncListActiveRow(dom.grid, null, false); cinemaHud.syncAll();
     showQuickOsd(t(state.lang, "sleepBtn"));
   },
 });
@@ -266,7 +240,7 @@ function applyLanguageDirection(lang) {
   renderActiveHeader();
   renderChannelGrid();
   cinemaHud.syncAll();
-  if (state.activeMode === "none") { cinemaStage.renderHero(); }
+  cinemaStage.refreshLocale();
   if (channelManager.isOpen()) { channelManager.refresh(); }
   if (epgGuide.isOpen()) { epgGuide.refresh(); }
 }
@@ -340,10 +314,19 @@ function toggleMuteShortcut() {
   showQuickOsd(t(state.lang, player.toggleMute() ? "muteBtn" : "unmuteShort"));
 }
 
+function handleFullscreenChange(active) {
+  if (active) { cinemaHud.showHud(); return; }
+  cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll();
+}
+
+function clearPendingQuickTune() { quickTune?.clearBuffer(); hideQuickOsd(); }
+
 function bindFilterEvents() {
   for (const btn of dom.langButtons) { btn.addEventListener("click", () => applyLanguageDirection(btn.dataset.langBtn)); }
   dom.tvModeBtn?.addEventListener("click", () => applyTvMode(!state.tvMode, true));
-  dom.addChannelsBtn.addEventListener("click", () => { quickTune?.clearBuffer(); hideQuickOsd(); epgGuide.close(); channelManager.open(); });
+  dom.addChannelsBtn.addEventListener("click", () => {
+    clearPendingQuickTune(); cinemaHud.closeQualityMenu(); epgGuide.close(); channelManager.open();
+  });
   dom.searchInput.addEventListener("input", (e) => { state.query = e.target.value; renderChannelGrid(); });
   dom.searchInput.addEventListener("keydown", (event) => handleSearchInputKeydown(event, {
     inputEl: dom.searchInput, listEl: dom.grid, getQuery: () => state.query,
@@ -369,7 +352,7 @@ function bindPlayerEvents() {
   dom.prevChannelBtn.addEventListener("click", () => zapChannel(-1));
   dom.nextChannelBtn.addEventListener("click", () => zapChannel(1));
   dom.lastChannelBtn?.addEventListener("click", () => recallLastChannel());
-  dom.epgGuideBtn?.addEventListener("click", () => epgGuide.toggle());
+  dom.epgGuideBtn?.addEventListener("click", () => { cinemaHud.closeQualityMenu(); epgGuide.toggle(); });
   dom.switchSourceBtn.addEventListener("click", () => {
     if (state.activeChannel) { selectChannel(state.activeChannel, state.activeMode === "youtube" ? "hls" : "youtube", false); }
   });
@@ -397,14 +380,12 @@ function bindRemoteControllers() {
   tvRemote = createTvRemoteController({
     fullscreenBtn: dom.fullscreenBtn, getLang: () => state.lang, getVideoEl: () => dom.video,
     isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay,
-    hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: () => quickTune?.clearBuffer(),
+    hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: clearPendingQuickTune,
     onZap: zapWithOsd, onLastChannel: recallLastChannel, onToggleMute: toggleMuteShortcut,
     onToggleGuide: toggleGuideShortcut, onToggleInfo: toggleInfoShortcut,
     getPlayerFocusTarget: () => dom.fullscreenBtn || dom.prevChannelBtn,
     getListFocusTarget: () => dom.grid?.querySelector?.('.channel-row[tabindex="0"]') || dom.grid?.querySelector?.(".channel-row"),
-    onFullscreenChange: (active) => {
-      if (active) { cinemaHud.showHud(); } else { cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll(); }
-    },
+    onFullscreenChange: handleFullscreenChange,
   });
   tvRemote.attach();
   document.addEventListener("mousemove", () => { if (tvRemote.isFullscreen()) { cinemaHud.showHud(); } }, { passive: true });
@@ -421,9 +402,10 @@ async function init() {
     toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),
     getActiveChannel: () => state.activeChannel, getLang: () => state.lang,
     isModalOpen: hasOpenOverlay, closeModal: closeTopOverlay,
+    hasPendingDigits: () => Boolean(quickTune?.hasPendingDigits()), clearPendingDigits: clearPendingQuickTune,
     onTvPlaybackState: (phase, ch) => cinemaStage.setPlaybackState(phase, ch || state.activeChannel),
     onTvTelemetry: (info) => { cinemaStage.updateTelemetry(info); cinemaHud.syncAll(); },
-    onFullscreenChange: (active) => { if (active) { cinemaHud.showHud(); } else { cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); } },
+    onFullscreenChange: handleFullscreenChange,
   };
   const loaded = await userPrefsLoadInitialDatasets({
     remoteSyncUrl: state.remoteSyncUrl, parseXmltv: parseXmltvDocument, fetchRemote: fetchRemoteSyncChannels,

@@ -11,7 +11,7 @@
 import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t, tFormat } from "./i18n.js";
 import { computeProgrammeProgress, findNowAndNext, formatLocalTime, pickLocalizedField } from "./epg.js";
-import { createChannelCrest } from "./channel-grid.js";
+import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
 
 const CINEMA_STAGE_FLAGSHIP_IDS = [
   "RudawTV.iq",
@@ -150,7 +150,7 @@ function cinemaStageRenderHeroDom(els, opts) {
   els.hero.classList.toggle("is-idle-empty", !resumeCh && !tiles.length);
 }
 
-function cinemaStageBuildErrorButtons(channel, lang, actions) {
+function cinemaStageBuildErrorButtons(channel, lang, actions, msgKey) {
   const frag = document.createDocumentFragment();
   const makeBtn = (label, cls, fn) => {
     const btn = document.createElement("button");
@@ -161,7 +161,10 @@ function cinemaStageBuildErrorButtons(channel, lang, actions) {
     return btn;
   };
   frag.appendChild(makeBtn(t(lang, "retryBtn"), "pill-btn active", () => actions.onRetry?.()));
-  if (channel?.youtube?.channel_id) {
+  const canTryYt = Boolean(
+    channel?.youtube?.channel_id && msgKey !== "youtubeOffline" && channel.youtube.live_now !== false
+  );
+  if (canTryYt) {
     frag.appendChild(makeBtn(t(lang, "tryYoutubeBtn"), "action-btn", () => actions.onTryYoutube?.(channel)));
   }
   frag.appendChild(makeBtn(t(lang, "nextChannelShort"), "action-btn", () => actions.onNext?.()));
@@ -230,7 +233,7 @@ function cinemaStageRenderErrorCard(els, msgKey, channel, opts) {
       onRetry: opts.onRetry,
       onTryYoutube: opts.onTryYoutube,
       onNext: () => opts.onZap?.(1),
-    })
+    }, msgKey)
   );
   els.errorCard.hidden = false;
 }
@@ -245,9 +248,18 @@ export function cinemaStageRenderDockEpg(dockEls, epgByChannel, channelId, lang)
     if (dockEls.nowEpgDesc) { dockEls.nowEpgDesc.hidden = true; }
     return;
   }
-  dockEls.nowEpg.textContent = now
-    ? `${t(lang, "nowPlaying")}: ${formatLocalTime(now.startMs)}–${formatLocalTime(now.stopMs)} ${pickLocalizedField(now.titles, lang)}`
-    : "";
+  if (now) {
+    const prefix = document.createElement("span");
+    prefix.textContent = `${t(lang, "nowPlaying")}: `;
+    const timeBdi = document.createElement("bdi");
+    timeBdi.setAttribute("dir", "ltr");
+    timeBdi.textContent = `${formatLocalTime(now.startMs)}–${formatLocalTime(now.stopMs)}`;
+    const titleBdi = document.createElement("bdi");
+    titleBdi.textContent = ` ${normalizeSoraniDisplay(pickLocalizedField(now.titles, lang))}`;
+    dockEls.nowEpg.replaceChildren(prefix, timeBdi, titleBdi);
+  } else {
+    dockEls.nowEpg.textContent = "";
+  }
   dockEls.nextEpg.textContent = next
     ? `${t(lang, "upNext")}: ${formatLocalTime(next.startMs)} ${pickLocalizedField(next.titles, lang)}`
     : "";
@@ -265,10 +277,7 @@ export function cinemaStageRenderDockEpg(dockEls, epgByChannel, channelId, lang)
 
 function cinemaStageRenderDockCrest(crestEl, ch, primaryName) {
   if (!crestEl) { return; }
-  const crest = createChannelCrest(ch, primaryName, "now-crest");
-  crestEl.className = crest.className;
-  crestEl.dataset.cat = crest.dataset.cat;
-  crestEl.replaceChildren(...crest.childNodes);
+  populateChannelCrest(crestEl, ch, primaryName, "now-crest");
   crestEl.hidden = false;
 }
 
@@ -321,7 +330,10 @@ function cinemaStageScheduleFade(els, stageState, hideMs) {
 
 function cinemaStageApplyPhase(els, stageState, phase, channel, opts) {
   const lang = opts.getLang();
+  stageState.phase = phase;
+  stageState.channel = channel || null;
   stageState.isPlaying = phase === "playing";
+  if (phase !== "error") { stageState.errorKey = ""; }
   if (phase === "idle") { cinemaStageApplyIdle(els, opts); return; }
   if (els.hero) { els.hero.hidden = true; }
   if (els.placeholder) { els.placeholder.hidden = true; }
@@ -332,12 +344,30 @@ function cinemaStageApplyPhase(els, stageState, phase, channel, opts) {
   }
 }
 
+function cinemaStageRefreshLocale(els, stageState, opts) {
+  const lang = opts.getLang();
+  if (stageState.errorKey && els.errorCard && !els.errorCard.hidden) {
+    cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts);
+    return;
+  }
+  if (stageState.phase === "tuning" || stageState.phase === "buffering") {
+    cinemaStageApplyLoading(els, stageState.phase, stageState.channel, lang);
+  } else if (stageState.isPlaying && els.signalText) {
+    els.signalText.textContent = cinemaStageFormatSignal(stageState.lastTelemetry, lang);
+  } else if (stageState.phase === "idle") {
+    cinemaStageRenderHeroDom(els, opts);
+  }
+}
+
 /**
  * Create the Cinema Stage controller for Hero, Spinner, Signal Pill, Error Card & Swipe.
  */
 export function cinemaStageCreateController(opts) {
   const els = opts.els || {};
-  const stageState = { signalTimer: null, lastTelemetry: null, isPlaying: false };
+  const stageState = {
+    signalTimer: null, lastTelemetry: null, isPlaying: false,
+    phase: "idle", channel: null, errorKey: "", errorChannel: null,
+  };
   const scheduleFade = () => cinemaStageScheduleFade(els, stageState, opts.signalHideMs);
   const revealSignal = () => {
     if (stageState.isPlaying && els.signalPill && !els.signalPill.hidden) { scheduleFade(); }
@@ -356,8 +386,15 @@ export function cinemaStageCreateController(opts) {
       stageState.lastTelemetry = info || null;
       if (stageState.isPlaying) { cinemaStageApplyPlaying(els, stageState, opts.getLang(), scheduleFade); }
     },
-    showError: (msgKey, ch) => { stageState.isPlaying = false; cinemaStageRenderErrorCard(els, msgKey, ch, opts); },
-    hideError: () => { if (els.errorCard) { els.errorCard.hidden = true; } },
+    showError: (msgKey, ch) => {
+      stageState.isPlaying = false;
+      stageState.phase = "error";
+      stageState.errorKey = msgKey || "streamError";
+      stageState.errorChannel = ch || null;
+      cinemaStageRenderErrorCard(els, stageState.errorKey, stageState.errorChannel, opts);
+    },
+    hideError: () => { stageState.errorKey = ""; if (els.errorCard) { els.errorCard.hidden = true; } },
+    refreshLocale: () => cinemaStageRefreshLocale(els, stageState, opts),
     revealSignal,
     getLastTelemetry: () => stageState.lastTelemetry,
   };

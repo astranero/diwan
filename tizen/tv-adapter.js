@@ -15,8 +15,8 @@
 
 var KTV_YOUTUBE_TV_APP_ID = "111299001912";
 var KTV_REMOTE_KEYS = [
-  "ChannelUp", "ChannelDown", "MediaPlay", "MediaPause", "MediaStop",
-  "ColorF0Red", "Info", "Guide",
+  "ChannelUp", "ChannelDown", "MediaPlay", "MediaPause", "MediaPlayPause", "MediaStop",
+  "ColorF0Red", "Info", "Guide", "ChannelList",
   "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
 ];
 var KTV_KEY_CH_UP = 427;
@@ -238,12 +238,26 @@ function ktvToggleFullscreen() {
   }
 }
 
-function ktvHandleReturnKey(app) {
-  if (app && typeof app.closeTopOverlay === "function" && app.closeTopOverlay()) {
-    return;
+function ktvDismissActiveUi(app) {
+  if (!app) {
+    return false;
   }
-  if (app && app.isModalOpen && app.isModalOpen()) {
+  if (typeof app.hasPendingDigits === "function" && app.hasPendingDigits()) {
+    if (typeof app.clearPendingDigits === "function") { app.clearPendingDigits(); }
+    return true;
+  }
+  if (typeof app.closeTopOverlay === "function" && app.closeTopOverlay()) {
+    return true;
+  }
+  if (app.isModalOpen && app.isModalOpen()) {
     app.closeModal();
+    return true;
+  }
+  return false;
+}
+
+function ktvHandleReturnKey(app) {
+  if (ktvDismissActiveUi(app)) {
     return;
   }
   if (ktvState.isFullscreen) {
@@ -256,15 +270,24 @@ function ktvHandleReturnKey(app) {
   }
 }
 
+function ktvHandleZapKey(app, delta) {
+  if (!app || !app.zapChannel || (app.isModalOpen && app.isModalOpen())) {
+    return false;
+  }
+  if (typeof app.clearPendingDigits === "function") {
+    app.clearPendingDigits();
+  }
+  ktvShowOsd(app.zapChannel(delta));
+  return true;
+}
+
 function ktvHandleRemoteKeydown(event) {
   var code = event.keyCode;
   var app = window.__KTV_APP__;
-  if (code === KTV_KEY_CH_UP && app && app.zapChannel) {
-    event.preventDefault();
-    ktvShowOsd(app.zapChannel(1));
-  } else if (code === KTV_KEY_CH_DOWN && app && app.zapChannel) {
-    event.preventDefault();
-    ktvShowOsd(app.zapChannel(-1));
+  if (code === KTV_KEY_CH_UP) {
+    if (ktvHandleZapKey(app, 1)) { event.preventDefault(); }
+  } else if (code === KTV_KEY_CH_DOWN) {
+    if (ktvHandleZapKey(app, -1)) { event.preventDefault(); }
   } else if (code === KTV_KEY_RED) {
     event.preventDefault();
     ktvToggleFullscreen();

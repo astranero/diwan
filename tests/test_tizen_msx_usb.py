@@ -90,6 +90,8 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
 
         good_css = (
             ".row { display: grid; grid-gap: 0.5rem; }\n"
+            ".drawer { width: 420px; max-width: 92vw; width: min(420px, 92vw); }\n"
+            ".bar { padding: 0.7rem 1rem; padding-top: max(0.7rem, env(safe-area-inset-top)); }\n"
             "button:focus { outline: 3px solid #f5b818; }\n"
             "@supports selector(:focus-visible) {\n"
             "  button:focus:not(:focus-visible) { outline: none; }\n"
@@ -107,6 +109,8 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
             "button:focus, button:focus-visible { outline: 2px solid gold; }",
             "button:focus-visible { outline: 2px solid gold; }",
             ".p::-webkit-progress-value, .p::-moz-progress-bar { background: gold; }",
+            ".drawer { width: min(420px, 92vw); }",
+            ".bar { padding-top: max(0.7rem, env(safe-area-inset-top)); }",
         ]
         for snippet in bad_cases:
             with self.subTest(snippet=snippet):

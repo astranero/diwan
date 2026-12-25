@@ -6,6 +6,7 @@ import vm from "node:vm";
 import {
   cinemaStageCreateController,
   cinemaStageFormatSignal,
+  cinemaStageRenderDockHeader,
   cinemaStageSelectFlagshipTiles,
 } from "../web/cinema-stage.js";
 import { cinemaHudCreateController } from "../web/cinema-hud.js";
@@ -194,6 +195,37 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     // Channel without YouTube renders only Retry + Next
     stage.showError("streamError", TEST_CHANNELS[1]);
     assert.equal(els.errorActions.querySelectorAll("button").length, 2);
+
+    // youtubeOffline hides redundant Try YouTube CTA and refreshLocale() updates error text live
+    let dynLang = "en";
+    const locStage = cinemaStageCreateController({
+      els, getLang: () => dynLang, getChannels: () => TEST_CHANNELS, getFavorites: () => new Set(),
+      getEpgByChannel: () => new Map(), getResumeChannel: () => TEST_CHANNELS[0],
+    });
+    locStage.showError("youtubeOffline", TEST_CHANNELS[0]);
+    assert.equal(els.errorActions.querySelectorAll("button").length, 2);
+    const enErr = els.errorText.textContent;
+    dynLang = "ckb";
+    locStage.refreshLocale();
+    assert.notEqual(els.errorText.textContent, enErr);
+
+    // Dock crest populates live node in place so <img> error swaps to monogram instead of mutating detached span
+    const dockEls = {
+      nowTitle: makeNode("bdi"), nowSecondary: makeNode("bdi"), nowChannelCrest: makeNode("span"),
+      nowEpg: makeNode("span"), nextEpg: makeNode("span"), nowEpgProgress: makeNode("progress"),
+      nowEpgDesc: makeNode("p"), favActiveBtn: makeNode("button"), switchSourceBtn: makeNode("button"),
+      openYoutubeLink: makeNode("a"),
+    };
+    const chWithLogo = { ...TEST_CHANNELS[0], logo: "https://cdn.example.org/broken.png" };
+    cinemaStageRenderDockHeader(dockEls, chWithLogo, {
+      lang: "en", favorites: new Set(), activeMode: "hls",
+      epgByChannel: new Map(), canPlayHls: () => true,
+    });
+    const dockImg = dockEls.nowChannelCrest.querySelector(".channel-logo-img");
+    assert.ok(dockImg);
+    dockImg.dispatch("error");
+    assert.equal(dockEls.nowChannelCrest.classList.contains("is-monogram"), true);
+    assert.ok(dockEls.nowChannelCrest.querySelector(".channel-logo-fallback"));
   });
 
   it("controls top-anchored Fullscreen HUD, Guide Drawer, Quality menu, Sleep timer & Theater mode", async () => {
@@ -204,6 +236,8 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
       sleepBtn: makeNode("button"), theaterBtn: makeNode("button"), fullscreenBtn: makeNode("button"),
     };
     let fullscreen = true;
+    let lang = "en";
+    let hasQuality = true;
     let selectedQuality = -1;
     let sleepExpired = 0;
     const tuned = [];
@@ -212,16 +246,16 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
       els,
       hudHideMs: 25,
       sleepTickMs: 20,
-      getLang: () => "en",
+      getLang: () => lang,
       getActiveChannel: () => TEST_CHANNELS[0],
       getChannels: () => TEST_CHANNELS.slice(0, 3),
       getEpgByChannel: () => new Map(),
       getTelemetry: () => ({ height: 1080 }),
-      getQualityLevels: () => [
+      getQualityLevels: () => (hasQuality ? [
         { index: -1, height: 0, bitrate: 0, active: selectedQuality === -1 },
         { index: 1, height: 1080, bitrate: 4500000, active: selectedQuality === 1 },
         { index: 0, height: 720, bitrate: 2200000, active: selectedQuality === 0 },
-      ],
+      ] : []),
       getVideoEl: () => ({ webkitShowPlaybackTargetPicker() {}, requestPictureInPicture() {} }),
       isHlsPlaying: () => true,
       isFullscreen: () => fullscreen,
@@ -234,8 +268,20 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     hud.showHud();
     assert.equal(els.hudBar.hidden, false);
     assert.equal(els.hudBar.classList.contains("is-hidden"), false);
+    assert.equal(globalThis.document.body.classList.contains("hud-visible"), true);
+
+    // Language switch refreshes visible fullscreen HUD bar immediately
+    const enHud = els.hudBar.querySelectorAll("button").map((b) => b.textContent).join("|");
+    lang = "ckb";
+    hud.syncAll();
+    const ckbHud = els.hudBar.querySelectorAll("button").map((b) => b.textContent).join("|");
+    assert.notEqual(ckbHud, enHud);
+    lang = "en";
+    hud.syncAll();
+
     await new Promise((r) => setTimeout(r, 40));
     assert.equal(els.hudBar.classList.contains("is-hidden"), true);
+    assert.equal(globalThis.document.body.classList.contains("hud-visible"), false);
 
     // Fullscreen Guide drawer opens, lists channels, and tunes cleanly
     hud.openGuideDrawer();
@@ -246,13 +292,25 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     assert.equal(hud.isGuideDrawerOpen(), false);
     assert.deepEqual(tuned, ["Kurdistan24.iq"]);
 
-    // Quality popover & AirPlay/PiP visibility
+    // Quality popover, outside click dismiss, and non-ABR reset (prevents stuck overlay lockout!)
     hud.syncAll();
     assert.equal(els.qualityWrap.hidden, false);
     assert.equal(els.airplayBtn.hidden, false);
     assert.equal(els.pipBtn.hidden, false);
     els.qualityBtn.dispatch("click");
     assert.equal(hud.isQualityOpen(), true);
+    for (const fn of [...(docListeners.get("click") || [])]) { fn({ target: makeNode("div") }); }
+    assert.equal(hud.isQualityOpen(), false, "Outside click must dismiss quality popover");
+
+    els.qualityBtn.dispatch("click");
+    assert.equal(hud.isQualityOpen(), true);
+    hasQuality = false;
+    hud.syncAll();
+    assert.equal(hud.isQualityOpen(), false, "Switching to 0-level channel must reset qualityOpen");
+    hasQuality = true;
+    hud.syncAll();
+
+    els.qualityBtn.dispatch("click");
     els.qualityPopover.querySelectorAll(".quality-option")[1].dispatch("click");
     assert.equal(selectedQuality, 1);
     assert.equal(hud.isQualityOpen(), false);
@@ -384,6 +442,9 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     const winEvts = {};
     let overlayClosed = 0;
     let overlayOpen = true;
+    let pendingDigits = true;
+    let digitsCleared = 0;
+    let zapped = 0;
     const sandbox = {
       document: {
         hidden: false,
@@ -398,6 +459,10 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
         addEventListener: (t, fn) => { winEvts[t] = fn; },
         tizen: { tvinputdevice: { registerKey: (k) => registeredKeys.push(k) } },
         __KTV_APP__: {
+          isModalOpen: () => overlayOpen,
+          hasPendingDigits: () => pendingDigits,
+          clearPendingDigits() { pendingDigits = false; digitsCleared += 1; },
+          zapChannel() { zapped += 1; return TEST_CHANNELS[0]; },
           closeTopOverlay() {
             if (overlayOpen) { overlayOpen = false; overlayClosed += 1; return true; }
             return false;
@@ -414,9 +479,16 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     assert.equal(typeof sandbox.window.__KTV_TV_ADAPTER__.syncDisplayRect, "function");
     assert.equal(typeof winEvts.scroll, "function");
 
-    // Return (10009) closes top overlay BEFORE exiting fullscreen or app
+    // CH+ ignored while modal/overlay is open; Return clears pending digits first, then closes overlay
+    docEvts.keydown({ keyCode: 427, preventDefault() {} });
+    assert.equal(zapped, 0);
     sandbox.window.__KTV_TV_ADAPTER__.toggleFullscreen();
     docEvts.keydown({ keyCode: 10009, preventDefault() {} });
+    assert.equal(digitsCleared, 1);
+    assert.equal(overlayClosed, 0);
+    docEvts.keydown({ keyCode: 10009, preventDefault() {} });
     assert.equal(overlayClosed, 1);
+    docEvts.keydown({ keyCode: 427, preventDefault() {} });
+    assert.equal(zapped, 1);
   });
 });

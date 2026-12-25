@@ -28,6 +28,35 @@ function cinemaHudMakeBtn(label, cls, onClick, title = "") {
   return btn;
 }
 
+function cinemaHudAppendEpg(copy, channelId, opts, lang) {
+  const { now, next } = findNowAndNext(opts.getEpgByChannel?.().get(channelId), opts.getNowMs?.());
+  if (!now && !next) { return; }
+  const epgLine = document.createElement("div");
+  epgLine.className = "cinema-hud-epg";
+  if (now) {
+    const timeBdi = document.createElement("bdi");
+    timeBdi.setAttribute("dir", "ltr");
+    timeBdi.textContent = `${formatLocalTime(now.startMs)}–${formatLocalTime(now.stopMs)}`;
+    const nowTitle = document.createElement("bdi");
+    nowTitle.textContent = ` ${normalizeSoraniDisplay(pickLocalizedField(now.titles, lang))}`;
+    epgLine.append(timeBdi, nowTitle);
+  }
+  if (next) {
+    const nextSpan = document.createElement("span");
+    nextSpan.textContent = `${now ? " · " : ""}${t(lang, "upNext")}: ${normalizeSoraniDisplay(pickLocalizedField(next.titles, lang))}`;
+    epgLine.appendChild(nextSpan);
+  }
+  copy.appendChild(epgLine);
+  const pct = computeProgrammeProgress(now, opts.getNowMs?.());
+  if (pct !== null) {
+    const bar = document.createElement("progress");
+    bar.className = "epg-progress";
+    bar.max = 100;
+    bar.value = pct;
+    copy.appendChild(bar);
+  }
+}
+
 function cinemaHudBuildMainInfo(ch, opts, lang) {
   const main = document.createElement("div");
   main.className = "cinema-hud-main";
@@ -50,23 +79,7 @@ function cinemaHudBuildMainInfo(ch, opts, lang) {
   top.append(titleEl, badge, clock);
   copy.appendChild(top);
 
-  const { now, next } = findNowAndNext(opts.getEpgByChannel?.().get(ch.id), opts.getNowMs?.());
-  if (now || next) {
-    const epgLine = document.createElement("div");
-    epgLine.className = "cinema-hud-epg";
-    const nowText = now ? `${formatLocalTime(now.startMs)}–${formatLocalTime(now.stopMs)} ${pickLocalizedField(now.titles, lang)}` : "";
-    const nextText = next ? ` · ${t(lang, "upNext")}: ${pickLocalizedField(next.titles, lang)}` : "";
-    epgLine.textContent = normalizeSoraniDisplay(`${nowText}${nextText}`.trim());
-    copy.appendChild(epgLine);
-    const pct = computeProgrammeProgress(now, opts.getNowMs?.());
-    if (pct !== null) {
-      const bar = document.createElement("progress");
-      bar.className = "epg-progress";
-      bar.max = 100;
-      bar.value = pct;
-      copy.appendChild(bar);
-    }
-  }
+  cinemaHudAppendEpg(copy, ch.id, opts, lang);
   main.append(createChannelCrest(ch, primary), copy);
   return main;
 }
@@ -145,9 +158,10 @@ function cinemaHudFormatLevelLabel(level, lang) {
   return level.height > 0 ? `${level.height}p` : `${Math.round((level.bitrate || 0) / 1000)} kbps`;
 }
 
-function cinemaHudRenderQualityMenu(els, levels, lang, onPick) {
+function cinemaHudRenderQualityMenu(els, hudState, levels, lang, onPick) {
   if (!els.qualityWrap || !els.qualityBtn || !els.qualityPopover) { return; }
   if (!levels.length) {
+    cinemaHudCloseQuality(els, hudState);
     els.qualityWrap.hidden = true;
     els.qualityPopover.hidden = true;
     els.qualityBtn.setAttribute("aria-expanded", "false");
@@ -249,12 +263,15 @@ function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
   };
   const open = () => {
     if (!els.guideDrawer) { return; }
-    focusMgr.capture();
+    const wasOpen = hudState.guideOpen;
+    if (!wasOpen) { focusMgr.capture(); }
     hudState.guideOpen = true;
     els.guideDrawer.hidden = false;
     cinemaHudRenderGuideDrawer(els.guideDrawer, opts, close);
-    document.addEventListener("keydown", onKeydown);
-    modalA11yGetFocusable(els.guideDrawer)[0]?.focus?.();
+    if (!wasOpen) {
+      document.addEventListener("keydown", onKeydown);
+      modalA11yGetFocusable(els.guideDrawer)[0]?.focus?.();
+    }
   };
   return { open, close };
 }
@@ -269,6 +286,13 @@ function cinemaHudBindControls(els, hudState, opts) {
     if (els.qualityPopover) { els.qualityPopover.hidden = !hudState.qualityOpen; }
     els.qualityBtn.setAttribute("aria-expanded", String(hudState.qualityOpen));
   });
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", (evt) => {
+      if (hudState.qualityOpen && !els.qualityWrap?.contains?.(evt.target)) {
+        cinemaHudCloseQuality(els, hudState);
+      }
+    });
+  }
   els.airplayBtn?.addEventListener("click", () => opts.onAirPlay?.());
   els.pipBtn?.addEventListener("click", () => cinemaHudTogglePip(opts.getVideoEl?.()));
   els.sleepBtn?.addEventListener("click", () => cinemaHudCycleSleep(hudState, els, opts));
@@ -286,6 +310,7 @@ function cinemaHudCloseQuality(els, hudState) {
 function cinemaHudHideBar(els, hudState) {
   if (hudState.hudTimer) { clearTimeout(hudState.hudTimer); hudState.hudTimer = null; }
   els.hudBar?.classList?.add("is-hidden");
+  document.body?.classList?.remove("hud-visible");
 }
 
 function cinemaHudDisplayBar(els, hudState, opts, guide) {
@@ -293,20 +318,27 @@ function cinemaHudDisplayBar(els, hudState, opts, guide) {
   cinemaHudRenderBar(els.hudBar, opts, { openGuide: guide.open });
   els.hudBar.hidden = false;
   els.hudBar.classList.remove("is-hidden");
+  document.body?.classList?.add("hud-visible");
   if (hudState.hudTimer) { clearTimeout(hudState.hudTimer); }
   hudState.hudTimer = setTimeout(() => cinemaHudHideBar(els, hudState), opts.hudHideMs || 4500);
 }
 
 function cinemaHudSyncState(els, hudState, opts, guide) {
   const lang = opts.getLang();
-  cinemaHudRenderQualityMenu(els, opts.getQualityLevels?.() || [], lang, (idx) => {
+  cinemaHudRenderQualityMenu(els, hudState, opts.getQualityLevels?.() || [], lang, (idx) => {
     opts.onSelectQuality?.(idx);
     cinemaHudCloseQuality(els, hudState);
     cinemaHudSyncState(els, hudState, opts, guide);
   });
   cinemaHudSyncDockCapabilities(els, opts.getVideoEl?.(), opts.isHlsPlaying?.());
   cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, lang);
-  if (els.hudBar && !opts.isFullscreen?.()) { els.hudBar.hidden = true; }
+  const inFs = Boolean(opts.isFullscreen?.());
+  if (els.hudBar && !inFs) {
+    els.hudBar.hidden = true;
+    document.body?.classList?.remove("hud-visible");
+  } else if (els.hudBar && inFs && !els.hudBar.hidden && !els.hudBar.classList?.contains("is-hidden")) {
+    cinemaHudRenderBar(els.hudBar, opts, { openGuide: guide.open });
+  }
   if (hudState.guideOpen) { cinemaHudRenderGuideDrawer(els.guideDrawer, opts, guide.close); }
 }
 

@@ -14,7 +14,7 @@ const MODAL_A11Y_FOCUSABLE_SELECTOR = [
 ].join(",");
 
 function modalA11yIsVisibleFocusable(el) {
-  if (!el || el.disabled || el.hidden) {
+  if (!el || el.disabled || el.hidden || el.closest?.("[hidden]")) {
     return false;
   }
   const tabIndex = el.getAttribute?.("tabindex");

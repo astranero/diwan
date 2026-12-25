@@ -206,6 +206,18 @@ function epgGuideDefaultTab(opts, nowMs) {
   return upcoming.length > 0 ? "channel" : "onNow";
 }
 
+function epgGuideHandleKeydown(event, guideState, drawerEl, onClose) {
+  if (!guideState.isOpen) {
+    return;
+  }
+  if (event.key === "Escape") {
+    event.preventDefault?.();
+    onClose();
+    return;
+  }
+  modalA11yTrapFocus(event, drawerEl);
+}
+
 /**
  * Create the Bilingual Schedule & "On Now" drawer controller.
  */
@@ -214,12 +226,8 @@ export function epgGuideCreateController(opts) {
   const focusMgr = modalA11yCreateFocusManager();
   const guideState = { isOpen: false, activeTab: "onNow" };
   const getNowMs = () => (typeof opts.getNowMs === "function" ? opts.getNowMs() : Date.now());
+  const onKeydown = (event) => epgGuideHandleKeydown(event, guideState, drawerEl, close);
 
-  const onKeydown = (event) => {
-    if (!guideState.isOpen) { return; }
-    if (event.key === "Escape") { event.preventDefault?.(); close(); return; }
-    modalA11yTrapFocus(event, drawerEl);
-  };
   const close = () => {
     if (!guideState.isOpen) { return; }
     guideState.isOpen = false;
@@ -240,11 +248,13 @@ export function epgGuideCreateController(opts) {
   const render = () => epgGuideRenderDrawer(drawerEl, guideState, opts, getNowMs(), actions);
   const open = (preferredTab) => {
     if (!drawerEl) { return; }
-    focusMgr.capture();
+    const alreadyOpen = guideState.isOpen;
+    if (!alreadyOpen) { focusMgr.capture(); }
     guideState.activeTab = preferredTab || epgGuideDefaultTab(opts, getNowMs());
     guideState.isOpen = true;
     drawerEl.hidden = false;
     render();
+    if (alreadyOpen) { return; }
     document.addEventListener("keydown", onKeydown);
     modalA11yGetFocusable(drawerEl)[0]?.focus?.();
   };

@@ -229,6 +229,34 @@ async function userPrefsMergeNetworkDatasets(out, parseXmltv) {
   }
 }
 
+const USER_PREFS_DOM_ID_MAP = {
+  appTitle: "app-title", appSubtitle: "app-subtitle", tvModeBtn: "tv-mode-btn", addChannelsBtn: "add-channels-btn",
+  packsCountBadge: "packs-count-badge", searchInput: "search-input", dialectSelect: "dialect-filter", categorySelect: "category-filter",
+  favToggle: "favorites-toggle", webOnlyToggle: "web-only-toggle", categoryChips: "category-chips", recentStrip: "recent-strip",
+  channelListHeading: "channel-list-heading", quickSwitcher: "quick-switcher", prevChannelBtn: "prev-channel-btn", lastChannelBtn: "last-channel-btn",
+  channelPicker: "channel-picker", nextChannelBtn: "next-channel-btn", channelCount: "channel-count", grid: "channel-grid",
+  playerStage: "player-stage", video: "hls-video", ytHost: "youtube-host", unmuteBtn: "unmute-btn",
+  signalPill: "cinema-signal-pill", signalText: "cinema-signal-text", tuningOverlay: "cinema-tuning-overlay", tuningText: "cinema-tuning-text",
+  cinemaHero: "cinema-hero", heroActions: "cinema-hero-actions", playerPlaceholder: "player-placeholder", playerStatus: "player-status",
+  errorCard: "cinema-error-card", errorText: "cinema-error-text", errorActions: "cinema-error-actions", nowChannelCrest: "now-channel-crest",
+  nowTitle: "now-channel-title", nowSecondary: "now-channel-secondary", nowEpg: "now-epg-line", nextEpg: "next-epg-line",
+  nowEpgProgress: "now-epg-progress", nowEpgDesc: "now-epg-desc", favActiveBtn: "fav-active-btn", epgGuideBtn: "epg-guide-btn",
+  epgDrawer: "epg-drawer", qualityWrap: "quality-wrap", qualityBtn: "quality-btn", qualityPopover: "quality-popover",
+  airplayBtn: "airplay-btn", switchSourceBtn: "switch-source-btn", openYoutubeLink: "open-youtube-link", castBtn: "cast-btn",
+  pipBtn: "pip-btn", sleepBtn: "sleep-btn", theaterBtn: "theater-btn", fullscreenBtn: "fullscreen-btn",
+  hudBar: "cinema-hud-bar", guideDrawer: "cinema-guide-drawer", keyboardHint: "keyboard-hint", modalRoot: "channel-modal-root",
+  footerNote: "footer-note", footerM3u: "footer-m3u", footerAllM3u: "footer-all-m3u", footerEpg: "footer-epg",
+};
+
+/** Resolve all application DOM element references from the active document. */
+export function userPrefsQueryAppDom(doc = document) {
+  const dom = { langButtons: doc.querySelectorAll("[data-lang-btn]") };
+  for (const [key, id] of Object.entries(USER_PREFS_DOM_ID_MAP)) {
+    dom[key] = doc.getElementById(id);
+  }
+  return dom;
+}
+
 /**
  * Load core catalog, starter packs, EPG XML, and optional Remote Auto-Sync channels
  * with inline Tizen file:// fallback support.

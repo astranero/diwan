@@ -26,9 +26,8 @@ function createMonogramSpan(text) {
   return span;
 }
 
-/** Create a dark-logo-safe frosted channel crest or category-coded gradient monogram. */
-export function createChannelCrest(ch, primaryName, extraClass = "") {
-  const wrap = document.createElement("span");
+/** Populate a crest container in-place so `img` error fallbacks mutate the live node. */
+export function populateChannelCrest(wrap, ch, primaryName, extraClass = "") {
   wrap.className = extraClass ? `channel-logo ${extraClass}` : "channel-logo";
   wrap.dataset.cat = String(ch?.category || "general").toLowerCase();
   const initials = extractChannelInitials(primaryName, ch?.id);
@@ -36,7 +35,7 @@ export function createChannelCrest(ch, primaryName, extraClass = "") {
 
   if (!logoUrl.startsWith("https://")) {
     wrap.classList.add("is-monogram");
-    wrap.appendChild(createMonogramSpan(initials));
+    wrap.replaceChildren(createMonogramSpan(initials));
     return wrap;
   }
 
@@ -51,8 +50,13 @@ export function createChannelCrest(ch, primaryName, extraClass = "") {
     wrap.classList.add("is-monogram");
     wrap.replaceChildren(createMonogramSpan(initials));
   });
-  wrap.appendChild(img);
+  wrap.replaceChildren(img);
   return wrap;
+}
+
+/** Create a dark-logo-safe frosted channel crest or category-coded gradient monogram. */
+export function createChannelCrest(ch, primaryName, extraClass = "") {
+  return populateChannelCrest(document.createElement("span"), ch, primaryName, extraClass);
 }
 
 function createRowBadge(ch, ctx) {

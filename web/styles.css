@@ -1321,6 +1321,7 @@ textarea:focus {
   object-fit: contain;
   padding: 3px;
   display: block;
+  filter: drop-shadow(0 1px 2px rgba(6, 8, 14, 0.55));
 }
 
 .channel-logo-fallback {
@@ -1559,6 +1560,8 @@ html[dir="rtl"] .cinema-hud-badge {
   bottom: 0;
   right: 0;
   z-index: 56;
+  width: 420px;
+  max-width: 92vw;
   width: min(420px, 92vw);
   background: var(--surface-glass-strong);
   border-left: 1px solid var(--border-strong);
@@ -1730,7 +1733,7 @@ html[dir="rtl"] .epg-drawer {
   font-size: 0.88rem;
 }
 
-.login-error {
+.login-card .login-error {
   color: #fecaca;
   font-weight: 700;
 }
@@ -2093,7 +2096,7 @@ body.theater-mode .channel-panel {
     flex: 1 1 auto;
     max-height: none;
     height: auto;
-    min-height: 175px;
+    min-height: 148px;
   }
 
   .cinema-hero {
@@ -2131,6 +2134,8 @@ body.theater-mode .channel-panel {
   .player-meta {
     padding: 0.35rem 0.55rem;
     grid-gap: 0.25rem;
+    overflow-y: auto;
+    max-height: 46%;
   }
 
   .player-controls .action-btn {
@@ -2141,7 +2146,8 @@ body.theater-mode .channel-panel {
   }
 
   .now-epg-desc,
-  .now-secondary {
+  .now-secondary,
+  .toolbar-meta {
     display: none;
   }
 
@@ -2227,8 +2233,14 @@ body.tv-mode .quality-popover {
   background: rgba(8, 12, 22, 0.97);
 }
 
-body.tv-mode .layout {
-  grid-template-columns: minmax(0, 1fr) 470px;
+@media (min-width: 960px) {
+  body.tv-mode .layout {
+    grid-template-columns: minmax(0, 1fr) 470px;
+  }
+
+  body.tv-mode.theater-mode .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 body.tv-mode .brand h1 {
@@ -2305,10 +2317,6 @@ body.tv-mode select:focus {
   box-shadow: 0 0 0 6px var(--accent-glow);
 }
 
-body.tv-mode.theater-mode .layout {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 /* ---------- Fullscreen Mode (body.tv-fullscreen) ---------- */
 body.tv-fullscreen .topbar,
 body.tv-fullscreen .channel-panel,
@@ -2330,11 +2338,26 @@ body.tv-fullscreen .player-meta {
 body.tv-fullscreen #fullscreen-btn {
   position: fixed;
   top: 0.75rem;
-  left: 0.75rem;
+  right: 0.75rem;
+  left: auto;
   z-index: 48;
   background: rgba(8, 12, 22, 0.76);
   border-color: rgba(255, 255, 255, 0.35);
-  opacity: 0.5;
+  opacity: 0.55;
+}
+
+html[dir="rtl"] body.tv-fullscreen #fullscreen-btn {
+  right: auto;
+  left: 0.75rem;
+}
+
+body.tv-fullscreen.hud-visible #fullscreen-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.tv-fullscreen .unmute-pill {
+  top: 5.75rem;
 }
 
 body.tv-fullscreen #fullscreen-btn:hover,
