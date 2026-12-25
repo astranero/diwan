@@ -1,0 +1,54 @@
+services:
+  dispatcharr:
+    image: ghcr.io/dispatcharr/dispatcharr:0.35.1
+    container_name: kurdish-tv-dispatcharr
+    restart: unless-stopped
+    shm_size: 256mb
+    ports:
+      - "9191:9191"
+    environment:
+      TZ: ${TZ:-UTC}
+      DISPATCHARR_ENV: aio
+      REDIS_HOST: localhost
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      UWSGI_WORKERS: "2"
+      CELERY_MIN_WORKERS: "1"
+      CELERY_MAX_WORKERS: "2"
+      # DISPATCHARR_SETUP_ALLOWED_IP: <your-tailscale-client-ip>
+    volumes:
+      - dispatcharr_data:/data
+      - ./dist:/catalog:ro
+    healthcheck:
+      test: ["CMD-SHELL", "command -v curl >/dev/null && curl -fsS http://127.0.0.1:9191/ >/dev/null || python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:9191/', timeout=4)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: kurdish-tv-jellyfin
+    restart: unless-stopped
+    depends_on:
+      - dispatcharr
+    ports:
+      - "8096:8096"
+      - "7359:7359/udp"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - jellyfin_dvr:/media/dvr
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8096/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  dispatcharr_data:
+  jellyfin_config:
+  jellyfin_cache:
+  jellyfin_dvr:

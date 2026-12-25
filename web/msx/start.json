@@ -1,0 +1,6 @@
+{
+  "name": "Kurd TV — کورد تیڤی",
+  "version": "2.0.0",
+  "parameter": "menu:https://{SERVER}/msx/menu.json",
+  "welcome": "none"
+}

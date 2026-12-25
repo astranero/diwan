@@ -1,0 +1,735 @@
+{
+  "schema_version": 2,
+  "kurdish_language_codes": ["ckb", "kmr", "kur", "ku", "sdh", "zza", "diq", "kiu", "hac", "lki"],
+  "https_upgrade_hosts": [
+    "hlspackager.akamaized.net"
+  ],
+  "blocklist": {
+    "channel_ids": [
+      "AVAFamily.ir",
+      "AVASeries.ir",
+      "ShamsTV.iq",
+      "MedMuzik.tr",
+      "AfarinBaxcha.iq"
+    ],
+    "channel_id_suffixes": [
+      ".ir"
+    ],
+    "host_suffixes": [
+      ".ir",
+      "telewebion.ir",
+      "ava002.xyz",
+      "andam.uk",
+      "antik.sk"
+    ],
+    "url_substrings": [
+      "ncdn.telewebion.ir",
+      "irib",
+      "ava002.xyz",
+      "andam.uk",
+      "antik.sk"
+    ]
+  },
+  "channels": [
+    {
+      "id": "RudawTV.iq",
+      "name_ckb": "ڕووداو",
+      "name_kmr": "Rûdaw TV",
+      "name_en": "Rudaw TV",
+      "dialect": "multi",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      "backup_hls": [
+        "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"
+      ],
+      "youtube": {
+        "handle": "@RudawKurdish",
+        "channel_id": "UCAUHoE2Ykw0sguyi5AjhrjQ",
+        "mode": "backup",
+        "live_24x7": true,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "First-party 4-program ABR master prioritized over Akamai backup"
+    },
+    {
+      "id": "Kurdistan24.iq",
+      "name_ckb": "کوردستان ٢٤",
+      "name_kmr": "Kurdistan 24",
+      "name_en": "Kurdistan 24",
+      "dialect": "multi",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@Kurdistan24Live",
+        "channel_id": "UC3RHl2mbrQbHeXdY15NmXZw",
+        "mode": "backup",
+        "live_24x7": true,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Akamai SPOF mitigated by 24/7 official YouTube Live backup"
+    },
+    {
+      "id": "KurdistanTV.iq",
+      "name_ckb": "کوردستان تیڤی",
+      "name_kmr": "Kurdistan TV",
+      "name_en": "Kurdistan TV",
+      "dialect": "multi",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://5a3ed7a72ed4b.streamlock.net/live/_definst_/myStream/playlist.m3u8",
+      "backup_hls": [
+        "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+      ],
+      "youtube": {
+        "handle": "@KurdistanTVofficial",
+        "channel_id": "UCfgebkwHb-qLJPhMzeWtoRA",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true,
+      "notes": "Rescued 1080p Erbil streamlock HLS broadcast with stereo AAC audio"
+    },
+    {
+      "id": "Channel8.iq",
+      "name_ckb": "کەناڵ ٨",
+      "name_kmr": "Channel 8",
+      "name_en": "Channel 8",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://live.channel8.com/Channel8-Kurdish/index.m3u8",
+      "backup_hls": [
+        "https://hlspackager.akamaized.net/live/DB/CHANNEL_8/HLS/CHANNEL_8.m3u8"
+      ],
+      "youtube": {
+        "handle": "@channel8corp",
+        "channel_id": "UCyiCoV4uQyjfhdu3EmQpJEg",
+        "mode": "backup",
+        "live_24x7": true,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Upgraded to 1080p TS ABR HLS with Akamai backup and 24/7 YouTube fallback"
+    },
+    {
+      "id": "AVAMedia.iq",
+      "name_ckb": "ئاڤا میدیا",
+      "name_kmr": "AVA Media",
+      "name_en": "AVA Media",
+      "dialect": "ckb",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@AvaMedia_TV",
+        "channel_id": "UCl2vffa9EyOQg_9jBXklIQw",
+        "alt_channel_id": "UCRSQJ8A6GEFqk_QEk9dOWTA",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "HTTPS upgraded; ava002.xyz excluded due to .css segment stalls"
+    },
+    {
+      "id": "Kurdsat.iq",
+      "name_ckb": "کوردسات",
+      "name_kmr": "Kurdsat",
+      "name_en": "Kurdsat",
+      "dialect": "ckb",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@TheKurdsat",
+        "channel_id": "UCBJFKdoWYrKp6F-_hLtaDpw",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "KurdsatNews.iq",
+      "name_ckb": "کوردسات نیوز",
+      "name_kmr": "Kurdsat News",
+      "name_en": "Kurdsat News",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@Kurdsatnews",
+        "channel_id": "UCmD1-nTNHHRp5wtkg_e4ORA",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "PayamTV.iq",
+      "name_ckb": "کەناڵی پەیام",
+      "name_kmr": "Payam TV",
+      "name_en": "Payam TV",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8",
+      "backup_hls": [
+        "https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8"
+      ],
+      "youtube": {
+        "handle": "@payamtvhd",
+        "channel_id": "UCc1QOuV4_uZYQdmWm-Ic49w",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "WaarTV.iq",
+      "name_ckb": "وار تیڤی",
+      "name_kmr": "Waar TV",
+      "name_en": "Waar TV",
+      "dialect": "kmr",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8",
+      "backup_hls": [
+        "https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8"
+      ],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "ZagrosTV.iq",
+      "name_ckb": "زاگرۆس تیڤی",
+      "name_kmr": "Zagros TV",
+      "name_en": "Zagros TV",
+      "dialect": "multi",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8",
+      "backup_hls": [
+        "https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8"
+      ],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Allowlisted because iptv-org tags feed as ara; 1080p streamlock backup included"
+    },
+    {
+      "id": "TRTKurdi.tr",
+      "name_ckb": "تی ئاڕ تی کوردی",
+      "name_kmr": "TRT Kurdî",
+      "name_en": "TRT Kurdi",
+      "dialect": "multi",
+      "category": "general",
+      "country": "TR",
+      "primary_hls": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@trtkurdi",
+        "channel_id": "UCOE8VIhW86g7pRcVmCfp0AA",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Streamlink (1080p,best)",
+      "epg_source": "tv.blue.ch:619",
+      "allowlist": true
+    },
+    {
+      "id": "ZarokTV.tr",
+      "name_ckb": "زارۆک تیڤی (کرمانجی)",
+      "name_kmr": "Zarok TV (Kurmancî)",
+      "name_en": "Zarok TV (Kurmanji)",
+      "dialect": "kmr",
+      "category": "kids",
+      "country": "TR",
+      "primary_hls": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
+      "backup_hls": [
+        "https://hlspackager.akamaized.net/live/DB/ZAROK_TV/HLS/ZAROK_TV.m3u8"
+      ],
+      "youtube": {
+        "handle": "@ZarokTV",
+        "channel_id": "UCVziQcxiRGoWpjpT9Lv16Qw",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "ZarokTVSorani.tr",
+      "name_ckb": "زارۆک تیڤی (سۆرانی)",
+      "name_kmr": "Zarok TV (Soranî)",
+      "name_en": "Zarok TV (Sorani)",
+      "dialect": "ckb",
+      "category": "kids",
+      "country": "TR",
+      "primary_hls": "https://zindisorani.zaroktv.com.tr/hls/stream.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@ZarokTV",
+        "channel_id": "UCVziQcxiRGoWpjpT9Lv16Qw",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "ZarokTVZazaki.tr",
+      "name_ckb": "زارۆک تیڤی (زازاکی)",
+      "name_kmr": "Zarok TV (Kirmanckî/Zazakî)",
+      "name_en": "Zarok TV (Zazaki)",
+      "dialect": "zza",
+      "category": "kids",
+      "country": "TR",
+      "primary_hls": "https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8",
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@ZarokTV",
+        "channel_id": "UCVziQcxiRGoWpjpT9Lv16Qw",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "GaliKurdistan.iq",
+      "name_ckb": "گەلی کوردستان",
+      "name_kmr": "Gali Kurdistan",
+      "name_en": "Gali Kurdistan",
+      "dialect": "ckb",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://live.host247.net/gk/gksat/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "KirkukTV.iq",
+      "name_ckb": "کەناڵی کەرکووک",
+      "name_kmr": "Kirkuk TV (KRT HD)",
+      "name_en": "Kirkuk TV (KRT HD)",
+      "dialect": "ckb",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://live.kirkuklive.live/hls/stream/index.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "WelatTV.sy",
+      "name_ckb": "وڵات تیڤی",
+      "name_kmr": "Welat TV",
+      "name_en": "Welat TV",
+      "dialect": "kmr",
+      "category": "general",
+      "country": "SY",
+      "primary_hls": "https://stream.badinan.xyz/welat/tv/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "RojavaTV.sy",
+      "name_ckb": "ڕۆژئاڤا تیڤی",
+      "name_kmr": "Rojava TV",
+      "name_en": "Rojava TV",
+      "dialect": "kmr",
+      "category": "news",
+      "country": "SY",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "RonahiTV.sy",
+      "name_ckb": "ڕۆناهی تیڤی",
+      "name_kmr": "Ronahî TV",
+      "name_en": "Ronahi TV",
+      "dialect": "kmr",
+      "category": "news",
+      "country": "SY",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "SterkTV.be",
+      "name_ckb": "ستێرک تیڤی",
+      "name_kmr": "Stêrk TV",
+      "name_en": "Sterk TV",
+      "dialect": "multi",
+      "category": "news",
+      "country": "BE",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8",
+      "backup_hls": [
+        "https://zindi.sterk.tv/live/sterk.m3u8"
+      ],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "CiraTV.de",
+      "name_ckb": "چرا تیڤی",
+      "name_kmr": "Çira TV",
+      "name_en": "Cira TV",
+      "dialect": "kmr",
+      "category": "culture",
+      "country": "DE",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true
+    },
+    {
+      "id": "JinTV.nl",
+      "name_ckb": "ژن تیڤی",
+      "name_kmr": "Jin TV",
+      "name_en": "Jin TV",
+      "dialect": "multi",
+      "category": "culture",
+      "country": "NL",
+      "primary_hls": "https://live.jintv.org/medialive/jintv.m3u8",
+      "backup_hls": [
+        "https://hlspackager.akamaized.net/live/DB/JIN_TV/HLS/JIN_TV.m3u8"
+      ],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "Zagros24.eu",
+      "name_ckb": "زاگرۆس ٢٤",
+      "name_kmr": "Zagros 24",
+      "name_en": "Zagros 24",
+      "dialect": "multi",
+      "category": "news",
+      "country": "EU",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Kurdish/Persian diaspora news (non-IRIB)"
+    },
+    {
+      "id": "RojhelatTV.se",
+      "name_ckb": "ڕۆژهەڵات تیڤی",
+      "name_kmr": "Rojhelat TV",
+      "name_en": "Rojhelat TV",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "SE",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/ROJHELAT/HLS/ROJHELAT.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Sorani diaspora news (non-IRIB)"
+    },
+    {
+      "id": "MedyaHaber.be",
+      "name_ckb": "میدیا هەبەر",
+      "name_kmr": "Medya Haber",
+      "name_en": "Medya Haber",
+      "dialect": "multi",
+      "category": "news",
+      "country": "BE",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Streamlink",
+      "allowlist": true,
+      "notes": "Brussels bilingual Kurdish/Turkish news"
+    },
+    {
+      "id": "KomalaTV.se",
+      "name_ckb": "کۆمەڵە تیڤی",
+      "name_kmr": "Komala TV",
+      "name_en": "Komala TV",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "SE",
+      "primary_hls": "https://komhls.wns.live/hls/stream.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "KurdChannel.iq",
+      "name_ckb": "کورد کاناڵ",
+      "name_kmr": "Kurd Channel",
+      "name_en": "Kurd Channel",
+      "dialect": "multi",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": "https://kurdchhls.wns.live/hls/stream.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "EmanTv.iq",
+      "name_ckb": "ئیمان تیڤی",
+      "name_kmr": "Eman TV",
+      "name_en": "Eman TV",
+      "dialect": "ckb",
+      "category": "religious",
+      "country": "IQ",
+      "primary_hls": "https://avr.host247.net/live/emantv/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "AlIraqiaKurdish.iq",
+      "name_ckb": "العراقیة کوردی",
+      "name_kmr": "Al Iraqia Kurdish",
+      "name_en": "Al Iraqia Kurdish",
+      "dialect": "multi",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "AfarinTV.iq",
+      "name_ckb": "ئافەرین تیڤی",
+      "name_kmr": "Afarin TV",
+      "name_en": "Afarin TV",
+      "dialect": "ckb",
+      "category": "kids",
+      "country": "IQ",
+      "primary_hls": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true,
+      "notes": "1080p stream; auto-omitted whenever offline/404"
+    },
+    {
+      "id": "AmozhgaryTV.iq",
+      "name_ckb": "کەناڵی ئامۆژگاری",
+      "name_kmr": "Amozhgary TV",
+      "name_en": "Amozhgary TV",
+      "dialect": "ckb",
+      "category": "religious",
+      "country": "IQ",
+      "primary_hls": "https://app-live.org/live/3268334b/index.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "FarmodaTV.iq",
+      "name_ckb": "کەناڵی فەرموودە",
+      "name_kmr": "Farmoda TV",
+      "name_en": "Farmoda TV",
+      "dialect": "ckb",
+      "category": "religious",
+      "country": "IQ",
+      "primary_hls": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "AvarTV.iq",
+      "name_ckb": "ئاڤار تیڤی",
+      "name_kmr": "Avar TV",
+      "name_en": "Avar TV",
+      "dialect": "multi",
+      "category": "entertainment",
+      "country": "IQ",
+      "primary_hls": "https://avr.host247.net/live/AvarTv/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "Mixkurdy.iq",
+      "name_ckb": "میکس کوردی",
+      "name_kmr": "Mixkurdy",
+      "name_en": "Mixkurdy",
+      "dialect": "ckb",
+      "category": "music",
+      "country": "IQ",
+      "primary_hls": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "4Kurd.fr",
+      "name_ckb": "٤ کورد",
+      "name_kmr": "4Kurd",
+      "name_en": "4Kurd",
+      "dialect": "multi",
+      "category": "music",
+      "country": "FR",
+      "primary_hls": "https://4kuhls.persiana.live/hls/stream.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "IlkeTV.tr",
+      "name_ckb": "ئیلکە تیڤی",
+      "name_kmr": "İlke TV",
+      "name_en": "Ilke TV",
+      "dialect": "multi",
+      "category": "news",
+      "country": "TR",
+      "primary_hls": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "SercemTV.tr",
+      "name_ckb": "سەرچەم تیڤی",
+      "name_kmr": "Sercem TV",
+      "name_en": "Sercem TV",
+      "dialect": "multi",
+      "category": "culture",
+      "country": "TR",
+      "primary_hls": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8",
+      "backup_hls": [],
+      "dispatcharr_profile": "Proxy",
+      "allowlist": true
+    },
+    {
+      "id": "NRTSport.iq",
+      "name_ckb": "ئێن ئاڕ تی سپۆرت",
+      "name_kmr": "NRT Sport",
+      "name_en": "NRT Sport",
+      "dialect": "ckb",
+      "category": "sports",
+      "country": "IQ",
+      "primary_hls": null,
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@NRTSPORTTV",
+        "channel_id": "UC_m1W_0G17xlzWPNDfGx8dw",
+        "mode": "primary",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "YouTube Live",
+      "allowlist": true,
+      "notes": "Auto-omitted when YouTube Live is offline; silent andam.uk relay blocklisted"
+    },
+    {
+      "id": "KurdMax.iq",
+      "name_ckb": "کوردماکس",
+      "name_kmr": "KurdMax",
+      "name_en": "KurdMax",
+      "dialect": "ckb",
+      "category": "entertainment",
+      "country": "IQ",
+      "primary_hls": null,
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@Kurdmax",
+        "channel_id": "UC2-BKWY5KBdnfsd7HIgRrgg",
+        "mode": "primary",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "YouTube Live",
+      "allowlist": true,
+      "notes": "Referer-locked HLS documented for Track B Dispatcharr; auto-omitted when YouTube offline"
+    },
+    {
+      "id": "NRTTV.iq",
+      "name_ckb": "ئێن ئاڕ تی",
+      "name_kmr": "NRT",
+      "name_en": "NRT",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "IQ",
+      "primary_hls": null,
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@NRTHDchannel",
+        "channel_id": "UCQFfYvOF9OXBKGWGp1SK4AA",
+        "mode": "primary",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "YouTube Live",
+      "allowlist": true,
+      "notes": "Paused on-air renewal slate; auto-omitted until live broadcast resumes"
+    },
+    {
+      "id": "NRT2.iq",
+      "name_ckb": "ئێن ئاڕ تی ٢",
+      "name_kmr": "NRT 2",
+      "name_en": "NRT 2",
+      "dialect": "ckb",
+      "category": "entertainment",
+      "country": "IQ",
+      "primary_hls": null,
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@NRT2tvchannel",
+        "channel_id": "UCHzdZWFHS2NSgk06c5i53rw",
+        "mode": "primary",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "YouTube Live",
+      "allowlist": true,
+      "notes": "Paused on-air renewal slate; auto-omitted until live broadcast resumes"
+    },
+    {
+      "id": "SpedaTV.iq",
+      "name_ckb": "سپێدە تیڤی",
+      "name_kmr": "Speda TV",
+      "name_en": "Speda TV",
+      "dialect": "ckb",
+      "category": "general",
+      "country": "IQ",
+      "primary_hls": null,
+      "backup_hls": [],
+      "youtube": {
+        "handle": "@spedatv9659",
+        "channel_id": "UCN5YigOo-FQCtXgU73wnfUQ",
+        "mode": "primary",
+        "live_24x7": false,
+        "embeddable": true
+      },
+      "dispatcharr_profile": "YouTube Live",
+      "allowlist": true,
+      "notes": "Auto-omitted whenever YouTube Live is offline"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "description": "User-editable custom HTTPS HLS channels or extra M3U URLs. Every entry is 3-hop probed on build; dead or blocklisted streams are dropped automatically.",
+  "m3u_urls": [],
+  "channels": []
+}

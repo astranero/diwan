@@ -1,0 +1,34 @@
+{
+  "type": "pages",
+  "headline": "Kurdistan Regional & Extras",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Ishtar TV · عەشتار تیڤی",
+      "playerLabel": "Ishtar TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
+      "image": "https://i.imgur.com/qzApokm.png"
+    },
+    {
+      "title": "Suroyo TV · سورۆیۆ تیڤی",
+      "playerLabel": "Suroyo TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/SUROYO_TV/HLS/SUROYO_TV.m3u8",
+      "image": "https://i.imgur.com/Ed9bjr0.png"
+    },
+    {
+      "title": "Suryoyo Sat · سوریۆیۆ سات",
+      "playerLabel": "Suryoyo Sat",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/SURYOYO_SAT/HLS/SURYOYO_SAT.m3u8",
+      "image": "https://static.wikia.nocookie.net/logopedia/images/c/c5/Suryoyo-sat-se.png"
+    }
+  ]
+}

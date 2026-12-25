@@ -1,0 +1,30 @@
+{
+  "headline": "Kurd TV · کورد تیڤی",
+  "menu": [
+    {
+      "icon": "live-tv",
+      "label": "Kurdish · کوردی (37)",
+      "data": "https://{SERVER}/msx/kurdish.json"
+    },
+    {
+      "icon": "public",
+      "label": "Arabic & MBC · عەرەبی (27)",
+      "data": "https://{SERVER}/msx/arabic.json"
+    },
+    {
+      "icon": "tv",
+      "label": "Turkish · تورکی (7)",
+      "data": "https://{SERVER}/msx/turkish.json"
+    },
+    {
+      "icon": "language",
+      "label": "World & Kids · جیهانی (19)",
+      "data": "https://{SERVER}/msx/world.json"
+    },
+    {
+      "icon": "star",
+      "label": "Regional & Extras · ناوچەیی (3)",
+      "data": "https://{SERVER}/msx/extras.json"
+    }
+  ]
+}

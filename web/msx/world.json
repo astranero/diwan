@@ -1,0 +1,139 @@
+{
+  "type": "pages",
+  "headline": "World News, Kids & Docs",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Al Jazeera English · ئەلجەزیرە ئینگلیزی",
+      "playerLabel": "Al Jazeera English",
+      "label": "WORLD · MULTI",
+      "action": "video:https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
+    },
+    {
+      "title": "TRT World · تی ئاڕ تی وۆرڵد",
+      "playerLabel": "TRT World",
+      "label": "WORLD · MULTI",
+      "action": "video:https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png"
+    },
+    {
+      "title": "Euronews English · یورۆنیوز ئینگلیزی",
+      "playerLabel": "Euronews English",
+      "label": "WORLD · MULTI",
+      "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
+      "image": "https://a.jsrdn.com/hls/22886/euronews/extras/1080_logo.png"
+    },
+    {
+      "title": "DW English · دی دەبلیو ئینگلیزی",
+      "playerLabel": "DW English",
+      "label": "WORLD · MULTI",
+      "action": "video:https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
+    },
+    {
+      "title": "DW Arabic · دی دەبلیو عەرەبی",
+      "playerLabel": "DW Arabic",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
+    },
+    {
+      "title": "France 24 English · فڕانس ٢٤ ئینگلیزی",
+      "playerLabel": "France 24 English",
+      "label": "WORLD · MULTI",
+      "action": "video:https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "title": "France 24 Arabic · فڕانس ٢٤ عەرەبی",
+      "playerLabel": "France 24 Arabic",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "title": "France 24 Français · فڕانس ٢٤ فەرەنسی",
+      "playerLabel": "France 24 Français",
+      "label": "WORLD · MULTI",
+      "action": "video:https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "title": "NHK World-Japan · ئێن ئێچ کەی جیهانی",
+      "playerLabel": "NHK World-Japan",
+      "label": "WORLD · MULTI",
+      "action": "video:https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/960px-PBS_Kids_logo_%282022%29.svg.png"
+    },
+    {
+      "title": "ABC News AU · ئەی بی سی نیوز ئوسترالیا",
+      "playerLabel": "ABC News AU",
+      "label": "WORLD · MULTI",
+      "action": "video:https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
+      "image": "https://i.imgur.com/BrW7gk8.png"
+    },
+    {
+      "title": "NBC News NOW · ئێن بی سی نیوز ناو",
+      "playerLabel": "NBC News NOW",
+      "label": "WORLD · MULTI",
+      "action": "video:https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+      "image": "https://i.imgur.com/JZt2qh5.png"
+    },
+    {
+      "title": "Bloomberg TV · بلوومبێرگ تیڤی",
+      "playerLabel": "Bloomberg TV",
+      "label": "WORLD · MULTI",
+      "action": "video:https://bloomberg.com/media-manifest/streams/eu.m3u8",
+      "image": "https://i.imgur.com/OuogLHx.png"
+    },
+    {
+      "title": "CNA · سی ئێن ئەی",
+      "playerLabel": "CNA",
+      "label": "WORLD · MULTI",
+      "action": "video:https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+      "image": "https://i.imgur.com/awIDugE.png"
+    },
+    {
+      "title": "WION · ویۆن نیوز",
+      "playerLabel": "WION",
+      "label": "WORLD · MULTI",
+      "action": "video:https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+      "image": "https://dtil.tmsimg.com/assets/s144087_ld_h15_aa.png?lock=720x540"
+    },
+    {
+      "title": "CGTN English · سی جی تی ئێن ئینگلیزی",
+      "playerLabel": "CGTN English",
+      "label": "WORLD · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8"
+    },
+    {
+      "title": "GB News · جی بی نیوز",
+      "playerLabel": "GB News",
+      "label": "WORLD · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png"
+    },
+    {
+      "title": "PBS Kids · پی بی ئێس منداڵان",
+      "playerLabel": "PBS Kids",
+      "label": "KIDS · MULTI",
+      "action": "video:https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+      "image": "https://i.imgur.com/fg8c9WK.png"
+    },
+    {
+      "title": "Kartoon Channel! · کەناڵی کارتۆن!",
+      "playerLabel": "Kartoon Channel!",
+      "label": "KIDS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8",
+      "image": "https://i.imgur.com/1luzP3T.png"
+    },
+    {
+      "title": "CGTN Documentary · سی جی تی ئێن دۆکیومێنتاری",
+      "playerLabel": "CGTN Documentary",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8",
+      "image": "https://i.imgur.com/JHv0WxM.png"
+    }
+  ]
+}

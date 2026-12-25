@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0c111d">
+  <title>کورد تیڤی — پەخشی ڕاستەوخۆ</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">کورد تیڤی — پەخشی ڕاستەوخۆ</h1>
+      <p id="app-subtitle">پلاتفۆرمی تایبەتی خێزانی بەبێ بەشداریکردن</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="add-channels-btn" class="pill-btn active">+ زیادکردنی کەناڵ</button>
+      <div class="lang-switcher" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang-btn="ckb" aria-pressed="true">سۆرانی</button>
+        <button type="button" class="lang-btn" data-lang-btn="kmr" aria-pressed="false">Kurmancî</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="player-section" aria-label="Live player">
+      <div class="player-stage" id="player-stage">
+        <video id="hls-video" class="player-video" controls playsinline hidden></video>
+        <div id="youtube-host" class="youtube-host" hidden></div>
+        <button type="button" id="unmute-btn" class="unmute-pill" hidden>🔊 دەنگ بکەرەوە</button>
+        <div id="player-placeholder" class="player-placeholder">
+          کەناڵێک هەڵبژێرە بۆ سەیرکردنی پەخشی ڕاستەوخۆ
+        </div>
+        <div id="player-status" class="player-status" role="status" hidden></div>
+      </div>
+
+      <div class="player-meta">
+        <div id="quick-switcher" class="quick-switcher" role="group" aria-label="گۆڕینی کەناڵ">
+          <button type="button" id="prev-channel-btn" class="zap-btn" dir="ltr" title="کەناڵی پێشوو" aria-label="کەناڵی پێشوو">CH−</button>
+          <select id="channel-picker" class="channel-picker" aria-label="گۆڕینی کەناڵ"></select>
+          <button type="button" id="next-channel-btn" class="zap-btn" dir="ltr" title="کەناڵی داهاتوو" aria-label="کەناڵی داهاتوو">CH+</button>
+        </div>
+
+        <div class="player-meta-row">
+          <div class="now-info">
+            <div class="now-heading">
+              <h2><bdi id="now-channel-title">کورد تیڤی</bdi></h2>
+              <span class="now-secondary"><bdi id="now-channel-secondary"></bdi></span>
+            </div>
+            <div class="epg-strip">
+              <span id="now-epg-line" class="epg-now"></span>
+              <span id="next-epg-line"></span>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="fav-active-btn" class="action-btn" hidden>☆</button>
+            <button type="button" id="switch-source-btn" class="action-btn" hidden></button>
+            <a id="open-youtube-link" class="action-btn" target="_blank" rel="noopener noreferrer" hidden>YouTube</a>
+            <button type="button" id="cast-btn" class="action-btn" hidden>Cast</button>
+            <button type="button" id="fullscreen-btn" class="action-btn" aria-pressed="false">⛶ شاشەی تەواو</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="channel-panel" aria-labelledby="channel-list-heading">
+      <div class="channel-panel-head">
+        <div class="channel-panel-title-row">
+          <div class="channel-panel-heading-group">
+            <h2 id="channel-list-heading">کەناڵەکان</h2>
+            <span id="channel-count" class="channel-count-badge"></span>
+          </div>
+          <div class="filter-toggles">
+            <button type="button" id="favorites-toggle" class="pill-btn compact-pill" aria-pressed="false">★</button>
+            <button type="button" id="web-only-toggle" class="pill-btn compact-pill" aria-pressed="false">Web</button>
+          </div>
+        </div>
+
+        <section class="toolbar" aria-label="Channel filters">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="گەڕان بۆ کەناڵ..."
+            aria-label="Search channels"
+          >
+          <div class="filter-row">
+            <select id="dialect-filter" class="filter-select" aria-label="Dialect filter"></select>
+            <select id="category-filter" class="filter-select" aria-label="Category filter"></select>
+          </div>
+        </section>
+      </div>
+
+      <div id="channel-grid" class="channel-list" role="listbox" aria-labelledby="channel-list-heading"></div>
+
+      <div class="toolbar-meta">
+        <span id="keyboard-hint"></span>
+      </div>
+    </aside>
+  </main>
+
+  <div id="channel-modal-root"></div>
+
+  <footer class="footer">
+    <span>Personal household viewing only · Direct origin HLS &amp; official YouTube Live</span>
+    <div class="footer-links">
+      <a href="./data/kurdish.m3u" download>M3U8</a>
+      <a href="./data/kurdish-plus-free-packs.m3u" download>All Packs M3U8</a>
+      <a href="./data/epg.xml" download>XMLTV</a>
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"
+    integrity="sha384-R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPsz"
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script type="module" src="./app.js"></script>
+  <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" defer></script>
+</body>
+</html>

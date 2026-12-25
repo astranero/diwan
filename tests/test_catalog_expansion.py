@@ -1,0 +1,149 @@
+"""Unit tests for expanded Kurdish catalog, anti-reimport blocklist, and starter packs."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.dont_write_bytecode = True
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+
+import build_catalog as bc  # noqa: E402
+
+
+class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
+    """Verify MedMuzik/AfarinBaxcha blocklisting, browser_ok preference, and starter packs."""
+
+    def setUp(self) -> None:
+        self.overrides = json.loads((PROJECT_ROOT / "config/overrides.json").read_text(encoding="utf-8"))
+        self.blocklist = bc.load_blocklist(self.overrides)
+
+    def test_medmuzik_and_afarinbaxcha_are_blocklisted_and_never_reimported(self) -> None:
+        self.assertTrue(bc.is_channel_blocked("MedMuzik.tr", self.blocklist))
+        self.assertTrue(bc.is_channel_blocked("AfarinBaxcha.iq", self.blocklist))
+        self.assertTrue(bc.is_url_blocked("https://dash4.antik.sk/live/test_euronews/playlist.m3u8", self.blocklist))
+        curated_ids = {ch["id"] for ch in self.overrides["channels"]}
+        self.assertNotIn("MedMuzik.tr", curated_ids)
+        self.assertNotIn("AfarinBaxcha.iq", curated_ids)
+        self.assertIn("KurdistanTV.iq", curated_ids)
+        self.assertIn("GaliKurdistan.iq", curated_ids)
+        self.assertIn("ZarokTVZazaki.tr", curated_ids)
+
+        fake_iptv = {
+            "channels": [
+                {"id": "MedMuzik.tr", "name": "Med Muzik", "categories": ["music"], "country": "TR"},
+                {"id": "AfarinBaxcha.iq", "name": "Afarin Baxcha", "categories": ["kids"], "country": "IQ"},
+            ],
+            "feeds": [
+                {"channel": "MedMuzik.tr", "languages": ["kmr"]},
+                {"channel": "AfarinBaxcha.iq", "languages": ["ckb"]},
+            ],
+            "streams": [
+                {"channel": "MedMuzik.tr", "url": "http://54.36.110.140/live3/live3.m3u8"},
+                {"channel": "AfarinBaxcha.iq", "url": "https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8"},
+            ],
+            "logos": [],
+        }
+        merged_ids = {c["id"] for c in bc.merge_channel_candidates(self.overrides, fake_iptv)}
+        self.assertNotIn("MedMuzik.tr", merged_ids)
+        self.assertNotIn("AfarinBaxcha.iq", merged_ids)
+
+    def test_build_catalog_prefers_browser_ok_and_omits_dead_and_offline_entries(self) -> None:
+        mini = {
+            "blocklist": self.overrides["blocklist"],
+            "https_upgrade_hosts": self.overrides["https_upgrade_hosts"],
+            "channels": [
+                {
+                    "id": "PrefBrowser.iq",
+                    "name_ckb": "کەناڵ",
+                    "name_kmr": "Pref Browser",
+                    "name_en": "Pref Browser",
+                    "primary_hls": "https://nocors.example.org/live.m3u8",
+                    "backup_hls": ["https://cors-ok.example.org/live.m3u8", "https://cors-ok2.example.org/live.m3u8"],
+                },
+                {
+                    "id": "DeadChannel.iq",
+                    "name_ckb": "مردوو",
+                    "name_kmr": "Dead",
+                    "name_en": "Dead",
+                    "primary_hls": "https://dead.example.org/live.m3u8",
+                    "backup_hls": [],
+                },
+                {
+                    "id": "OfflineYT.iq",
+                    "name_ckb": "یوتیوب",
+                    "name_kmr": "Offline YT",
+                    "name_en": "Offline YT",
+                    "primary_hls": None,
+                    "backup_hls": [],
+                    "youtube": {"channel_id": "UCQFfYvOF9OXBKGWGp1SK4AA", "mode": "primary", "live_24x7": False},
+                },
+            ],
+        }
+
+        def fake_fetch(url: str, headers: dict[str, str], timeout: float, max_bytes: int) -> bc.HttpResponse:
+            if "youtube.com" in url:
+                return bc.HttpResponse(200, {}, b'{"video_id":"live_stream"}', url)
+            if "dead.example.org" in url:
+                return bc.HttpResponse(404, {}, b"404", url)
+            acao = "*" if "cors-ok" in url else ""
+            hdrs = {"access-control-allow-origin": acao} if acao else {}
+            if url.endswith(".m3u8"):
+                return bc.HttpResponse(200, hdrs, b"#EXTM3U\n#EXTINF:4,\nseg.ts\n", url)
+            return bc.HttpResponse(206, hdrs, b"\x47\x40\x11", url)
+
+        cat = bc.build_catalog(mini, max_workers=1, fetcher=fake_fetch)
+        self.assertEqual([c["id"] for c in cat["channels"]], ["PrefBrowser.iq"])
+        self.assertEqual(cat["channels"][0]["hls_url"], "https://cors-ok.example.org/live.m3u8")
+        self.assertEqual(cat["channels"][0]["backup_hls"], ["https://cors-ok2.example.org/live.m3u8"])
+        self.assertEqual(cat["stats"]["dropped_dead"], 2)
+
+    def test_starter_packs_and_extra_m3u_strictly_exclude_dead_and_blocked(self) -> None:
+        m3u_text = (
+            "#EXTM3U\n"
+            '#EXTINF:-1 tvg-id="GoodExtra.iq" group-title="News",Good Extra\n'
+            "https://good.example.org/live.m3u8\n"
+            '#EXTINF:-1 tvg-id="BadIrib.ir" group-title="News",Bad IRIB\n'
+            "https://ncdn.telewebion.ir/live.m3u8\n"
+        )
+        parsed = bc.parse_m3u_entries(m3u_text, self.blocklist)
+        self.assertEqual([e["id"] for e in parsed], ["GoodExtra.iq"])
+
+        packs_cfg = {
+            "packs": [
+                {
+                    "id": "demo_pack",
+                    "name_en": "Demo Pack",
+                    "channels": [
+                        {"id": "LiveOne.ae", "name_ckb": "١", "name_kmr": "Live One", "name_en": "Live One", "primary_hls": "https://live.example.org/1.m3u8"},
+                        {"id": "DeadOne.ae", "name_ckb": "٢", "name_kmr": "Dead One", "name_en": "Dead One", "primary_hls": "https://dead.example.org/2.m3u8"},
+                    ],
+                }
+            ]
+        }
+
+        def eval_batch(batch):
+            return [
+                {
+                    **c,
+                    "hls_url": c["candidate_hls"][0],
+                    "native_ok": "live.example.org" in c["candidate_hls"][0],
+                    "browser_ok": "live.example.org" in c["candidate_hls"][0],
+                }
+                for c in batch
+            ]
+
+        built = bc.build_starter_packs(packs_cfg, self.blocklist, {}, eval_batch)
+        self.assertEqual(built["stats"]["total_channels"], 1)
+        self.assertEqual(built["stats"]["dropped_dead"], 1)
+        combined = bc.render_combined_m3u([], built)
+        self.assertIn("LiveOne.ae", combined)
+        self.assertNotIn("DeadOne.ae", combined)
+
+
+if __name__ == "__main__":
+    unittest.main()

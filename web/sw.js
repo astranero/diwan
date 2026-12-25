@@ -1,0 +1,80 @@
+/**
+ * Minimal PWA Service Worker: caches static UI shell while keeping auth routes,
+ * live catalog/EPG/MSX feeds, and HLS media streams strictly network-first/live.
+ */
+
+const SHELL_CACHE = "kurdish-tv-shell-v6";
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./normalize.js",
+  "./i18n.js",
+  "./epg.js",
+  "./player.js",
+  "./channel-grid.js",
+  "./quick-tune.js",
+  "./tv-remote.js",
+  "./stream-probe.js",
+  "./custom-channels.js",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+];
+
+function isAuthPath(respUrl, origin) {
+  if (!respUrl) {
+    return false;
+  }
+  try {
+    const parsed = new URL(respUrl);
+    return parsed.origin === origin && parsed.pathname.startsWith("/_auth/");
+  } catch {
+    return false;
+  }
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== SHELL_CACHE).map((key) => caches.delete(key)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") {
+    return;
+  }
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+  if (url.pathname.startsWith("/_auth/") || url.pathname.startsWith("/data/") || url.pathname.startsWith("/msx/")) {
+    return;
+  }
+  event.respondWith(
+    fetch(req)
+      .then((resp) => {
+        if (resp.redirected || isAuthPath(resp.url, self.location.origin)) {
+          return req.mode === "navigate" ? Response.redirect(resp.url, 302) : resp;
+        }
+        if (resp.ok && resp.type === "basic") {
+          const clone = resp.clone();
+          caches.open(SHELL_CACHE).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return resp;
+      })
+      .catch(() => caches.match(req))
+  );
+});

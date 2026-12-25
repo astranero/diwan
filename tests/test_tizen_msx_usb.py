@@ -1,0 +1,227 @@
+"""Behavioral unit tests for Tizen 5.0+ .wgt bundling, MSX portal, and USB kit."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+
+import build_msx  # noqa: E402
+import build_tizen  # noqa: E402
+import prepare_usb_kit  # noqa: E402
+import tizen_transform  # noqa: E402
+
+
+class TestTizenTransformAndWgtBundle(unittest.TestCase):
+    """Verify Tizen 5.0 transpilation, physical CSS fallbacks, and .wgt validation."""
+
+    def test_transpiler_lowers_es2020_syntax_and_preserves_quoted_regex_literals(self) -> None:
+        sample = (
+            'import { x } from "./x.js";\n'
+            'export const RE = /[()\'"]+/g;\n'
+            'export function demo(a, arr) {\n'
+            '  const v = a?.b?.c ?? "fallback";\n'
+            '  const first = arr?.[0];\n'
+            '  const hit = a?.run?.(60_000);\n'
+            '  try { globalThis.foo?.bar(); } catch { return v; }\n'
+            '  return first || hit;\n'
+            '}\n'
+        )
+        out = tizen_transform.transpile_js_for_tizen(sample)
+        self.assertNotIn("import ", out)
+        self.assertNotIn("export ", out)
+        self.assertNotIn("?.", out)
+        self.assertNotIn("??", out)
+        self.assertNotIn("globalThis", out)
+        self.assertNotIn("60_000", out)
+        self.assertIn("60000", out)
+        self.assertIn("catch (_e) {", out)
+        self.assertIn("__oc(", out)
+        self.assertIn("__of(", out)
+        self.assertIn("__nc(", out)
+
+    def test_transpiler_handles_complex_nullish_templates_short_circuit_and_docker_script(self) -> None:
+        tricky = (
+            'const r1 = a ?? (b || c);\n'
+            'const r2 = a ?? fn(1, 2);\n'
+            'const r3 = a ?? { k: 1 };\n'
+            'const r4 = a ?? [];\n'
+            'const r5 = `hi ${a?.b ?? "none"}`;\n'
+            'const r6 = foo(")")?.bar;\n'
+            'const r7 = a?.b.c;\n'
+            'const literal = "keep ?? and ?. inside strings";\n'
+        )
+        out = tizen_transform.transpile_js_for_tizen(tricky)
+        self.assertEqual(tizen_transform.find_code_token(out, "?."), -1)
+        self.assertEqual(tizen_transform.find_code_token(out, "??"), -1)
+        self.assertIn("__nc(a, (b || c))", out)
+        self.assertIn("__nc(a, fn(1, 2))", out)
+        self.assertIn("__nc(a, { k: 1 })", out)
+        self.assertIn("__nc(a, [])", out)
+        self.assertIn('`hi ${__nc(__oc(a, "b"), "none")}`', out)
+        self.assertIn('__oc(foo(")"), "bar")', out)
+        self.assertIn('__oc(__oc(a, "b"), "c")', out)
+        self.assertIn('"keep ?? and ?. inside strings"', out)
+        self.assertIn("window.AbortController", tizen_transform.TIZEN_POLYFILLS)
+        self.assertIn("Blob.prototype.text", tizen_transform.TIZEN_POLYFILLS)
+
+        installer = (PROJECT_ROOT / "scripts/install_tizen_docker.sh").read_text(encoding="utf-8")
+        self.assertIn('default.profiles.path=/certs/profiles.xml', installer)
+        self.assertIn('-o /work -- /tmp/pkg', installer)
+
+    def test_physical_css_fallbacks_added_before_logical_properties(self) -> None:
+        css = ".box {\n  padding-inline: 1rem;\n  margin-inline: auto;\n  aspect-ratio: 16 / 9;\n}\n"
+        out = tizen_transform.add_physical_css_fallbacks(css)
+        self.assertIn("padding-left: 1rem;", out)
+        self.assertIn("padding-right: 1rem;", out)
+        self.assertIn("margin-left: auto;", out)
+        self.assertIn("height: 56.25vw;", out)
+
+    def test_build_and_verify_tizen_wgt_end_to_end(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_hls = root / "hls.min.js"
+            fake_hls.write_text("window.Hls = function Hls() {};\n", encoding="utf-8")
+            out_wgt = root / "kurdish-tv.wgt"
+
+            build_tizen.build_tizen_widget(
+                PROJECT_ROOT,
+                out_wgt,
+                work_dir=root / "work",
+                hls_js_override=fake_hls,
+            )
+            summary = build_tizen.verify_tizen_widget(out_wgt)
+            self.assertGreaterEqual(summary["core_channels"], 30)
+            self.assertGreaterEqual(summary["starter_pack_channels"], 40)
+
+
+class TestMsxMultiTabGenerator(unittest.TestCase):
+    """Verify multi-tab Media Station X JSON structure and zero-dead-entry guarantee."""
+
+    def test_build_msx_documents_emits_valid_tabs_and_drops_dead_entries(self) -> None:
+        catalog = {
+            "channels": [
+                {
+                    "id": "RudawTV.iq",
+                    "name_ckb": "ڕووداو",
+                    "name_kmr": "Rûdaw TV",
+                    "category": "news",
+                    "dialect": "multi",
+                    "logo": "https://cdn.example.org/rudaw.png",
+                    "hls_url": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+                    "native_ok": True,
+                    "browser_ok": True,
+                },
+                {
+                    "id": "DeadStream.iq",
+                    "name_ckb": "مردوو",
+                    "name_kmr": "Dead Stream",
+                    "hls_url": "https://dead.example.org/index.m3u8",
+                    "native_ok": False,
+                    "browser_ok": False,
+                },
+            ]
+        }
+        packs = {
+            "packs": [
+                {
+                    "id": "arabic_mbc_iraq",
+                    "channels": [
+                        {
+                            "id": "MBC1.ae",
+                            "name_ckb": "ئێم بی سی ١",
+                            "name_kmr": "MBC 1",
+                            "category": "arabic",
+                            "dialect": "multi",
+                            "hls_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/index.m3u8",
+                            "native_ok": True,
+                            "browser_ok": True,
+                        }
+                    ],
+                },
+                {
+                    "id": "kurdistan_regional",
+                    "channels": [
+                        {
+                            "id": "IshtarTV.iq",
+                            "name_ckb": "عەشتار تیڤی",
+                            "name_kmr": "Ishtar TV",
+                            "category": "culture",
+                            "dialect": "multi",
+                            "hls_url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
+                            "native_ok": True,
+                            "browser_ok": True,
+                        }
+                    ],
+                },
+            ]
+        }
+        docs = build_msx.build_msx_documents(catalog, packs)
+        expected_files = {"start.json", "menu.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json"}
+        self.assertEqual(set(docs.keys()), expected_files)
+        self.assertIn("menu.json", docs["start.json"]["parameter"])
+        self.assertEqual(len(docs["menu.json"]["menu"]), 5)
+        self.assertEqual(len(docs["kurdish.json"]["items"]), 1)
+        self.assertEqual(docs["kurdish.json"]["items"][0]["action"], "video:https://live.rudaw.net/hls/rudaw-tv/master.m3u8")
+        self.assertEqual(len(docs["arabic.json"]["items"]), 1)
+        self.assertEqual(len(docs["extras.json"]["items"]), 1)
+
+
+class TestNonDestructiveUsbParentsKit(unittest.TestCase):
+    """Verify USB kit creates KurdishTV-Parents-Kit/ without touching sibling backups."""
+
+    def test_prepare_usb_kit_preserves_existing_backups_and_writes_all_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_usb = root / "BACKUPS"
+            fake_usb.mkdir()
+            existing_file = fake_usb / "important_thesis_backup.pdf"
+            existing_file.write_bytes(b"%PDF-1.7 personal backup content")
+            existing_dir = fake_usb / "Personal"
+            existing_dir.mkdir()
+            nested_file = existing_dir / "notes.txt"
+            nested_file.write_text("do not touch", encoding="utf-8")
+
+            fake_hls = root / "hls.min.js"
+            fake_hls.write_text("window.Hls = function Hls() {};\n", encoding="utf-8")
+            prebuilt_wgt = root / "pre.wgt"
+            build_tizen.build_tizen_widget(
+                PROJECT_ROOT,
+                prebuilt_wgt,
+                work_dir=root / "work",
+                hls_js_override=fake_hls,
+            )
+
+            kit_dir = prepare_usb_kit.prepare_usb_kit(PROJECT_ROOT, fake_usb, wgt_path=prebuilt_wgt)
+            self.assertEqual(kit_dir, (fake_usb / "KurdishTV-Parents-Kit").resolve())
+            expected_kit = {
+                "kurdish-tv.wgt",
+                "install_tizen_docker.sh",
+                "kurdish.m3u",
+                "kurdish-plus-free-packs.m3u",
+                "epg.xml",
+                "PARENTS_TV_SETUP.txt",
+            }
+            self.assertEqual({p.name for p in kit_dir.iterdir()}, expected_kit)
+            self.assertEqual(existing_file.read_bytes(), b"%PDF-1.7 personal backup content")
+            self.assertEqual(nested_file.read_text(encoding="utf-8"), "do not touch")
+            guide = (kit_dir / "PARENTS_TV_SETUP.txt").read_text(encoding="utf-8")
+            self.assertIn("Media Station X", guide)
+            self.assertIn("12345", guide)
+
+    def test_prepare_usb_kit_rejects_root_or_missing_mount(self) -> None:
+        with self.assertRaises(ValueError):
+            prepare_usb_kit.prepare_usb_kit(PROJECT_ROOT, Path("/"))
+        with self.assertRaises(FileNotFoundError):
+            prepare_usb_kit.prepare_usb_kit(PROJECT_ROOT, Path("/tmp/nonexistent-kurdish-usb-mount-xyz"))
+
+
+if __name__ == "__main__":
+    unittest.main()

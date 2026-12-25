@@ -1,0 +1,267 @@
+{
+  "type": "pages",
+  "headline": "Kurdish Live TV · کورد تیڤی",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Rûdaw TV · ڕووداو",
+      "playerLabel": "Rûdaw TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      "image": "https://i.imgur.com/Zo3IWOn.png"
+    },
+    {
+      "title": "Kurdistan 24 · کوردستان ٢٤",
+      "playerLabel": "Kurdistan 24",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+      "image": "https://i.imgur.com/9QWs2ms.png"
+    },
+    {
+      "title": "Kurdistan TV · کوردستان تیڤی",
+      "playerLabel": "Kurdistan TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://5a3ed7a72ed4b.streamlock.net/live/_definst_/myStream/playlist.m3u8",
+      "image": "https://i.imgur.com/mjQptpc.png"
+    },
+    {
+      "title": "Channel 8 · کەناڵ ٨",
+      "playerLabel": "Channel 8",
+      "label": "NEWS · CKB",
+      "action": "video:https://live.channel8.com/Channel8-Kurdish/index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png"
+    },
+    {
+      "title": "AVA Media · ئاڤا میدیا",
+      "playerLabel": "AVA Media",
+      "label": "GENERAL · CKB",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
+      "image": "https://github.com/user-attachments/assets/a9259f18-b9f2-4aa0-86f0-8fba1f343e69"
+    },
+    {
+      "title": "Kurdsat · کوردسات",
+      "playerLabel": "Kurdsat",
+      "label": "GENERAL · CKB",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8",
+      "image": "https://i.imgur.com/UAbSwYA.png"
+    },
+    {
+      "title": "Kurdsat News · کوردسات نیوز",
+      "playerLabel": "Kurdsat News",
+      "label": "NEWS · CKB",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
+      "image": "https://i.imgur.com/F3XRwkt.png"
+    },
+    {
+      "title": "Payam TV · کەناڵی پەیام",
+      "playerLabel": "Payam TV",
+      "label": "NEWS · CKB",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8",
+      "image": "https://i.imgur.com/qySEibb.png"
+    },
+    {
+      "title": "Waar TV · وار تیڤی",
+      "playerLabel": "Waar TV",
+      "label": "GENERAL · KMR",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8",
+      "image": "https://i.imgur.com/rK0y02d.png"
+    },
+    {
+      "title": "Zagros TV · زاگرۆس تیڤی",
+      "playerLabel": "Zagros TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8",
+      "image": "https://i.imgur.com/9Mspf32.png"
+    },
+    {
+      "title": "TRT Kurdî · تی ئاڕ تی کوردی",
+      "playerLabel": "TRT Kurdî",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/TRT_Kurd%C3%AE_logo.svg/960px-TRT_Kurd%C3%AE_logo.svg.png"
+    },
+    {
+      "title": "Zarok TV (Kurmancî) · زارۆک تیڤی (کرمانجی)",
+      "playerLabel": "Zarok TV (Kurmancî)",
+      "label": "KIDS · KMR",
+      "action": "video:https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
+      "image": "https://i.imgur.com/o0eevnb.png"
+    },
+    {
+      "title": "Zarok TV (Soranî) · زارۆک تیڤی (سۆرانی)",
+      "playerLabel": "Zarok TV (Soranî)",
+      "label": "KIDS · CKB",
+      "action": "video:https://zindisorani.zaroktv.com.tr/hls/stream.m3u8"
+    },
+    {
+      "title": "Zarok TV (Kirmanckî/Zazakî) · زارۆک تیڤی (زازاکی)",
+      "playerLabel": "Zarok TV (Kirmanckî/Zazakî)",
+      "label": "KIDS · ZZA",
+      "action": "video:https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8"
+    },
+    {
+      "title": "Gali Kurdistan · گەلی کوردستان",
+      "playerLabel": "Gali Kurdistan",
+      "label": "GENERAL · CKB",
+      "action": "video:https://live.host247.net/gk/gksat/playlist.m3u8",
+      "image": "https://i.imgur.com/Jd9DywP.png"
+    },
+    {
+      "title": "Kirkuk TV (KRT HD) · کەناڵی کەرکووک",
+      "playerLabel": "Kirkuk TV (KRT HD)",
+      "label": "GENERAL · CKB",
+      "action": "video:https://live.kirkuklive.live/hls/stream/index.m3u8",
+      "image": "https://i.imgur.com/SPslJS4.png"
+    },
+    {
+      "title": "Welat TV · وڵات تیڤی",
+      "playerLabel": "Welat TV",
+      "label": "GENERAL · KMR",
+      "action": "video:https://stream.badinan.xyz/welat/tv/playlist.m3u8",
+      "image": "https://avatars.githubusercontent.com/u/213803648?s=400&u=e27c09d39f813b9698de9c6559cbf7f196bf6fce&v=4"
+    },
+    {
+      "title": "Rojava TV · ڕۆژئاڤا تیڤی",
+      "playerLabel": "Rojava TV",
+      "label": "NEWS · KMR",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8",
+      "image": "https://i.imgur.com/42noysO.png"
+    },
+    {
+      "title": "Ronahî TV · ڕۆناهی تیڤی",
+      "playerLabel": "Ronahî TV",
+      "label": "NEWS · KMR",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8",
+      "image": "https://i.imgur.com/JSvJpD8.png"
+    },
+    {
+      "title": "Stêrk TV · ستێرک تیڤی",
+      "playerLabel": "Stêrk TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8",
+      "image": "https://i.imgur.com/bIheNAI.png"
+    },
+    {
+      "title": "Çira TV · چرا تیڤی",
+      "playerLabel": "Çira TV",
+      "label": "CULTURE · KMR",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8",
+      "image": "https://i.imgur.com/YFnmSLW.png"
+    },
+    {
+      "title": "Jin TV · ژن تیڤی",
+      "playerLabel": "Jin TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://live.jintv.org/medialive/jintv.m3u8",
+      "image": "https://i.imgur.com/37ajg2j.png"
+    },
+    {
+      "title": "Zagros 24 · زاگرۆس ٢٤",
+      "playerLabel": "Zagros 24",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8"
+    },
+    {
+      "title": "Rojhelat TV · ڕۆژهەڵات تیڤی",
+      "playerLabel": "Rojhelat TV",
+      "label": "NEWS · CKB",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/ROJHELAT/HLS/ROJHELAT.m3u8"
+    },
+    {
+      "title": "Medya Haber · میدیا هەبەر",
+      "playerLabel": "Medya Haber",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8"
+    },
+    {
+      "title": "Komala TV · کۆمەڵە تیڤی",
+      "playerLabel": "Komala TV",
+      "label": "NEWS · CKB",
+      "action": "video:https://komhls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/D6KBLB8.png"
+    },
+    {
+      "title": "Kurd Channel · کورد کاناڵ",
+      "playerLabel": "Kurd Channel",
+      "label": "NEWS · MULTI",
+      "action": "video:https://kurdchhls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/xPwzad9.png"
+    },
+    {
+      "title": "Eman TV · ئیمان تیڤی",
+      "playerLabel": "Eman TV",
+      "label": "RELIGIOUS · CKB",
+      "action": "video:https://avr.host247.net/live/emantv/playlist.m3u8",
+      "image": "https://i.imgur.com/QmgaPSi.png"
+    },
+    {
+      "title": "Al Iraqia Kurdish · العراقیة کوردی",
+      "playerLabel": "Al Iraqia Kurdish",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8",
+      "image": "https://gateway.esite-lab.com/file-storage/api/v1/public/uploads/2025/3/8/7a8a2548d8e5850e87066d2e573796189.png"
+    },
+    {
+      "title": "Afarin TV · ئافەرین تیڤی",
+      "playerLabel": "Afarin TV",
+      "label": "KIDS · CKB",
+      "action": "video:https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8",
+      "image": "https://i.imgur.com/6MnXD7g.png"
+    },
+    {
+      "title": "Amozhgary TV · کەناڵی ئامۆژگاری",
+      "playerLabel": "Amozhgary TV",
+      "label": "RELIGIOUS · CKB",
+      "action": "video:https://app-live.org/live/3268334b/index.m3u8",
+      "image": "https://i.imgur.com/sseqFsO.png"
+    },
+    {
+      "title": "Farmoda TV · کەناڵی فەرموودە",
+      "playerLabel": "Farmoda TV",
+      "label": "RELIGIOUS · CKB",
+      "action": "video:https://avr.host247.net/live/FarmodaTV/playlist.m3u8",
+      "image": "https://i.imgur.com/x4KCQlH.png"
+    },
+    {
+      "title": "Avar TV · ئاڤار تیڤی",
+      "playerLabel": "Avar TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://avr.host247.net/live/AvarTv/playlist.m3u8",
+      "image": "https://i.imgur.com/JazFBkW.jpeg"
+    },
+    {
+      "title": "Mixkurdy · میکس کوردی",
+      "playerLabel": "Mixkurdy",
+      "label": "MUSIC · CKB",
+      "action": "video:https://avr.host247.net/live/Mix-kurdy/playlist.m3u8",
+      "image": "https://i.imgur.com/WHeH5i7.png"
+    },
+    {
+      "title": "4Kurd · ٤ کورد",
+      "playerLabel": "4Kurd",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://4kuhls.persiana.live/hls/stream.m3u8",
+      "image": "https://www.aparatchi.com/images/chanells-logo/4kurd.svg"
+    },
+    {
+      "title": "İlke TV · ئیلکە تیڤی",
+      "playerLabel": "İlke TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
+      "image": "https://ilketv.com.tr/wp-content/uploads/2024/06/logo.png"
+    },
+    {
+      "title": "Sercem TV · سەرچەم تیڤی",
+      "playerLabel": "Sercem TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://canli.sercemtv.com.tr/hls/0/stream.m3u8",
+      "image": "https://sercemtv.com.tr/sercemlogo.jpg"
+    }
+  ]
+}

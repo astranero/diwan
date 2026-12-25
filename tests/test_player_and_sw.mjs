@@ -1,0 +1,440 @@
+import { describe, it, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { StreamPlayer } from "../web/player.js";
+
+function createFakeDom(canPlayValue = "maybe") {
+  const listeners = new Map();
+  const videoEl = {
+    hidden: true,
+    src: "",
+    canPlayType: () => canPlayValue,
+    pause: () => {},
+    load: () => {},
+    play: () => Promise.resolve(),
+    removeAttribute(attr) {
+      if (attr === "src") {
+        this.src = "";
+      }
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) {
+        listeners.set(type, new Set());
+      }
+      listeners.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {
+      listeners.get(type)?.delete(fn);
+    },
+    emit(type) {
+      for (const fn of [...(listeners.get(type) || [])]) {
+        fn();
+      }
+    },
+  };
+
+  const youtubeHostEl = {
+    hidden: true,
+    children: [],
+    replaceChildren(...nodes) {
+      this.children = nodes;
+    },
+  };
+  const statusEl = { hidden: true, textContent: "" };
+  const castBtn = { hidden: true, addEventListener: () => {} };
+  return { videoEl, youtubeHostEl, statusEl, castBtn };
+}
+
+function createFakeHlsClass(supported) {
+  return class FakeHls {
+    static Events = { MANIFEST_PARSED: "manifestParsed", ERROR: "error" };
+    static isSupported() {
+      return supported;
+    }
+    constructor() {
+      this.loadedUrl = null;
+      this.destroyed = false;
+    }
+    loadSource(url) {
+      this.loadedUrl = url;
+    }
+    attachMedia() {}
+    on() {}
+    destroy() {
+      this.destroyed = true;
+    }
+  };
+}
+
+describe("StreamPlayer browser capability, failover, and Cast initialization", () => {
+  afterEach(() => {
+    delete globalThis.Hls;
+    delete globalThis.cast;
+    delete globalThis.chrome;
+    delete globalThis.__onGCastApiAvailable;
+    delete globalThis.document;
+  });
+
+  it("blocks HTTP-only and expired-TLS HLS in Chrome even when canPlayType returns maybe", () => {
+    globalThis.Hls = createFakeHlsClass(true);
+    const dom = createFakeDom("maybe");
+    const errors = [];
+    const player = new StreamPlayer({ ...dom, onError: (k) => errors.push(k) });
+
+    const medMuzik = {
+      id: "MedMuzik.tr",
+      hls_url: "http://54.36.110.140/live3/live3.m3u8",
+      native_ok: true,
+      browser_ok: false,
+      probe_status: "ok",
+    };
+    const afarinBaxcha = {
+      id: "AfarinBaxcha.iq",
+      hls_url: "https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8",
+      native_ok: true,
+      browser_ok: false,
+      probe_status: "expired_tls_native_only",
+    };
+
+    assert.equal(player.canPlayHls(medMuzik), false);
+    assert.equal(player.play(medMuzik), "native_only");
+    assert.equal(player.canPlayHls(afarinBaxcha), false);
+    assert.equal(player.play(afarinBaxcha), "native_only");
+    assert.deepEqual(errors, ["nativeOnlyNote", "nativeOnlyNote"]);
+  });
+
+  it("falls back to YouTube iframe with strict-origin-when-cross-origin when HLS is down", () => {
+    globalThis.Hls = createFakeHlsClass(true);
+    globalThis.document = { createElement: (tag) => ({ tagName: tag }) };
+    const dom = createFakeDom("maybe");
+    const player = new StreamPlayer({ ...dom, onError: () => {} });
+
+    const channel = {
+      id: "Kurdistan24.iq",
+      name_en: "Kurdistan 24",
+      hls_url: "https://down.example.org/K24.m3u8",
+      native_ok: false,
+      browser_ok: false,
+      probe_status: "hop1_invalid_503",
+      youtube: { channel_id: "UC3RHl2mbrQbHeXdY15NmXZw", mode: "backup" },
+    };
+
+    assert.equal(player.play(channel), "youtube");
+    assert.equal(dom.youtubeHostEl.hidden, false);
+    assert.equal(dom.youtubeHostEl.children.length, 1);
+    const iframe = dom.youtubeHostEl.children[0];
+    assert.equal(iframe.referrerPolicy, "strict-origin-when-cross-origin");
+    assert.ok(iframe.src.includes("channel=UC3RHl2mbrQbHeXdY15NmXZw"));
+    assert.equal(iframe.allowFullscreen, undefined);
+  });
+
+  it("supports native-only Safari HTTPS HLS and fails over to backup_hls on video error", () => {
+    globalThis.Hls = createFakeHlsClass(false);
+    const dom = createFakeDom("maybe");
+    const errors = [];
+    const player = new StreamPlayer({ ...dom, onError: (k) => errors.push(k) });
+
+    const channel = {
+      id: "NoCorsHttps.iq",
+      hls_url: "https://primary.example.org/live.m3u8",
+      backup_hls: ["https://backup.example.org/live.m3u8"],
+      native_ok: true,
+      browser_ok: false,
+      probe_status: "ok",
+    };
+
+    assert.equal(player.canPlayHls(channel), true);
+    assert.equal(player.play(channel), "hls");
+    assert.equal(dom.videoEl.src, "https://primary.example.org/live.m3u8");
+
+    dom.videoEl.emit("error");
+    assert.equal(dom.videoEl.src, "https://backup.example.org/live.m3u8");
+    assert.equal(errors.length, 0);
+
+    dom.videoEl.emit("error");
+    assert.deepEqual(errors, ["streamError"]);
+  });
+
+  it("configures Google Cast even when Cast SDK loaded before StreamPlayer initialization", () => {
+    let configuredOpts = null;
+    globalThis.Hls = createFakeHlsClass(true);
+    globalThis.chrome = { cast: { AutoJoinPolicy: { ORIGIN_SCOPED: "origin_scoped" } } };
+    globalThis.cast = {
+      framework: {
+        CastContext: {
+          getInstance: () => ({
+            setOptions(opts) {
+              configuredOpts = opts;
+            },
+          }),
+        },
+      },
+    };
+    const dom = createFakeDom("");
+    const player = new StreamPlayer({ ...dom, onError: () => {} });
+    assert.equal(configuredOpts?.receiverApplicationId, "CC1AD845");
+    assert.equal(player.castConfigured, true);
+
+    player.play({
+      id: "RudawTV.iq",
+      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      native_ok: true,
+      browser_ok: true,
+      probe_status: "ok",
+    });
+    assert.equal(dom.castBtn.hidden, false);
+  });
+
+  it("handles NotAllowedError autoplay fallback with Unmute pill and explicit unmute()", async () => {
+    globalThis.Hls = createFakeHlsClass(false);
+    const dom = createFakeDom("maybe");
+    dom.videoEl.muted = false;
+    dom.videoEl.volume = 0;
+    dom.videoEl.paused = true;
+    let playAttempts = 0;
+    dom.videoEl.play = () => {
+      playAttempts += 1;
+      if (playAttempts === 1) {
+        const err = new Error("Autoplay blocked");
+        err.name = "NotAllowedError";
+        return Promise.reject(err);
+      }
+      dom.videoEl.paused = false;
+      return Promise.resolve();
+    };
+    const unmuteBtn = { hidden: true, addEventListener: () => {} };
+    const player = new StreamPlayer({ ...dom, unmuteBtn, onError: () => {} });
+
+    player.play({
+      id: "RudawTV.iq",
+      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      native_ok: true,
+      browser_ok: true,
+      probe_status: "ok",
+    });
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(dom.videoEl.muted, true);
+    assert.equal(unmuteBtn.hidden, false);
+    assert.equal(dom.videoEl.disableRemotePlayback, false);
+
+    player.unmute();
+    assert.equal(dom.videoEl.muted, false);
+    assert.equal(dom.videoEl.volume, 1);
+    assert.equal(unmuteBtn.hidden, true);
+  });
+
+  it("prefers native Safari HLS over hls.js and configures hls.js with lowLatencyMode=false & audio recovery", () => {
+    const createdConfigs = [];
+    const callOrder = [];
+    let errorCb = null;
+    let recoverCalls = 0;
+    let swapCalls = 0;
+
+    globalThis.Hls = class TrackedHls {
+      static Events = { MEDIA_ATTACHED: "mediaAttached", MANIFEST_PARSED: "manifestParsed", ERROR: "error" };
+      static ErrorTypes = { MEDIA_ERROR: "mediaError" };
+      static isSupported() {
+        return true;
+      }
+      constructor(cfg) {
+        createdConfigs.push(cfg);
+      }
+      on(evt, fn) {
+        callOrder.push(`on:${evt}`);
+        if (evt === "mediaAttached") {
+          this._onAttached = fn;
+        }
+        if (evt === "error") {
+          errorCb = fn;
+        }
+      }
+      attachMedia() {
+        callOrder.push("attachMedia");
+        this._onAttached?.();
+      }
+      loadSource(url) {
+        callOrder.push(`loadSource:${url}`);
+      }
+      recoverMediaError() {
+        recoverCalls += 1;
+      }
+      swapAudioCodec() {
+        swapCalls += 1;
+      }
+      destroy() {}
+    };
+
+    // Safari (canPlayType === "maybe") must prioritize native HLS for AirPlay
+    const safariDom = createFakeDom("maybe");
+    const safariPlayer = new StreamPlayer({ ...safariDom, onError: () => {} });
+    safariPlayer.play({
+      id: "RudawTV.iq",
+      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      native_ok: true,
+      browser_ok: true,
+      probe_status: "ok",
+    });
+    assert.equal(safariDom.videoEl.src, "https://live.rudaw.net/hls/rudaw-tv/master.m3u8");
+    assert.equal(createdConfigs.length, 0);
+
+    // Chrome (canPlayType === "") uses hls.js with listeners before attachMedia and recovery
+    const chromeDom = createFakeDom("");
+    const chromePlayer = new StreamPlayer({ ...chromeDom, onError: () => {} });
+    chromePlayer.play({
+      id: "RudawTV.iq",
+      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      native_ok: true,
+      browser_ok: true,
+      probe_status: "ok",
+    });
+    assert.equal(createdConfigs[0].lowLatencyMode, false);
+    assert.ok(callOrder.indexOf("on:mediaAttached") < callOrder.indexOf("attachMedia"));
+    assert.ok(callOrder.indexOf("attachMedia") < callOrder.indexOf("loadSource:https://live.rudaw.net/hls/rudaw-tv/master.m3u8"));
+
+    errorCb({}, { fatal: false, type: "mediaError", details: "bufferStalledError" });
+    assert.equal(recoverCalls, 0, "Benign bufferStalledError must not trigger recoverMediaError");
+
+    errorCb({}, { fatal: true, type: "mediaError" });
+    errorCb({}, { fatal: true, type: "mediaError" });
+    assert.equal(recoverCalls, 2);
+    assert.equal(swapCalls, 1);
+  });
+
+  it("ignores stale async play() errors after channel switch and reports error when file:// YouTube launch fails", async () => {
+    globalThis.Hls = createFakeHlsClass(false);
+    const dom = createFakeDom("maybe");
+    dom.videoEl.muted = false;
+    let rejectFirstPlay = null;
+    dom.videoEl.play = () =>
+      new Promise((_resolve, reject) => {
+        rejectFirstPlay = reject;
+      });
+    const errors = [];
+    const player = new StreamPlayer({ ...dom, onError: (k) => errors.push(k) });
+
+    player.play({
+      id: "ChA.iq",
+      hls_url: "https://a.example.org/live.m3u8",
+      native_ok: true,
+      browser_ok: true,
+    });
+    player.stop();
+    const err = new Error("Autoplay blocked");
+    err.name = "NotAllowedError";
+    rejectFirstPlay(err);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(dom.videoEl.muted, false, "Stale play rejection after stop() must not mutate muted state");
+
+    const origLocation = globalThis.location;
+    globalThis.location = { protocol: "file:" };
+    globalThis.__KTV_TV_ADAPTER__ = { launchYouTube: () => false };
+    try {
+      player.play({
+        id: "YTOnly.iq",
+        hls_url: null,
+        native_ok: false,
+        browser_ok: false,
+        youtube: { channel_id: "UC3RHl2mbrQbHeXdY15NmXZw", mode: "primary", live_now: true },
+      });
+      assert.equal(player.activeMode, "none");
+      assert.deepEqual(errors, ["streamError"]);
+    } finally {
+      delete globalThis.__KTV_TV_ADAPTER__;
+      globalThis.location = origLocation;
+    }
+  });
+
+  it("hides broken YouTube iframe on runtime offline message and uses TV adapter on file://", () => {
+    globalThis.Hls = createFakeHlsClass(true);
+    globalThis.document = { createElement: (tag) => ({ tagName: tag }) };
+    const dom = createFakeDom("");
+    const errors = [];
+    const offlineChannels = [];
+    const player = new StreamPlayer({
+      ...dom,
+      onError: (k) => errors.push(k),
+      onYoutubeOffline: (ch) => offlineChannels.push(ch?.id),
+    });
+
+    const ytChannel = {
+      id: "TestYT.iq",
+      name_en: "Test YT",
+      hls_url: null,
+      native_ok: false,
+      browser_ok: false,
+      youtube: { channel_id: "UC3RHl2mbrQbHeXdY15NmXZw", mode: "primary", live_now: true },
+    };
+    player.play(ytChannel);
+    assert.equal(dom.youtubeHostEl.hidden, false);
+    assert.ok(dom.youtubeHostEl.children[0].src.includes("enablejsapi=1"));
+
+    player._handleYoutubeMessage({
+      origin: "https://www.youtube.com",
+      data: JSON.stringify({ event: "infoDelivery", info: { videoData: { video_id: "live_stream" } } }),
+    });
+    assert.equal(dom.youtubeHostEl.hidden, true);
+    assert.deepEqual(errors, ["youtubeOffline"]);
+    assert.deepEqual(offlineChannels, ["TestYT.iq"]);
+  });
+});
+
+describe("Service Worker auth-redirect safety", () => {
+  const originalFetch = globalThis.fetch;
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    delete globalThis.self;
+    delete globalThis.caches;
+  });
+
+  it("converts redirected navigate auth responses to 302 and never caches login HTML", async () => {
+    const handlers = {};
+    const cachedPuts = [];
+    globalThis.self = {
+      location: new URL("https://kurd.example.pages.dev/sw.js"),
+      addEventListener(type, fn) {
+        handlers[type] = fn;
+      },
+      skipWaiting() {},
+      clients: { claim() {} },
+    };
+    globalThis.caches = {
+      open: async () => ({
+        put: async (req, resp) => cachedPuts.push({ req, resp }),
+        addAll: async () => {},
+      }),
+      keys: async () => [],
+      match: async () => undefined,
+    };
+
+    await import("../web/sw.js");
+    assert.equal(typeof handlers.fetch, "function");
+
+    globalThis.fetch = async () => ({
+      ok: true,
+      status: 200,
+      type: "basic",
+      redirected: true,
+      url: "https://kurd.example.pages.dev/_auth/login",
+      clone() {
+        return this;
+      },
+    });
+
+    let responsePromise = null;
+    handlers.fetch({
+      request: {
+        method: "GET",
+        mode: "navigate",
+        url: "https://kurd.example.pages.dev/",
+      },
+      respondWith(p) {
+        responsePromise = p;
+      },
+    });
+
+    const result = await responsePromise;
+    assert.equal(result.status, 302);
+    assert.equal(result.headers.get("Location"), "https://kurd.example.pages.dev/_auth/login");
+    assert.equal(cachedPuts.length, 0);
+  });
+});

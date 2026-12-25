@@ -1,0 +1,62 @@
+{
+  "type": "pages",
+  "headline": "Turkish FTA",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "TRT Haber · تی ئاڕ تی هەبەر",
+      "playerLabel": "TRT Haber",
+      "label": "TURKISH · MULTI",
+      "action": "video:https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png"
+    },
+    {
+      "title": "TRT Çocuk · تی ئاڕ تی منداڵان",
+      "playerLabel": "TRT Çocuk",
+      "label": "KIDS · MULTI",
+      "action": "video:https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png"
+    },
+    {
+      "title": "TRT Müzik · تی ئاڕ تی میوزیک",
+      "playerLabel": "TRT Müzik",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+      "image": "https://i.imgur.com/JgUzRH8.png"
+    },
+    {
+      "title": "TRT Türk · تی ئاڕ تی تورک",
+      "playerLabel": "TRT Türk",
+      "label": "TURKISH · MULTI",
+      "action": "video:https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png"
+    },
+    {
+      "title": "Habertürk TV · هابەرتورک تیڤی",
+      "playerLabel": "Habertürk TV",
+      "label": "TURKISH · MULTI",
+      "action": "video:https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
+      "image": "https://i.imgur.com/6Tw3rUp.png"
+    },
+    {
+      "title": "Halk TV · هاڵک تیڤی",
+      "playerLabel": "Halk TV",
+      "label": "TURKISH · MULTI",
+      "action": "video:https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
+      "image": "https://i.imgur.com/xM0HA30.png"
+    },
+    {
+      "title": "TRT 1 · تی ئاڕ تی ١",
+      "playerLabel": "TRT 1",
+      "label": "TURKISH · MULTI",
+      "action": "video:https://tv-trt1.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png"
+    }
+  ]
+}

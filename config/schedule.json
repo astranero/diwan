@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Baghdad",
+  "utc_offset_minutes": 180,
+  "channels": {
+    "RudawTV.iq": {
+      "display_names": {
+        "ckb": "ڕووداو",
+        "kmr": "Rûdaw TV",
+        "en": "Rudaw TV"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "10:00",
+          "title": {
+            "ckb": "بەیانی باش کوردستان",
+            "kmr": "Rojbaş Kurdistan",
+            "en": "Good Morning Kurdistan"
+          },
+          "desc": {
+            "ckb": "بەرنامەی بەیانی و هەواڵە گەرمەکان",
+            "kmr": "Bernameya sibehê û nûçeyên rojevê",
+            "en": "Morning magazine and regional headlines"
+          },
+          "category": "News"
+        },
+        {
+          "start": "10:00",
+          "end": "16:00",
+          "title": {
+            "ckb": "ڕووماڵی ڕاستەوخۆی هەواڵ",
+            "kmr": "Weşana Zindî ya Nûçeyan",
+            "en": "Live News Coverage"
+          },
+          "desc": {
+            "ckb": "هەواڵەکانی سەر کاتژمێر و ڕاپۆرتی مەیدانی",
+            "kmr": "Nûçeyên saetane û raporên qadê",
+            "en": "Hourly bulletins and field correspondence"
+          },
+          "category": "News"
+        },
+        {
+          "start": "16:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "بەشی کرمانجی و ڕووماڵی ئێوارە",
+            "kmr": "Bultena Kurmancî û Rojeva Êvarê",
+            "en": "Kurmanji Bulletin & Afternoon Desk"
+          },
+          "desc": {
+            "ckb": "هەواڵ و گوتوبێژ بە زاراوەی کرمانجی و سۆرانی",
+            "kmr": "Nûçe û şîroveyên bi Kurmancî û Soranî",
+            "en": "Kurmanji and Sorani regional briefings"
+          },
+          "category": "News"
+        },
+        {
+          "start": "19:00",
+          "end": "20:00",
+          "title": {
+            "ckb": "بێژەری ڕووداو — بەرنامەی گفتوگۆ",
+            "kmr": "Gotûbêja Êvarê ya Rûdawê",
+            "en": "Rudaw Evening Talk Show"
+          },
+          "desc": {
+            "ckb": "گفتوگۆی سیاسی و ئابووریی ڕۆژ",
+            "kmr": "Nîqaşên siyasî û aborî yên rojê",
+            "en": "Daily political and economic panel"
+          },
+          "category": "Talk"
+        },
+        {
+          "start": "20:00",
+          "end": "21:00",
+          "title": {
+            "ckb": "هەواڵە سەرەکییەکانی کاژێر ٨",
+            "kmr": "Nûçeyên Sereke yên Saet 20:00",
+            "en": "Main Evening News Bulletin (20:00)"
+          },
+          "desc": {
+            "ckb": "گرنگترین هەواڵەکانی کوردستان، عێراق و جیهان",
+            "kmr": "Nûçeyên sereke yên Kurdistan, Iraq û cîhanê",
+            "en": "Flagship news from Kurdistan, Iraq, and the world"
+          },
+          "category": "News"
+        },
+        {
+          "start": "21:00",
+          "end": "23:00",
+          "title": {
+            "ckb": "ڕووداوی ئەمڕۆ",
+            "kmr": "Rûdawa Îro",
+            "en": "Rudaw Today"
+          },
+          "desc": {
+            "ckb": "شرۆڤە و گفتوگۆی قووڵ لەسەر پێشهاتەکان",
+            "kmr": "Analîz û gotûbêja kûr li ser pêşhatên rojê",
+            "en": "In-depth analysis and interviews"
+          },
+          "category": "Talk"
+        },
+        {
+          "start": "23:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "پوختەی هەواڵ و دووبارەپەخش",
+            "kmr": "Kurteya Nûçeyan û Dubareweşan",
+            "en": "Overnight News Summary & Replays"
+          },
+          "desc": {
+            "ckb": "پوختەی هەواڵەکان و بەرنامەکانی شەو",
+            "kmr": "Kurteya nûçeyan û bernameyên şevê",
+            "en": "Overnight headlines and program replays"
+          },
+          "category": "News"
+        }
+      ]
+    },
+    "Kurdistan24.iq": {
+      "display_names": {
+        "ckb": "کوردستان ٢٤",
+        "kmr": "Kurdistan 24",
+        "en": "Kurdistan 24"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "11:00",
+          "title": {
+            "ckb": "بەیانی کوردستان ٢٤",
+            "kmr": "Sibeha Kurdistan 24",
+            "en": "Kurdistan 24 Morning"
+          },
+          "desc": {
+            "ckb": "گەشتی هەواڵەکانی بەیانی و ڕۆژنامەکان",
+            "kmr": "Bultena sibehê û nêrîna rojnameyan",
+            "en": "Morning bulletins and press review"
+          },
+          "category": "News"
+        },
+        {
+          "start": "11:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "ڕووماڵی هەواڵ و ڕاپۆرت",
+            "kmr": "Nûçe û Raporên Zindî",
+            "en": "Continuous News Desk"
+          },
+          "desc": {
+            "ckb": "گواستنەوەی ڕاستەوخۆ و هەواڵە هەرێمییەکان",
+            "kmr": "Weşana zindî û nûçeyên herêmî",
+            "en": "Live coverage and regional updates"
+          },
+          "category": "News"
+        },
+        {
+          "start": "19:00",
+          "end": "20:00",
+          "title": {
+            "ckb": "باسی ڕۆژ",
+            "kmr": "Basa Rojê",
+            "en": "Topic of the Day"
+          },
+          "desc": {
+            "ckb": "بەرنامەی گفتوگۆ و شرۆڤەی سیاسی",
+            "kmr": "Bernameya gotûbêj û analîza siyasî",
+            "en": "Evening political discussion"
+          },
+          "category": "Talk"
+        },
+        {
+          "start": "20:00",
+          "end": "21:00",
+          "title": {
+            "ckb": "ژووری هەواڵ — کاژێر ٨",
+            "kmr": "Jûra Nûçeyan (20:00)",
+            "en": "Main Newsroom (20:00)"
+          },
+          "desc": {
+            "ckb": "گەشتی سەرەکی هەواڵەکانی ئێوارە",
+            "kmr": "Bultena sereke ya nûçeyên êvarê",
+            "en": "Main evening news broadcast"
+          },
+          "category": "News"
+        },
+        {
+          "start": "21:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "گەشتی هەواڵی شەو و دۆکیومێنتاری",
+            "kmr": "Nûçeyên Şevê û Belgefîlm",
+            "en": "Night News & Documentaries"
+          },
+          "desc": {
+            "ckb": "هەواڵەکانی شەو و بەرنامەی دۆکیومێنتاری",
+            "kmr": "Nûçeyên şevê û belgefîlmên taybet",
+            "en": "Overnight headlines and documentaries"
+          },
+          "category": "Documentary"
+        }
+      ]
+    },
+    "Kurdsat.iq": {
+      "display_names": {
+        "ckb": "کوردسات",
+        "kmr": "Kurdsat",
+        "en": "Kurdsat"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "12:00",
+          "title": {
+            "ckb": "بەیانی کوردسات",
+            "kmr": "Sibeha Kurdsatê",
+            "en": "Kurdsat Morning"
+          },
+          "desc": {
+            "ckb": "بەرنامەی خێزانی و کلتووری بەیانیان",
+            "kmr": "Bernameya malbatî û çandî ya sibehê",
+            "en": "Family and culture morning show"
+          },
+          "category": "Culture"
+        },
+        {
+          "start": "12:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "دراما و کلتووری کوردی",
+            "kmr": "Drama û Çanda Kurdî",
+            "en": "Kurdish Drama & Culture"
+          },
+          "desc": {
+            "ckb": "دراما، میوزیک و بەرنامەی کۆمەڵایەتی",
+            "kmr": "Drama, muzîk û bernameyên civakî",
+            "en": "Drama, music, and lifestyle blocks"
+          },
+          "category": "Entertainment"
+        },
+        {
+          "start": "19:00",
+          "end": "20:00",
+          "title": {
+            "ckb": "هەواڵەکانی کوردسات",
+            "kmr": "Nûçeyên Kurdsatê",
+            "en": "Kurdsat Evening News"
+          },
+          "desc": {
+            "ckb": "گەشتی هەواڵەکانی ئێوارە لە سلێمانی",
+            "kmr": "Bultena êvarê ji Silêmaniyê",
+            "en": "Evening news bulletin from Sulaymaniyah"
+          },
+          "category": "News"
+        },
+        {
+          "start": "20:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "شەوی کوردسات و میوزیک",
+            "kmr": "Şeva Kurdsatê û Muzîk",
+            "en": "Kurdsat Prime Entertainment & Music"
+          },
+          "desc": {
+            "ckb": "بەرنامەی هونەری، دراما و گۆرانی کوردی",
+            "kmr": "Bernameyên hunerî, drama û stranên kurdî",
+            "en": "Prime-time shows, drama, and Kurdish music"
+          },
+          "category": "Entertainment"
+        }
+      ]
+    },
+    "AVAMedia.iq": {
+      "display_names": {
+        "ckb": "ئاڤا میدیا",
+        "kmr": "AVA Media",
+        "en": "AVA Media"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "14:00",
+          "title": {
+            "ckb": "ڕۆژی ئاڤا",
+            "kmr": "Roja AVA",
+            "en": "AVA Daytime"
+          },
+          "desc": {
+            "ckb": "بەرنامەی کۆمەڵایەتی و ڕۆشنبیری",
+            "kmr": "Bernameyên civakî û çandî",
+            "en": "Daytime lifestyle and culture programming"
+          },
+          "category": "Entertainment"
+        },
+        {
+          "start": "14:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "هەواڵ و مەگەزینی ئاڤا",
+            "kmr": "Nûçe û Kovara AVA",
+            "en": "AVA News & Magazine"
+          },
+          "desc": {
+            "ckb": "هەواڵی ڕۆژ و گفتوگۆی کۆمەڵایەتی",
+            "kmr": "Nûçeyên rojê û hevpeyvîn",
+            "en": "Afternoon headlines and feature stories"
+          },
+          "category": "General"
+        },
+        {
+          "start": "19:00",
+          "end": "22:00",
+          "title": {
+            "ckb": "ئێوارەی ئاڤا و دراما",
+            "kmr": "Êvara AVA û Drama",
+            "en": "AVA Evening & Drama"
+          },
+          "desc": {
+            "ckb": "بەرنامەی سەرەکی ئێواران و زنجیرە دراما",
+            "kmr": "Bernameyên sereke yên êvarê û rêzefîlm",
+            "en": "Prime evening talk and series"
+          },
+          "category": "Entertainment"
+        },
+        {
+          "start": "22:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "دووبارەپەخش و کلتوور",
+            "kmr": "Dubareweşan û Çand",
+            "en": "Overnight Replays & Culture"
+          },
+          "desc": {
+            "ckb": "دووبارەپەخشی بەرنامەکانی ئاڤا",
+            "kmr": "Dubareweşana bernameyên AVA",
+            "en": "Overnight cultural replays"
+          },
+          "category": "General"
+        }
+      ]
+    },
+    "WaarTV.iq": {
+      "display_names": {
+        "ckb": "وار تیڤی",
+        "kmr": "Waar TV",
+        "en": "Waar TV"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "14:00",
+          "title": {
+            "ckb": "سپێدە باش وار",
+            "kmr": "Sipêde Baş Waar",
+            "en": "Good Morning Waar"
+          },
+          "desc": {
+            "ckb": "بەرنامەی بەیانی لە دهۆک بە بادینی",
+            "kmr": "Bernameya sibehê ji Dihokê bi Badînî",
+            "en": "Bahdini/Kurmanji morning show from Duhok"
+          },
+          "category": "General"
+        },
+        {
+          "start": "14:00",
+          "end": "20:00",
+          "title": {
+            "ckb": "بەرنامەی کۆمەڵایەتی و کلتووری",
+            "kmr": "Bernameyên Civakî û Çandî",
+            "en": "Culture & Community"
+          },
+          "desc": {
+            "ckb": "کلتوور، هونەر و ڕاپۆرتەکانی بادینان",
+            "kmr": "Çand, huner û raporên herêma Badînanê",
+            "en": "Regional culture, arts, and community stories"
+          },
+          "category": "Culture"
+        },
+        {
+          "start": "20:00",
+          "end": "21:00",
+          "title": {
+            "ckb": "هەواڵەکانی وار",
+            "kmr": "Nûçeyên Waar",
+            "en": "Waar Evening News"
+          },
+          "desc": {
+            "ckb": "گەشتی هەواڵەکانی ئێوارە",
+            "kmr": "Bultena sereke ya êvarê",
+            "en": "Main evening news in Kurmanji/Bahdini"
+          },
+          "category": "News"
+        },
+        {
+          "start": "21:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "شەوی وار و فۆلکلۆر",
+            "kmr": "Şeva Waar û Folklor",
+            "en": "Waar Night & Folklore"
+          },
+          "desc": {
+            "ckb": "هونەر و گۆرانی فۆلکلۆری کوردی",
+            "kmr": "Huner û stranên folklorî yên kurdî",
+            "en": "Evening folklore and entertainment"
+          },
+          "category": "Entertainment"
+        }
+      ]
+    },
+    "ZagrosTV.iq": {
+      "display_names": {
+        "ckb": "زاگرۆس تیڤی",
+        "kmr": "Zagros TV",
+        "en": "Zagros TV"
+      },
+      "slots": [
+        {
+          "start": "08:00",
+          "end": "18:00",
+          "title": {
+            "ckb": "بەرنامەی ڕۆژانەی زاگرۆس",
+            "kmr": "Bernameyên Rojane yên Zagrosê",
+            "en": "Zagros Daytime Programming"
+          },
+          "desc": {
+            "ckb": "هەواڵ، کلتوور و بەرنامەی هەمەڕەنگ",
+            "kmr": "Nûçe, çand û bernameyên curbicur",
+            "en": "Daily news, culture, and magazine programming"
+          },
+          "category": "General"
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "title": {
+            "ckb": "هەواڵ و گفتوگۆی ئێوارەی زاگرۆس",
+            "kmr": "Nûçe û Gotûbêja Êvara Zagrosê",
+            "en": "Zagros Evening News & Talk"
+          },
+          "desc": {
+            "ckb": "گەشتی هەواڵەکان و بەرنامەی سیاسی",
+            "kmr": "Bultena nûçeyan û bernameya siyasî",
+            "en": "Evening news bulletins and current affairs"
+          },
+          "category": "News"
+        },
+        {
+          "start": "21:00",
+          "end": "08:00",
+          "title": {
+            "ckb": "شەوی زاگرۆس و دۆکیومێنتاری",
+            "kmr": "Şeva Zagrosê û Belgefîlm",
+            "en": "Zagros Night & Documentaries"
+          },
+          "desc": {
+            "ckb": "فیلمی دۆکیومێنتاری و دووبارەپەخش",
+            "kmr": "Belgefîlm û dubareweşana bernameyan",
+            "en": "Documentaries and overnight replays"
+          },
+          "category": "Documentary"
+        }
+      ]
+    },
+    "ZarokTV.tr": {
+      "display_names": {
+        "ckb": "زارۆک تیڤی (کرمانجی)",
+        "kmr": "Zarok TV (Kurmancî)",
+        "en": "Zarok TV (Kurmanji)"
+      },
+      "slots": [
+        {
+          "start": "07:00",
+          "end": "13:00",
+          "title": {
+            "ckb": "کارتۆن و فێرکاری بەیانی (کرمانجی)",
+            "kmr": "Xêzefîlm û Perwerdehiya Sibehê",
+            "en": "Morning Cartoons & Learning (Kurmanji)"
+          },
+          "desc": {
+            "ckb": "کارتۆنی دۆبلاژکراو بە کرمانجی بۆ منداڵان",
+            "kmr": "Xêzefîlmên bi Kurmancî ji bo zarokan",
+            "en": "Kurmanji dubbed cartoons and early learning"
+          },
+          "category": "Kids"
+        },
+        {
+          "start": "13:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "جیهانی زارۆک — پاشنیوەڕۆ",
+            "kmr": "Cîhana Zarokan — Piştî Nîvro",
+            "en": "Zarok Afternoon Cartoons"
+          },
+          "desc": {
+            "ckb": "چیرۆک، گۆرانی و بەرنامەی منداڵان",
+            "kmr": "Çîrok, stran û bernameyên zarokan",
+            "en": "Stories, songs, and animated shows"
+          },
+          "category": "Kids"
+        },
+        {
+          "start": "19:00",
+          "end": "07:00",
+          "title": {
+            "ckb": "چیرۆکی پێش خەوتن و بەرنامەی شەو",
+            "kmr": "Çîrokên Berî Xewê û Weşana Şevê",
+            "en": "Bedtime Stories & Night Block"
+          },
+          "desc": {
+            "ckb": "ئەنیمەیشنی ئارام و گۆرانی منداڵان",
+            "kmr": "Anîmasyonên aram û stranên zarokan",
+            "en": "Gentle animations and bedtime stories"
+          },
+          "category": "Kids"
+        }
+      ]
+    },
+    "ZarokTVSorani.tr": {
+      "display_names": {
+        "ckb": "زارۆک تیڤی (سۆرانی)",
+        "kmr": "Zarok TV (Soranî)",
+        "en": "Zarok TV (Sorani)"
+      },
+      "slots": [
+        {
+          "start": "07:00",
+          "end": "13:00",
+          "title": {
+            "ckb": "کارتۆن و فێرکاری بەیانی (سۆرانی)",
+            "kmr": "Xêzefîlmên Sibehê (Soranî)",
+            "en": "Morning Cartoons & Learning (Sorani)"
+          },
+          "desc": {
+            "ckb": "کارتۆنی دۆبلاژکراو بە سۆرانی بۆ منداڵان",
+            "kmr": "Xêzefîlmên bi Soranî ji bo zarokan",
+            "en": "Sorani dubbed cartoons and learning"
+          },
+          "category": "Kids"
+        },
+        {
+          "start": "13:00",
+          "end": "19:00",
+          "title": {
+            "ckb": "جیهانی زارۆک — پاشنیوەڕۆ",
+            "kmr": "Cîhana Zarokan (Soranî)",
+            "en": "Zarok Afternoon Cartoons (Sorani)"
+          },
+          "desc": {
+            "ckb": "چیرۆک، گۆرانی و بەرنامەی منداڵان بە سۆرانی",
+            "kmr": "Çîrok û bernameyên zarokan bi Soranî",
+            "en": "Stories, songs, and cartoons in Sorani"
+          },
+          "category": "Kids"
+        },
+        {
+          "start": "19:00",
+          "end": "07:00",
+          "title": {
+            "ckb": "چیرۆکی پێش خەوتن و بەرنامەی شەو",
+            "kmr": "Çîrokên Berî Xewê (Soranî)",
+            "en": "Bedtime Stories & Night Block (Sorani)"
+          },
+          "desc": {
+            "ckb": "ئەنیمەیشنی ئارام و گۆرانی منداڵان",
+            "kmr": "Anîmasyonên aram û stranên zarokan",
+            "en": "Gentle animations and bedtime stories"
+          },
+          "category": "Kids"
+        }
+      ]
+    }
+  }
+}

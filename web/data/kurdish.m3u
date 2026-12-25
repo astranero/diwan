@@ -1,0 +1,75 @@
+#EXTM3U url-tvg="epg.xml"
+#EXTINF:-1 tvg-id="RudawTV.iq" tvg-name="Rûdaw TV | ڕووداو" tvg-logo="https://i.imgur.com/Zo3IWOn.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Rûdaw TV | ڕووداو
+https://live.rudaw.net/hls/rudaw-tv/master.m3u8
+#EXTINF:-1 tvg-id="Kurdistan24.iq" tvg-name="Kurdistan 24 | کوردستان ٢٤" tvg-logo="https://i.imgur.com/9QWs2ms.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Kurdistan 24 | کوردستان ٢٤
+https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8
+#EXTINF:-1 tvg-id="KurdistanTV.iq" tvg-name="Kurdistan TV | کوردستان تیڤی" tvg-logo="https://i.imgur.com/mjQptpc.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - General",Kurdistan TV | کوردستان تیڤی
+https://5a3ed7a72ed4b.streamlock.net/live/_definst_/myStream/playlist.m3u8
+#EXTINF:-1 tvg-id="Channel8.iq" tvg-name="Channel 8 | کەناڵ ٨" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",Channel 8 | کەناڵ ٨
+https://live.channel8.com/Channel8-Kurdish/index.m3u8
+#EXTINF:-1 tvg-id="AVAMedia.iq" tvg-name="AVA Media | ئاڤا میدیا" tvg-logo="https://github.com/user-attachments/assets/a9259f18-b9f2-4aa0-86f0-8fba1f343e69" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",AVA Media | ئاڤا میدیا
+https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8
+#EXTINF:-1 tvg-id="Kurdsat.iq" tvg-name="Kurdsat | کوردسات" tvg-logo="https://i.imgur.com/UAbSwYA.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",Kurdsat | کوردسات
+https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8
+#EXTINF:-1 tvg-id="KurdsatNews.iq" tvg-name="Kurdsat News | کوردسات نیوز" tvg-logo="https://i.imgur.com/F3XRwkt.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",Kurdsat News | کوردسات نیوز
+https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8
+#EXTINF:-1 tvg-id="PayamTV.iq" tvg-name="Payam TV | کەناڵی پەیام" tvg-logo="https://i.imgur.com/qySEibb.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",Payam TV | کەناڵی پەیام
+https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8
+#EXTINF:-1 tvg-id="WaarTV.iq" tvg-name="Waar TV | وار تیڤی" tvg-logo="https://i.imgur.com/rK0y02d.png" tvg-language="kmr" tvg-country="IQ" group-title="Kurdish - General",Waar TV | وار تیڤی
+https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8
+#EXTINF:-1 tvg-id="ZagrosTV.iq" tvg-name="Zagros TV | زاگرۆس تیڤی" tvg-logo="https://i.imgur.com/9Mspf32.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - General",Zagros TV | زاگرۆس تیڤی
+https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8
+#EXTINF:-1 tvg-id="TRTKurdi.tr" tvg-name="TRT Kurdî | تی ئاڕ تی کوردی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/TRT_Kurd%C3%AE_logo.svg/960px-TRT_Kurd%C3%AE_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Kurdish - General",TRT Kurdî | تی ئاڕ تی کوردی
+https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="ZarokTV.tr" tvg-name="Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)" tvg-logo="https://i.imgur.com/o0eevnb.png" tvg-language="kmr" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kurmancî) | زارۆک تیڤی (کرمانجی)
+https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ZarokTVSorani.tr" tvg-name="Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)" tvg-logo="" tvg-language="ckb" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Soranî) | زارۆک تیڤی (سۆرانی)
+https://zindisorani.zaroktv.com.tr/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ZarokTVZazaki.tr" tvg-name="Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)" tvg-logo="" tvg-language="zza" tvg-country="TR" group-title="Kurdish - Kids",Zarok TV (Kirmanckî/Zazakî) | زارۆک تیڤی (زازاکی)
+https://zindikirmancki.zaroktv.com.tr/hls/stream.m3u8
+#EXTINF:-1 tvg-id="GaliKurdistan.iq" tvg-name="Gali Kurdistan | گەلی کوردستان" tvg-logo="https://i.imgur.com/Jd9DywP.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",Gali Kurdistan | گەلی کوردستان
+https://live.host247.net/gk/gksat/playlist.m3u8
+#EXTINF:-1 tvg-id="KirkukTV.iq" tvg-name="Kirkuk TV (KRT HD) | کەناڵی کەرکووک" tvg-logo="https://i.imgur.com/SPslJS4.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - General",Kirkuk TV (KRT HD) | کەناڵی کەرکووک
+https://live.kirkuklive.live/hls/stream/index.m3u8
+#EXTINF:-1 tvg-id="WelatTV.sy" tvg-name="Welat TV | وڵات تیڤی" tvg-logo="https://avatars.githubusercontent.com/u/213803648?s=400&u=e27c09d39f813b9698de9c6559cbf7f196bf6fce&v=4" tvg-language="kmr" tvg-country="SY" group-title="Kurdish - General",Welat TV | وڵات تیڤی
+https://stream.badinan.xyz/welat/tv/playlist.m3u8
+#EXTINF:-1 tvg-id="RojavaTV.sy" tvg-name="Rojava TV | ڕۆژئاڤا تیڤی" tvg-logo="https://i.imgur.com/42noysO.png" tvg-language="kmr" tvg-country="SY" group-title="Kurdish - News",Rojava TV | ڕۆژئاڤا تیڤی
+https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8
+#EXTINF:-1 tvg-id="RonahiTV.sy" tvg-name="Ronahî TV | ڕۆناهی تیڤی" tvg-logo="https://i.imgur.com/JSvJpD8.png" tvg-language="kmr" tvg-country="SY" group-title="Kurdish - News",Ronahî TV | ڕۆناهی تیڤی
+https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8
+#EXTINF:-1 tvg-id="SterkTV.be" tvg-name="Stêrk TV | ستێرک تیڤی" tvg-logo="https://i.imgur.com/bIheNAI.png" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Stêrk TV | ستێرک تیڤی
+https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8
+#EXTINF:-1 tvg-id="CiraTV.de" tvg-name="Çira TV | چرا تیڤی" tvg-logo="https://i.imgur.com/YFnmSLW.png" tvg-language="kmr" tvg-country="DE" group-title="Kurdish - Culture",Çira TV | چرا تیڤی
+https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8
+#EXTINF:-1 tvg-id="JinTV.nl" tvg-name="Jin TV | ژن تیڤی" tvg-logo="https://i.imgur.com/37ajg2j.png" tvg-language="multi" tvg-country="NL" group-title="Kurdish - Culture",Jin TV | ژن تیڤی
+https://live.jintv.org/medialive/jintv.m3u8
+#EXTINF:-1 tvg-id="Zagros24.eu" tvg-name="Zagros 24 | زاگرۆس ٢٤" tvg-logo="" tvg-language="multi" tvg-country="EU" group-title="Kurdish - News",Zagros 24 | زاگرۆس ٢٤
+https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8
+#EXTINF:-1 tvg-id="RojhelatTV.se" tvg-name="Rojhelat TV | ڕۆژهەڵات تیڤی" tvg-logo="" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Rojhelat TV | ڕۆژهەڵات تیڤی
+https://hlspackager.akamaized.net/live/DB/ROJHELAT/HLS/ROJHELAT.m3u8
+#EXTINF:-1 tvg-id="MedyaHaber.be" tvg-name="Medya Haber | میدیا هەبەر" tvg-logo="" tvg-language="multi" tvg-country="BE" group-title="Kurdish - News",Medya Haber | میدیا هەبەر
+https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8
+#EXTINF:-1 tvg-id="KomalaTV.se" tvg-name="Komala TV | کۆمەڵە تیڤی" tvg-logo="https://i.imgur.com/D6KBLB8.png" tvg-language="ckb" tvg-country="SE" group-title="Kurdish - News",Komala TV | کۆمەڵە تیڤی
+https://komhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="KurdChannel.iq" tvg-name="Kurd Channel | کورد کاناڵ" tvg-logo="https://i.imgur.com/xPwzad9.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Kurd Channel | کورد کاناڵ
+https://kurdchhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="EmanTv.iq" tvg-name="Eman TV | ئیمان تیڤی" tvg-logo="https://i.imgur.com/QmgaPSi.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Religious",Eman TV | ئیمان تیڤی
+https://avr.host247.net/live/emantv/playlist.m3u8
+#EXTINF:-1 tvg-id="AlIraqiaKurdish.iq" tvg-name="Al Iraqia Kurdish | العراقیة کوردی" tvg-logo="https://gateway.esite-lab.com/file-storage/api/v1/public/uploads/2025/3/8/7a8a2548d8e5850e87066d2e573796189.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - General",Al Iraqia Kurdish | العراقیة کوردی
+https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8
+#EXTINF:-1 tvg-id="AfarinTV.iq" tvg-name="Afarin TV | ئافەرین تیڤی" tvg-logo="https://i.imgur.com/6MnXD7g.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Kids",Afarin TV | ئافەرین تیڤی
+https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8
+#EXTINF:-1 tvg-id="AmozhgaryTV.iq" tvg-name="Amozhgary TV | کەناڵی ئامۆژگاری" tvg-logo="https://i.imgur.com/sseqFsO.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Religious",Amozhgary TV | کەناڵی ئامۆژگاری
+https://app-live.org/live/3268334b/index.m3u8
+#EXTINF:-1 tvg-id="FarmodaTV.iq" tvg-name="Farmoda TV | کەناڵی فەرموودە" tvg-logo="https://i.imgur.com/x4KCQlH.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Religious",Farmoda TV | کەناڵی فەرموودە
+https://avr.host247.net/live/FarmodaTV/playlist.m3u8
+#EXTINF:-1 tvg-id="AvarTV.iq" tvg-name="Avar TV | ئاڤار تیڤی" tvg-logo="https://i.imgur.com/JazFBkW.jpeg" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - Entertainment",Avar TV | ئاڤار تیڤی
+https://avr.host247.net/live/AvarTv/playlist.m3u8
+#EXTINF:-1 tvg-id="Mixkurdy.iq" tvg-name="Mixkurdy | میکس کوردی" tvg-logo="https://i.imgur.com/WHeH5i7.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Music",Mixkurdy | میکس کوردی
+https://avr.host247.net/live/Mix-kurdy/playlist.m3u8
+#EXTINF:-1 tvg-id="4Kurd.fr" tvg-name="4Kurd | ٤ کورد" tvg-logo="https://www.aparatchi.com/images/chanells-logo/4kurd.svg" tvg-language="multi" tvg-country="FR" group-title="Kurdish - Music",4Kurd | ٤ کورد
+https://4kuhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="IlkeTV.tr" tvg-name="İlke TV | ئیلکە تیڤی" tvg-logo="https://ilketv.com.tr/wp-content/uploads/2024/06/logo.png" tvg-language="multi" tvg-country="TR" group-title="Kurdish - News",İlke TV | ئیلکە تیڤی
+https://stream.ilketv.com.tr/hls/ilkecanli.m3u8
+#EXTINF:-1 tvg-id="SercemTV.tr" tvg-name="Sercem TV | سەرچەم تیڤی" tvg-logo="https://sercemtv.com.tr/sercemlogo.jpg" tvg-language="multi" tvg-country="TR" group-title="Kurdish - Culture",Sercem TV | سەرچەم تیڤی
+https://canli.sercemtv.com.tr/hls/0/stream.m3u8

@@ -1,0 +1,1045 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tv generator-info-name="kurdish-tv-personal" source-info-name="tv.blue.ch + personal schedule.json">
+  <channel id="AVAMedia.iq">
+    <display-name lang="ckb">ئاڤا میدیا</display-name>
+    <display-name lang="kmr">AVA Media</display-name>
+    <display-name lang="en">AVA Media</display-name>
+  </channel>
+  <channel id="Kurdistan24.iq">
+    <display-name lang="ckb">کوردستان ٢٤</display-name>
+    <display-name lang="kmr">Kurdistan 24</display-name>
+    <display-name lang="en">Kurdistan 24</display-name>
+  </channel>
+  <channel id="Kurdsat.iq">
+    <display-name lang="ckb">کوردسات</display-name>
+    <display-name lang="kmr">Kurdsat</display-name>
+    <display-name lang="en">Kurdsat</display-name>
+  </channel>
+  <channel id="RudawTV.iq">
+    <display-name lang="ckb">ڕووداو</display-name>
+    <display-name lang="kmr">Rûdaw TV</display-name>
+    <display-name lang="en">Rudaw TV</display-name>
+  </channel>
+  <channel id="TRTKurdi.tr">
+    <display-name lang="ckb">تی ئاڕ تی کوردی</display-name>
+    <display-name lang="kmr">TRT Kurdî</display-name>
+    <display-name lang="en">TRT Kurdi</display-name>
+  </channel>
+  <channel id="WaarTV.iq">
+    <display-name lang="ckb">وار تیڤی</display-name>
+    <display-name lang="kmr">Waar TV</display-name>
+    <display-name lang="en">Waar TV</display-name>
+  </channel>
+  <channel id="ZagrosTV.iq">
+    <display-name lang="ckb">زاگرۆس تیڤی</display-name>
+    <display-name lang="kmr">Zagros TV</display-name>
+    <display-name lang="en">Zagros TV</display-name>
+  </channel>
+  <channel id="ZarokTV.tr">
+    <display-name lang="ckb">زارۆک تیڤی (کرمانجی)</display-name>
+    <display-name lang="kmr">Zarok TV (Kurmancî)</display-name>
+    <display-name lang="en">Zarok TV (Kurmanji)</display-name>
+  </channel>
+  <channel id="ZarokTVSorani.tr">
+    <display-name lang="ckb">زارۆک تیڤی (سۆرانی)</display-name>
+    <display-name lang="kmr">Zarok TV (Soranî)</display-name>
+    <display-name lang="en">Zarok TV (Sorani)</display-name>
+  </channel>
+  <programme channel="AVAMedia.iq" start="20261224190000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">دووبارەپەخش و کلتوور</title>
+    <title lang="kmr">Dubareweşan û Çand</title>
+    <title lang="en">Overnight Replays &amp; Culture</title>
+    <desc lang="ckb">دووبارەپەخشی بەرنامەکانی ئاڤا</desc>
+    <desc lang="kmr">Dubareweşana bernameyên AVA</desc>
+    <desc lang="en">Overnight cultural replays</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261225050000 +0000" stop="20261225110000 +0000">
+    <title lang="ckb">ڕۆژی ئاڤا</title>
+    <title lang="kmr">Roja AVA</title>
+    <title lang="en">AVA Daytime</title>
+    <desc lang="ckb">بەرنامەی کۆمەڵایەتی و ڕۆشنبیری</desc>
+    <desc lang="kmr">Bernameyên civakî û çandî</desc>
+    <desc lang="en">Daytime lifestyle and culture programming</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261225110000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">هەواڵ و مەگەزینی ئاڤا</title>
+    <title lang="kmr">Nûçe û Kovara AVA</title>
+    <title lang="en">AVA News &amp; Magazine</title>
+    <desc lang="ckb">هەواڵی ڕۆژ و گفتوگۆی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Nûçeyên rojê û hevpeyvîn</desc>
+    <desc lang="en">Afternoon headlines and feature stories</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261225160000 +0000" stop="20261225190000 +0000">
+    <title lang="ckb">ئێوارەی ئاڤا و دراما</title>
+    <title lang="kmr">Êvara AVA û Drama</title>
+    <title lang="en">AVA Evening &amp; Drama</title>
+    <desc lang="ckb">بەرنامەی سەرەکی ئێواران و زنجیرە دراما</desc>
+    <desc lang="kmr">Bernameyên sereke yên êvarê û rêzefîlm</desc>
+    <desc lang="en">Prime evening talk and series</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261225190000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">دووبارەپەخش و کلتوور</title>
+    <title lang="kmr">Dubareweşan û Çand</title>
+    <title lang="en">Overnight Replays &amp; Culture</title>
+    <desc lang="ckb">دووبارەپەخشی بەرنامەکانی ئاڤا</desc>
+    <desc lang="kmr">Dubareweşana bernameyên AVA</desc>
+    <desc lang="en">Overnight cultural replays</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261226050000 +0000" stop="20261226110000 +0000">
+    <title lang="ckb">ڕۆژی ئاڤا</title>
+    <title lang="kmr">Roja AVA</title>
+    <title lang="en">AVA Daytime</title>
+    <desc lang="ckb">بەرنامەی کۆمەڵایەتی و ڕۆشنبیری</desc>
+    <desc lang="kmr">Bernameyên civakî û çandî</desc>
+    <desc lang="en">Daytime lifestyle and culture programming</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261226110000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">هەواڵ و مەگەزینی ئاڤا</title>
+    <title lang="kmr">Nûçe û Kovara AVA</title>
+    <title lang="en">AVA News &amp; Magazine</title>
+    <desc lang="ckb">هەواڵی ڕۆژ و گفتوگۆی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Nûçeyên rojê û hevpeyvîn</desc>
+    <desc lang="en">Afternoon headlines and feature stories</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261226160000 +0000" stop="20261226190000 +0000">
+    <title lang="ckb">ئێوارەی ئاڤا و دراما</title>
+    <title lang="kmr">Êvara AVA û Drama</title>
+    <title lang="en">AVA Evening &amp; Drama</title>
+    <desc lang="ckb">بەرنامەی سەرەکی ئێواران و زنجیرە دراما</desc>
+    <desc lang="kmr">Bernameyên sereke yên êvarê û rêzefîlm</desc>
+    <desc lang="en">Prime evening talk and series</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261226190000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">دووبارەپەخش و کلتوور</title>
+    <title lang="kmr">Dubareweşan û Çand</title>
+    <title lang="en">Overnight Replays &amp; Culture</title>
+    <desc lang="ckb">دووبارەپەخشی بەرنامەکانی ئاڤا</desc>
+    <desc lang="kmr">Dubareweşana bernameyên AVA</desc>
+    <desc lang="en">Overnight cultural replays</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261227050000 +0000" stop="20261227110000 +0000">
+    <title lang="ckb">ڕۆژی ئاڤا</title>
+    <title lang="kmr">Roja AVA</title>
+    <title lang="en">AVA Daytime</title>
+    <desc lang="ckb">بەرنامەی کۆمەڵایەتی و ڕۆشنبیری</desc>
+    <desc lang="kmr">Bernameyên civakî û çandî</desc>
+    <desc lang="en">Daytime lifestyle and culture programming</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="AVAMedia.iq" start="20261227110000 +0000" stop="20261227160000 +0000">
+    <title lang="ckb">هەواڵ و مەگەزینی ئاڤا</title>
+    <title lang="kmr">Nûçe û Kovara AVA</title>
+    <title lang="en">AVA News &amp; Magazine</title>
+    <desc lang="ckb">هەواڵی ڕۆژ و گفتوگۆی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Nûçeyên rojê û hevpeyvîn</desc>
+    <desc lang="en">Afternoon headlines and feature stories</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261224180000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">گەشتی هەواڵی شەو و دۆکیومێنتاری</title>
+    <title lang="kmr">Nûçeyên Şevê û Belgefîlm</title>
+    <title lang="en">Night News &amp; Documentaries</title>
+    <desc lang="ckb">هەواڵەکانی شەو و بەرنامەی دۆکیومێنتاری</desc>
+    <desc lang="kmr">Nûçeyên şevê û belgefîlmên taybet</desc>
+    <desc lang="en">Overnight headlines and documentaries</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261225050000 +0000" stop="20261225080000 +0000">
+    <title lang="ckb">بەیانی کوردستان ٢٤</title>
+    <title lang="kmr">Sibeha Kurdistan 24</title>
+    <title lang="en">Kurdistan 24 Morning</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی بەیانی و ڕۆژنامەکان</desc>
+    <desc lang="kmr">Bultena sibehê û nêrîna rojnameyan</desc>
+    <desc lang="en">Morning bulletins and press review</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261225080000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">ڕووماڵی هەواڵ و ڕاپۆرت</title>
+    <title lang="kmr">Nûçe û Raporên Zindî</title>
+    <title lang="en">Continuous News Desk</title>
+    <desc lang="ckb">گواستنەوەی ڕاستەوخۆ و هەواڵە هەرێمییەکان</desc>
+    <desc lang="kmr">Weşana zindî û nûçeyên herêmî</desc>
+    <desc lang="en">Live coverage and regional updates</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261225160000 +0000" stop="20261225170000 +0000">
+    <title lang="ckb">باسی ڕۆژ</title>
+    <title lang="kmr">Basa Rojê</title>
+    <title lang="en">Topic of the Day</title>
+    <desc lang="ckb">بەرنامەی گفتوگۆ و شرۆڤەی سیاسی</desc>
+    <desc lang="kmr">Bernameya gotûbêj û analîza siyasî</desc>
+    <desc lang="en">Evening political discussion</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261225170000 +0000" stop="20261225180000 +0000">
+    <title lang="ckb">ژووری هەواڵ — کاژێر ٨</title>
+    <title lang="kmr">Jûra Nûçeyan (20:00)</title>
+    <title lang="en">Main Newsroom (20:00)</title>
+    <desc lang="ckb">گەشتی سەرەکی هەواڵەکانی ئێوارە</desc>
+    <desc lang="kmr">Bultena sereke ya nûçeyên êvarê</desc>
+    <desc lang="en">Main evening news broadcast</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261225180000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">گەشتی هەواڵی شەو و دۆکیومێنتاری</title>
+    <title lang="kmr">Nûçeyên Şevê û Belgefîlm</title>
+    <title lang="en">Night News &amp; Documentaries</title>
+    <desc lang="ckb">هەواڵەکانی شەو و بەرنامەی دۆکیومێنتاری</desc>
+    <desc lang="kmr">Nûçeyên şevê û belgefîlmên taybet</desc>
+    <desc lang="en">Overnight headlines and documentaries</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261226050000 +0000" stop="20261226080000 +0000">
+    <title lang="ckb">بەیانی کوردستان ٢٤</title>
+    <title lang="kmr">Sibeha Kurdistan 24</title>
+    <title lang="en">Kurdistan 24 Morning</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی بەیانی و ڕۆژنامەکان</desc>
+    <desc lang="kmr">Bultena sibehê û nêrîna rojnameyan</desc>
+    <desc lang="en">Morning bulletins and press review</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261226080000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">ڕووماڵی هەواڵ و ڕاپۆرت</title>
+    <title lang="kmr">Nûçe û Raporên Zindî</title>
+    <title lang="en">Continuous News Desk</title>
+    <desc lang="ckb">گواستنەوەی ڕاستەوخۆ و هەواڵە هەرێمییەکان</desc>
+    <desc lang="kmr">Weşana zindî û nûçeyên herêmî</desc>
+    <desc lang="en">Live coverage and regional updates</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261226160000 +0000" stop="20261226170000 +0000">
+    <title lang="ckb">باسی ڕۆژ</title>
+    <title lang="kmr">Basa Rojê</title>
+    <title lang="en">Topic of the Day</title>
+    <desc lang="ckb">بەرنامەی گفتوگۆ و شرۆڤەی سیاسی</desc>
+    <desc lang="kmr">Bernameya gotûbêj û analîza siyasî</desc>
+    <desc lang="en">Evening political discussion</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261226170000 +0000" stop="20261226180000 +0000">
+    <title lang="ckb">ژووری هەواڵ — کاژێر ٨</title>
+    <title lang="kmr">Jûra Nûçeyan (20:00)</title>
+    <title lang="en">Main Newsroom (20:00)</title>
+    <desc lang="ckb">گەشتی سەرەکی هەواڵەکانی ئێوارە</desc>
+    <desc lang="kmr">Bultena sereke ya nûçeyên êvarê</desc>
+    <desc lang="en">Main evening news broadcast</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261226180000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">گەشتی هەواڵی شەو و دۆکیومێنتاری</title>
+    <title lang="kmr">Nûçeyên Şevê û Belgefîlm</title>
+    <title lang="en">Night News &amp; Documentaries</title>
+    <desc lang="ckb">هەواڵەکانی شەو و بەرنامەی دۆکیومێنتاری</desc>
+    <desc lang="kmr">Nûçeyên şevê û belgefîlmên taybet</desc>
+    <desc lang="en">Overnight headlines and documentaries</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261227050000 +0000" stop="20261227080000 +0000">
+    <title lang="ckb">بەیانی کوردستان ٢٤</title>
+    <title lang="kmr">Sibeha Kurdistan 24</title>
+    <title lang="en">Kurdistan 24 Morning</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی بەیانی و ڕۆژنامەکان</desc>
+    <desc lang="kmr">Bultena sibehê û nêrîna rojnameyan</desc>
+    <desc lang="en">Morning bulletins and press review</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdistan24.iq" start="20261227080000 +0000" stop="20261227160000 +0000">
+    <title lang="ckb">ڕووماڵی هەواڵ و ڕاپۆرت</title>
+    <title lang="kmr">Nûçe û Raporên Zindî</title>
+    <title lang="en">Continuous News Desk</title>
+    <desc lang="ckb">گواستنەوەی ڕاستەوخۆ و هەواڵە هەرێمییەکان</desc>
+    <desc lang="kmr">Weşana zindî û nûçeyên herêmî</desc>
+    <desc lang="en">Live coverage and regional updates</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261224170000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">شەوی کوردسات و میوزیک</title>
+    <title lang="kmr">Şeva Kurdsatê û Muzîk</title>
+    <title lang="en">Kurdsat Prime Entertainment &amp; Music</title>
+    <desc lang="ckb">بەرنامەی هونەری، دراما و گۆرانی کوردی</desc>
+    <desc lang="kmr">Bernameyên hunerî, drama û stranên kurdî</desc>
+    <desc lang="en">Prime-time shows, drama, and Kurdish music</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261225050000 +0000" stop="20261225090000 +0000">
+    <title lang="ckb">بەیانی کوردسات</title>
+    <title lang="kmr">Sibeha Kurdsatê</title>
+    <title lang="en">Kurdsat Morning</title>
+    <desc lang="ckb">بەرنامەی خێزانی و کلتووری بەیانیان</desc>
+    <desc lang="kmr">Bernameya malbatî û çandî ya sibehê</desc>
+    <desc lang="en">Family and culture morning show</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261225090000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">دراما و کلتووری کوردی</title>
+    <title lang="kmr">Drama û Çanda Kurdî</title>
+    <title lang="en">Kurdish Drama &amp; Culture</title>
+    <desc lang="ckb">دراما، میوزیک و بەرنامەی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Drama, muzîk û bernameyên civakî</desc>
+    <desc lang="en">Drama, music, and lifestyle blocks</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261225160000 +0000" stop="20261225170000 +0000">
+    <title lang="ckb">هەواڵەکانی کوردسات</title>
+    <title lang="kmr">Nûçeyên Kurdsatê</title>
+    <title lang="en">Kurdsat Evening News</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی ئێوارە لە سلێمانی</desc>
+    <desc lang="kmr">Bultena êvarê ji Silêmaniyê</desc>
+    <desc lang="en">Evening news bulletin from Sulaymaniyah</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261225170000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">شەوی کوردسات و میوزیک</title>
+    <title lang="kmr">Şeva Kurdsatê û Muzîk</title>
+    <title lang="en">Kurdsat Prime Entertainment &amp; Music</title>
+    <desc lang="ckb">بەرنامەی هونەری، دراما و گۆرانی کوردی</desc>
+    <desc lang="kmr">Bernameyên hunerî, drama û stranên kurdî</desc>
+    <desc lang="en">Prime-time shows, drama, and Kurdish music</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261226050000 +0000" stop="20261226090000 +0000">
+    <title lang="ckb">بەیانی کوردسات</title>
+    <title lang="kmr">Sibeha Kurdsatê</title>
+    <title lang="en">Kurdsat Morning</title>
+    <desc lang="ckb">بەرنامەی خێزانی و کلتووری بەیانیان</desc>
+    <desc lang="kmr">Bernameya malbatî û çandî ya sibehê</desc>
+    <desc lang="en">Family and culture morning show</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261226090000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">دراما و کلتووری کوردی</title>
+    <title lang="kmr">Drama û Çanda Kurdî</title>
+    <title lang="en">Kurdish Drama &amp; Culture</title>
+    <desc lang="ckb">دراما، میوزیک و بەرنامەی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Drama, muzîk û bernameyên civakî</desc>
+    <desc lang="en">Drama, music, and lifestyle blocks</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261226160000 +0000" stop="20261226170000 +0000">
+    <title lang="ckb">هەواڵەکانی کوردسات</title>
+    <title lang="kmr">Nûçeyên Kurdsatê</title>
+    <title lang="en">Kurdsat Evening News</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی ئێوارە لە سلێمانی</desc>
+    <desc lang="kmr">Bultena êvarê ji Silêmaniyê</desc>
+    <desc lang="en">Evening news bulletin from Sulaymaniyah</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261226170000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">شەوی کوردسات و میوزیک</title>
+    <title lang="kmr">Şeva Kurdsatê û Muzîk</title>
+    <title lang="en">Kurdsat Prime Entertainment &amp; Music</title>
+    <desc lang="ckb">بەرنامەی هونەری، دراما و گۆرانی کوردی</desc>
+    <desc lang="kmr">Bernameyên hunerî, drama û stranên kurdî</desc>
+    <desc lang="en">Prime-time shows, drama, and Kurdish music</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261227050000 +0000" stop="20261227090000 +0000">
+    <title lang="ckb">بەیانی کوردسات</title>
+    <title lang="kmr">Sibeha Kurdsatê</title>
+    <title lang="en">Kurdsat Morning</title>
+    <desc lang="ckb">بەرنامەی خێزانی و کلتووری بەیانیان</desc>
+    <desc lang="kmr">Bernameya malbatî û çandî ya sibehê</desc>
+    <desc lang="en">Family and culture morning show</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="Kurdsat.iq" start="20261227090000 +0000" stop="20261227160000 +0000">
+    <title lang="ckb">دراما و کلتووری کوردی</title>
+    <title lang="kmr">Drama û Çanda Kurdî</title>
+    <title lang="en">Kurdish Drama &amp; Culture</title>
+    <desc lang="ckb">دراما، میوزیک و بەرنامەی کۆمەڵایەتی</desc>
+    <desc lang="kmr">Drama, muzîk û bernameyên civakî</desc>
+    <desc lang="en">Drama, music, and lifestyle blocks</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261224200000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">پوختەی هەواڵ و دووبارەپەخش</title>
+    <title lang="kmr">Kurteya Nûçeyan û Dubareweşan</title>
+    <title lang="en">Overnight News Summary &amp; Replays</title>
+    <desc lang="ckb">پوختەی هەواڵەکان و بەرنامەکانی شەو</desc>
+    <desc lang="kmr">Kurteya nûçeyan û bernameyên şevê</desc>
+    <desc lang="en">Overnight headlines and program replays</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225050000 +0000" stop="20261225070000 +0000">
+    <title lang="ckb">بەیانی باش کوردستان</title>
+    <title lang="kmr">Rojbaş Kurdistan</title>
+    <title lang="en">Good Morning Kurdistan</title>
+    <desc lang="ckb">بەرنامەی بەیانی و هەواڵە گەرمەکان</desc>
+    <desc lang="kmr">Bernameya sibehê û nûçeyên rojevê</desc>
+    <desc lang="en">Morning magazine and regional headlines</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225070000 +0000" stop="20261225130000 +0000">
+    <title lang="ckb">ڕووماڵی ڕاستەوخۆی هەواڵ</title>
+    <title lang="kmr">Weşana Zindî ya Nûçeyan</title>
+    <title lang="en">Live News Coverage</title>
+    <desc lang="ckb">هەواڵەکانی سەر کاتژمێر و ڕاپۆرتی مەیدانی</desc>
+    <desc lang="kmr">Nûçeyên saetane û raporên qadê</desc>
+    <desc lang="en">Hourly bulletins and field correspondence</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225130000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">بەشی کرمانجی و ڕووماڵی ئێوارە</title>
+    <title lang="kmr">Bultena Kurmancî û Rojeva Êvarê</title>
+    <title lang="en">Kurmanji Bulletin &amp; Afternoon Desk</title>
+    <desc lang="ckb">هەواڵ و گوتوبێژ بە زاراوەی کرمانجی و سۆرانی</desc>
+    <desc lang="kmr">Nûçe û şîroveyên bi Kurmancî û Soranî</desc>
+    <desc lang="en">Kurmanji and Sorani regional briefings</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225160000 +0000" stop="20261225170000 +0000">
+    <title lang="ckb">بێژەری ڕووداو — بەرنامەی گفتوگۆ</title>
+    <title lang="kmr">Gotûbêja Êvarê ya Rûdawê</title>
+    <title lang="en">Rudaw Evening Talk Show</title>
+    <desc lang="ckb">گفتوگۆی سیاسی و ئابووریی ڕۆژ</desc>
+    <desc lang="kmr">Nîqaşên siyasî û aborî yên rojê</desc>
+    <desc lang="en">Daily political and economic panel</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225170000 +0000" stop="20261225180000 +0000">
+    <title lang="ckb">هەواڵە سەرەکییەکانی کاژێر ٨</title>
+    <title lang="kmr">Nûçeyên Sereke yên Saet 20:00</title>
+    <title lang="en">Main Evening News Bulletin (20:00)</title>
+    <desc lang="ckb">گرنگترین هەواڵەکانی کوردستان، عێراق و جیهان</desc>
+    <desc lang="kmr">Nûçeyên sereke yên Kurdistan, Iraq û cîhanê</desc>
+    <desc lang="en">Flagship news from Kurdistan, Iraq, and the world</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225180000 +0000" stop="20261225200000 +0000">
+    <title lang="ckb">ڕووداوی ئەمڕۆ</title>
+    <title lang="kmr">Rûdawa Îro</title>
+    <title lang="en">Rudaw Today</title>
+    <desc lang="ckb">شرۆڤە و گفتوگۆی قووڵ لەسەر پێشهاتەکان</desc>
+    <desc lang="kmr">Analîz û gotûbêja kûr li ser pêşhatên rojê</desc>
+    <desc lang="en">In-depth analysis and interviews</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261225200000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">پوختەی هەواڵ و دووبارەپەخش</title>
+    <title lang="kmr">Kurteya Nûçeyan û Dubareweşan</title>
+    <title lang="en">Overnight News Summary &amp; Replays</title>
+    <desc lang="ckb">پوختەی هەواڵەکان و بەرنامەکانی شەو</desc>
+    <desc lang="kmr">Kurteya nûçeyan û bernameyên şevê</desc>
+    <desc lang="en">Overnight headlines and program replays</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226050000 +0000" stop="20261226070000 +0000">
+    <title lang="ckb">بەیانی باش کوردستان</title>
+    <title lang="kmr">Rojbaş Kurdistan</title>
+    <title lang="en">Good Morning Kurdistan</title>
+    <desc lang="ckb">بەرنامەی بەیانی و هەواڵە گەرمەکان</desc>
+    <desc lang="kmr">Bernameya sibehê û nûçeyên rojevê</desc>
+    <desc lang="en">Morning magazine and regional headlines</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226070000 +0000" stop="20261226130000 +0000">
+    <title lang="ckb">ڕووماڵی ڕاستەوخۆی هەواڵ</title>
+    <title lang="kmr">Weşana Zindî ya Nûçeyan</title>
+    <title lang="en">Live News Coverage</title>
+    <desc lang="ckb">هەواڵەکانی سەر کاتژمێر و ڕاپۆرتی مەیدانی</desc>
+    <desc lang="kmr">Nûçeyên saetane û raporên qadê</desc>
+    <desc lang="en">Hourly bulletins and field correspondence</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226130000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">بەشی کرمانجی و ڕووماڵی ئێوارە</title>
+    <title lang="kmr">Bultena Kurmancî û Rojeva Êvarê</title>
+    <title lang="en">Kurmanji Bulletin &amp; Afternoon Desk</title>
+    <desc lang="ckb">هەواڵ و گوتوبێژ بە زاراوەی کرمانجی و سۆرانی</desc>
+    <desc lang="kmr">Nûçe û şîroveyên bi Kurmancî û Soranî</desc>
+    <desc lang="en">Kurmanji and Sorani regional briefings</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226160000 +0000" stop="20261226170000 +0000">
+    <title lang="ckb">بێژەری ڕووداو — بەرنامەی گفتوگۆ</title>
+    <title lang="kmr">Gotûbêja Êvarê ya Rûdawê</title>
+    <title lang="en">Rudaw Evening Talk Show</title>
+    <desc lang="ckb">گفتوگۆی سیاسی و ئابووریی ڕۆژ</desc>
+    <desc lang="kmr">Nîqaşên siyasî û aborî yên rojê</desc>
+    <desc lang="en">Daily political and economic panel</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226170000 +0000" stop="20261226180000 +0000">
+    <title lang="ckb">هەواڵە سەرەکییەکانی کاژێر ٨</title>
+    <title lang="kmr">Nûçeyên Sereke yên Saet 20:00</title>
+    <title lang="en">Main Evening News Bulletin (20:00)</title>
+    <desc lang="ckb">گرنگترین هەواڵەکانی کوردستان، عێراق و جیهان</desc>
+    <desc lang="kmr">Nûçeyên sereke yên Kurdistan, Iraq û cîhanê</desc>
+    <desc lang="en">Flagship news from Kurdistan, Iraq, and the world</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226180000 +0000" stop="20261226200000 +0000">
+    <title lang="ckb">ڕووداوی ئەمڕۆ</title>
+    <title lang="kmr">Rûdawa Îro</title>
+    <title lang="en">Rudaw Today</title>
+    <desc lang="ckb">شرۆڤە و گفتوگۆی قووڵ لەسەر پێشهاتەکان</desc>
+    <desc lang="kmr">Analîz û gotûbêja kûr li ser pêşhatên rojê</desc>
+    <desc lang="en">In-depth analysis and interviews</desc>
+    <category lang="en">Talk</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261226200000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">پوختەی هەواڵ و دووبارەپەخش</title>
+    <title lang="kmr">Kurteya Nûçeyan û Dubareweşan</title>
+    <title lang="en">Overnight News Summary &amp; Replays</title>
+    <desc lang="ckb">پوختەی هەواڵەکان و بەرنامەکانی شەو</desc>
+    <desc lang="kmr">Kurteya nûçeyan û bernameyên şevê</desc>
+    <desc lang="en">Overnight headlines and program replays</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261227050000 +0000" stop="20261227070000 +0000">
+    <title lang="ckb">بەیانی باش کوردستان</title>
+    <title lang="kmr">Rojbaş Kurdistan</title>
+    <title lang="en">Good Morning Kurdistan</title>
+    <desc lang="ckb">بەرنامەی بەیانی و هەواڵە گەرمەکان</desc>
+    <desc lang="kmr">Bernameya sibehê û nûçeyên rojevê</desc>
+    <desc lang="en">Morning magazine and regional headlines</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="RudawTV.iq" start="20261227070000 +0000" stop="20261227130000 +0000">
+    <title lang="ckb">ڕووماڵی ڕاستەوخۆی هەواڵ</title>
+    <title lang="kmr">Weşana Zindî ya Nûçeyan</title>
+    <title lang="en">Live News Coverage</title>
+    <desc lang="ckb">هەواڵەکانی سەر کاتژمێر و ڕاپۆرتی مەیدانی</desc>
+    <desc lang="kmr">Nûçeyên saetane û raporên qadê</desc>
+    <desc lang="en">Hourly bulletins and field correspondence</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225110000 +0000" stop="20261225120000 +0000">
+    <title lang="ku">Derman</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225120000 +0000" stop="20261225130000 +0000">
+    <title lang="ku">Ez Zanim</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225130000 +0000" stop="20261225140000 +0000">
+    <title lang="ku">Pirsên Olî</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225140000 +0000" stop="20261225142500 +0000">
+    <title lang="ku">Ajansa Zazaki</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225142500 +0000" stop="20261225150000 +0000">
+    <title lang="ku">Jiyana Îslamî</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225150000 +0000" stop="20261225160000 +0000">
+    <title lang="ku">Şevger</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225160000 +0000" stop="20261225170000 +0000">
+    <title lang="ku">Nûçeyên Sereke</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225170000 +0000" stop="20261225180000 +0000">
+    <title lang="ku">Hay Sultan Abdülkadir Geylani Hz</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225180000 +0000" stop="20261225184000 +0000">
+    <title lang="ku">Çandiyar</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225184000 +0000" stop="20261225191500 +0000">
+    <title lang="ku">War û Dîrok</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225191500 +0000" stop="20261225193000 +0000">
+    <title lang="ku">Serborî û Serzêr</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225193000 +0000" stop="20261225210000 +0000">
+    <title lang="ku">Siyasetname</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225210000 +0000" stop="20261225225000 +0000">
+    <title lang="ku">Dara Reş</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261225225000 +0000" stop="20261226000000 +0000">
+    <title lang="ku">Hay Sultan Abdülkadir Geylani Hz</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226000000 +0000" stop="20261226003000 +0000">
+    <title lang="ku">Çandiyar</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226003000 +0000" stop="20261226010000 +0000">
+    <title lang="ku">War û Dîrok</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226010000 +0000" stop="20261226030000 +0000">
+    <title lang="ku">Qesîdebêj</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226030000 +0000" stop="20261226040000 +0000">
+    <title lang="ku">Xitma Qur'anê</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226040000 +0000" stop="20261226043000 +0000">
+    <title lang="ku">Kurdî Hîn Dibim</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226043000 +0000" stop="20261226044500 +0000">
+    <title lang="ku">Xoce Nisredîn Rêwiyê Deman</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226044500 +0000" stop="20261226050000 +0000">
+    <title lang="ku">Rafadan Tayfa</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226050000 +0000" stop="20261226073000 +0000">
+    <title lang="ku">Çiyayê Dil</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226073000 +0000" stop="20261226080000 +0000">
+    <title lang="ku">Rêge</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226080000 +0000" stop="20261226090000 +0000">
+    <title lang="ku">Dawiya Heftê</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226090000 +0000" stop="20261226093000 +0000">
+    <title lang="ku">Kedkar</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226093000 +0000" stop="20261226103000 +0000">
+    <title lang="ku">Deyiri Zazaki</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226103000 +0000" stop="20261226113000 +0000">
+    <title lang="ku">Destên Kedkar</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226113000 +0000" stop="20261226120000 +0000">
+    <title lang="ku">Jiyanên Nû</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226120000 +0000" stop="20261226130000 +0000">
+    <title lang="ku">Peyvname</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226130000 +0000" stop="20261226140000 +0000">
+    <title lang="ku">Çandinî</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226140000 +0000" stop="20261226145500 +0000">
+    <title lang="ku">Ajansa Zazaki</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226145500 +0000" stop="20261226160000 +0000">
+    <title lang="ku">Xwarina Îro</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226160000 +0000" stop="20261226170000 +0000">
+    <title lang="ku">Nûçeyên Sereke</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226170000 +0000" stop="20261226190000 +0000">
+    <title lang="ku">Dengbêj</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226190000 +0000" stop="20261226200000 +0000">
+    <title lang="ku">Baxê Îrem</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226200000 +0000" stop="20261226220000 +0000">
+    <title lang="ku">Qertelên Enedolê</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226220000 +0000" stop="20261226233000 +0000">
+    <title lang="ku">Çiyayê Dil</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261226233000 +0000" stop="20261227013000 +0000">
+    <title lang="ku">Dengbêj</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227013000 +0000" stop="20261227030000 +0000">
+    <title lang="ku">Baxê Îrem</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227030000 +0000" stop="20261227040000 +0000">
+    <title lang="ku">Xitma Qur'anê</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227040000 +0000" stop="20261227043000 +0000">
+    <title lang="ku">Kurdî Hîn Dibim</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227043000 +0000" stop="20261227044500 +0000">
+    <title lang="ku">Xoce Nisredîn Rêwiyê Deman</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227044500 +0000" stop="20261227050000 +0000">
+    <title lang="ku">Rafadan Tayfa</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227050000 +0000" stop="20261227073000 +0000">
+    <title lang="ku">Avahiya Bêgunehan</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227073000 +0000" stop="20261227080000 +0000">
+    <title lang="ku">Şopên Dîrokî</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227080000 +0000" stop="20261227090000 +0000">
+    <title lang="ku">Dawiya Heftê</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227090000 +0000" stop="20261227093000 +0000">
+    <title lang="ku">Çandiyar</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227093000 +0000" stop="20261227103000 +0000">
+    <title lang="ku">Çi Dipêjin Çi Dibêjin</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="TRTKurdi.tr" start="20261227103000 +0000" stop="20261227123000 +0000">
+    <title lang="ku">Dengbêj</title>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261224180000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">شەوی وار و فۆلکلۆر</title>
+    <title lang="kmr">Şeva Waar û Folklor</title>
+    <title lang="en">Waar Night &amp; Folklore</title>
+    <desc lang="ckb">هونەر و گۆرانی فۆلکلۆری کوردی</desc>
+    <desc lang="kmr">Huner û stranên folklorî yên kurdî</desc>
+    <desc lang="en">Evening folklore and entertainment</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261225050000 +0000" stop="20261225110000 +0000">
+    <title lang="ckb">سپێدە باش وار</title>
+    <title lang="kmr">Sipêde Baş Waar</title>
+    <title lang="en">Good Morning Waar</title>
+    <desc lang="ckb">بەرنامەی بەیانی لە دهۆک بە بادینی</desc>
+    <desc lang="kmr">Bernameya sibehê ji Dihokê bi Badînî</desc>
+    <desc lang="en">Bahdini/Kurmanji morning show from Duhok</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261225110000 +0000" stop="20261225170000 +0000">
+    <title lang="ckb">بەرنامەی کۆمەڵایەتی و کلتووری</title>
+    <title lang="kmr">Bernameyên Civakî û Çandî</title>
+    <title lang="en">Culture &amp; Community</title>
+    <desc lang="ckb">کلتوور، هونەر و ڕاپۆرتەکانی بادینان</desc>
+    <desc lang="kmr">Çand, huner û raporên herêma Badînanê</desc>
+    <desc lang="en">Regional culture, arts, and community stories</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261225170000 +0000" stop="20261225180000 +0000">
+    <title lang="ckb">هەواڵەکانی وار</title>
+    <title lang="kmr">Nûçeyên Waar</title>
+    <title lang="en">Waar Evening News</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی ئێوارە</desc>
+    <desc lang="kmr">Bultena sereke ya êvarê</desc>
+    <desc lang="en">Main evening news in Kurmanji/Bahdini</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261225180000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">شەوی وار و فۆلکلۆر</title>
+    <title lang="kmr">Şeva Waar û Folklor</title>
+    <title lang="en">Waar Night &amp; Folklore</title>
+    <desc lang="ckb">هونەر و گۆرانی فۆلکلۆری کوردی</desc>
+    <desc lang="kmr">Huner û stranên folklorî yên kurdî</desc>
+    <desc lang="en">Evening folklore and entertainment</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261226050000 +0000" stop="20261226110000 +0000">
+    <title lang="ckb">سپێدە باش وار</title>
+    <title lang="kmr">Sipêde Baş Waar</title>
+    <title lang="en">Good Morning Waar</title>
+    <desc lang="ckb">بەرنامەی بەیانی لە دهۆک بە بادینی</desc>
+    <desc lang="kmr">Bernameya sibehê ji Dihokê bi Badînî</desc>
+    <desc lang="en">Bahdini/Kurmanji morning show from Duhok</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261226110000 +0000" stop="20261226170000 +0000">
+    <title lang="ckb">بەرنامەی کۆمەڵایەتی و کلتووری</title>
+    <title lang="kmr">Bernameyên Civakî û Çandî</title>
+    <title lang="en">Culture &amp; Community</title>
+    <desc lang="ckb">کلتوور، هونەر و ڕاپۆرتەکانی بادینان</desc>
+    <desc lang="kmr">Çand, huner û raporên herêma Badînanê</desc>
+    <desc lang="en">Regional culture, arts, and community stories</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261226170000 +0000" stop="20261226180000 +0000">
+    <title lang="ckb">هەواڵەکانی وار</title>
+    <title lang="kmr">Nûçeyên Waar</title>
+    <title lang="en">Waar Evening News</title>
+    <desc lang="ckb">گەشتی هەواڵەکانی ئێوارە</desc>
+    <desc lang="kmr">Bultena sereke ya êvarê</desc>
+    <desc lang="en">Main evening news in Kurmanji/Bahdini</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261226180000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">شەوی وار و فۆلکلۆر</title>
+    <title lang="kmr">Şeva Waar û Folklor</title>
+    <title lang="en">Waar Night &amp; Folklore</title>
+    <desc lang="ckb">هونەر و گۆرانی فۆلکلۆری کوردی</desc>
+    <desc lang="kmr">Huner û stranên folklorî yên kurdî</desc>
+    <desc lang="en">Evening folklore and entertainment</desc>
+    <category lang="en">Entertainment</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261227050000 +0000" stop="20261227110000 +0000">
+    <title lang="ckb">سپێدە باش وار</title>
+    <title lang="kmr">Sipêde Baş Waar</title>
+    <title lang="en">Good Morning Waar</title>
+    <desc lang="ckb">بەرنامەی بەیانی لە دهۆک بە بادینی</desc>
+    <desc lang="kmr">Bernameya sibehê ji Dihokê bi Badînî</desc>
+    <desc lang="en">Bahdini/Kurmanji morning show from Duhok</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="WaarTV.iq" start="20261227110000 +0000" stop="20261227170000 +0000">
+    <title lang="ckb">بەرنامەی کۆمەڵایەتی و کلتووری</title>
+    <title lang="kmr">Bernameyên Civakî û Çandî</title>
+    <title lang="en">Culture &amp; Community</title>
+    <desc lang="ckb">کلتوور، هونەر و ڕاپۆرتەکانی بادینان</desc>
+    <desc lang="kmr">Çand, huner û raporên herêma Badînanê</desc>
+    <desc lang="en">Regional culture, arts, and community stories</desc>
+    <category lang="en">Culture</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261224180000 +0000" stop="20261225050000 +0000">
+    <title lang="ckb">شەوی زاگرۆس و دۆکیومێنتاری</title>
+    <title lang="kmr">Şeva Zagrosê û Belgefîlm</title>
+    <title lang="en">Zagros Night &amp; Documentaries</title>
+    <desc lang="ckb">فیلمی دۆکیومێنتاری و دووبارەپەخش</desc>
+    <desc lang="kmr">Belgefîlm û dubareweşana bernameyan</desc>
+    <desc lang="en">Documentaries and overnight replays</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261225050000 +0000" stop="20261225150000 +0000">
+    <title lang="ckb">بەرنامەی ڕۆژانەی زاگرۆس</title>
+    <title lang="kmr">Bernameyên Rojane yên Zagrosê</title>
+    <title lang="en">Zagros Daytime Programming</title>
+    <desc lang="ckb">هەواڵ، کلتوور و بەرنامەی هەمەڕەنگ</desc>
+    <desc lang="kmr">Nûçe, çand û bernameyên curbicur</desc>
+    <desc lang="en">Daily news, culture, and magazine programming</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261225150000 +0000" stop="20261225180000 +0000">
+    <title lang="ckb">هەواڵ و گفتوگۆی ئێوارەی زاگرۆس</title>
+    <title lang="kmr">Nûçe û Gotûbêja Êvara Zagrosê</title>
+    <title lang="en">Zagros Evening News &amp; Talk</title>
+    <desc lang="ckb">گەشتی هەواڵەکان و بەرنامەی سیاسی</desc>
+    <desc lang="kmr">Bultena nûçeyan û bernameya siyasî</desc>
+    <desc lang="en">Evening news bulletins and current affairs</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261225180000 +0000" stop="20261226050000 +0000">
+    <title lang="ckb">شەوی زاگرۆس و دۆکیومێنتاری</title>
+    <title lang="kmr">Şeva Zagrosê û Belgefîlm</title>
+    <title lang="en">Zagros Night &amp; Documentaries</title>
+    <desc lang="ckb">فیلمی دۆکیومێنتاری و دووبارەپەخش</desc>
+    <desc lang="kmr">Belgefîlm û dubareweşana bernameyan</desc>
+    <desc lang="en">Documentaries and overnight replays</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261226050000 +0000" stop="20261226150000 +0000">
+    <title lang="ckb">بەرنامەی ڕۆژانەی زاگرۆس</title>
+    <title lang="kmr">Bernameyên Rojane yên Zagrosê</title>
+    <title lang="en">Zagros Daytime Programming</title>
+    <desc lang="ckb">هەواڵ، کلتوور و بەرنامەی هەمەڕەنگ</desc>
+    <desc lang="kmr">Nûçe, çand û bernameyên curbicur</desc>
+    <desc lang="en">Daily news, culture, and magazine programming</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261226150000 +0000" stop="20261226180000 +0000">
+    <title lang="ckb">هەواڵ و گفتوگۆی ئێوارەی زاگرۆس</title>
+    <title lang="kmr">Nûçe û Gotûbêja Êvara Zagrosê</title>
+    <title lang="en">Zagros Evening News &amp; Talk</title>
+    <desc lang="ckb">گەشتی هەواڵەکان و بەرنامەی سیاسی</desc>
+    <desc lang="kmr">Bultena nûçeyan û bernameya siyasî</desc>
+    <desc lang="en">Evening news bulletins and current affairs</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261226180000 +0000" stop="20261227050000 +0000">
+    <title lang="ckb">شەوی زاگرۆس و دۆکیومێنتاری</title>
+    <title lang="kmr">Şeva Zagrosê û Belgefîlm</title>
+    <title lang="en">Zagros Night &amp; Documentaries</title>
+    <desc lang="ckb">فیلمی دۆکیومێنتاری و دووبارەپەخش</desc>
+    <desc lang="kmr">Belgefîlm û dubareweşana bernameyan</desc>
+    <desc lang="en">Documentaries and overnight replays</desc>
+    <category lang="en">Documentary</category>
+  </programme>
+  <programme channel="ZagrosTV.iq" start="20261227050000 +0000" stop="20261227150000 +0000">
+    <title lang="ckb">بەرنامەی ڕۆژانەی زاگرۆس</title>
+    <title lang="kmr">Bernameyên Rojane yên Zagrosê</title>
+    <title lang="en">Zagros Daytime Programming</title>
+    <desc lang="ckb">هەواڵ، کلتوور و بەرنامەی هەمەڕەنگ</desc>
+    <desc lang="kmr">Nûçe, çand û bernameyên curbicur</desc>
+    <desc lang="en">Daily news, culture, and magazine programming</desc>
+    <category lang="en">General</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261224160000 +0000" stop="20261225040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê û Weşana Şevê</title>
+    <title lang="en">Bedtime Stories &amp; Night Block</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261225040000 +0000" stop="20261225100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (کرمانجی)</title>
+    <title lang="kmr">Xêzefîlm û Perwerdehiya Sibehê</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Kurmanji)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە کرمانجی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Kurmancî ji bo zarokan</desc>
+    <desc lang="en">Kurmanji dubbed cartoons and early learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261225100000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan — Piştî Nîvro</title>
+    <title lang="en">Zarok Afternoon Cartoons</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان</desc>
+    <desc lang="kmr">Çîrok, stran û bernameyên zarokan</desc>
+    <desc lang="en">Stories, songs, and animated shows</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261225160000 +0000" stop="20261226040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê û Weşana Şevê</title>
+    <title lang="en">Bedtime Stories &amp; Night Block</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261226040000 +0000" stop="20261226100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (کرمانجی)</title>
+    <title lang="kmr">Xêzefîlm û Perwerdehiya Sibehê</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Kurmanji)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە کرمانجی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Kurmancî ji bo zarokan</desc>
+    <desc lang="en">Kurmanji dubbed cartoons and early learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261226100000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan — Piştî Nîvro</title>
+    <title lang="en">Zarok Afternoon Cartoons</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان</desc>
+    <desc lang="kmr">Çîrok, stran û bernameyên zarokan</desc>
+    <desc lang="en">Stories, songs, and animated shows</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261226160000 +0000" stop="20261227040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê û Weşana Şevê</title>
+    <title lang="en">Bedtime Stories &amp; Night Block</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261227040000 +0000" stop="20261227100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (کرمانجی)</title>
+    <title lang="kmr">Xêzefîlm û Perwerdehiya Sibehê</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Kurmanji)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە کرمانجی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Kurmancî ji bo zarokan</desc>
+    <desc lang="en">Kurmanji dubbed cartoons and early learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTV.tr" start="20261227100000 +0000" stop="20261227160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan — Piştî Nîvro</title>
+    <title lang="en">Zarok Afternoon Cartoons</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان</desc>
+    <desc lang="kmr">Çîrok, stran û bernameyên zarokan</desc>
+    <desc lang="en">Stories, songs, and animated shows</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261224160000 +0000" stop="20261225040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê (Soranî)</title>
+    <title lang="en">Bedtime Stories &amp; Night Block (Sorani)</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261225040000 +0000" stop="20261225100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (سۆرانی)</title>
+    <title lang="kmr">Xêzefîlmên Sibehê (Soranî)</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Sorani)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە سۆرانی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Soranî ji bo zarokan</desc>
+    <desc lang="en">Sorani dubbed cartoons and learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261225100000 +0000" stop="20261225160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan (Soranî)</title>
+    <title lang="en">Zarok Afternoon Cartoons (Sorani)</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان بە سۆرانی</desc>
+    <desc lang="kmr">Çîrok û bernameyên zarokan bi Soranî</desc>
+    <desc lang="en">Stories, songs, and cartoons in Sorani</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261225160000 +0000" stop="20261226040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê (Soranî)</title>
+    <title lang="en">Bedtime Stories &amp; Night Block (Sorani)</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261226040000 +0000" stop="20261226100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (سۆرانی)</title>
+    <title lang="kmr">Xêzefîlmên Sibehê (Soranî)</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Sorani)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە سۆرانی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Soranî ji bo zarokan</desc>
+    <desc lang="en">Sorani dubbed cartoons and learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261226100000 +0000" stop="20261226160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan (Soranî)</title>
+    <title lang="en">Zarok Afternoon Cartoons (Sorani)</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان بە سۆرانی</desc>
+    <desc lang="kmr">Çîrok û bernameyên zarokan bi Soranî</desc>
+    <desc lang="en">Stories, songs, and cartoons in Sorani</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261226160000 +0000" stop="20261227040000 +0000">
+    <title lang="ckb">چیرۆکی پێش خەوتن و بەرنامەی شەو</title>
+    <title lang="kmr">Çîrokên Berî Xewê (Soranî)</title>
+    <title lang="en">Bedtime Stories &amp; Night Block (Sorani)</title>
+    <desc lang="ckb">ئەنیمەیشنی ئارام و گۆرانی منداڵان</desc>
+    <desc lang="kmr">Anîmasyonên aram û stranên zarokan</desc>
+    <desc lang="en">Gentle animations and bedtime stories</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261227040000 +0000" stop="20261227100000 +0000">
+    <title lang="ckb">کارتۆن و فێرکاری بەیانی (سۆرانی)</title>
+    <title lang="kmr">Xêzefîlmên Sibehê (Soranî)</title>
+    <title lang="en">Morning Cartoons &amp; Learning (Sorani)</title>
+    <desc lang="ckb">کارتۆنی دۆبلاژکراو بە سۆرانی بۆ منداڵان</desc>
+    <desc lang="kmr">Xêzefîlmên bi Soranî ji bo zarokan</desc>
+    <desc lang="en">Sorani dubbed cartoons and learning</desc>
+    <category lang="en">Kids</category>
+  </programme>
+  <programme channel="ZarokTVSorani.tr" start="20261227100000 +0000" stop="20261227160000 +0000">
+    <title lang="ckb">جیهانی زارۆک — پاشنیوەڕۆ</title>
+    <title lang="kmr">Cîhana Zarokan (Soranî)</title>
+    <title lang="en">Zarok Afternoon Cartoons (Sorani)</title>
+    <desc lang="ckb">چیرۆک، گۆرانی و بەرنامەی منداڵان بە سۆرانی</desc>
+    <desc lang="kmr">Çîrok û bernameyên zarokan bi Soranî</desc>
+    <desc lang="en">Stories, songs, and cartoons in Sorani</desc>
+    <category lang="en">Kids</category>
+  </programme>
+</tv>
