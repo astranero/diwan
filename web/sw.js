@@ -3,7 +3,7 @@
  * live catalog/EPG/MSX feeds, and HLS media streams strictly network-first/live.
  */
 
-const SHELL_CACHE = "kurdish-tv-shell-v6";
+const SHELL_CACHE = "kurdish-tv-shell-v7";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -12,8 +12,14 @@ const SHELL_ASSETS = [
   "./normalize.js",
   "./i18n.js",
   "./epg.js",
+  "./user-prefs.js",
+  "./modal-a11y.js",
   "./player.js",
   "./channel-grid.js",
+  "./discovery-bar.js",
+  "./epg-guide.js",
+  "./cinema-stage.js",
+  "./cinema-hud.js",
   "./quick-tune.js",
   "./tv-remote.js",
   "./stream-probe.js",
@@ -21,6 +27,10 @@ const SHELL_ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
+  "./assets/fonts/Vazirmatn-Regular.woff2",
+  "./assets/fonts/Vazirmatn-Bold.woff2",
+  "./assets/fonts/NotoSansArabic-Regular.woff2",
+  "./assets/fonts/NotoSansArabic-Bold.woff2",
 ];
 
 function isAuthPath(respUrl, origin) {

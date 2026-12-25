@@ -1,21 +1,20 @@
 /**
- * In-app "+ Add Channels" 4-tab manager, Starter Pack toggles, localStorage
+ * In-app "+ Add Channels" 4-tab manager, Starter Pack toggle switches, localStorage
  * persistence, and Remote Auto-Sync client.
  *
- * Strictly uses DOM APIs and `textContent` (never `innerHTML`) for XSS safety,
- * and rejects any dead, CORS-blocked, non-HTTPS, or blocklisted stream URL.
+ * Strictly uses DOM APIs and `textContent` (never `innerHTML`), full ckb/kmr/en
+ * localization, shared focus trap & RTL-aware ARIA tablist (`modal-a11y.js`),
+ * semantic `<progress>` for M3U probing, and strict URL/blocklist enforcement.
  */
 
-import { t } from "./i18n.js";
+import { categoryLabel, t, tFormat } from "./i18n.js";
 import {
-  exportCustomBackup,
-  isAllowedCustomUrl,
-  normalizeCustomChannel,
-  parseCustomBackup,
-  parseM3uPlaylist,
-  probeHlsInBrowser,
-  probeM3uBatch,
+  exportCustomBackup, isAllowedCustomUrl, normalizeCustomChannel,
+  parseCustomBackup, parseM3uPlaylist, probeHlsInBrowser, probeM3uBatch,
 } from "./stream-probe.js";
+import {
+  modalA11yBindTablist, modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus,
+} from "./modal-a11y.js";
 
 const KEYS = {
   packs: "kurdish_tv_enabled_packs",
@@ -78,9 +77,7 @@ export function saveRemoteSyncUrl(url) {
   safeSetStorage(KEYS.syncUrl, url && isAllowedCustomUrl(url) ? url.trim() : "");
 }
 
-/**
- * Fetch live catalog or starter-packs JSON from a configured Remote Auto-Sync HTTPS URL.
- */
+/** Fetch live catalog or starter-packs JSON from a configured Remote Auto-Sync HTTPS URL. */
 export async function fetchRemoteSyncChannels(syncUrl, fetchFn = globalThis.fetch) {
   if (!syncUrl || !isAllowedCustomUrl(syncUrl)) {
     return [];
@@ -102,9 +99,7 @@ export async function fetchRemoteSyncChannels(syncUrl, fetchFn = globalThis.fetc
 function indexChannelsById(channels) {
   const map = new Map();
   for (const ch of channels || []) {
-    if (ch?.id) {
-      map.set(ch.id, ch);
-    }
+    if (ch?.id) { map.set(ch.id, ch); }
   }
   return map;
 }
@@ -118,17 +113,13 @@ function appendUniqueChannels(target, seen, list, overrides) {
   }
 }
 
-/**
- * Merge core catalog, enabled starter packs, remote sync (superseding stale IDs),
- * and user custom channels while preserving display ordering.
- */
+/** Merge core catalog, enabled starter packs, remote sync, and user custom channels. */
 export function mergeAllChannels(coreChannels, starterPacks, enabledPacks, customChannels, syncedChannels = []) {
   const syncedById = indexChannelsById(syncedChannels);
   const merged = [];
   const seen = new Set();
   appendUniqueChannels(merged, seen, coreChannels, syncedById);
-  const enabledLists = (starterPacks || []).filter((p) => enabledPacks.has(p.id));
-  for (const pack of enabledLists) {
+  for (const pack of (starterPacks || []).filter((p) => enabledPacks.has(p.id))) {
     appendUniqueChannels(merged, seen, pack.channels, syncedById);
   }
   appendUniqueChannels(merged, seen, syncedChannels, null);
@@ -138,12 +129,8 @@ export function mergeAllChannels(coreChannels, starterPacks, enabledPacks, custo
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
-  if (className) {
-    node.className = className;
-  }
-  if (text !== undefined) {
-    node.textContent = text;
-  }
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
   return node;
 }
 
@@ -151,13 +138,13 @@ function localizedPackField(pack, prefix, lang) {
   return pack[`${prefix}_${lang}`] || pack[`${prefix}_en`] || pack[`${prefix}_kmr`] || pack.id;
 }
 
-async function readM3uInputs(urlStr, fileObj, rawText) {
+async function readM3uInputs(urlStr, fileObj, rawText, lang) {
   if (fileObj) {
     return fileObj.text();
   }
   if (urlStr) {
     if (!isAllowedCustomUrl(urlStr)) {
-      throw new Error("M3U URL must be HTTPS and not blocklisted");
+      throw new Error(t(lang, "modalM3uUrlInvalid"));
     }
     const resp = await fetch(urlStr, { mode: "cors", cache: "no-store" });
     if (!resp.ok) {
@@ -179,16 +166,19 @@ function renderPacksTab(body, ctx) {
   const list = el("div", "ktv-pack-list");
   for (const pack of packs) {
     const row = el("label", "ktv-pack-row");
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = enabled.has(pack.id);
-    box.addEventListener("change", () => ctx.opts.onTogglePack(pack.id, box.checked));
     const meta = el("div", "ktv-pack-meta");
     meta.append(
       el("strong", "", `${localizedPackField(pack, "name", lang)} (${pack.channels.length})`),
       el("span", "ktv-muted", localizedPackField(pack, "description", lang))
     );
-    row.append(box, meta);
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.className = "ktv-switch";
+    box.setAttribute("role", "switch");
+    box.dataset.packId = pack.id;
+    box.checked = enabled.has(pack.id);
+    box.addEventListener("change", () => ctx.opts.onTogglePack(pack.id, box.checked));
+    row.append(meta, box);
     list.appendChild(row);
   }
   body.appendChild(list);
@@ -209,65 +199,100 @@ function renderSavedCustomList(body, ctx) {
       ctx.opts.onRemoveCustom(ch.id);
       ctx.render();
     });
-    row.append(el("span", "", `${ch.name_en || ch.id} (${ch.category})`), delBtn);
+    const catName = categoryLabel(lang, ch.category || "general");
+    row.append(el("span", "", `${ch.name_en || ch.id} (${catName})`), delBtn);
     wrap.appendChild(row);
   }
   body.appendChild(wrap);
+}
+
+async function handleAddUrlSubmit(nameIn, urlIn, catSel, submit, ctx) {
+  const lang = ctx.opts.getLang();
+  const rawUrl = urlIn.value.trim();
+  if (!isAllowedCustomUrl(rawUrl)) {
+    ctx.setStatus(t(lang, "modalUrlRejected"), "error");
+    return;
+  }
+  submit.disabled = true;
+  ctx.setStatus(t(lang, "probingMsg"), "info");
+  try {
+    const probe = await probeHlsInBrowser(rawUrl);
+    if (!probe.ok) {
+      ctx.setStatus(tFormat(lang, "modalStreamDead", { status: probe.status }), "error");
+      return;
+    }
+    const ch = normalizeCustomChannel({ name: nameIn.value.trim(), url: probe.finalUrl || rawUrl, category: catSel.value });
+    ctx.opts.onAddCustomChannels([ch]);
+    ctx.setStatus(tFormat(lang, "modalAddedLive", { name: ch.name_en }), "ok");
+    nameIn.value = "";
+    urlIn.value = "";
+    ctx.render();
+  } catch (err) {
+    ctx.setStatus(tFormat(lang, "modalProbeError", { error: err?.message || "unknown" }), "error");
+  } finally {
+    submit.disabled = false;
+  }
 }
 
 function renderAddUrlTab(body, ctx) {
   const lang = ctx.opts.getLang();
   const form = el("form", "ktv-form");
   const nameIn = el("input", "search-input");
-  nameIn.placeholder = "Channel name (e.g. Kurdistan 24)";
+  nameIn.placeholder = t(lang, "modalNamePlaceholder");
   nameIn.required = true;
 
   const urlIn = el("input", "search-input");
   urlIn.type = "url";
-  urlIn.placeholder = "https://example.org/live/index.m3u8";
+  urlIn.placeholder = t(lang, "modalUrlPlaceholder");
   urlIn.required = true;
 
   const catSel = el("select", "filter-select");
   for (const cat of CUSTOM_CATEGORIES) {
     const opt = document.createElement("option");
     opt.value = cat;
-    opt.textContent = cat;
+    opt.textContent = categoryLabel(lang, cat);
     catSel.appendChild(opt);
   }
 
   const submit = el("button", "pill-btn active", t(lang, "testAndAddBtn"));
   submit.type = "submit";
   form.append(nameIn, urlIn, catSel, submit);
-
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const rawUrl = urlIn.value.trim();
-    if (!isAllowedCustomUrl(rawUrl)) {
-      ctx.setStatus("Blocked or non-HTTPS URL rejected.", "error");
-      return;
-    }
-    submit.disabled = true;
-    ctx.setStatus(t(lang, "probingMsg"), "info");
-    try {
-      const probe = await probeHlsInBrowser(rawUrl);
-      if (!probe.ok) {
-        ctx.setStatus(`Stream dead or CORS-blocked (${probe.status}). Not saved.`, "error");
-        return;
-      }
-      const ch = normalizeCustomChannel({ name: nameIn.value.trim(), url: probe.finalUrl || rawUrl, category: catSel.value });
-      ctx.opts.onAddCustomChannels([ch]);
-      ctx.setStatus(`Verified LIVE and added: ${ch.name_en}`, "ok");
-      nameIn.value = "";
-      urlIn.value = "";
-      ctx.render();
-    } catch (err) {
-      ctx.setStatus(`Probe error: ${err?.message || "unknown"}`, "error");
-    } finally {
-      submit.disabled = false;
-    }
+    handleAddUrlSubmit(nameIn, urlIn, catSel, submit, ctx);
   });
   body.appendChild(form);
   renderSavedCustomList(body, ctx);
+}
+
+async function handleM3uImport(urlIn, fileIn, textIn, progressBar, runBtn, ctx) {
+  const lang = ctx.opts.getLang();
+  runBtn.disabled = true;
+  progressBar.value = 0;
+  progressBar.hidden = false;
+  try {
+    const text = await readM3uInputs(urlIn.value.trim(), fileIn.files?.[0], textIn.value, lang);
+    const candidates = parseM3uPlaylist(text);
+    if (!candidates.length) {
+      progressBar.hidden = true;
+      ctx.setStatus(t(lang, "modalM3uNoEntries"), "error");
+      return;
+    }
+    const { live, dead } = await probeM3uBatch(candidates, {
+      onProgress: (p) => {
+        progressBar.value = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
+        ctx.setStatus(tFormat(lang, "modalM3uProgress", p), "info");
+      },
+    });
+    if (live.length) { ctx.opts.onAddCustomChannels(live); }
+    progressBar.value = 100;
+    ctx.setStatus(tFormat(lang, "modalM3uImported", { live: live.length, dead: dead.length }), live.length ? "ok" : "error");
+  } catch (err) {
+    progressBar.hidden = true;
+    ctx.setStatus(tFormat(lang, "modalM3uError", { error: err?.message || "unknown" }), "error");
+  } finally {
+    runBtn.disabled = false;
+  }
 }
 
 function renderImportM3uTab(body, ctx) {
@@ -275,7 +300,7 @@ function renderImportM3uTab(body, ctx) {
   const wrap = el("div", "ktv-form");
   const urlIn = el("input", "search-input");
   urlIn.type = "url";
-  urlIn.placeholder = "Optional HTTPS M3U/M3U8 playlist URL";
+  urlIn.placeholder = t(lang, "modalM3uUrlPlaceholder");
 
   const fileIn = document.createElement("input");
   fileIn.type = "file";
@@ -283,34 +308,18 @@ function renderImportM3uTab(body, ctx) {
 
   const textIn = el("textarea", "ktv-textarea");
   textIn.rows = 5;
-  textIn.placeholder = "#EXTM3U\n#EXTINF:-1,Channel Name\nhttps://example.org/live.m3u8";
+  textIn.placeholder = t(lang, "modalM3uTextPlaceholder");
+
+  const progressBar = document.createElement("progress");
+  progressBar.className = "m3u-progress";
+  progressBar.max = 100;
+  progressBar.value = 0;
+  progressBar.hidden = true;
 
   const runBtn = el("button", "pill-btn active", t(lang, "importLiveOnlyBtn"));
   runBtn.type = "button";
-  wrap.append(urlIn, fileIn, textIn, runBtn);
-
-  runBtn.addEventListener("click", async () => {
-    runBtn.disabled = true;
-    try {
-      const text = await readM3uInputs(urlIn.value.trim(), fileIn.files?.[0], textIn.value);
-      const candidates = parseM3uPlaylist(text);
-      if (!candidates.length) {
-        ctx.setStatus("No valid HTTPS entries found in M3U.", "error");
-        return;
-      }
-      const { live, dead } = await probeM3uBatch(candidates, {
-        onProgress: (p) => ctx.setStatus(`Probed ${p.done}/${p.total} · LIVE: ${p.live} · DEAD: ${p.dead}`, "info"),
-      });
-      if (live.length) {
-        ctx.opts.onAddCustomChannels(live);
-      }
-      ctx.setStatus(`Imported ${live.length} LIVE channels (${dead.length} dead skipped).`, live.length ? "ok" : "error");
-    } catch (err) {
-      ctx.setStatus(`M3U import error: ${err.message}`, "error");
-    } finally {
-      runBtn.disabled = false;
-    }
-  });
+  runBtn.addEventListener("click", () => handleM3uImport(urlIn, fileIn, textIn, progressBar, runBtn, ctx));
+  wrap.append(urlIn, fileIn, textIn, progressBar, runBtn);
   body.appendChild(wrap);
 }
 
@@ -331,7 +340,7 @@ function buildBackupRow(ctx) {
     link.download = "kurdish-tv-channels-backup.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    ctx.setStatus("Exported settings backup JSON.", "ok");
+    ctx.setStatus(t(lang, "modalExportedBackup"), "ok");
   });
 
   const importFile = document.createElement("input");
@@ -340,16 +349,14 @@ function buildBackupRow(ctx) {
   importFile.hidden = true;
   importFile.addEventListener("change", async () => {
     const file = importFile.files?.[0];
-    if (!file) {
-      return;
-    }
+    if (!file) { return; }
     try {
       const restored = parseCustomBackup(await file.text());
       await ctx.opts.onRestoreBackup(restored);
-      ctx.setStatus(`Restored ${restored.enabledPacks.length} packs and ${restored.customChannels.length} channels.`, "ok");
+      ctx.setStatus(tFormat(lang, "modalRestoredBackup", { packs: restored.enabledPacks.length, channels: restored.customChannels.length }), "ok");
       ctx.render();
     } catch (err) {
-      ctx.setStatus(`Backup restore failed: ${err.message}`, "error");
+      ctx.setStatus(tFormat(lang, "modalBackupFailed", { error: err?.message || "unknown" }), "error");
     }
   });
 
@@ -366,22 +373,22 @@ function renderSyncTab(body, ctx) {
   const syncIn = el("input", "search-input");
   syncIn.type = "url";
   syncIn.value = ctx.opts.getRemoteSyncUrl();
-  syncIn.placeholder = "https://your-site.pages.dev/data/catalog.json?token=...";
+  syncIn.placeholder = t(lang, "modalSyncUrlPlaceholder");
 
   const syncBtn = el("button", "pill-btn active", t(lang, "syncNowBtn"));
   syncBtn.type = "button";
   syncBtn.addEventListener("click", async () => {
     const target = syncIn.value.trim();
     if (target && !isAllowedCustomUrl(target)) {
-      ctx.setStatus("Remote Auto-Sync requires a valid HTTPS URL.", "error");
+      ctx.setStatus(t(lang, "modalSyncInvalidUrl"), "error");
       return;
     }
     syncBtn.disabled = true;
     try {
       const count = await ctx.opts.onSaveRemoteSync(target);
-      ctx.setStatus(target ? `Synced ${count} live channels from remote URL.` : "Remote Auto-Sync cleared.", "ok");
+      ctx.setStatus(target ? tFormat(lang, "modalSyncedCount", { count }) : t(lang, "modalSyncCleared"), "ok");
     } catch (err) {
-      ctx.setStatus(`Remote sync failed: ${err.message}`, "error");
+      ctx.setStatus(tFormat(lang, "modalSyncFailed", { error: err?.message || "unknown" }), "error");
     } finally {
       syncBtn.disabled = false;
     }
@@ -406,19 +413,35 @@ function renderModalTabs(ctx, lang) {
     ["m3u", t(lang, "tabImportM3u")],
     ["sync", t(lang, "tabSync")],
   ];
+  const activate = (id) => {
+    ctx.state.activeTab = id;
+    ctx.render(id);
+  };
   for (const [id, label] of tabDefs) {
-    const btn = el("button", id === ctx.state.activeTab ? "pill-btn active" : "pill-btn", label);
+    const isActive = id === ctx.state.activeTab;
+    const btn = el("button", isActive ? "pill-btn active" : "pill-btn", label);
     btn.type = "button";
-    btn.addEventListener("click", () => {
-      ctx.state.activeTab = id;
-      ctx.render();
-    });
+    btn.dataset.tabId = id;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(isActive));
+    btn.setAttribute("tabindex", isActive ? "0" : "-1");
+    btn.addEventListener("click", () => activate(id));
     tabs.appendChild(btn);
   }
+  modalA11yBindTablist(tabs, activate);
   return tabs;
 }
 
-function renderModalShell(ctx) {
+function restoreModalFocusAfterRender(root, focusTabId) {
+  if (focusTabId) {
+    root.querySelector?.(`[data-tab-id="${focusTabId}"]`)?.focus?.();
+    return;
+  }
+  const dialog = root.querySelector?.(".ktv-modal");
+  modalA11yGetFocusable(dialog)[0]?.focus?.();
+}
+
+function renderModalShell(ctx, focusTabId = "") {
   const root = ctx.opts.rootEl;
   root.replaceChildren();
   if (!ctx.state.isOpen) {
@@ -426,11 +449,7 @@ function renderModalShell(ctx) {
   }
   const lang = ctx.opts.getLang();
   const backdrop = el("div", "ktv-modal-backdrop");
-  backdrop.addEventListener("click", (e) => {
-    if (e.target === backdrop) {
-      ctx.close();
-    }
-  });
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) { ctx.close(); } });
 
   const dialog = el("div", "ktv-modal");
   dialog.setAttribute("role", "dialog");
@@ -448,48 +467,44 @@ function renderModalShell(ctx) {
   statusBox.hidden = !ctx.state.statusText;
 
   const body = el("div", "ktv-modal-body");
+  body.setAttribute("role", "tabpanel");
   (TAB_RENDERERS[ctx.state.activeTab] || renderPacksTab)(body, ctx);
 
   dialog.append(head, renderModalTabs(ctx, lang), statusBox, body);
   backdrop.appendChild(dialog);
   root.appendChild(backdrop);
+  restoreModalFocusAfterRender(root, focusTabId);
 }
 
-/**
- * Mount the 4-tab "+ Add Channels" modal controller.
- */
+/** Mount the 4-tab "+ Add Channels" modal controller with focus trap & ARIA tablist. */
 export function mountChannelManager(opts) {
   const modalState = { activeTab: "packs", isOpen: false, statusText: "", statusKind: "info" };
+  const focusMgr = modalA11yCreateFocusManager();
   const onKeydown = (e) => {
-    if (e.key === "Escape" && modalState.isOpen) {
-      e.preventDefault();
-      ctx.close();
-    }
+    if (!modalState.isOpen) { return; }
+    if (e.key === "Escape") { e.preventDefault?.(); ctx.close(); return; }
+    modalA11yTrapFocus(e, opts.rootEl.querySelector?.(".ktv-modal"));
   };
   const ctx = {
-    opts,
-    state: modalState,
+    opts, state: modalState,
     setStatus(text, kind = "info") {
       modalState.statusText = text;
       modalState.statusKind = kind;
-      const box = opts.rootEl.querySelector(".ktv-modal-status");
-      if (box) {
-        box.textContent = text;
-        box.dataset.kind = kind;
-        box.hidden = !text;
-      }
+      const box = opts.rootEl.querySelector?.(".ktv-modal-status");
+      if (box) { box.textContent = text; box.dataset.kind = kind; box.hidden = !text; }
     },
-    render() {
-      renderModalShell(ctx);
-    },
+    render(focusTabId = "") { renderModalShell(ctx, focusTabId); },
     close() {
+      if (!modalState.isOpen) { return; }
       modalState.isOpen = false;
       document.removeEventListener("keydown", onKeydown);
       renderModalShell(ctx);
+      focusMgr.restore(opts.triggerEl);
     },
   };
   return {
     open() {
+      focusMgr.capture();
       modalState.isOpen = true;
       modalState.statusText = "";
       document.addEventListener("keydown", onKeydown);
@@ -497,6 +512,6 @@ export function mountChannelManager(opts) {
     },
     close: ctx.close,
     isOpen: () => modalState.isOpen,
-    refresh: ctx.render,
+    refresh: () => ctx.render(modalState.activeTab),
   };
 }

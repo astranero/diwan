@@ -492,11 +492,25 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     assert.deepEqual(errors, ["streamError"]);
   });
 
-  it("includes tv-remote.js in Service Worker shell cache v6 and keeps #fullscreen-btn accessible in fullscreen CSS", () => {
+  it("includes all Cinema modules & fonts in Service Worker shell cache v7 and keeps #fullscreen-btn accessible in fullscreen CSS", () => {
     const swPath = path.resolve(import.meta.dirname, "../web/sw.js");
     const swText = fs.readFileSync(swPath, "utf-8");
-    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v6"'));
-    assert.ok(swText.includes('"./tv-remote.js"'));
+    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v7"'));
+    for (const asset of [
+      "./tv-remote.js",
+      "./user-prefs.js",
+      "./modal-a11y.js",
+      "./discovery-bar.js",
+      "./epg-guide.js",
+      "./cinema-stage.js",
+      "./cinema-hud.js",
+      "./assets/fonts/Vazirmatn-Regular.woff2",
+      "./assets/fonts/Vazirmatn-Bold.woff2",
+      "./assets/fonts/NotoSansArabic-Regular.woff2",
+      "./assets/fonts/NotoSansArabic-Bold.woff2",
+    ]) {
+      assert.ok(swText.includes(`"${asset}"`), `Missing SW shell asset: ${asset}`);
+    }
     const cssText = fs.readFileSync(path.resolve(import.meta.dirname, "../web/styles.css"), "utf-8");
     assert.ok(cssText.includes("body.tv-fullscreen #fullscreen-btn"));
     assert.ok(!cssText.includes("body.tv-fullscreen .player-meta,\n"));

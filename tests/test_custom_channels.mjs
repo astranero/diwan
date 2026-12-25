@@ -8,7 +8,7 @@ import {
   exportCustomBackup,
   parseCustomBackup,
 } from "../web/stream-probe.js";
-import { mergeAllChannels, fetchRemoteSyncChannels } from "../web/custom-channels.js";
+import { mergeAllChannels, fetchRemoteSyncChannels, mountChannelManager } from "../web/custom-channels.js";
 
 function makeFakeResponse({ ok = true, status = 200, url = "", text = "", bytes = null, contentType = "video/mp2t" }) {
   return {
@@ -183,5 +183,120 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
     });
     assert.equal(badUriRes.ok, false);
     assert.equal(badUriRes.status, "no_segments");
+  });
+
+  it("localizes modal tabs, switches, category labels, M3U <progress>, ARIA tablist & focus restore in ckb/kmr", () => {
+    const docListeners = new Map();
+    const makeEl = (tag) => {
+      const listeners = new Map();
+      const attrs = new Map();
+      const classes = new Set();
+      const el = {
+        tagName: tag.toUpperCase(),
+        children: [],
+        dataset: {},
+        textContent: "",
+        placeholder: "",
+        value: "",
+        hidden: false,
+        disabled: false,
+        get className() { return [...classes].join(" "); },
+        set className(val) {
+          classes.clear();
+          for (const tok of String(val || "").split(/\s+/).filter(Boolean)) { classes.add(tok); }
+        },
+        setAttribute(k, v) { attrs.set(k, String(v)); },
+        getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+        appendChild(c) { el.children.push(c); return c; },
+        append(...nodes) { for (const n of nodes) { el.appendChild(n); } },
+        replaceChildren(...nodes) { el.children = []; for (const n of nodes) { el.appendChild(n); } },
+        contains(t) { return t === el || el.children.some((c) => c.contains?.(t)); },
+        querySelectorAll(sel) {
+          const out = [];
+          const cls = sel.startsWith(".") ? sel.slice(1) : "";
+          const walk = (n) => {
+            for (const c of n.children) {
+              const hit =
+                (cls && c.className.split(" ").includes(cls)) ||
+                (sel === '[role="tab"]' && c.getAttribute("role") === "tab") ||
+                (sel.startsWith("[data-tab-id=") && sel.includes(`"${c.dataset.tabId}"`)) ||
+                (sel.includes("button") && ["BUTTON", "INPUT", "SELECT", "TEXTAREA"].includes(c.tagName));
+              if (hit) { out.push(c); }
+              walk(c);
+            }
+          };
+          walk(el);
+          return out;
+        },
+        querySelector(sel) { return el.querySelectorAll(sel)[0] || null; },
+        addEventListener(type, fn) {
+          if (!listeners.has(type)) { listeners.set(type, []); }
+          listeners.get(type).push(fn);
+        },
+        dispatch(type, evt = {}) { for (const fn of listeners.get(type) || []) { fn(evt); } },
+        focus() { globalThis.document.activeElement = el; },
+      };
+      return el;
+    };
+
+    const prevDoc = globalThis.document;
+    globalThis.document = {
+      documentElement: { dir: "rtl" },
+      activeElement: null,
+      createElement: makeEl,
+      addEventListener(t, fn) {
+        if (!docListeners.has(t)) { docListeners.set(t, new Set()); }
+        docListeners.get(t).add(fn);
+      },
+      removeEventListener(t, fn) { docListeners.get(t)?.delete(fn); },
+    };
+
+    try {
+      const rootEl = makeEl("div");
+      const triggerEl = makeEl("button");
+      triggerEl.focus();
+      const mgr = mountChannelManager({
+        rootEl,
+        triggerEl,
+        getLang: () => "ckb",
+        getStarterPacks: () => [{ id: "p1", name_ckb: "پاکێجی یەکەم", description_ckb: "کەناڵە خۆڕاییەکان", channels: [{ id: "A" }] }],
+        getEnabledPacks: () => new Set(),
+        getCustomChannels: () => [{ id: "C1", name_en: "My TV", category: "news" }],
+        getRemoteSyncUrl: () => "",
+        onTogglePack: () => {},
+        onAddCustomChannels: () => {},
+        onRemoveCustom: () => {},
+        onSaveRemoteSync: async () => 0,
+        onRestoreBackup: async () => {},
+      });
+
+      mgr.open();
+      assert.equal(mgr.isOpen(), true);
+      const sw = rootEl.querySelector(".ktv-switch");
+      assert.ok(sw && sw.getAttribute("role") === "switch", "Starter pack toggle must be CSS switch");
+
+      // Switch to URL tab -> check localized Sorani placeholder & localized category option ("هەواڵ")
+      const tabs = rootEl.querySelectorAll('[role="tab"]');
+      assert.equal(tabs.length, 4);
+      tabs[1].dispatch("click");
+      const sel = rootEl.querySelector(".filter-select");
+      assert.ok(sel.children.some((o) => o.textContent === "هەواڵ"), "Category options must be localized in Sorani");
+      const nameInput = rootEl.querySelector(".search-input");
+      assert.ok(nameInput.placeholder.includes("ناوی کەناڵ"));
+
+      // Switch to M3U tab -> check semantic <progress class="m3u-progress">
+      rootEl.querySelectorAll('[role="tab"]')[2].dispatch("click");
+      const prog = rootEl.querySelector(".m3u-progress");
+      assert.ok(prog && prog.tagName === "PROGRESS");
+
+      // Escape closes modal and restores focus to trigger button
+      for (const fn of [...(docListeners.get("keydown") || [])]) {
+        fn({ key: "Escape", preventDefault() {} });
+      }
+      assert.equal(mgr.isOpen(), false);
+      assert.equal(globalThis.document.activeElement, triggerEl);
+    } finally {
+      if (prevDoc === undefined) { delete globalThis.document; } else { globalThis.document = prevDoc; }
+    }
   });
 });

@@ -141,7 +141,7 @@ const cinemaHud = cinemaHudCreateController({
 });
 
 const channelManager = mountChannelManager({
-  rootEl: dom.modalRoot, getLang: () => state.lang,
+  rootEl: dom.modalRoot, triggerEl: dom.addChannelsBtn, getLang: () => state.lang,
   getStarterPacks: () => state.starterPacks, getEnabledPacks: () => state.enabledPacks,
   getCustomChannels: () => state.customChannels, getRemoteSyncUrl: () => state.remoteSyncUrl,
   onTogglePack: (packId, enabled) => {
