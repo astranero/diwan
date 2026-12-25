@@ -1,0 +1,131 @@
+/**
+ * Instant Discovery Bar: scrollable one-tap Category Chips bidirectionally
+ * synced with filter dropdowns, Recently Watched pill strip, and Last Channel trigger.
+ * Unique top-level prefix (`discovery*`) for single-IIFE Tizen 5.0 bundling.
+ */
+
+import { normalizeSoraniDisplay } from "./normalize.js";
+import { categoryLabel, channelDisplayName, t } from "./i18n.js";
+
+const DISCOVERY_CATEGORY_ORDER = [
+  "news", "general", "kids", "culture", "entertainment",
+  "music", "sports", "movies", "documentary", "religious",
+  "arabic", "turkish", "world",
+];
+
+function discoveryOrderedCategories(channels) {
+  const present = new Set();
+  for (const ch of channels || []) {
+    if (ch?.category) {
+      present.add(ch.category);
+    }
+  }
+  const ordered = DISCOVERY_CATEGORY_ORDER.filter((cat) => present.has(cat));
+  const extras = [...present].filter((cat) => !DISCOVERY_CATEGORY_ORDER.includes(cat)).sort();
+  return [...ordered, ...extras];
+}
+
+function discoveryCreateChip(label, isActive, onClick) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = isActive ? "chip-btn active" : "chip-btn";
+  btn.setAttribute("aria-pressed", String(Boolean(isActive)));
+  btn.textContent = label;
+  btn.addEventListener("click", onClick);
+  return btn;
+}
+
+/**
+ * Render one-tap Category Chips synchronized with `#category-filter` & `#favorites-toggle`.
+ */
+export function discoveryRenderCategoryChips(containerEl, channels, opts) {
+  if (!containerEl) {
+    return;
+  }
+  const lang = opts.lang || "ckb";
+  const fragment = document.createDocumentFragment();
+  const isAllActive = opts.category === "all" && !opts.favoritesOnly;
+
+  fragment.appendChild(
+    discoveryCreateChip(t(lang, "allChip"), isAllActive, () => opts.onSelectCategory("all", true))
+  );
+
+  const favCount = typeof opts.favoritesCount === "number" ? opts.favoritesCount : 0;
+  const favLabel = favCount > 0 ? `★ ${t(lang, "favoritesOnly")} (${favCount})` : `★ ${t(lang, "favoritesOnly")}`;
+  fragment.appendChild(
+    discoveryCreateChip(favLabel, Boolean(opts.favoritesOnly), () => opts.onToggleFavorites())
+  );
+
+  const categories = discoveryOrderedCategories(channels);
+  for (const cat of categories) {
+    const active = opts.category === cat && !opts.favoritesOnly;
+    fragment.appendChild(
+      discoveryCreateChip(categoryLabel(lang, cat), active, () => opts.onSelectCategory(cat, true))
+    );
+  }
+  containerEl.replaceChildren(fragment);
+}
+
+/**
+ * Render Recently Watched quick-switch pills (up to last 6 channels).
+ */
+export function discoveryRenderRecentStrip(containerEl, recentIds, channels, opts) {
+  if (!containerEl) {
+    return;
+  }
+  const byId = new Map();
+  for (const ch of channels || []) {
+    if (ch?.id) {
+      byId.set(ch.id, ch);
+    }
+  }
+  const resolved = (recentIds || []).map((id) => byId.get(id)).filter(Boolean);
+  if (!resolved.length) {
+    containerEl.hidden = true;
+    containerEl.replaceChildren();
+    return;
+  }
+
+  const lang = opts.lang || "ckb";
+  const fragment = document.createDocumentFragment();
+  const label = document.createElement("span");
+  label.className = "recent-label";
+  label.textContent = t(lang, "recentWatched");
+  fragment.appendChild(label);
+
+  for (const ch of resolved) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const playing = Boolean(opts.isPlaying && opts.activeChannelId === ch.id);
+    btn.className = playing ? "recent-pill is-playing" : "recent-pill";
+    btn.dataset.channelId = ch.id;
+    const bdi = document.createElement("bdi");
+    bdi.textContent = normalizeSoraniDisplay(channelDisplayName(ch, lang));
+    btn.appendChild(bdi);
+    btn.addEventListener("click", () => opts.onSelectChannel(ch));
+    fragment.appendChild(btn);
+  }
+  containerEl.hidden = false;
+  containerEl.replaceChildren(fragment);
+}
+
+/**
+ * Sync the `↩ Last Channel` recall button visibility and localized tooltip.
+ */
+export function discoverySyncLastButton(btnEl, switcherEl, previousChannel, lang) {
+  if (!btnEl) {
+    return;
+  }
+  if (!previousChannel) {
+    btnEl.hidden = true;
+    switcherEl?.classList?.remove("has-last-btn");
+    return;
+  }
+  const name = normalizeSoraniDisplay(channelDisplayName(previousChannel, lang));
+  const label = `${t(lang, "lastChannel")}: ${name}`;
+  btnEl.hidden = false;
+  btnEl.textContent = "↩";
+  btnEl.title = label;
+  btnEl.setAttribute("aria-label", label);
+  switcherEl?.classList?.add("has-last-btn");
+}

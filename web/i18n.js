@@ -13,214 +13,214 @@ const MESSAGES = {
     appTitle: "کورد تیڤی — پەخشی ڕاستەوخۆ",
     appSubtitle: "پلاتفۆرمی تایبەتی خێزانی بەبێ بەشداریکردن",
     searchPlaceholder: "گەڕان بۆ کەناڵ... (کوردستان ٢٤، ڕووداو، Channel 8)",
-    allDialects: "هەموو زاراوەکان",
-    dialectCkb: "سۆرانی",
-    dialectKmr: "کرمانجی",
-    dialectZza: "کرمانجکی / زازاکی",
-    dialectMulti: "فرەزاراوە",
-    allCategories: "هەموو پۆلەکان",
-    favoritesOnly: "دڵخوازەکان",
-    browserReadyOnly: "تەنها وێبگەڕ",
-    catNews: "هەواڵ",
-    catGeneral: "گشتی",
-    catKids: "منداڵان",
-    catCulture: "کلتوور",
-    catEntertainment: "کات بەسەربردن",
-    catMusic: "میوزیک",
-    catSports: "وەرزش",
-    catReligious: "ئایینی",
-    catDocumentary: "دۆکیومێنتاری",
-    catMovies: "فیلم و دراما",
-    catArabic: "عەرەبی",
-    catTurkish: "تورکی",
-    catWorld: "جیهانی",
-    nowPlaying: "ئێستا لە پەخشدا",
-    upNext: "دواتر",
-    noEpg: "خشتەی بەرنامە بەردەست نییە",
-    liveBadge: "ڕاستەوخۆ",
-    hlsBadge: "HLS",
-    youtubeBadge: "YouTube",
-    nativeOnlyBadge: "تەنها ئەپ",
-    switchToYoutube: "گۆڕین بۆ یوتیوب",
-    switchToHls: "گۆڕین بۆ HLS",
-    openYoutube: "کردنەوە لە یوتیوب",
-    castBtn: "Cast",
-    fullscreenEnter: "⛶ شاشەی تەواو",
-    fullscreenExit: "✕ دەرچوون لە شاشەی تەواو",
-    unmuteBtn: "🔊 دەنگ بکەرەوە",
-    addChannelsBtn: "+ زیادکردنی کەناڵ",
-    favoriteAdd: "زیادکردن بۆ دڵخوازەکان",
-    favoriteRemove: "لابردن لە دڵخوازەکان",
+    allDialects: "هەموو زاراوەکان", dialectCkb: "سۆرانی", dialectKmr: "کرمانجی",
+    dialectZza: "کرمانجکی / زازاکی", dialectMulti: "فرەزاراوە",
+    allCategories: "هەموو پۆلەکان", favoritesOnly: "دڵخوازەکان", browserReadyOnly: "تەنها وێبگەڕ",
+    catNews: "هەواڵ", catGeneral: "گشتی", catKids: "منداڵان", catCulture: "کلتوور",
+    catEntertainment: "کات بەسەربردن", catMusic: "میوزیک", catSports: "وەرزش",
+    catReligious: "ئایینی", catDocumentary: "دۆکیومێنتاری", catMovies: "فیلم و دراما",
+    catArabic: "عەرەبی", catTurkish: "تورکی", catWorld: "جیهانی",
+    nowPlaying: "ئێستا لە پەخشدا", upNext: "دواتر", noEpg: "خشتەی بەرنامە بەردەست نییە",
+    liveBadge: "ڕاستەوخۆ", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "تەنها ئەپ",
+    switchToYoutube: "گۆڕین بۆ یوتیوب", switchToHls: "گۆڕین بۆ HLS", openYoutube: "کردنەوە لە یوتیوب",
+    castBtn: "Cast", fullscreenEnter: "⛶ شاشەی تەواو", fullscreenExit: "✕ دەرچوون لە شاشەی تەواو",
+    unmuteBtn: "🔊 دەنگ بکەرەوە", addChannelsBtn: "+ زیادکردنی کەناڵ",
+    favoriteAdd: "زیادکردن بۆ دڵخوازەکان", favoriteRemove: "لابردن لە دڵخوازەکان",
     selectChannelPrompt: "کەناڵێک هەڵبژێرە بۆ سەیرکردنی پەخشی ڕاستەوخۆ",
-    channelListHeading: "کەناڵەکان",
-    channelPickerLabel: "گۆڕینی کەناڵ",
-    selectChannelOption: "کەناڵێک هەڵبژێرە...",
-    prevChannel: "کەناڵی پێشوو",
-    nextChannel: "کەناڵی داهاتوو",
-    noMatchingChannels: "هیچ کەناڵێک نەدۆزرایەوە",
-    channelsCount: "کەناڵ",
+    channelListHeading: "کەناڵەکان", channelPickerLabel: "گۆڕینی کەناڵ",
+    selectChannelOption: "کەناڵێک هەڵبژێرە...", prevChannel: "کەناڵی پێشوو", nextChannel: "کەناڵی داهاتوو",
+    noMatchingChannels: "هیچ کەناڵێک نەدۆزرایەوە", channelsCount: "کەناڵ",
     streamError: "کێشە لە پەخشەکەدا هەیە. تکایە دووبارە هەوڵبدەرەوە.",
     youtubeOffline: "پەخشی ڕاستەوخۆی یوتیوب لەم ساتەدا ناچالاکە.",
     nativeOnlyNote: "ئەم کەناڵە تەنها لە Dispatcharr/Jellyfin/VLC کاردەکات.",
-    keyboardHint: "↑↓ هەڵبژاردن • Enter پەخش • [ ] یان ١–٩ گۆڕین",
-    m3uLink: "M3U8",
-    epgLink: "XMLTV",
-    modalTitle: "زیادکردنی کەناڵ و پاکێجە خۆڕاییەکان",
-    closeBtn: "داخستن",
-    tabPacks: "پاکێجە پشتڕاستکراوەکان",
-    tabAddUrl: "لینکی .m3u8",
-    tabImportM3u: "هاوردەکردنی M3U",
-    tabSync: "هاوکاتکردنی دوور",
-    testAndAddBtn: "تاقیکردنەوە و زیادکردن",
-    importLiveOnlyBtn: "تاقیکردنەوە و هاوردەکردنی زیندووەکان",
-    syncNowBtn: "هاوکاتکردن ئێستا",
-    exportJsonBtn: "هەناردەکردنی JSON",
-    importJsonBtn: "هاوردەکردنی JSON",
-    deleteBtn: "سڕینەوە",
-    packEmptyNote: "هیچ پاکێجێکی بەردەست نەدۆزرایەوە.",
-    probingMsg: "تاقیکردنەوەی پەخشی ڕاستەوخۆ...",
+    keyboardHint: "↑↓ هەڵبژاردن • Enter پەخش • [ ] یان ١–٩ گۆڕین • L پێشوو • G خشتە",
+    m3uLink: "M3U8", epgLink: "XMLTV",
+    footerNote: "تەنها بۆ سەیرکردنی خێزانی · پەخشی ڕاستەوخۆی HLS و یوتیوبی فەرمی",
+    footerAllPacksM3u: "هەموو پاکێجەکان M3U8",
+    modalTitle: "زیادکردنی کەناڵ و پاکێجە خۆڕاییەکان", closeBtn: "داخستن",
+    tabPacks: "پاکێجە پشتڕاستکراوەکان", tabAddUrl: "لینکی .m3u8",
+    tabImportM3u: "هاوردەکردنی M3U", tabSync: "هاوکاتکردنی دوور",
+    testAndAddBtn: "تاقیکردنەوە و زیادکردن", importLiveOnlyBtn: "تاقیکردنەوە و هاوردەکردنی زیندووەکان",
+    syncNowBtn: "هاوکاتکردن ئێستا", exportJsonBtn: "هەناردەکردنی JSON",
+    importJsonBtn: "هاوردەکردنی JSON", deleteBtn: "سڕینەوە",
+    packEmptyNote: "هیچ پاکێجێکی بەردەست نەدۆزرایەوە.", probingMsg: "تاقیکردنەوەی پەخشی ڕاستەوخۆ...",
+    allChip: "هەموو", recentWatched: "دوایینەکان", lastChannel: "کەناڵی پێشوو",
+    epgGuideBtn: "📅 خشتە", epgGuideTitle: "خشتەی بەرنامەکان",
+    epgTabChannel: "خشتەی ئەم کەناڵە", epgTabOnNow: "ئێستا لە پەخشدا",
+    epgNoChannelGuide: "خشتەی بەرنامە بۆ ئەم کەناڵە بەردەست نییە.",
+    epgViewOnNow: "بینیینی بەرنامەکانی ئێستا", epgNoOnNow: "هیچ بەرنامەیەکی چالاک نەدۆزرایەوە.",
+    tvModeBtn: "دۆخی تیڤی", resumeWatching: "▶ بەردەوامبوون: {name}",
+    quickLaunchTitle: "پەخشی خێرا", tuningChannel: "ئامادەکردنی {name}...",
+    bufferingStream: "بارکردنی پەخش...", retryBtn: "↻ دووبارە هەوڵدان",
+    tryYoutubeBtn: "▶ یوتیوب تاقیبکەرەوە", nextChannelShort: "CH+ داهاتوو",
+    qualityBtn: "کوالێتی", qualityAuto: "خۆکار (Auto)", airplayBtn: "AirPlay",
+    pipBtn: "وێنە لە وێنە", sleepBtn: "کاتژمێری خەو", sleepOff: "کوژاوە",
+    sleepMinutes: "{mins} خولەک", theaterBtn: "سینەما",
+    guideDrawerBtn: "☰ کەناڵەکان", guideDrawerTitle: "لیستی کەناڵەکان",
+    muteBtn: "بێدەنگ", unmuteShort: "دەنگ", infoHudBtn: "زانیاری",
+    modalNamePlaceholder: "ناوی کەناڵ (نموونە: کوردستان ٢٤)",
+    modalUrlPlaceholder: "https://example.org/live/index.m3u8",
+    modalM3uUrlPlaceholder: "لینکی HTTPS M3U/M3U8 (ئارەزوومەندانە)",
+    modalM3uTextPlaceholder: "#EXTM3U\n#EXTINF:-1,ناوی کەناڵ\nhttps://example.org/live.m3u8",
+    modalSyncUrlPlaceholder: "https://your-site.pages.dev/data/catalog.json?token=...",
+    modalUrlRejected: "لینکی بلۆککراو یان نائارام (نا-HTTPS) ڕەتکرایەوە.",
+    modalStreamDead: "پەخشەکە ناچالاکە یان CORS ڕێگری لێدەکات ({status}). پاشەکەوت نەکرا.",
+    modalAddedLive: "پشتڕاستکرایەوە و زیادکرا: {name}",
+    modalProbeError: "هەڵەی پشکنین: {error}",
+    modalM3uUrlInvalid: "لینکی M3U دەبێت HTTPS بێت و بلۆککراو نەبێت.",
+    modalM3uNoEntries: "هیچ لینکی HTTPSی دروست لە M3Uدا نەدۆزرایەوە.",
+    modalM3uProgress: "پشکنرا {done}/{total} · زیندوو: {live} · مردوو: {dead}",
+    modalM3uImported: "{live} کەناڵی زیندوو هاوردەکرا ({dead} مردوو تێپەڕێنرا).",
+    modalM3uError: "هەڵەی هاوردەکردنی M3U: {error}",
+    modalExportedBackup: "پاشەکەوتی ڕێکخستنەکان بە JSON هەناردەکرا.",
+    modalRestoredBackup: "{packs} پاکێج و {channels} کەناڵ گەڕێندرایەوە.",
+    modalBackupFailed: "گەڕاندنەوەی پاشەکەوت سەرکەوتوو نەبوو: {error}",
+    modalSyncInvalidUrl: "هاوکاتکردنی دوور پێویستی بە لینکی HTTPSی دروست هەیە.",
+    modalSyncedCount: "{count} کەناڵی زیندوو هاوکاتکرا.",
+    modalSyncCleared: "هاوکاتکردنی دوور سڕایەوە.",
+    modalSyncFailed: "هاوکاتکردنی دوور سەرکەوتوو نەبوو: {error}",
   },
   kmr: {
     appTitle: "Kurd TV — Weşana Zindî",
     appSubtitle: "Platforma şexsî ya bêpere ji bo malbatê",
     searchPlaceholder: "Li qenalan bigere... (Rûdaw, Stêrk, کوردستان ٢٤)",
-    allDialects: "Hemû Zarava",
-    dialectCkb: "Soranî",
-    dialectKmr: "Kurmancî",
-    dialectZza: "Kirmanckî / Zazakî",
-    dialectMulti: "Pirzarava",
-    allCategories: "Hemû Kategorî",
-    favoritesOnly: "Bijarte",
-    browserReadyOnly: "Tenê Gerok",
-    catNews: "Nûçe",
-    catGeneral: "Giştî",
-    catKids: "Zarok",
-    catCulture: "Çand",
-    catEntertainment: "Şahî",
-    catMusic: "Muzîk",
-    catSports: "Werzîş",
-    catReligious: "Olî",
-    catDocumentary: "Belgefîlm",
-    catMovies: "Fîlm û Drama",
-    catArabic: "Erebî",
-    catTurkish: "Tirkî",
-    catWorld: "Cîhanî",
-    nowPlaying: "Niha li ser weşanê",
-    upNext: "Piştre",
-    noEpg: "Bernameya EPG tune ye",
-    liveBadge: "ZINDÎ",
-    hlsBadge: "HLS",
-    youtubeBadge: "YouTube",
-    nativeOnlyBadge: "Tenê App",
-    switchToYoutube: "Derbasî YouTube bibe",
-    switchToHls: "Derbasî HLS bibe",
-    openYoutube: "Li ser YouTube veke",
-    castBtn: "Cast",
-    fullscreenEnter: "⛶ Dîmendera Tam",
-    fullscreenExit: "✕ Ji Dîmendera Tam Derkeve",
-    unmuteBtn: "🔊 Deng Veke",
-    addChannelsBtn: "+ Qenal Zêde Bike",
-    favoriteAdd: "Tevlî bijarteyan bike",
-    favoriteRemove: "Ji bijarteyan rake",
+    allDialects: "Hemû Zarava", dialectCkb: "Soranî", dialectKmr: "Kurmancî",
+    dialectZza: "Kirmanckî / Zazakî", dialectMulti: "Pirzarava",
+    allCategories: "Hemû Kategorî", favoritesOnly: "Bijarte", browserReadyOnly: "Tenê Gerok",
+    catNews: "Nûçe", catGeneral: "Giştî", catKids: "Zarok", catCulture: "Çand",
+    catEntertainment: "Şahî", catMusic: "Muzîk", catSports: "Werzîş",
+    catReligious: "Olî", catDocumentary: "Belgefîlm", catMovies: "Fîlm û Drama",
+    catArabic: "Erebî", catTurkish: "Tirkî", catWorld: "Cîhanî",
+    nowPlaying: "Niha li ser weşanê", upNext: "Piştre", noEpg: "Bernameya EPG tune ye",
+    liveBadge: "ZINDÎ", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "Tenê App",
+    switchToYoutube: "Derbasî YouTube bibe", switchToHls: "Derbasî HLS bibe", openYoutube: "Li ser YouTube veke",
+    castBtn: "Cast", fullscreenEnter: "⛶ Dîmendera Tam", fullscreenExit: "✕ Ji Dîmendera Tam Derkeve",
+    unmuteBtn: "🔊 Deng Veke", addChannelsBtn: "+ Qenal Zêde Bike",
+    favoriteAdd: "Tevlî bijarteyan bike", favoriteRemove: "Ji bijarteyan rake",
     selectChannelPrompt: "Ji bo temaşekirina zindî qenalekê hilbijêre",
-    channelListHeading: "Qenal",
-    channelPickerLabel: "Qenalê biguherîne",
-    selectChannelOption: "Qenalekê hilbijêre...",
-    prevChannel: "Qenala berê",
-    nextChannel: "Qenala din",
-    noMatchingChannels: "Tu qenal nehat dîtin",
-    channelsCount: "qenal",
+    channelListHeading: "Qenal", channelPickerLabel: "Qenalê biguherîne",
+    selectChannelOption: "Qenalekê hilbijêre...", prevChannel: "Qenala berê", nextChannel: "Qenala din",
+    noMatchingChannels: "Tu qenal nehat dîtin", channelsCount: "qenal",
     streamError: "Di weşanê de çewtî çêbû. Ji kerema xwe dîsa biceribîne.",
     youtubeOffline: "Weşana zindî ya YouTube niha neçalak e.",
     nativeOnlyNote: "Ev qenal tenê di Dispatcharr/Jellyfin/VLC de dixebite.",
-    keyboardHint: "↑↓ hilbijêre • Enter lêde • [ ] an 1–9 biguherîne",
-    m3uLink: "M3U8",
-    epgLink: "XMLTV",
-    modalTitle: "Qenalan & Pakêtên Belaş Zêde Bike",
-    closeBtn: "Bigire",
-    tabPacks: "Pakêtên Verastkirî",
-    tabAddUrl: "Lînka .m3u8",
-    tabImportM3u: "M3U Têxe",
-    tabSync: "Hevdemkirina Dûr",
-    testAndAddBtn: "Biceribîne & Zêde Bike",
-    importLiveOnlyBtn: "Biceribîne & Tenê Zindiyan Têxe",
-    syncNowBtn: "Niha Hevdem Bike",
-    exportJsonBtn: "JSON Derxe",
-    importJsonBtn: "JSON Têxe",
-    deleteBtn: "Jê bibe",
-    packEmptyNote: "Tu pakêt nehat dîtin.",
-    probingMsg: "Weşan tê kontrolkirin...",
+    keyboardHint: "↑↓ hilbijêre • Enter lêde • [ ] an 1–9 biguherîne • L berê • G bername",
+    m3uLink: "M3U8", epgLink: "XMLTV",
+    footerNote: "Tenê ji bo temaşekirina malbatî · HLS rasterast û YouTube Live fermî",
+    footerAllPacksM3u: "Hemû Pakêt M3U8",
+    modalTitle: "Qenalan & Pakêtên Belaş Zêde Bike", closeBtn: "Bigire",
+    tabPacks: "Pakêtên Verastkirî", tabAddUrl: "Lînka .m3u8",
+    tabImportM3u: "M3U Têxe", tabSync: "Hevdemkirina Dûr",
+    testAndAddBtn: "Biceribîne & Zêde Bike", importLiveOnlyBtn: "Biceribîne & Tenê Zindiyan Têxe",
+    syncNowBtn: "Niha Hevdem Bike", exportJsonBtn: "JSON Derxe",
+    importJsonBtn: "JSON Têxe", deleteBtn: "Jê bibe",
+    packEmptyNote: "Tu pakêt nehat dîtin.", probingMsg: "Weşan tê kontrolkirin...",
+    allChip: "Hemû", recentWatched: "Yên Dawî", lastChannel: "Qenala Berê",
+    epgGuideBtn: "📅 Bername", epgGuideTitle: "Rêbera Bernameyan",
+    epgTabChannel: "Bernameya Qenalê", epgTabOnNow: "Niha Li Weşanê",
+    epgNoChannelGuide: "Ji bo vê qenalê rêbera bernameyan tune ye.",
+    epgViewOnNow: "Bernameyên Niha Bibîne", epgNoOnNow: "Tu bernameya çalak nehat dîtin.",
+    tvModeBtn: "Moda TV", resumeWatching: "▶ Bidomîne: {name}",
+    quickLaunchTitle: "Vekirina Bilez", tuningChannel: "{name} tê amadekirin...",
+    bufferingStream: "Weşan tê barkirin...", retryBtn: "↻ Dîsa Biceribîne",
+    tryYoutubeBtn: "▶ YouTube Biceribîne", nextChannelShort: "CH+ Pêş",
+    qualityBtn: "Kalîte", qualityAuto: "Otomatîk (Auto)", airplayBtn: "AirPlay",
+    pipBtn: "PiP", sleepBtn: "Demjimêra Xewê", sleepOff: "Girtî",
+    sleepMinutes: "{mins} dq", theaterBtn: "Sînema",
+    guideDrawerBtn: "☰ Qenal", guideDrawerTitle: "Lîsteya Qenalan",
+    muteBtn: "Bêdeng", unmuteShort: "Deng", infoHudBtn: "Agahî",
+    modalNamePlaceholder: "Navê qenalê (mînak: Rûdaw TV)",
+    modalUrlPlaceholder: "https://example.org/live/index.m3u8",
+    modalM3uUrlPlaceholder: "Lînka HTTPS M3U/M3U8 (bijarte)",
+    modalM3uTextPlaceholder: "#EXTM3U\n#EXTINF:-1,Navê Qenalê\nhttps://example.org/live.m3u8",
+    modalSyncUrlPlaceholder: "https://your-site.pages.dev/data/catalog.json?token=...",
+    modalUrlRejected: "Lînka blokkirî an ne-HTTPS hat redkirin.",
+    modalStreamDead: "Weşan mirî ye an CORS asteng dike ({status}). Nehat tomarkirin.",
+    modalAddedLive: "ZINDÎ hat verastkirin û zêdekirin: {name}",
+    modalProbeError: "Çewtiya kontrolê: {error}",
+    modalM3uUrlInvalid: "Lînka M3U divê HTTPS be û ne blokkirî be.",
+    modalM3uNoEntries: "Di M3U de tu lînka HTTPS ya derbasdar nehat dîtin.",
+    modalM3uProgress: "Hat kontrolkirin {done}/{total} · ZINDÎ: {live} · MIRÎ: {dead}",
+    modalM3uImported: "{live} qenalên ZINDÎ hatin têxistin ({dead} mirî hatin derbaskirin).",
+    modalM3uError: "Çewtiya têxistina M3U: {error}",
+    modalExportedBackup: "Paşvegera mîhengan wekî JSON hat derxistin.",
+    modalRestoredBackup: "{packs} pakêt û {channels} qenal hatin vegerandin.",
+    modalBackupFailed: "Vegerandina paşvegerê têk çû: {error}",
+    modalSyncInvalidUrl: "Hevdemkirina dûr pêdivî bi lînkeke HTTPS ya derbasdar heye.",
+    modalSyncedCount: "{count} qenalên zindî hatin hevdemkirin.",
+    modalSyncCleared: "Hevdemkirina dûr hat paqijkirin.",
+    modalSyncFailed: "Hevdemkirina dûr têk çû: {error}",
   },
   en: {
     appTitle: "Kurd TV — Personal Live TV",
     appSubtitle: "Zero-billing household Kurdish TV portal",
     searchPlaceholder: "Search channels... (Rudaw, Kurdistan 24, ڕۆناهی)",
-    allDialects: "All Dialects",
-    dialectCkb: "Sorani",
-    dialectKmr: "Kurmanji",
-    dialectZza: "Kirmanckî / Zazakî",
-    dialectMulti: "Multi-dialect",
-    allCategories: "All Categories",
-    favoritesOnly: "Favorites",
-    browserReadyOnly: "Web Playable",
-    catNews: "News",
-    catGeneral: "General",
-    catKids: "Kids",
-    catCulture: "Culture",
-    catEntertainment: "Entertainment",
-    catMusic: "Music",
-    catSports: "Sports",
-    catReligious: "Religious",
-    catDocumentary: "Documentary",
-    catMovies: "Movies & Drama",
-    catArabic: "Arabic",
-    catTurkish: "Turkish",
-    catWorld: "World",
-    nowPlaying: "Now Playing",
-    upNext: "Up Next",
-    noEpg: "Program guide unavailable",
-    liveBadge: "LIVE",
-    hlsBadge: "HLS",
-    youtubeBadge: "YouTube",
-    nativeOnlyBadge: "App Only",
-    switchToYoutube: "Switch to YouTube",
-    switchToHls: "Switch to HLS",
-    openYoutube: "Open on YouTube",
-    castBtn: "Cast",
-    fullscreenEnter: "⛶ Fullscreen",
-    fullscreenExit: "✕ Exit Fullscreen",
-    unmuteBtn: "🔊 Unmute",
-    addChannelsBtn: "+ Add Channels",
-    favoriteAdd: "Add to favorites",
-    favoriteRemove: "Remove from favorites",
+    allDialects: "All Dialects", dialectCkb: "Sorani", dialectKmr: "Kurmanji",
+    dialectZza: "Kirmanckî / Zazakî", dialectMulti: "Multi-dialect",
+    allCategories: "All Categories", favoritesOnly: "Favorites", browserReadyOnly: "Web Playable",
+    catNews: "News", catGeneral: "General", catKids: "Kids", catCulture: "Culture",
+    catEntertainment: "Entertainment", catMusic: "Music", catSports: "Sports",
+    catReligious: "Religious", catDocumentary: "Documentary", catMovies: "Movies & Drama",
+    catArabic: "Arabic", catTurkish: "Turkish", catWorld: "World",
+    nowPlaying: "Now Playing", upNext: "Up Next", noEpg: "Program guide unavailable",
+    liveBadge: "LIVE", hlsBadge: "HLS", youtubeBadge: "YouTube", nativeOnlyBadge: "App Only",
+    switchToYoutube: "Switch to YouTube", switchToHls: "Switch to HLS", openYoutube: "Open on YouTube",
+    castBtn: "Cast", fullscreenEnter: "⛶ Fullscreen", fullscreenExit: "✕ Exit Fullscreen",
+    unmuteBtn: "🔊 Unmute", addChannelsBtn: "+ Add Channels",
+    favoriteAdd: "Add to favorites", favoriteRemove: "Remove from favorites",
     selectChannelPrompt: "Choose a channel to start watching live",
-    channelListHeading: "Channels",
-    channelPickerLabel: "Switch channel",
-    selectChannelOption: "Select a channel...",
-    prevChannel: "Previous channel",
-    nextChannel: "Next channel",
-    noMatchingChannels: "No matching channels",
-    channelsCount: "channels",
+    channelListHeading: "Channels", channelPickerLabel: "Switch channel",
+    selectChannelOption: "Select a channel...", prevChannel: "Previous channel", nextChannel: "Next channel",
+    noMatchingChannels: "No matching channels", channelsCount: "channels",
     streamError: "Stream playback failed. Please try another channel or backup.",
     youtubeOffline: "YouTube Live stream is currently offline.",
     nativeOnlyNote: "This stream requires Dispatcharr, Jellyfin, or VLC (HTTP/expired TLS).",
-    keyboardHint: "↑↓ browse • Enter play • [ ] or 1–9 switch",
-    m3uLink: "M3U8",
-    epgLink: "XMLTV",
-    modalTitle: "Add Channels & Free Starter Packs",
-    closeBtn: "Close",
-    tabPacks: "Verified Starter Packs",
-    tabAddUrl: "Add .m3u8 URL",
-    tabImportM3u: "Import M3U / M3U8",
-    tabSync: "Remote Auto-Sync",
-    testAndAddBtn: "Test & Add Live URL",
-    importLiveOnlyBtn: "Probe & Import Live Only",
-    syncNowBtn: "Sync Now",
-    exportJsonBtn: "Export JSON",
-    importJsonBtn: "Import JSON",
-    deleteBtn: "Remove",
-    packEmptyNote: "No starter packs available.",
-    probingMsg: "Probing live stream...",
+    keyboardHint: "↑↓ browse • Enter play • [ ] or 1–9 switch • L last • G guide",
+    m3uLink: "M3U8", epgLink: "XMLTV",
+    footerNote: "Personal household viewing only · Direct origin HLS & official YouTube Live",
+    footerAllPacksM3u: "All Packs M3U8",
+    modalTitle: "Add Channels & Free Starter Packs", closeBtn: "Close",
+    tabPacks: "Verified Starter Packs", tabAddUrl: "Add .m3u8 URL",
+    tabImportM3u: "Import M3U / M3U8", tabSync: "Remote Auto-Sync",
+    testAndAddBtn: "Test & Add Live URL", importLiveOnlyBtn: "Probe & Import Live Only",
+    syncNowBtn: "Sync Now", exportJsonBtn: "Export JSON",
+    importJsonBtn: "Import JSON", deleteBtn: "Remove",
+    packEmptyNote: "No starter packs available.", probingMsg: "Probing live stream...",
+    allChip: "All", recentWatched: "Recent", lastChannel: "Last channel",
+    epgGuideBtn: "📅 Guide", epgGuideTitle: "Program Guide",
+    epgTabChannel: "Channel Schedule", epgTabOnNow: "On Now",
+    epgNoChannelGuide: "No schedule available for this channel.",
+    epgViewOnNow: "Browse On Now", epgNoOnNow: "No active schedule entries right now.",
+    tvModeBtn: "TV Mode", resumeWatching: "▶ Resume {name}",
+    quickLaunchTitle: "Quick Launch", tuningChannel: "Tuning {name}...",
+    bufferingStream: "Buffering stream...", retryBtn: "↻ Retry",
+    tryYoutubeBtn: "▶ Try YouTube", nextChannelShort: "CH+ Next",
+    qualityBtn: "Quality", qualityAuto: "Auto", airplayBtn: "AirPlay",
+    pipBtn: "PiP", sleepBtn: "Sleep", sleepOff: "Off",
+    sleepMinutes: "{mins}m", theaterBtn: "Theater",
+    guideDrawerBtn: "☰ Guide", guideDrawerTitle: "Channel Guide",
+    muteBtn: "Mute", unmuteShort: "Unmute", infoHudBtn: "Info",
+    modalNamePlaceholder: "Channel name (e.g. Kurdistan 24)",
+    modalUrlPlaceholder: "https://example.org/live/index.m3u8",
+    modalM3uUrlPlaceholder: "Optional HTTPS M3U/M3U8 playlist URL",
+    modalM3uTextPlaceholder: "#EXTM3U\n#EXTINF:-1,Channel Name\nhttps://example.org/live.m3u8",
+    modalSyncUrlPlaceholder: "https://your-site.pages.dev/data/catalog.json?token=...",
+    modalUrlRejected: "Blocked or non-HTTPS URL rejected.",
+    modalStreamDead: "Stream dead or CORS-blocked ({status}). Not saved.",
+    modalAddedLive: "Verified LIVE and added: {name}",
+    modalProbeError: "Probe error: {error}",
+    modalM3uUrlInvalid: "M3U URL must be HTTPS and not blocklisted.",
+    modalM3uNoEntries: "No valid HTTPS entries found in M3U.",
+    modalM3uProgress: "Probed {done}/{total} · LIVE: {live} · DEAD: {dead}",
+    modalM3uImported: "Imported {live} LIVE channels ({dead} dead skipped).",
+    modalM3uError: "M3U import error: {error}",
+    modalExportedBackup: "Exported settings backup JSON.",
+    modalRestoredBackup: "Restored {packs} packs and {channels} channels.",
+    modalBackupFailed: "Backup restore failed: {error}",
+    modalSyncInvalidUrl: "Remote Auto-Sync requires a valid HTTPS URL.",
+    modalSyncedCount: "Synced {count} live channels from remote URL.",
+    modalSyncCleared: "Remote Auto-Sync cleared.",
+    modalSyncFailed: "Remote sync failed: {error}",
   },
 };
 
@@ -242,10 +242,6 @@ const CATEGORY_KEY_MAP = {
 
 /**
  * Translate a UI key for the active language.
- *
- * @param {string} lang
- * @param {string} key
- * @returns {string}
  */
 export function t(lang, key) {
   const table = MESSAGES[lang] || MESSAGES.ckb;
@@ -253,11 +249,17 @@ export function t(lang, key) {
 }
 
 /**
+ * Translate a parameterized message template (`{token}`) safely without replaceAll().
+ */
+export function tFormat(lang, key, vars = {}) {
+  const raw = t(lang, key);
+  return raw.replace(/\{(\w+)\}/g, (_match, name) => (
+    vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : ""
+  ));
+}
+
+/**
  * Return localized category label.
- *
- * @param {string} lang
- * @param {string} category
- * @returns {string}
  */
 export function categoryLabel(lang, category) {
   const mapped = CATEGORY_KEY_MAP[String(category || "").toLowerCase()];
@@ -266,10 +268,6 @@ export function categoryLabel(lang, category) {
 
 /**
  * Return localized channel display name matching active UI script.
- *
- * @param {Record<string, any>} channel
- * @param {string} lang
- * @returns {string}
  */
 export function channelDisplayName(channel, lang) {
   if (lang === "ckb") {
@@ -283,16 +281,60 @@ export function channelDisplayName(channel, lang) {
 
 /**
  * Return secondary script name for bilingual badges.
- *
- * @param {Record<string, any>} channel
- * @param {string} lang
- * @returns {string}
  */
 export function channelSecondaryName(channel, lang) {
   if (lang === "ckb") {
     return channel.name_kmr || channel.name_en || "";
   }
   return channel.name_ckb || "";
+}
+
+function syncOptionalChromeButtons(dom, code) {
+  if (dom.tvModeBtn) {
+    dom.tvModeBtn.textContent = t(code, "tvModeBtn");
+  }
+  if (dom.epgGuideBtn) {
+    dom.epgGuideBtn.textContent = t(code, "epgGuideBtn");
+    dom.epgGuideBtn.title = t(code, "epgGuideTitle");
+  }
+  if (dom.airplayBtn) {
+    dom.airplayBtn.textContent = t(code, "airplayBtn");
+  }
+  if (dom.pipBtn) {
+    dom.pipBtn.textContent = t(code, "pipBtn");
+  }
+  if (dom.theaterBtn) {
+    dom.theaterBtn.textContent = `▭ ${t(code, "theaterBtn")}`;
+    dom.theaterBtn.title = t(code, "theaterBtn");
+  }
+  if (dom.footerNote) {
+    dom.footerNote.textContent = t(code, "footerNote");
+  }
+  if (dom.footerAllM3u) {
+    dom.footerAllM3u.textContent = t(code, "footerAllPacksM3u");
+  }
+  if (dom.footerM3u) {
+    dom.footerM3u.textContent = t(code, "m3uLink");
+  }
+  if (dom.footerEpg) {
+    dom.footerEpg.textContent = t(code, "epgLink");
+  }
+}
+
+function syncFullscreenChromeButton(btn, code) {
+  if (!btn) {
+    return;
+  }
+  const isFs = Boolean(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.body?.classList?.contains("tv-fullscreen")
+  );
+  const fsLabel = t(code, isFs ? "fullscreenExit" : "fullscreenEnter");
+  btn.textContent = fsLabel;
+  btn.title = fsLabel;
+  btn.setAttribute("aria-label", fsLabel);
+  btn.setAttribute("aria-pressed", String(isFs));
 }
 
 /**
@@ -323,18 +365,8 @@ export function applyChromeLabels(dom, lang, isIdle) {
   dom.webOnlyToggle.textContent = t(cfg.code, "browserReadyOnly");
   dom.keyboardHint.textContent = t(cfg.code, "keyboardHint");
   dom.castBtn.textContent = t(cfg.code, "castBtn");
-  if (dom.fullscreenBtn) {
-    const isFs = Boolean(
-      document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.body?.classList?.contains("tv-fullscreen")
-    );
-    const fsLabel = t(cfg.code, isFs ? "fullscreenExit" : "fullscreenEnter");
-    dom.fullscreenBtn.textContent = fsLabel;
-    dom.fullscreenBtn.title = fsLabel;
-    dom.fullscreenBtn.setAttribute("aria-label", fsLabel);
-    dom.fullscreenBtn.setAttribute("aria-pressed", String(isFs));
-  }
+  syncFullscreenChromeButton(dom.fullscreenBtn, cfg.code);
+  syncOptionalChromeButtons(dom, cfg.code);
   if (isIdle) {
     dom.playerPlaceholder.textContent = t(cfg.code, "selectChannelPrompt");
   }

@@ -1,0 +1,250 @@
+import { describe, it, beforeEach, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import {
+  USER_PREF_KEYS,
+  userPrefsLoadFavorites,
+  userPrefsLoadFlag,
+  userPrefsLoadLang,
+  userPrefsLoadLastChannel,
+  userPrefsLoadPreviousChannel,
+  userPrefsLoadRecent,
+  userPrefsRecordRecent,
+  userPrefsRecordSwitch,
+  userPrefsSaveFavorites,
+  userPrefsSaveFlag,
+  userPrefsSaveLang,
+} from "../web/user-prefs.js";
+import {
+  discoveryRenderCategoryChips,
+  discoveryRenderRecentStrip,
+  discoverySyncLastButton,
+} from "../web/discovery-bar.js";
+import {
+  modalA11yBindTablist,
+  modalA11yCreateFocusManager,
+  modalA11yGetFocusable,
+  modalA11yTrapFocus,
+} from "../web/modal-a11y.js";
+
+function createFakeStorage(shouldThrow = false) {
+  const store = new Map();
+  return {
+    getItem(k) {
+      if (shouldThrow) { throw new Error("Storage blocked"); }
+      return store.has(k) ? store.get(k) : null;
+    },
+    setItem(k, v) {
+      if (shouldThrow) { throw new Error("Storage blocked"); }
+      store.set(k, String(v));
+    },
+  };
+}
+
+function createEl(tag) {
+  const listeners = new Map();
+  const attrs = new Map();
+  const classes = new Set();
+  const el = {
+    tagName: tag.toUpperCase(),
+    children: [],
+    dataset: {},
+    textContent: "",
+    title: "",
+    hidden: false,
+    disabled: false,
+    focused: 0,
+    get className() { return [...classes].join(" "); },
+    set className(val) {
+      classes.clear();
+      for (const tok of String(val || "").split(/\s+/).filter(Boolean)) { classes.add(tok); }
+    },
+    classList: {
+      add: (c) => classes.add(c),
+      remove: (c) => classes.delete(c),
+      contains: (c) => classes.has(c),
+    },
+    setAttribute(k, v) { attrs.set(k, String(v)); },
+    getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+    appendChild(child) {
+      if (child?.isFragment) {
+        for (const item of child.children) { el.appendChild(item); }
+        return child;
+      }
+      el.children.push(child);
+      return child;
+    },
+    append(...nodes) { for (const n of nodes) { el.appendChild(n); } },
+    replaceChildren(...nodes) { el.children = []; for (const n of nodes) { el.appendChild(n); } },
+    contains(target) { return target === el || el.children.some((c) => c.contains?.(target)); },
+    querySelectorAll(sel) {
+      const out = [];
+      const walk = (node) => {
+        for (const child of node.children) {
+          if (sel === '[role="tab"]' ? child.getAttribute("role") === "tab" : !child.disabled) {
+            out.push(child);
+          }
+          walk(child);
+        }
+      };
+      walk(el);
+      return out;
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) { listeners.set(type, []); }
+      listeners.get(type).push(fn);
+    },
+    dispatch(type, evt = {}) {
+      for (const fn of listeners.get(type) || []) { fn(evt); }
+    },
+    focus() { el.focused += 1; globalThis.document.activeElement = el; },
+  };
+  return el;
+}
+
+describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
+  beforeEach(() => {
+    globalThis.localStorage = createFakeStorage();
+    globalThis.document = {
+      documentElement: { dir: "rtl" },
+      activeElement: null,
+      createElement: createEl,
+      createDocumentFragment: () => ({ isFragment: true, children: [], appendChild(c) { this.children.push(c); } }),
+    };
+  });
+
+  afterEach(() => {
+    delete globalThis.localStorage;
+    delete globalThis.document;
+  });
+
+  it("persists language, favorites, MRU recent list (max 6), flags, and last/previous recall safely", () => {
+    assert.equal(userPrefsLoadLang(), "ckb");
+    userPrefsSaveLang("kmr");
+    assert.equal(userPrefsLoadLang(), "kmr");
+    globalThis.localStorage.setItem(USER_PREF_KEYS.lang, "invalid");
+    assert.equal(userPrefsLoadLang(), "ckb");
+
+    userPrefsSaveFavorites(new Set(["RudawTV.iq", "Kurdistan24.iq"]));
+    assert.deepEqual([...userPrefsLoadFavorites()], ["RudawTV.iq", "Kurdistan24.iq"]);
+
+    let recent = [];
+    for (const id of ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C3"]) {
+      recent = userPrefsRecordRecent(recent, id);
+    }
+    assert.deepEqual(recent, ["C3", "C7", "C6", "C5", "C4", "C2"]);
+    assert.deepEqual(userPrefsLoadRecent(), ["C3", "C7", "C6", "C5", "C4", "C2"]);
+
+    // Switch tracking A -> B -> C and cold-start collision prevention
+    const s1 = userPrefsRecordSwitch("", "ChA", "ChA");
+    assert.equal(s1.lastChannelId, "ChA");
+    assert.equal(s1.previousChannelId, "");
+    const s2 = userPrefsRecordSwitch("ChA", "ChB", s1.previousChannelId);
+    assert.equal(s2.lastChannelId, "ChB");
+    assert.equal(s2.previousChannelId, "ChA");
+    assert.equal(userPrefsLoadLastChannel(), "ChB");
+    assert.equal(userPrefsLoadPreviousChannel(), "ChA");
+
+    // Flags distinguish unset null from explicit true/false
+    assert.equal(userPrefsLoadFlag(USER_PREF_KEYS.tvMode), null);
+    userPrefsSaveFlag(USER_PREF_KEYS.tvMode, true);
+    assert.equal(userPrefsLoadFlag(USER_PREF_KEYS.tvMode), true);
+    userPrefsSaveFlag(USER_PREF_KEYS.tvMode, false);
+    assert.equal(userPrefsLoadFlag(USER_PREF_KEYS.tvMode), false);
+
+    // Graceful degradation when localStorage throws SecurityError
+    globalThis.localStorage = createFakeStorage(true);
+    assert.equal(userPrefsLoadLang(), "ckb");
+    assert.deepEqual([...userPrefsLoadFavorites()], []);
+    assert.deepEqual(userPrefsLoadRecent(), []);
+  });
+
+  it("renders synced category chips, MRU recent pills, and Last Channel button", () => {
+    const channels = [
+      { id: "RudawTV.iq", name_en: "Rudaw TV", category: "news" },
+      { id: "ZarokTV.tr", name_en: "Zarok TV", category: "kids" },
+    ];
+    const chipsEl = createEl("div");
+    const events = [];
+    discoveryRenderCategoryChips(chipsEl, channels, {
+      lang: "en",
+      category: "news",
+      favoritesOnly: false,
+      favoritesCount: 2,
+      onSelectCategory: (cat, clear) => events.push(["cat", cat, clear]),
+      onToggleFavorites: () => events.push(["fav"]),
+    });
+    assert.equal(chipsEl.children.length, 4);
+    assert.equal(chipsEl.children[1].textContent, "★ Favorites (2)");
+    assert.equal(chipsEl.children[2].classList.contains("active"), true);
+    chipsEl.children[1].dispatch("click");
+    chipsEl.children[3].dispatch("click");
+    assert.deepEqual(events, [["fav"], ["cat", "kids", true]]);
+
+    const recentEl = createEl("div");
+    const picked = [];
+    discoveryRenderRecentStrip(recentEl, ["Missing.iq", "ZarokTV.tr"], channels, {
+      lang: "en",
+      activeChannelId: "ZarokTV.tr",
+      isPlaying: true,
+      onSelectChannel: (ch) => picked.push(ch.id),
+    });
+    assert.equal(recentEl.hidden, false);
+    assert.equal(recentEl.children[1].classList.contains("is-playing"), true);
+    recentEl.children[1].dispatch("click");
+    assert.deepEqual(picked, ["ZarokTV.tr"]);
+
+    const lastBtn = createEl("button");
+    const switcher = createEl("div");
+    discoverySyncLastButton(lastBtn, switcher, channels[0], "en");
+    assert.equal(lastBtn.hidden, false);
+    assert.equal(switcher.classList.contains("has-last-btn"), true);
+    assert.ok(lastBtn.title.includes("Rudaw TV"));
+    discoverySyncLastButton(lastBtn, switcher, null, "en");
+    assert.equal(lastBtn.hidden, true);
+    assert.equal(switcher.classList.contains("has-last-btn"), false);
+  });
+
+  it("traps Tab focus, restores opener focus, and reverses tablist arrows in RTL vs LTR", () => {
+    const opener = createEl("button");
+    opener.focus();
+    const mgr = modalA11yCreateFocusManager();
+    mgr.capture();
+
+    const dialog = createEl("div");
+    const first = createEl("button");
+    const last = createEl("button");
+    dialog.append(first, last);
+    assert.equal(modalA11yGetFocusable(dialog).length, 2);
+
+    last.focus();
+    let prevented = 0;
+    assert.equal(modalA11yTrapFocus({ key: "Tab", shiftKey: false, preventDefault: () => { prevented += 1; } }, dialog), true);
+    assert.equal(globalThis.document.activeElement, first);
+
+    assert.equal(modalA11yTrapFocus({ key: "Tab", shiftKey: true, preventDefault: () => { prevented += 1; } }, dialog), true);
+    assert.equal(globalThis.document.activeElement, last);
+    assert.equal(prevented, 2);
+
+    // RTL tablist: ArrowLeft moves forward (0 -> 1), ArrowRight moves back (1 -> 0)
+    const tablist = createEl("div");
+    const t0 = createEl("button");
+    t0.setAttribute("role", "tab");
+    t0.dataset.tabId = "tabA";
+    const t1 = createEl("button");
+    t1.setAttribute("role", "tab");
+    t1.dataset.tabId = "tabB";
+    tablist.append(t0, t1);
+    const activated = [];
+    modalA11yBindTablist(tablist, (id) => activated.push(id));
+
+    globalThis.document.documentElement.dir = "rtl";
+    tablist.dispatch("keydown", { key: "ArrowLeft", target: t0, preventDefault() {} });
+    assert.deepEqual(activated, ["tabB"]);
+    globalThis.document.documentElement.dir = "ltr";
+    tablist.dispatch("keydown", { key: "ArrowRight", target: t0, preventDefault() {} });
+    assert.deepEqual(activated, ["tabB", "tabB"]);
+
+    mgr.restore();
+    assert.equal(globalThis.document.activeElement, opener);
+  });
+});

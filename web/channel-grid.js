@@ -6,9 +6,7 @@
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 
-/**
- * Format 0-based channel index as 1-based zero-padded TV channel number ("01").
- */
+/** Format 0-based channel index as 1-based zero-padded TV channel number ("01"). */
 export function formatChannelNumber(index) {
   const num = index + 1;
   return num < 10 ? `0${num}` : String(num);
@@ -28,13 +26,16 @@ function createMonogramSpan(text) {
   return span;
 }
 
-function createChannelLogo(ch, primaryName) {
+/** Create a dark-logo-safe frosted channel crest or category-coded gradient monogram. */
+export function createChannelCrest(ch, primaryName, extraClass = "") {
   const wrap = document.createElement("span");
-  wrap.className = "channel-logo";
-  const initials = extractChannelInitials(primaryName, ch.id);
-  const logoUrl = typeof ch.logo === "string" ? ch.logo.trim() : "";
+  wrap.className = extraClass ? `channel-logo ${extraClass}` : "channel-logo";
+  wrap.dataset.cat = String(ch?.category || "general").toLowerCase();
+  const initials = extractChannelInitials(primaryName, ch?.id);
+  const logoUrl = typeof ch?.logo === "string" ? ch.logo.trim() : "";
 
   if (!logoUrl.startsWith("https://")) {
+    wrap.classList.add("is-monogram");
     wrap.appendChild(createMonogramSpan(initials));
     return wrap;
   }
@@ -47,6 +48,7 @@ function createChannelLogo(ch, primaryName) {
   img.referrerPolicy = "no-referrer";
   img.src = logoUrl;
   img.addEventListener("error", () => {
+    wrap.classList.add("is-monogram");
     wrap.replaceChildren(createMonogramSpan(initials));
   });
   wrap.appendChild(img);
@@ -67,6 +69,35 @@ function createRowBadge(ch, ctx) {
     badge.textContent = t(ctx.lang, "nativeOnlyBadge");
   }
   return badge;
+}
+
+function fillRowSubContent(sub, ch, ctx) {
+  const epgLine = ctx.formatNowEpg(ch.id);
+  if (epgLine) {
+    const bdi = document.createElement("bdi");
+    bdi.textContent = epgLine;
+    sub.replaceChildren(bdi);
+  } else {
+    sub.textContent = `${categoryLabel(ctx.lang, ch.category)} · ${String(ch.dialect || "multi").toUpperCase()}`;
+  }
+}
+
+function syncRowProgressBar(body, pct) {
+  let bar = body.querySelector?.(".row-epg-progress");
+  if (typeof pct !== "number") {
+    if (bar) {
+      bar.hidden = true;
+    }
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement("progress");
+    bar.className = "row-epg-progress";
+    bar.max = 100;
+    body.appendChild(bar);
+  }
+  bar.value = pct;
+  bar.hidden = false;
 }
 
 function createRowBody(ch, primaryName, ctx) {
@@ -92,15 +123,13 @@ function createRowBody(ch, primaryName, ctx) {
 
   const sub = document.createElement("div");
   sub.className = "channel-row-sub";
-  const epgLine = ctx.formatNowEpg(ch.id);
-  if (epgLine) {
-    const bdi = document.createElement("bdi");
-    bdi.textContent = epgLine;
-    sub.appendChild(bdi);
-  } else {
-    sub.textContent = `${categoryLabel(ctx.lang, ch.category)} · ${String(ch.dialect || "multi").toUpperCase()}`;
-  }
+  fillRowSubContent(sub, ch, ctx);
   body.appendChild(sub);
+
+  const pct = ctx.getEpgProgress?.(ch.id);
+  if (typeof pct === "number") {
+    syncRowProgressBar(body, pct);
+  }
   return body;
 }
 
@@ -160,7 +189,7 @@ export function createChannelRow(ch, index, ctx) {
   const primaryName = normalizeSoraniDisplay(channelDisplayName(ch, ctx.lang));
   row.append(
     numEl,
-    createChannelLogo(ch, primaryName),
+    createChannelCrest(ch, primaryName),
     createRowBody(ch, primaryName, ctx),
     createRowEnd(ch, isPlaying, ctx)
   );
@@ -219,9 +248,7 @@ function resolveTabStopIndex(channels, focusedId, activeChannelId) {
   return activeIdx >= 0 ? activeIdx : 0;
 }
 
-/**
- * Render the full scrollable TV channel list, preserving scroll, focus, and roving tabindex.
- */
+/** Render the full scrollable TV channel list, preserving scroll, focus, and roving tabindex. */
 export function renderChannelList(listEl, channels, ctx) {
   const activeEl = typeof document !== "undefined" ? document.activeElement : null;
   const focusedId = listEl.contains?.(activeEl) ? activeEl?.dataset?.channelId : null;
@@ -273,9 +300,7 @@ function syncRowLiveDot(endEl, playing) {
   }
 }
 
-/**
- * Update `.is-playing` class, `aria-selected`, roving tabindex, and live dot on existing rows.
- */
+/** Update `.is-playing` class, `aria-selected`, roving tabindex, and live dot on existing rows. */
 export function syncListActiveRow(listEl, activeChannelId, shouldScroll = false) {
   const rows = listEl.querySelectorAll(".channel-row");
   let activeRow = null;
@@ -297,6 +322,32 @@ export function syncListActiveRow(listEl, activeChannelId, shouldScroll = false)
   }
 }
 
+/** Zero-flicker 60s in-place EPG snippet & progress refresh without tearing down rows. */
+export function refreshChannelListEpg(listEl, channels, ctx) {
+  if (!listEl?.querySelectorAll) {
+    return 0;
+  }
+  const byId = new Map();
+  for (const ch of channels || []) {
+    if (ch?.id) {
+      byId.set(ch.id, ch);
+    }
+  }
+  let updated = 0;
+  for (const row of listEl.querySelectorAll(".channel-row")) {
+    const ch = byId.get(row.dataset?.channelId);
+    const body = row.querySelector?.(".channel-row-body");
+    const sub = row.querySelector?.(".channel-row-sub");
+    if (!ch || !body || !sub) {
+      continue;
+    }
+    fillRowSubContent(sub, ch, ctx);
+    syncRowProgressBar(body, ctx.getEpgProgress?.(ch.id));
+    updated += 1;
+  }
+  return updated;
+}
+
 function formatPickerOptionLabel(ch, index, ctx) {
   const num = formatChannelNumber(index);
   const fav = ctx.favorites.has(ch.id) ? "★ " : "";
@@ -307,9 +358,7 @@ function formatPickerOptionLabel(ch, index, ctx) {
   return `${num} · ${fav}${primary}${secPart}`;
 }
 
-/**
- * Populate the instant quick-switch `<select id="channel-picker">` dropdown.
- */
+/** Populate the instant quick-switch `<select id="channel-picker">` dropdown. */
 export function renderChannelPicker(selectEl, channels, ctx) {
   selectEl.replaceChildren();
   if (!channels.length) {
@@ -350,9 +399,7 @@ export function renderChannelPicker(selectEl, channels, ctx) {
   });
 }
 
-/**
- * Populate a `<select>` element from `[value, label]` pairs.
- */
+/** Populate a `<select>` element from `[value, label]` pairs. */
 export function populateFilterSelect(selectEl, options, selectedValue) {
   selectEl.replaceChildren();
   for (const [value, label] of options) {
@@ -364,9 +411,7 @@ export function populateFilterSelect(selectEl, options, selectedValue) {
   }
 }
 
-/**
- * Render dialect and category filter dropdowns for the active catalog and language.
- */
+/** Render dialect and category filter dropdowns for the active catalog and language. */
 export function renderFilterControls(dialectSelect, categorySelect, channels, ctx) {
   const dialectOptions = [
     ["all", t(ctx.lang, "allDialects")],
@@ -386,9 +431,7 @@ export function renderFilterControls(dialectSelect, categorySelect, channels, ct
   return { dialect: ctx.dialect, category: validCategory };
 }
 
-/**
- * Filter channels by favorites, browser HLS capability, dialect, category, and search query.
- */
+/** Filter channels by favorites, browser HLS capability, dialect, category, and search query. */
 export function filterChannelList(channels, opts) {
   return channels.filter((ch) => {
     if (opts.favoritesOnly && !opts.favorites.has(ch.id)) {
@@ -407,9 +450,7 @@ export function filterChannelList(channels, opts) {
   });
 }
 
-/**
- * Handle ArrowUp / ArrowDown / Home / End navigation inside the channel listbox.
- */
+/** Handle ArrowUp / ArrowDown / Home / End navigation inside the channel listbox. */
 export function handleListKeydown(event, listEl) {
   const row = event.target?.closest?.(".channel-row");
   if (!row) {
@@ -439,9 +480,7 @@ export function handleListKeydown(event, listEl) {
   scrollRowIntoView(rows[nextIdx], listEl);
 }
 
-/**
- * Sync CH-/CH+ disabled state and `<select id="channel-picker">` options.
- */
+/** Sync CH-/CH+ disabled state and `<select id="channel-picker">` options. */
 export function syncQuickSwitcherControls(controls, list, ctx, forcePicker = true) {
   const onlyCurrent = list.length === 1 && ctx.isPlaying && ctx.activeChannel?.id === list[0].id;
   const zapDisabled = list.length === 0 || onlyCurrent;
@@ -453,9 +492,7 @@ export function syncQuickSwitcherControls(controls, list, ctx, forcePicker = tru
   }
 }
 
-/**
- * Handle Escape (clear/blur), Enter (play top match), and ArrowDown (jump to list) in search.
- */
+/** Handle Escape (clear/blur), Enter (play top match), and ArrowDown (jump to list) in search. */
 export function handleSearchInputKeydown(event, opts) {
   if (event.key === "Escape") {
     if (opts.getQuery()) {

@@ -137,3 +137,74 @@ export function formatLocalTime(ms) {
   const mm = String(date.getMinutes()).padStart(2, "0");
   return `${hh}:${mm}`;
 }
+
+/**
+ * Compute integer 0..100 elapsed percentage for an airing programme, or null if invalid.
+ *
+ * @param {{ startMs: number, stopMs: number } | null | undefined} programme
+ * @param {number} [nowMs]
+ * @returns {number | null}
+ */
+export function computeProgrammeProgress(programme, nowMs = Date.now()) {
+  if (!programme || typeof programme.startMs !== "number" || typeof programme.stopMs !== "number") {
+    return null;
+  }
+  const duration = programme.stopMs - programme.startMs;
+  if (duration <= 0) {
+    return null;
+  }
+  const pct = Math.round(((nowMs - programme.startMs) / duration) * 100);
+  return Math.max(0, Math.min(100, pct));
+}
+
+/**
+ * Return the currently airing and upcoming programmes for a channel (stopMs > nowMs).
+ *
+ * @param {Array<{ startMs: number, stopMs: number, titles: Record<string, string>, descs: Record<string, string> }> | undefined} programmes
+ * @param {number} [nowMs]
+ * @param {number} [limit]
+ */
+export function getChannelUpcoming(programmes, nowMs = Date.now(), limit = 12) {
+  if (!Array.isArray(programmes) || !programmes.length) {
+    return [];
+  }
+  const out = [];
+  for (const item of programmes) {
+    if (item && typeof item.stopMs === "number" && item.stopMs > nowMs) {
+      out.push(item);
+      if (out.length >= limit) {
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Build a live "On Now" snapshot across all EPG-equipped channels in catalog order.
+ *
+ * @param {Map<string, Array<any>>} epgByChannel
+ * @param {Array<Record<string, any>>} channels
+ * @param {number} [nowMs]
+ */
+export function getOnNowSnapshot(epgByChannel, channels, nowMs = Date.now()) {
+  if (!epgByChannel || !Array.isArray(channels)) {
+    return [];
+  }
+  const snapshot = [];
+  for (const channel of channels) {
+    if (!channel?.id) {
+      continue;
+    }
+    const { now, next } = findNowAndNext(epgByChannel.get(channel.id), nowMs);
+    if (now) {
+      snapshot.push({
+        channel,
+        now,
+        next,
+        progress: computeProgrammeProgress(now, nowMs),
+      });
+    }
+  }
+  return snapshot;
+}
