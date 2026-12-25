@@ -7,10 +7,10 @@
 import { applyChromeLabels, syncFavToggleChrome, t } from "./i18n.js";
 import { errLogAttachGlobalHandlers, errLogMountSettingsPanel } from "./error-log.js";
 import {
-  USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFavorites, userPrefsLoadFlag,
+  USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsGetTopViewedIds, userPrefsLoadFavorites, userPrefsLoadFlag,
   userPrefsLoadInitialDatasets, userPrefsLoadLang, userPrefsLoadLastChannel,
-  userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsQueryAppDom, userPrefsRecordRecent,
-  userPrefsRecordSwitch, userPrefsSaveFavorites, userPrefsSaveLang,
+  userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsLoadViewCounts, userPrefsQueryAppDom,
+  userPrefsRecordRecent, userPrefsRecordSwitch, userPrefsRecordView, userPrefsSaveFavorites, userPrefsSaveLang,
 } from "./user-prefs.js";
 import { StreamPlayer } from "./player.js";
 import {
@@ -43,6 +43,7 @@ const state = {
   syncedChannels: [], remoteSyncUrl: loadRemoteSyncUrl(),
   channels: [], epgByChannel: new Map(),
   favorites: userPrefsLoadFavorites(), recentIds: userPrefsLoadRecent(),
+  viewCounts: userPrefsLoadViewCounts(),
   previousChannelId: userPrefsLoadPreviousChannel(),
   query: "", dialect: "all", category: "all", favoritesOnly: false, browserReadyOnly: false,
   activeChannel: null, activeMode: "none", viewMode: "watch", authActive: false,
@@ -138,6 +139,9 @@ const channelWall = channelWallCreateController({
 
 const multiview = multiviewCreateController({
   rootEl: dom.multiviewStage, getLang: () => state.lang, getChannels: () => state.channels,
+  getTopViewedIds: () => userPrefsGetTopViewedIds(state.viewCounts),
+  getFavoriteIds: () => [...state.favorites],
+  getRecentIds: () => state.recentIds,
   onExpandChannel: selectAndReveal,
 });
 
@@ -294,6 +298,7 @@ function selectChannel(channel, mode, shouldScrollList = false) {
   const switched = userPrefsRecordSwitch(prevActiveId, channel.id, state.previousChannelId);
   state.previousChannelId = switched.previousChannelId;
   state.recentIds = userPrefsRecordRecent(state.recentIds, channel.id);
+  state.viewCounts = userPrefsRecordView(state.viewCounts, channel.id);
   state.activeChannel = channel;
   cinemaStage.hideError(); dom.playerStatus.hidden = true;
   state.activeMode = player.play(channel, mode);

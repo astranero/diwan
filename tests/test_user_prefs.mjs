@@ -2,14 +2,17 @@ import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import {
   USER_PREF_KEYS,
+  userPrefsGetTopViewedIds,
   userPrefsLoadFavorites,
   userPrefsLoadFlag,
   userPrefsLoadLang,
   userPrefsLoadLastChannel,
   userPrefsLoadPreviousChannel,
   userPrefsLoadRecent,
+  userPrefsLoadViewCounts,
   userPrefsRecordRecent,
   userPrefsRecordSwitch,
+  userPrefsRecordView,
   userPrefsSaveFavorites,
   userPrefsSaveFlag,
   userPrefsSaveLang,
@@ -147,6 +150,21 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     assert.equal(s2.previousChannelId, "ChA");
     assert.equal(userPrefsLoadLastChannel(), "ChB");
     assert.equal(userPrefsLoadPreviousChannel(), "ChA");
+
+    // View counts track most-viewed channels accurately in descending order
+    let counts = userPrefsLoadViewCounts();
+    assert.deepEqual(counts, {});
+    counts = userPrefsRecordView(counts, "AlJazeeraArabic.qa");
+    counts = userPrefsRecordView(counts, "Kurdistan24.iq");
+    counts = userPrefsRecordView(counts, "AlJazeeraArabic.qa");
+    counts = userPrefsRecordView(counts, "AlArabiya.ae");
+    counts = userPrefsRecordView(counts, "AlJazeeraArabic.qa");
+    counts = userPrefsRecordView(counts, "Kurdistan24.iq");
+    assert.deepEqual(userPrefsGetTopViewedIds(userPrefsLoadViewCounts(), 3), [
+      "AlJazeeraArabic.qa",
+      "Kurdistan24.iq",
+      "AlArabiya.ae",
+    ]);
 
     // Flags distinguish unset null from explicit true/false
     assert.equal(userPrefsLoadFlag(USER_PREF_KEYS.tvMode), null);

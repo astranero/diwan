@@ -16,8 +16,8 @@ import { userPrefsLoadMultiviewSlots, userPrefsSaveMultiviewSlots } from "./user
 export const MULTIVIEW_DEFAULT_IDS = [
   "RudawTV.iq",
   "Kurdistan24.iq",
+  "AlJazeeraArabic.qa",
   "KurdistanTV.iq",
-  "Channel8.iq",
 ];
 
 /** Return false on single-decoder Samsung Tizen hardware where 4 decoders are unsupported. */
@@ -32,8 +32,11 @@ function multiviewIsHlsCandidate(ch) {
   return Boolean(ch?.id && ch.hls_url && ch.native_ok && ch.browser_ok !== false);
 }
 
-/** Resolve 4 playable HLS channels for Multi-View from saved IDs, defaults, and catalog fallback. */
-export function multiviewResolveSlots(channels, savedIds = []) {
+/**
+ * Resolve 4 playable HLS channels by priority:
+ * manual pinned slots -> most-viewed -> favorites -> recently watched -> flagships -> catalog.
+ */
+export function multiviewResolveSlots(channels, savedIds = [], prefs = {}) {
   const playable = (Array.isArray(channels) ? channels : []).filter(multiviewIsHlsCandidate);
   const byId = new Map(playable.map((c) => [c.id, c]));
   const picked = [];
@@ -44,10 +47,36 @@ export function multiviewResolveSlots(channels, savedIds = []) {
       picked.push(ch);
     }
   };
-  for (const id of savedIds || []) { push(byId.get(id)); }
-  for (const id of MULTIVIEW_DEFAULT_IDS) { push(byId.get(id)); }
+  const priorityLists = [
+    savedIds,
+    prefs?.topViewedIds,
+    prefs?.favoriteIds,
+    prefs?.recentIds,
+    MULTIVIEW_DEFAULT_IDS,
+  ];
+  for (const list of priorityLists) {
+    for (const id of list || []) { push(byId.get(id)); }
+  }
   for (const ch of playable) { push(ch); }
   return picked;
+}
+
+/** Pick up to 4 random live playable HLS channels, preferring fresh ones not currently shown. */
+export function multiviewPickRandomSlots(channels, currentIds = [], count = 4, rng = Math.random) {
+  const playable = (Array.isArray(channels) ? channels : []).filter(multiviewIsHlsCandidate);
+  if (playable.length <= count) {
+    return [...playable];
+  }
+  const currentSet = new Set(Array.isArray(currentIds) ? currentIds : []);
+  const fresh = playable.filter((c) => !currentSet.has(c.id));
+  const pool = fresh.length >= count ? [...fresh] : [...playable];
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+  }
+  return pool.slice(0, count);
 }
 
 function multiviewCap720p(hls) {
@@ -320,16 +349,47 @@ function multiviewBuildCell(ch, idx, ctx) {
   return { cell, video, crestEl, audioBadge, nameEl, swapBtn, channel: ch, hls: null, mediaRecoveries: 0, netRecoveries: 0 };
 }
 
-function multiviewMountGrid(rootEl, state, opts, handlers) {
-  const lang = opts.getLang ? opts.getLang() : "ckb";
-  const resolved = multiviewResolveSlots(opts.getChannels ? opts.getChannels() : [], state.slotIds);
-  state.slotIds = resolved.map((c) => c.id);
+function multiviewCollectPrefs(opts) {
+  return {
+    topViewedIds: opts.getTopViewedIds ? opts.getTopViewedIds() : [],
+    favoriteIds: opts.getFavoriteIds ? opts.getFavoriteIds() : [],
+    recentIds: opts.getRecentIds ? opts.getRecentIds() : [],
+  };
+}
+
+function multiviewBuildBar(lang, handlers) {
   const bar = document.createElement("div");
   bar.className = "multiview-bar";
   const hint = document.createElement("span");
   hint.className = "multiview-hint";
   hint.textContent = t(lang, "quadAudioHint");
-  bar.appendChild(hint);
+
+  const actions = document.createElement("div");
+  actions.className = "multiview-bar-actions";
+  const topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "action-btn multiview-top-btn";
+  ktvIconSetButton(topBtn, "trending", t(lang, "quadTopBtn"), { title: t(lang, "quadTopBtn"), ariaLabel: t(lang, "quadTopBtn") });
+  topBtn.addEventListener("click", () => handlers.onLoadTop4?.());
+
+  const shuffleBtn = document.createElement("button");
+  shuffleBtn.type = "button";
+  shuffleBtn.className = "action-btn multiview-shuffle-btn";
+  ktvIconSetButton(shuffleBtn, "shuffle", t(lang, "quadShuffleBtn"), { title: t(lang, "quadShuffleBtn"), ariaLabel: t(lang, "quadShuffleBtn") });
+  shuffleBtn.addEventListener("click", () => handlers.onShuffle?.());
+
+  actions.append(topBtn, shuffleBtn);
+  bar.append(hint, actions);
+  return bar;
+}
+
+function multiviewMountGrid(rootEl, state, opts, handlers) {
+  const lang = opts.getLang ? opts.getLang() : "ckb";
+  const channels = opts.getChannels ? opts.getChannels() : [];
+  const pinned = state.manualPin ? state.slotIds : [];
+  const resolved = multiviewResolveSlots(channels, pinned, multiviewCollectPrefs(opts));
+  state.slotIds = resolved.map((c) => c.id);
+  const bar = multiviewBuildBar(lang, handlers);
 
   const grid = document.createElement("div");
   grid.className = "multiview-grid";
@@ -373,6 +433,17 @@ function multiviewApplySlotChannel(slot, channel, lang) {
   multiviewAttachStream(slot, channel);
 }
 
+function multiviewReplaceAllSlots(state, nextChannels, lang) {
+  if (!nextChannels.length || !state.slots.length) { return; }
+  state.slotIds = nextChannels.map((c) => c.id);
+  for (let i = 0; i < state.slots.length && i < nextChannels.length; i += 1) {
+    if (state.slots[i].channel?.id !== nextChannels[i].id) {
+      multiviewApplySlotChannel(state.slots[i], nextChannels[i], lang);
+    }
+  }
+  multiviewSyncAudioState(state, lang);
+}
+
 function multiviewSwapSlotState(state, idx, channel, opts) {
   const slot = state.slots[idx];
   if (!slot || !channel || slot.channel?.id === channel.id) { return; }
@@ -383,10 +454,39 @@ function multiviewSwapSlotState(state, idx, channel, opts) {
     state.slotIds[dupIdx] = prevChannel.id;
     multiviewApplySlotChannel(state.slots[dupIdx], prevChannel, lang);
   }
+  state.manualPin = true;
   state.slotIds[idx] = channel.id;
   userPrefsSaveMultiviewSlots(state.slotIds);
   multiviewApplySlotChannel(slot, channel, lang);
   multiviewSyncAudioState(state, lang);
+}
+
+function multiviewLoadTop4State(state, opts) {
+  state.manualPin = false;
+  userPrefsSaveMultiviewSlots([]);
+  const channels = opts.getChannels ? opts.getChannels() : [];
+  const top4 = multiviewResolveSlots(channels, [], multiviewCollectPrefs(opts));
+  multiviewReplaceAllSlots(state, top4, opts.getLang ? opts.getLang() : "ckb");
+}
+
+function multiviewShuffleSlotsState(state, opts) {
+  state.manualPin = false;
+  const channels = opts.getChannels ? opts.getChannels() : [];
+  const picked = multiviewPickRandomSlots(channels, state.slotIds, 4, opts.rng);
+  multiviewReplaceAllSlots(state, picked, opts.getLang ? opts.getLang() : "ckb");
+}
+
+function multiviewSetAudioFocusState(state, idx, opts) {
+  if (idx < 0 || idx >= state.slots.length) { return; }
+  state.audioIndex = idx;
+  multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
+}
+
+function multiviewExpandSlotState(rootEl, state, idx, opts) {
+  const ch = state.slots[idx]?.channel;
+  if (!ch) { return; }
+  multiviewUnmountState(rootEl, state);
+  opts.onExpandChannel?.(ch);
 }
 
 /**
@@ -394,34 +494,31 @@ function multiviewSwapSlotState(state, idx, channel, opts) {
  */
 export function multiviewCreateController(opts = {}) {
   const rootEl = opts.rootEl || null;
+  const savedPins = userPrefsLoadMultiviewSlots();
   const state = {
-    mounted: false, audioIndex: 0, slotIds: userPrefsLoadMultiviewSlots(), slots: [], pickerEl: null,
+    mounted: false, audioIndex: 0, manualPin: savedPins.length > 0, slotIds: savedPins, slots: [], pickerEl: null,
   };
   const closePicker = () => multiviewClosePickerState(state);
   const unmount = () => multiviewUnmountState(rootEl, state);
   const swapSlot = (idx, channel) => multiviewSwapSlotState(state, idx, channel, opts);
-  const setAudioFocus = (idx) => {
-    if (idx >= 0 && idx < state.slots.length) {
-      state.audioIndex = idx;
-      multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
-    }
-  };
+  const loadTop4 = () => multiviewLoadTop4State(state, opts);
+  const shuffleSlots = () => multiviewShuffleSlotsState(state, opts);
+  const setAudioFocus = (idx) => multiviewSetAudioFocusState(state, idx, opts);
   const mount = () => {
     if (!rootEl || !multiviewIsSupported()) { return false; }
     unmount();
     state.mounted = true;
     multiviewMountGrid(rootEl, state, opts, {
       onFocusAudio: setAudioFocus,
+      onLoadTop4: loadTop4,
+      onShuffle: shuffleSlots,
       onSwapClick: (idx) => multiviewBuildPicker(rootEl, state, idx, opts, swapSlot),
-      onExpandClick: (idx) => {
-        const ch = state.slots[idx]?.channel;
-        if (ch) { unmount(); opts.onExpandChannel?.(ch); }
-      },
+      onExpandClick: (idx) => multiviewExpandSlotState(rootEl, state, idx, opts),
     });
     return true;
   };
   return {
-    mount, unmount, setAudioFocus, swapSlot, closePicker,
+    mount, unmount, setAudioFocus, swapSlot, loadTop4, shuffleSlots, closePicker,
     isMounted: () => state.mounted,
     isPickerOpen: () => Boolean(state.pickerEl),
     getAudioIndex: () => state.audioIndex,

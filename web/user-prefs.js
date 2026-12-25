@@ -15,9 +15,11 @@ export const USER_PREF_KEYS = {
   tvMode: "kurdish_tv_mode",
   theaterMode: "kurdish_tv_theater_mode",
   multiviewSlots: "kurdish_tv_multiview_slots",
+  viewCounts: "kurdish_tv_view_counts",
 };
 
 const USER_PREFS_MAX_RECENT = 6;
+const USER_PREFS_MAX_VIEW_KEYS = 200;
 
 export function userPrefsRead(key) {
   try {
@@ -166,6 +168,52 @@ export function userPrefsSaveMultiviewSlots(slotIds) {
   }
   const clean = slotIds.filter((id) => typeof id === "string" && id.trim()).slice(0, 4);
   userPrefsWrite(USER_PREF_KEYS.multiviewSlots, JSON.stringify(clean));
+}
+
+export function userPrefsLoadViewCounts() {
+  try {
+    const parsed = JSON.parse(userPrefsRead(USER_PREF_KEYS.viewCounts) || "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {};
+    }
+    const clean = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      const id = typeof k === "string" ? k.trim() : "";
+      const n = Number(v);
+      if (id && Number.isFinite(n) && n > 0) {
+        clean[id] = Math.floor(n);
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+export function userPrefsRecordView(currentCounts, channelId) {
+  const id = typeof channelId === "string" ? channelId.trim() : "";
+  const base = currentCounts && typeof currentCounts === "object" ? { ...currentCounts } : {};
+  if (!id) {
+    return base;
+  }
+  base[id] = (Number(base[id]) || 0) + 1;
+  const entries = Object.entries(base)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, USER_PREFS_MAX_VIEW_KEYS);
+  const trimmed = Object.fromEntries(entries);
+  userPrefsWrite(USER_PREF_KEYS.viewCounts, JSON.stringify(trimmed));
+  return trimmed;
+}
+
+export function userPrefsGetTopViewedIds(counts, limit = 8) {
+  if (!counts || typeof counts !== "object") {
+    return [];
+  }
+  return Object.entries(counts)
+    .filter(([id, n]) => typeof id === "string" && id.trim() && Number(n) > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([id]) => id);
 }
 
 export function userPrefsLoadFlag(key) {

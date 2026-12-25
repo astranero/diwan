@@ -13,6 +13,7 @@ import {
   MULTIVIEW_DEFAULT_IDS,
   multiviewCreateController,
   multiviewIsSupported,
+  multiviewPickRandomSlots,
   multiviewResolveSlots,
 } from "../web/multiview.js";
 import { createTvRemoteController } from "../web/tv-remote.js";
@@ -498,7 +499,7 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
 
   it("runs 2x2 Multi-View with 720p cap, sole audio focus, channel swap, strict hls.js destroy, and Tizen avplay auto-hide", () => {
     const resolved = multiviewResolveSlots(SAMPLE_CATALOG, []);
-    assert.deepEqual(resolved.map((c) => c.id), MULTIVIEW_DEFAULT_IDS);
+    assert.deepEqual(resolved.map((c) => c.id), ["RudawTV.iq", "Kurdistan24.iq", "KurdistanTV.iq", "Channel8.iq"]);
 
     // Single-decoder Samsung Tizen webapis.avplay hides Multi-View
     globalThis.webapis = { avplay: {} };
@@ -575,6 +576,66 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     assert.deepEqual(expanded, ["KurdistanTV.iq"]);
     assert.equal(quad.isMounted(), false);
     assert.ok(createdHls.every((h) => h.destroyed === 1), "Exiting Multi-View must destroy every hls.js instance");
+  });
+
+  it("prioritizes most-viewed channels in Multi-View and supports Top 4 & Shuffle 4 header controls", () => {
+    const bigCatalog = [
+      ...SAMPLE_CATALOG,
+      { id: "AlJazeeraArabic.qa", name_en: "Al Jazeera Arabic", hls_url: "https://example.org/aj.m3u8", native_ok: true, browser_ok: true, category: "arabic" },
+      { id: "AlArabiya.ae", name_en: "Al Arabiya", hls_url: "https://example.org/aa.m3u8", native_ok: true, browser_ok: true, category: "arabic" },
+      { id: "AlHadath.sa", name_en: "Al Hadath", hls_url: "https://example.org/ah.m3u8", native_ok: true, browser_ok: true, category: "arabic" },
+      { id: "AVAMedia.iq", name_en: "AVA Media", hls_url: "https://example.org/ava.m3u8", native_ok: true, browser_ok: true, category: "general" },
+    ];
+    // Empty prefs default to Kurdish + Arabic flagships when present
+    const resolvedFlagship = multiviewResolveSlots(bigCatalog, []);
+    assert.deepEqual(resolvedFlagship.map((c) => c.id), MULTIVIEW_DEFAULT_IDS);
+
+    // Priority: pinned -> most-viewed -> favorites -> recent -> flagships
+    const resolvedTop = multiviewResolveSlots(bigCatalog, [], {
+      topViewedIds: ["AlHadath.sa", "AlArabiya.ae"],
+      favoriteIds: ["ZarokTV.tr"],
+      recentIds: ["AVAMedia.iq"],
+    });
+    assert.deepEqual(resolvedTop.map((c) => c.id), ["AlHadath.sa", "AlArabiya.ae", "ZarokTV.tr", "AVAMedia.iq"]);
+
+    // Shuffle 4 prefers fresh unseen channels when >= 8 playable channels exist
+    const current = ["RudawTV.iq", "Kurdistan24.iq", "AlJazeeraArabic.qa", "KurdistanTV.iq"];
+    const shuffled = multiviewPickRandomSlots(bigCatalog, current, 4, () => 0.42);
+    assert.equal(shuffled.length, 4);
+    assert.equal(new Set(shuffled.map((c) => c.id)).size, 4);
+    assert.ok(shuffled.every((c) => !current.includes(c.id)), "Shuffle 4 must pick fresh channels when enough unseen channels exist");
+
+    // Mount with Top 4 & Shuffle 4 buttons in .multiview-bar
+    globalThis.Hls = class BarFakeHls {
+      static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp", ERROR: "err" };
+      static isSupported() { return true; }
+      on() {}
+      attachMedia() {}
+      loadSource() {}
+      destroy() {}
+    };
+    const rootEl = createTestNode("section");
+    const quad = multiviewCreateController({
+      rootEl,
+      getLang: () => "en",
+      getChannels: () => bigCatalog,
+      getTopViewedIds: () => ["AlHadath.sa", "AlArabiya.ae", "ZarokTV.tr", "AVAMedia.iq"],
+      rng: () => 0.25,
+    });
+    assert.equal(quad.mount(), true);
+    assert.deepEqual(quad.getSlotIds(), ["AlHadath.sa", "AlArabiya.ae", "ZarokTV.tr", "AVAMedia.iq"]);
+
+    const shuffleBtn = rootEl.querySelector(".multiview-shuffle-btn");
+    const topBtn = rootEl.querySelector(".multiview-top-btn");
+    assert.ok(shuffleBtn && topBtn, "Multi-View bar must render Top 4 and Shuffle 4 buttons");
+
+    shuffleBtn.dispatch("click");
+    assert.equal(new Set(quad.getSlotIds()).size, 4);
+    assert.notDeepEqual(quad.getSlotIds(), ["AlHadath.sa", "AlArabiya.ae", "ZarokTV.tr", "AVAMedia.iq"]);
+
+    topBtn.dispatch("click");
+    assert.deepEqual(quad.getSlotIds(), ["AlHadath.sa", "AlArabiya.ae", "ZarokTV.tr", "AVAMedia.iq"]);
+    quad.unmount();
   });
 
   it("blocks fullscreen entry outside Watch mode via canFullscreen guard", () => {
