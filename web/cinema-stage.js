@@ -400,11 +400,24 @@ function cinemaStageSyncOverlays(ambient, controls, phase, isHls) {
   }
 }
 
+function cinemaStageNormalizeEls(raw = {}) {
+  return {
+    stage: raw.stage || raw.playerStage, hero: raw.hero || raw.cinemaHero,
+    heroActions: raw.heroActions, placeholder: raw.placeholder || raw.playerPlaceholder,
+    tuningOverlay: raw.tuningOverlay, tuningText: raw.tuningText,
+    signalPill: raw.signalPill, signalText: raw.signalText,
+    status: raw.status || raw.playerStatus, errorCard: raw.errorCard,
+    errorText: raw.errorText, errorActions: raw.errorActions,
+    ambientCanvas: raw.ambientCanvas, controlsRoot: raw.controlsRoot || raw.cinemaControlsRoot,
+    video: raw.video,
+  };
+}
+
 /**
  * Create the Cinema Stage controller for Hero, Spinner, Signal Pill, Ambient Glow, Controls & Swipe.
  */
 export function cinemaStageCreateController(opts) {
-  const els = opts.els || {};
+  const els = cinemaStageNormalizeEls(opts.els);
   const stageState = {
     signalTimer: null, lastTelemetry: null, isPlaying: false,
     phase: "idle", channel: null, errorKey: "", errorChannel: null,

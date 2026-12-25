@@ -221,3 +221,58 @@ export function epgGetNowProgress(epgByChannel, channelId, nowMs = Date.now()) {
   const { now } = findNowAndNext(epgByChannel?.get?.(channelId), nowMs);
   return computeProgrammeProgress(now, nowMs);
 }
+
+function epgBuildChannelGridBlocks(programmes, windowStartMs, windowEndMs, nowMs, totalSlots) {
+  const slotMs = 300000;
+  const blocks = [];
+  for (const prog of programmes || []) {
+    if (!prog || prog.stopMs <= windowStartMs || prog.startMs >= windowEndMs) { continue; }
+    const clippedStart = Math.max(prog.startMs, windowStartMs);
+    const clippedStop = Math.min(prog.stopMs, windowEndMs);
+    const startIdx = Math.floor((clippedStart - windowStartMs) / slotMs);
+    const endIdx = Math.ceil((clippedStop - windowStartMs) / slotMs);
+    const startCol = Math.max(1, Math.min(totalSlots, startIdx + 1));
+    const maxSpan = totalSlots - startCol + 1;
+    const spanCols = Math.max(1, Math.min(maxSpan, endIdx - startIdx));
+    blocks.push({
+      prog,
+      startCol,
+      spanCols,
+      isNow: prog.startMs <= nowMs && nowMs < prog.stopMs,
+    });
+  }
+  return blocks;
+}
+
+/**
+ * Build a Horizontal Time-Axis EPG matrix (default 4 hours = 48 five-minute CSS Grid columns).
+ */
+export function buildEpgTimeGridData(epgByChannel, channels, nowMs = Date.now(), hours = 4) {
+  const totalHours = Math.max(1, Math.min(4, Number(hours) || 4));
+  const totalSlots = totalHours * 12;
+  const slotMs = 300000;
+  const startDate = new Date(nowMs);
+  startDate.setMinutes(0, 0, 0);
+  const windowStartMs = startDate.getTime();
+  const windowEndMs = windowStartMs + totalSlots * slotMs;
+  const nowCol = Math.max(1, Math.min(totalSlots, Math.floor((nowMs - windowStartMs) / slotMs) + 1));
+
+  const hourHeaders = [];
+  for (let h = 0; h < totalHours; h += 1) {
+    hourHeaders.push({
+      col: h * 12 + 1,
+      span: 12,
+      label: formatLocalTime(windowStartMs + h * 3600000),
+    });
+  }
+
+  const rows = [];
+  for (const ch of channels || []) {
+    if (!ch?.id || !epgByChannel?.has?.(ch.id)) { continue; }
+    const blocks = epgBuildChannelGridBlocks(epgByChannel.get(ch.id), windowStartMs, windowEndMs, nowMs, totalSlots);
+    if (blocks.length) {
+      rows.push({ channel: ch, blocks });
+    }
+  }
+  return { windowStartMs, windowEndMs, totalSlots, nowCol, hourHeaders, rows };
+}

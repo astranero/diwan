@@ -8,12 +8,23 @@
 import { normalizeSoraniDisplay } from "./normalize.js";
 import { channelDisplayName, t } from "./i18n.js";
 import {
+  buildEpgTimeGridData,
   computeProgrammeProgress,
+  epgFormatNowSnippet,
+  epgGetNowProgress,
   formatLocalTime,
   getChannelUpcoming,
   getOnNowSnapshot,
+  parseXmltvDocument,
   pickLocalizedField,
 } from "./epg.js";
+import { createChannelCrest } from "./channel-grid.js";
+import { ktvIconSetButton } from "./icons.js";
+
+/** Thin EPG helpers exposed for orchestrator import-budget cleanliness. */
+export function epgGuideParseXmltv(xml) { return parseXmltvDocument(xml); }
+export function epgGuideFormatNow(map, id, lang) { return epgFormatNowSnippet(map, id, lang); }
+export function epgGuideGetProgress(map, id) { return epgGetNowProgress(map, id); }
 import {
   modalA11yBindTablist,
   modalA11yCreateFocusManager,
@@ -142,12 +153,148 @@ function epgGuideRenderOnNowTab(bodyEl, opts, nowMs, closeAndSelect) {
   }
 }
 
+function epgGuideRenderGridDetail(detailEl, selected, lang, onWatch) {
+  if (!selected) {
+    detailEl.hidden = true;
+    detailEl.replaceChildren();
+    return;
+  }
+  const { channel, prog } = selected;
+  detailEl.hidden = false;
+  const info = document.createElement("div");
+  info.className = "epg-grid-detail-copy";
+  const top = document.createElement("div");
+  top.className = "epg-grid-detail-top";
+  const chTitle = document.createElement("strong");
+  chTitle.textContent = normalizeSoraniDisplay(channelDisplayName(channel, lang));
+  top.append(chTitle, epgGuideTimeBdi(prog.startMs, prog.stopMs));
+
+  const showTitle = document.createElement("div");
+  showTitle.className = "epg-card-title";
+  showTitle.textContent = normalizeSoraniDisplay(pickLocalizedField(prog.titles, lang));
+  info.append(top, showTitle);
+
+  const desc = pickLocalizedField(prog.descs, lang);
+  if (desc) {
+    const p = document.createElement("p");
+    p.className = "epg-card-desc";
+    p.textContent = normalizeSoraniDisplay(desc);
+    info.appendChild(p);
+  }
+  const watchBtn = document.createElement("button");
+  watchBtn.type = "button";
+  watchBtn.className = "pill-btn active";
+  ktvIconSetButton(watchBtn, "play", t(lang, "epgWatchBtn"));
+  watchBtn.addEventListener("click", () => onWatch(channel));
+  detailEl.replaceChildren(info, watchBtn);
+}
+
+function epgGuideBuildTimeHeader(gridData, lang) {
+  const headRow = document.createElement("div");
+  headRow.className = "epg-grid-row epg-grid-header-row";
+  const corner = document.createElement("div");
+  corner.className = "epg-grid-ch-cell epg-grid-corner";
+  corner.textContent = t(lang, "epgNowLabel");
+
+  const track = document.createElement("div");
+  track.className = "epg-grid-track epg-grid-time-axis";
+  for (const h of gridData.hourHeaders) {
+    const slot = document.createElement("span");
+    slot.className = "epg-time-slot";
+    slot.dataset.gs = String(h.col);
+    slot.dataset.gw = String(h.span);
+    slot.setAttribute("dir", "ltr");
+    slot.textContent = h.label;
+    track.appendChild(slot);
+  }
+  const needle = document.createElement("span");
+  needle.className = "epg-now-needle";
+  needle.dataset.gs = String(gridData.nowCol);
+  needle.setAttribute("aria-hidden", "true");
+  track.appendChild(needle);
+  headRow.append(corner, track);
+  return headRow;
+}
+
+function epgGuideBuildGridRow(rowData, nowCol, lang, onSelectBlock, onWatchChannel) {
+  const row = document.createElement("div");
+  row.className = "epg-grid-row";
+  const chBtn = document.createElement("button");
+  chBtn.type = "button";
+  chBtn.className = "epg-grid-ch-cell epg-grid-ch-btn";
+  const primary = normalizeSoraniDisplay(channelDisplayName(rowData.channel, lang));
+  const chLabel = document.createElement("bdi");
+  chLabel.className = "epg-grid-ch-name";
+  chLabel.textContent = primary;
+  chBtn.append(createChannelCrest(rowData.channel, primary, "epg-grid-crest"), chLabel);
+  chBtn.addEventListener("click", () => onWatchChannel(rowData.channel));
+
+  const track = document.createElement("div");
+  track.className = "epg-grid-track";
+  for (const blk of rowData.blocks) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = blk.isNow ? "epg-grid-block is-now" : "epg-grid-block";
+    btn.dataset.gs = String(blk.startCol);
+    btn.dataset.gw = String(blk.spanCols);
+    const titleEl = document.createElement("bdi");
+    titleEl.className = "epg-grid-block-title";
+    titleEl.textContent = normalizeSoraniDisplay(pickLocalizedField(blk.prog.titles, lang));
+    const timeEl = document.createElement("bdi");
+    timeEl.className = "epg-grid-block-time";
+    timeEl.setAttribute("dir", "ltr");
+    timeEl.textContent = formatLocalTime(blk.prog.startMs);
+    btn.append(titleEl, timeEl);
+    btn.addEventListener("click", () => onSelectBlock({ channel: rowData.channel, prog: blk.prog }));
+    track.appendChild(btn);
+  }
+  const needle = document.createElement("span");
+  needle.className = "epg-now-needle";
+  needle.dataset.gs = String(nowCol);
+  needle.setAttribute("aria-hidden", "true");
+  track.appendChild(needle);
+  row.append(chBtn, track);
+  return row;
+}
+
+function epgGuideRenderGridTab(bodyEl, guideState, opts, nowMs, closeAndSelect) {
+  const lang = opts.getLang();
+  const gridData = buildEpgTimeGridData(opts.getEpgByChannel(), opts.getChannels(), nowMs, 4);
+  if (!gridData.rows.length) {
+    const msg = document.createElement("p");
+    msg.className = "ktv-muted";
+    msg.textContent = t(lang, "epgNoOnNow");
+    bodyEl.appendChild(msg);
+    return;
+  }
+  const detailEl = document.createElement("div");
+  detailEl.className = "epg-grid-detail";
+  epgGuideRenderGridDetail(detailEl, guideState.selectedGridProg, lang, closeAndSelect);
+
+  const wrap = document.createElement("div");
+  wrap.className = "epg-grid-wrap";
+  const matrix = document.createElement("div");
+  matrix.className = "epg-grid-matrix";
+  matrix.appendChild(epgGuideBuildTimeHeader(gridData, lang));
+  for (const rowData of gridData.rows) {
+    matrix.appendChild(
+      epgGuideBuildGridRow(rowData, gridData.nowCol, lang, (picked) => {
+        guideState.selectedGridProg = picked;
+        epgGuideRenderGridDetail(detailEl, picked, lang, closeAndSelect);
+      }, closeAndSelect)
+    );
+  }
+  wrap.appendChild(matrix);
+  bodyEl.append(detailEl, wrap);
+}
+
 function epgGuideBuildTabs(activeTab, lang, onSwitchTab) {
   const tabs = document.createElement("div");
-  tabs.className = "drawer-tabs";
+  tabs.className = "drawer-tabs drawer-tabs-3";
   const defs = [
     ["channel", t(lang, "epgTabChannel")],
     ["onNow", t(lang, "epgTabOnNow")],
+    ["grid", t(lang, "epgGridTab")],
   ];
   for (const [id, label] of defs) {
     const btn = document.createElement("button");
@@ -171,6 +318,11 @@ function epgGuideRenderDrawer(drawerEl, guideState, opts, nowMs, actions) {
   }
   const lang = opts.getLang();
   const active = opts.getActiveChannel();
+  if (guideState.activeTab === "grid") {
+    drawerEl.classList?.add("is-wide-grid");
+  } else {
+    drawerEl.classList?.remove("is-wide-grid");
+  }
   const head = document.createElement("div");
   head.className = "drawer-head";
   const h2 = document.createElement("h2");
@@ -180,7 +332,7 @@ function epgGuideRenderDrawer(drawerEl, guideState, opts, nowMs, actions) {
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "action-btn";
-  closeBtn.textContent = t(lang, "closeBtn");
+  ktvIconSetButton(closeBtn, "close", t(lang, "closeBtn"));
   closeBtn.addEventListener("click", actions.close);
   head.append(h2, closeBtn);
 
@@ -190,6 +342,8 @@ function epgGuideRenderDrawer(drawerEl, guideState, opts, nowMs, actions) {
   body.setAttribute("role", "tabpanel");
   if (guideState.activeTab === "channel") {
     epgGuideRenderChannelTab(body, guideState, opts, nowMs, () => actions.switchTab("onNow"));
+  } else if (guideState.activeTab === "grid") {
+    epgGuideRenderGridTab(body, guideState, opts, nowMs, actions.selectChannel);
   } else {
     epgGuideRenderOnNowTab(body, opts, nowMs, actions.selectChannel);
   }
@@ -224,14 +378,16 @@ function epgGuideHandleKeydown(event, guideState, drawerEl, onClose) {
 export function epgGuideCreateController(opts) {
   const drawerEl = opts.drawerEl;
   const focusMgr = modalA11yCreateFocusManager();
-  const guideState = { isOpen: false, activeTab: "onNow" };
+  const guideState = { isOpen: false, activeTab: "onNow", selectedGridProg: null };
   const getNowMs = () => (typeof opts.getNowMs === "function" ? opts.getNowMs() : Date.now());
   const onKeydown = (event) => epgGuideHandleKeydown(event, guideState, drawerEl, close);
 
   const close = () => {
     if (!guideState.isOpen) { return; }
     guideState.isOpen = false;
+    guideState.selectedGridProg = null;
     drawerEl.hidden = true;
+    drawerEl.classList?.remove("is-wide-grid");
     drawerEl.replaceChildren();
     document.removeEventListener("keydown", onKeydown);
     focusMgr.restore(opts.triggerEl);

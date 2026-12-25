@@ -47,6 +47,7 @@ ORDERED_WEB_MODULES = (
     "modal-a11y.js",
     "player.js",
     "channel-grid.js",
+    "channel-wall.js",
     "discovery-bar.js",
     "epg-guide.js",
     "ambient-glow.js",
