@@ -253,7 +253,9 @@ function cinemaCtrlBindStageEvents(ctx) {
     }
   });
   videoEl?.addEventListener?.("play", () => actions.sync());
+  videoEl?.addEventListener?.("playing", () => actions.sync());
   videoEl?.addEventListener?.("pause", () => { actions.sync(); actions.reveal(); });
+  videoEl?.addEventListener?.("ended", () => { actions.sync(); actions.reveal(); });
   videoEl?.addEventListener?.("volumechange", () => actions.sync());
 }
 

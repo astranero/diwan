@@ -78,11 +78,36 @@ export class StreamPlayer {
     return clamped;
   }
 
-  /** Toggle Play/Pause on the active HLS video element; returns true if playing. */
+  _seekToLiveEdge() {
+    const syncPos = Number(this.hlsInstance?.liveSyncPosition);
+    if (Number.isFinite(syncPos) && syncPos > 0 && Math.abs(syncPos - Number(this.videoEl.currentTime || 0)) > 2) {
+      try { this.videoEl.currentTime = syncPos; } catch { /* ignore unseekable range */ }
+      return;
+    }
+    const seekable = this.videoEl?.seekable;
+    if (seekable && seekable.length > 0) {
+      const endPos = Number(seekable.end(seekable.length - 1));
+      if (Number.isFinite(endPos) && endPos > Number(this.videoEl.currentTime || 0) + 3) {
+        try { this.videoEl.currentTime = Math.max(0, endPos - 1); } catch { /* ignore */ }
+      }
+    }
+  }
+
+  /** Toggle Play/Pause on the active HLS video element; jumps back to live edge or retries if detached. */
   togglePlayPause() {
+    if (this.activeMode === "none" && this.activeChannel) {
+      return this.retry() === "hls";
+    }
     if (this.activeMode !== "hls" || this.videoEl.hidden) { return false; }
     if (this.videoEl.paused) {
-      Promise.resolve(this.videoEl.play()).catch(() => {});
+      if (!this.hlsInstance && !this.videoEl.src && !globalThis.__KTV_TV_ADAPTER__ && this.activeChannel) {
+        return this.retry() === "hls";
+      }
+      this._seekToLiveEdge();
+      if (typeof this.hlsInstance?.startLoad === "function") {
+        this.hlsInstance.startLoad();
+      }
+      this._playVideoWithRecovery(this.activeHlsUrl);
       return true;
     }
     this.videoEl.pause();
@@ -370,6 +395,9 @@ export class StreamPlayer {
     if (restUrls.length > 0) {
       this._playHlsQueue(channel, restUrls);
     } else {
+      this.activeMode = "none";
+      this._updateUnmuteButton();
+      this._updateCastButton();
       this.onStateChange?.("error", { key: "streamError", channel });
       this.onError("streamError");
     }

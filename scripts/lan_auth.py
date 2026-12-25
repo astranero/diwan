@@ -133,9 +133,9 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
     "en": {
         "lang": "en",
         "dir": "ltr",
-        "title": "Kurd TV — Family Access",
+        "title": "Diwan — Family Access",
         "badge": "LIVE TV · KURDISH & ARABIC",
-        "heading": "Kurd TV",
+        "heading": "Diwan",
         "subtitle": "Private family live television",
         "placeholder": "Enter household passphrase",
         "submit": "Sign In",
@@ -145,9 +145,9 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
     "ckb": {
         "lang": "ckb",
         "dir": "rtl",
-        "title": "کورد تیڤی — چوونەژوورەوە",
+        "title": "دیوان — چوونەژوورەوە",
         "badge": "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
-        "heading": "کورد تیڤی",
+        "heading": "دیوان",
         "subtitle": "تەلەڤیزیۆنی تایبەتی خێزانی",
         "placeholder": "وشەی نهێنی بنووسە",
         "submit": "چوونەژوورەوە",
@@ -157,9 +157,9 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
     "kmr": {
         "lang": "kmr",
         "dir": "ltr",
-        "title": "Kurd TV — Têketina Malbatî",
+        "title": "Dîwan — Têketina Malbatî",
         "badge": "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
-        "heading": "Kurd TV",
+        "heading": "Dîwan",
         "subtitle": "Televîzyona zindî ya taybet ji bo malbatê",
         "placeholder": "Şîfreya malbatê binivîse",
         "submit": "Têkeve",
@@ -211,7 +211,7 @@ def render_login_html(has_error: bool, lang_code: str = "en") -> bytes:
   <main class="login-card">
     <nav class="login-lang-nav" aria-label="Language">{tabs_html}</nav>
     <div class="login-crest-wrap">
-      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Kurd TV">
+      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Diwan">
     </div>
     <p class="login-badge">{copy['badge']}</p>
     <h1>{copy['heading']}</h1>

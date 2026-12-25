@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://kurdishtv.personal/KurdTV" version="2.0.0" viewmodes="maximized">
   <tizen:application id="krdtv00001.KurdTV" package="krdtv00001" required_version="5.0"/>
-  <author>Kurd TV Personal</author>
+  <author>Diwan Family TV</author>
   <content src="index.html"/>
-  <description>Zero-billing personal household Kurdish Live TV portal (Sorani RTL / Kurmanji LTR).</description>
+  <description>Zero-billing family Live TV portal for Kurdish, Arabic &amp; World channels (Sorani RTL / Kurmanji LTR / English).</description>
   <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
   <icon src="icon.png"/>
-  <name>Kurd TV</name>
+  <name>Diwan</name>
   <access origin="*" subdomains="true"/>
   <tizen:privilege name="http://tizen.org/privilege/internet"/>
   <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>

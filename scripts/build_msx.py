@@ -100,7 +100,7 @@ def build_msx_documents(
     regional_and_extras = packs.get("kurdistan_regional", []) + extra_core
 
     pages = {
-        "kurdish.json": _build_content_page("Kurdish Live TV · کورد تیڤی", kurdish_channels),
+        "kurdish.json": _build_content_page("Diwan · Kurdish · دیوان", kurdish_channels),
         "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", packs.get("arabic_mbc_iraq", [])),
         "turkish.json": _build_content_page("Turkish FTA", packs.get("turkish_fta", [])),
         "world.json": _build_content_page("World News, Kids & Docs", packs.get("world_news_kids_docs", [])),
@@ -118,13 +118,13 @@ def build_msx_documents(
 
     return {
         "start.json": {
-            "name": "Kurd TV — کورد تیڤی",
+            "name": "Diwan — دیوان",
             "version": "2.0.0",
             "parameter": f"menu:{prefix}/menu.json",
             "welcome": "none",
         },
         "menu.json": {
-            "headline": "Kurd TV · کورد تیڤی",
+            "headline": "Diwan · دیوان",
             "menu": menu_entries,
         },
         **pages,

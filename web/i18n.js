@@ -12,8 +12,8 @@ export const SUPPORTED_LANGS = {
 
 const MESSAGES = {
   ckb: {
-    appTitle: "کورد تیڤی — پەخشی ڕاستەوخۆ",
-    appSubtitle: "پلاتفۆرمی تایبەتی خێزانی بەبێ بەشداریکردن",
+    appTitle: "دیوان — پەخشی ڕاستەوخۆ",
+    appSubtitle: "تەلەڤیزیۆنی تایبەتی خێزانی — کوردی، عەرەبی و جیهانی",
     searchPlaceholder: "گەڕان... (ڕووداو، الجزيرة، العربية)",
     allDialects: "هەموو زاراوەکان", dialectCkb: "سۆرانی", dialectKmr: "کرمانجی",
     dialectZza: "کرمانجکی / زازاکی", dialectMulti: "فرەزاراوە",
@@ -103,8 +103,8 @@ const MESSAGES = {
     modalSyncFailed: "هاوکاتکردنی دوور سەرکەوتوو نەبوو: {error}",
   },
   kmr: {
-    appTitle: "Kurd TV — Weşana Zindî",
-    appSubtitle: "Platforma şexsî ya bêpere ji bo malbatê",
+    appTitle: "Dîwan — Weşana Zindî",
+    appSubtitle: "Televîzyona zindî ya malbatê — Kurdî, Erebî û Cîhanî",
     searchPlaceholder: "Bigere... (Rûdaw, Al Jazeera, Al Arabiya)",
     allDialects: "Hemû Zarava", dialectCkb: "Soranî", dialectKmr: "Kurmancî",
     dialectZza: "Kirmanckî / Zazakî", dialectMulti: "Pirzarava",
@@ -194,8 +194,8 @@ const MESSAGES = {
     modalSyncFailed: "Hevdemkirina dûr têk çû: {error}",
   },
   en: {
-    appTitle: "Kurd TV — Personal Live TV",
-    appSubtitle: "Zero-billing household Kurdish TV portal",
+    appTitle: "Diwan — Live TV",
+    appSubtitle: "Private family live television — Kurdish, Arabic & World",
     searchPlaceholder: "Search... (Rudaw, Al Jazeera, Al Arabiya)",
     allDialects: "All Dialects", dialectCkb: "Sorani", dialectKmr: "Kurmanji",
     dialectZza: "Kirmanckî / Zazakî", dialectMulti: "Multi-dialect",

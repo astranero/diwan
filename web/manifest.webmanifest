@@ -1,7 +1,7 @@
 {
-  "name": "Kurd TV — Personal Live TV",
-  "short_name": "Kurd TV",
-  "description": "Zero-billing household dual-script Kurdish Live TV PWA (Sorani RTL / Kurmanji LTR).",
+  "name": "Diwan — Family Live TV",
+  "short_name": "Diwan",
+  "description": "Zero-billing family Live TV for Kurdish, Arabic & World channels (Sorani RTL / Kurmanji LTR / English).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

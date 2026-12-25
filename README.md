@@ -1,4 +1,4 @@
-# Kurd TV Personal — Zero-Billing Kurdish Live TV Platform
+# Diwan (دیوان) — Zero-Billing Family Live TV Platform
 
 A **$0/month, zero-credit-card, strictly personal/household** Live TV platform delivering **37 live verified Kurdish HLS channels + opt-in free legal Starter Packs** (official MBC family, Iraqi & Arabic FTA, Turkish FTA, Kurdistan Regional Syriac/Assyrian, and World News/Kids/Docs) with **strictly zero dead entries**:
 

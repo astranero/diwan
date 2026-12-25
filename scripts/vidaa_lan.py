@@ -496,7 +496,7 @@ def create_lan_server(
 def format_banner(lan_ip: str, port: int, devices: list[DiscoveredDevice], *, discover_only: bool = False) -> str:
     """Format startup discovery summary and ready-to-open TV URLs."""
     lines = [
-        "=== Kurd TV — Hisense VIDAA OS 9.0 Same-Wi-Fi Helper ===",
+        "=== Diwan — Hisense VIDAA OS 9.0 Same-Wi-Fi Helper ===",
         f"Local Mac LAN IPv4 : {lan_ip}",
     ]
     if devices:

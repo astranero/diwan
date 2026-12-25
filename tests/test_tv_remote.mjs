@@ -506,10 +506,10 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     }
   });
 
-  it("includes all Cinema modules & fonts in Service Worker shell cache v11, keeps #fullscreen-btn accessible, and sizes Multi-View picker rows", () => {
+  it("includes all Cinema modules & fonts in Service Worker shell cache v12, keeps #fullscreen-btn accessible, and sizes Multi-View picker rows", () => {
     const swPath = path.resolve(import.meta.dirname, "../web/sw.js");
     const swText = fs.readFileSync(swPath, "utf-8");
-    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v11"'));
+    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v12"'));
     for (const asset of [
       "./icons.js",
       "./error-log.js",

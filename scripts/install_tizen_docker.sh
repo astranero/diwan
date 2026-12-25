@@ -82,5 +82,5 @@ docker run --rm --platform linux/amd64 \
     TARGET_NAME="$(sdb devices | awk -v ip="${TV_IP}:26101" '\''$1 == ip && $3 != "" { print $3; exit }'\'')"
     INSTALL_TARGET="${TARGET_NAME:-${TV_IP}:26101}"
     tizen install -n "$(basename "$SIGNED")" -t "$INSTALL_TARGET" -- /work
-    echo "SUCCESS: Kurd TV installed on Samsung TV (${INSTALL_TARGET})!"
+    echo "SUCCESS: Diwan installed on Samsung TV (${INSTALL_TARGET})!"
   '

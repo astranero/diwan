@@ -322,22 +322,22 @@ function handleLogoutRequest(request, isHttps, hasPassphrase) {
 
 const LOGIN_COPY = {
   en: {
-    lang: "en", dir: "ltr", title: "Kurd TV — Family Access", badge: "LIVE TV · KURDISH & ARABIC",
-    heading: "Kurd TV", subtitle: "Private family live television",
+    lang: "en", dir: "ltr", title: "Diwan — Family Access", badge: "LIVE TV · KURDISH & ARABIC",
+    heading: "Diwan", subtitle: "Private family live television",
     placeholder: "Enter household passphrase", submit: "Sign In",
     error: "Incorrect passphrase. Please try again.",
     persist: "Stays signed in on this TV across stops & restarts until browser memory is cleared.",
   },
   ckb: {
-    lang: "ckb", dir: "rtl", title: "کورد تیڤی — چوونەژوورەوە", badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
-    heading: "کورد تیڤی", subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
+    lang: "ckb", dir: "rtl", title: "دیوان — چوونەژوورەوە", badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
+    heading: "دیوان", subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
     placeholder: "وشەی نهێنی بنووسە", submit: "چوونەژوورەوە",
     error: "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
     persist: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
   },
   kmr: {
-    lang: "kmr", dir: "ltr", title: "Kurd TV — Têketina Malbatî", badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
-    heading: "Kurd TV", subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
+    lang: "kmr", dir: "ltr", title: "Dîwan — Têketina Malbatî", badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
+    heading: "Dîwan", subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
     placeholder: "Şîfreya malbatê binivîse", submit: "Têkeve",
     error: "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
     persist: "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
@@ -394,7 +394,7 @@ function renderLoginHtml(hasError, langCode = "en") {
   <main class="login-card">
     <nav class="login-lang-nav" aria-label="Language">${langLinks}</nav>
     <div class="login-crest-wrap">
-      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Kurd TV">
+      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Diwan">
     </div>
     <p class="login-badge">${copy.badge}</p>
     <h1>${copy.heading}</h1>

@@ -509,6 +509,44 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
       if (prevStorage === undefined) { delete globalThis.localStorage; } else { globalThis.localStorage = prevStorage; }
     }
   });
+
+  it("jumps back to live edge on Play resume and retries cleanly when resuming after a failed stream", () => {
+    let startLoadCalls = 0;
+    let loadCount = 0;
+    globalThis.Hls = class ResumeFakeHls {
+      static Events = { MANIFEST_PARSED: "manifestParsed", ERROR: "error" };
+      static ErrorTypes = { MEDIA_ERROR: "mediaError", NETWORK_ERROR: "networkError" };
+      static isSupported() { return true; }
+      constructor() { this.liveSyncPosition = 240; }
+      loadSource() { loadCount += 1; }
+      attachMedia() {}
+      startLoad() { startLoadCalls += 1; }
+      on() {}
+      destroy() {}
+    };
+    const dom = createFakeDom("");
+    dom.videoEl.paused = false;
+    dom.videoEl.currentTime = 120;
+    const player = new StreamPlayer({ ...dom, onError: () => {} });
+
+    const ch = { id: "K24.iq", hls_url: "https://cdn.example.org/k24.m3u8", native_ok: true, browser_ok: true };
+    player.play(ch);
+    assert.equal(loadCount, 1);
+
+    // Pause, then resume -> seeks to liveSyncPosition (240) and calls hls.startLoad()
+    assert.equal(player.togglePlayPause(), false);
+    dom.videoEl.paused = true;
+    assert.equal(player.togglePlayPause(), true);
+    assert.equal(dom.videoEl.currentTime, 240);
+    assert.equal(startLoadCalls, 1);
+
+    // After total failover exhaustion, activeMode resets to "none" and Play cleanly retries
+    player._failoverHls(ch, []);
+    assert.equal(player.activeMode, "none");
+    assert.equal(player.togglePlayPause(), true);
+    assert.equal(loadCount, 2);
+    player.stop();
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {

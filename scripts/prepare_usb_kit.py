@@ -44,7 +44,7 @@ def _count_live_channels(dist_dir: Path) -> tuple[int, int]:
 
 SETUP_GUIDE_TEMPLATE = """======================================================================
 KURD TV — PARENTS' SMART TV SETUP KIT ({core} Kurdish + {pack} Free Legal = {total} Live Channels)
-کورد تیڤی — ڕێنمایی دامەزراندن لەسەر تەلەفزیۆنی سامسۆنگ
+دیوان — ڕێنمایی دامەزراندن لەسەر تەلەفزیۆنی سامسۆنگ
 ======================================================================
 
 Files in this folder (0 dead entries — all live verified H.264 + AAC):
@@ -84,7 +84,7 @@ Steps at your parents' house:
      ./install_tizen_docker.sh <PARENTS_TV_IP> ./kurdish-tv.wgt
 4. First run detects your parents' TV DUID and stores certs safely in
    ~/.kurdish-tv-tizen-certs/ (outside Google Drive).
-5. Remote keys inside Kurd TV:
+5. Remote keys inside Diwan:
    - Arrows + Enter : Browse & play channels (Sorani RTL / Kurmanji LTR)
    - Ch+ / Ch-      : Instant channel zapping with bilingual OSD
    - Red Button     : Fullscreen toggle
