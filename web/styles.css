@@ -2956,6 +2956,66 @@ html[dir="rtl"] .wall-search-field {
   color: rgba(148, 163, 184, 0.92);
 }
 
+/* ---------- Settings Diagnostics & Error Log ---------- */
+.diag-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.diag-count-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(245, 184, 24, 0.14);
+  border: 1px solid rgba(245, 184, 24, 0.34);
+  color: var(--accent-strong);
+}
+
+.diag-log-list {
+  margin-top: 0.55rem;
+  max-height: 180px;
+  overflow-y: auto;
+  display: grid;
+  grid-gap: 0.38rem;
+}
+
+.diag-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.diag-row {
+  padding: 0.48rem 0.62rem;
+  border-radius: 10px;
+  background: rgba(6, 10, 18, 0.75);
+  border: 1px solid var(--border);
+}
+
+.diag-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+  margin-bottom: 0.2rem;
+}
+
+.diag-ch {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.diag-detail {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
 /* ---------- Modal (+ Add Channels) z-index: 70 ---------- */
 .ktv-modal-backdrop {
   position: fixed;

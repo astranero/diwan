@@ -5,6 +5,7 @@
  */
 
 import { applyChromeLabels, syncFavToggleChrome, t } from "./i18n.js";
+import { errLogAttachGlobalHandlers, errLogMountSettingsPanel } from "./error-log.js";
 import {
   USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFavorites, userPrefsLoadFlag,
   userPrefsLoadInitialDatasets, userPrefsLoadLang, userPrefsLoadLastChannel,
@@ -450,8 +451,22 @@ function startPeriodicRefresh() {
 
 async function init() {
   if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
+  const diagPanel = errLogMountSettingsPanel({
+    list: dom.diagLogList, count: dom.settingsDiagCount, status: dom.diagStatus,
+    copyBtn: dom.diagCopyBtn, downloadBtn: dom.diagDownloadBtn, clearBtn: dom.diagClearBtn,
+  }, {
+    getLang: () => state.lang,
+    getContext: () => ({
+      activeChannel: state.activeChannel?.id || "", viewMode: state.viewMode,
+      enabledPacks: [...state.enabledPacks], channelCount: state.channels.length,
+    }),
+  });
+  errLogAttachGlobalHandlers(() => ({
+    channelId: state.activeChannel?.id || "", channelName: state.activeChannel?.name_en || "",
+  }));
   bindFilterEvents(); bindPlayerEvents(); bindRemoteControllers();
   applyTvMode(state.tvMode, false); applyLanguageDirection(state.lang);
+  diagPanel.render();
   globalThis.__KTV_APP__ = {
     zapChannel, recallLastChannel, closeTopOverlay,
     toggleFullscreen: () => tvRemote?.toggleFullscreen(), syncFullscreenButton: () => tvRemote?.syncButton(),

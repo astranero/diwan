@@ -125,6 +125,11 @@ function multiviewAttachUrlQueue(slot, channel, urls) {
       lowLatencyMode: false,
       capLevelToPlayerSize: true,
       backBufferLength: 15,
+      xhrSetup: (xhr, reqUrl) => {
+        if (typeof reqUrl === "string" && /^https:\/\/hlspackager\.akamaized\.net\//i.test(reqUrl) && !reqUrl.includes("?") && /\.m3u8$/i.test(reqUrl)) {
+          xhr.open("GET", `${reqUrl}?_ktv=${Date.now()}`, true);
+        }
+      },
     });
     slot.hls = hls;
     const maEvt = HlsCtor.Events?.MEDIA_ATTACHED;

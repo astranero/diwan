@@ -42,6 +42,7 @@ ORDERED_WEB_MODULES = (
     "normalize.js",
     "icons.js",
     "i18n.js",
+    "error-log.js",
     "epg.js",
     "user-prefs.js",
     "modal-a11y.js",

@@ -16,6 +16,8 @@ from email.utils import formatdate
 import hashlib
 import hmac
 from http import HTTPStatus
+import json
+from pathlib import Path
 import re
 import secrets
 import sys
@@ -39,6 +41,8 @@ PUBLIC_EXACT_PATHS = frozenset({
 PUBLIC_PREFIXES = ("/icons/", "/assets/fonts/")
 SESSION_RENEW_PATHS = frozenset({"/", "/index.html"})
 MAX_AUTH_POST_BYTES = 4096
+LOCAL_ERROR_LOG_PATH = Path("/tmp/kurdish-tv-errors.jsonl")
+MAX_LOCAL_LOG_LINES = 500
 
 
 def is_public_auth_path(pathname: str) -> bool:
@@ -246,56 +250,145 @@ def _send_redirect(handler: Any, location: str, status: int, *, set_cookie: str 
     handler.end_headers()
 
 
-def handle_lan_auth_get(handler: Any, pathname: str, passphrase: str, signing_secret: str) -> tuple[bool, str | None]:
-    """Enforce optional LAN login gate on GET/HEAD; returns (handled, renewal_cookie)."""
+def _read_bounded_post_body(handler: Any) -> str | None:
+    """Read a bounded UTF-8 POST body or write 400/413 and return None."""
+    raw_len = (handler.headers.get("Content-Length") or "0").strip()
+    if not raw_len.isdigit():
+        handler.send_error(HTTPStatus.BAD_REQUEST, "Invalid Content-Length")
+        return None
+    length = int(raw_len)
+    if length < 0 or length > MAX_AUTH_POST_BYTES:
+        handler.send_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Payload too large")
+        return None
+    return handler.rfile.read(length).decode("utf-8", errors="replace")
+
+
+def _append_local_error_log(raw_json: str, log_path: Path = LOCAL_ERROR_LOG_PATH) -> bool:
+    """Validate and append a sanitized client error JSON line to /tmp (outside Google Drive)."""
+    try:
+        parsed = json.loads(raw_json)
+    except json.JSONDecodeError:
+        return False
+    if not isinstance(parsed, dict):
+        return False
+    record = {
+        "ts": str(parsed.get("ts") or "")[:40],
+        "kind": str(parsed.get("kind") or "runtime_error")[:40],
+        "channelId": str(parsed.get("channelId") or "")[:64],
+        "channelName": str(parsed.get("channelName") or "")[:80],
+        "detail": str(parsed.get("detail") or "")[:260],
+        "meta": parsed.get("meta") if isinstance(parsed.get("meta"), dict) else {},
+    }
+    try:
+        existing = log_path.read_text(encoding="utf-8", errors="replace").splitlines() if log_path.is_file() else []
+        existing.append(json.dumps(record, ensure_ascii=False))
+        log_path.write_text("\n".join(existing[-MAX_LOCAL_LOG_LINES:]) + "\n", encoding="utf-8")
+        return True
+    except OSError:
+        return False
+
+
+def _serve_local_error_log(handler: Any, log_path: Path = LOCAL_ERROR_LOG_PATH) -> None:
+    """Serve stored client diagnostics JSON array from /tmp."""
+    entries: list[Any] = []
+    if log_path.is_file():
+        for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-150:]:
+            try:
+                entries.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    payload = json.dumps({"count": len(entries), "entries": entries}, ensure_ascii=False, indent=2).encode("utf-8")
+    handler.send_response(HTTPStatus.OK)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Content-Length", str(len(payload)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    if handler.command != "HEAD":
+        handler.wfile.write(payload)
+
+
+def _is_authenticated_request(handler: Any, passphrase: str, signing_secret: str) -> tuple[bool, str]:
+    """Check whether request carries a valid session cookie (or no passphrase is enabled)."""
     if not passphrase:
+        return True, ""
+    token = extract_cookie(handler.headers.get("Cookie"))
+    return verify_session_token(token, signing_secret), token
+
+
+def _serve_login_page(handler: Any) -> None:
+    """Write the localized Cinema v2 login page with strict no-script CSP."""
+    qs = parse_qs(urlsplit(handler.path).query or "", keep_blank_values=True)
+    has_err = (qs.get("err") or [""])[0] == "1"
+    lang_code = resolve_login_lang((qs.get("lang") or [""])[0], handler.headers.get("Accept-Language"))
+    body = render_login_html(has_err, lang_code)
+    handler.send_response(HTTPStatus.OK)
+    handler.send_header("Content-Type", "text/html; charset=utf-8")
+    handler.send_header("Content-Length", str(len(body)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.send_header(
+        "Content-Security-Policy",
+        "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; "
+        "form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
+    )
+    handler.end_headers()
+    if handler.command != "HEAD":
+        handler.wfile.write(body)
+
+
+def handle_lan_auth_get(handler: Any, pathname: str, passphrase: str, signing_secret: str) -> tuple[bool, str | None]:
+    """Enforce optional LAN login gate & /_logs/errors on GET/HEAD."""
+    if pathname == "/_logs/errors":
+        authed, _ = _is_authenticated_request(handler, passphrase, signing_secret)
+        if not authed:
+            handler.send_error(HTTPStatus.UNAUTHORIZED, "Unauthorized")
+        else:
+            _serve_local_error_log(handler)
+        return True, None
+    if not passphrase or is_public_auth_path(pathname) and pathname != "/_auth/login":
         return False, None
     if pathname == "/_auth/login":
-        qs = parse_qs(urlsplit(handler.path).query or "", keep_blank_values=True)
-        has_err = (qs.get("err") or [""])[0] == "1"
-        lang_code = resolve_login_lang((qs.get("lang") or [""])[0], handler.headers.get("Accept-Language"))
-        body = render_login_html(has_err, lang_code)
-        handler.send_response(HTTPStatus.OK)
-        handler.send_header("Content-Type", "text/html; charset=utf-8")
-        handler.send_header("Content-Length", str(len(body)))
-        handler.send_header("Cache-Control", "no-store")
-        handler.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; "
-            "form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
-        )
-        handler.end_headers()
-        if handler.command != "HEAD":
-            handler.wfile.write(body)
+        _serve_login_page(handler)
         return True, None
-    if is_public_auth_path(pathname):
-        return False, None
-    token = extract_cookie(handler.headers.get("Cookie"))
-    if verify_session_token(token, signing_secret):
-        renew_tok = token if token.startswith("0.") else sign_indefinite_token(signing_secret)
-        cookie = build_cookie_header(renew_tok, COOKIE_MAX_AGE_SECONDS) if pathname in SESSION_RENEW_PATHS else None
-        return False, cookie
-    _send_redirect(handler, "/_auth/login", HTTPStatus.FOUND)
-    return True, None
+    authed, token = _is_authenticated_request(handler, passphrase, signing_secret)
+    if not authed:
+        _send_redirect(handler, "/_auth/login", HTTPStatus.FOUND)
+        return True, None
+    renew_tok = token if token.startswith("0.") else sign_indefinite_token(signing_secret)
+    cookie = build_cookie_header(renew_tok, COOKIE_MAX_AGE_SECONDS) if pathname in SESSION_RENEW_PATHS else None
+    return False, cookie
+
+
+def _handle_error_beacon_post(handler: Any, passphrase: str, signing_secret: str) -> bool:
+    """Persist a bounded client error JSON beacon to /tmp/kurdish-tv-errors.jsonl."""
+    authed, _ = _is_authenticated_request(handler, passphrase, signing_secret)
+    if not authed:
+        handler.send_error(HTTPStatus.UNAUTHORIZED, "Unauthorized")
+        return True
+    raw_body = _read_bounded_post_body(handler)
+    if raw_body is None:
+        return True
+    if not _append_local_error_log(raw_body):
+        handler.send_error(HTTPStatus.BAD_REQUEST, "Invalid error payload")
+        return True
+    handler.send_response(HTTPStatus.NO_CONTENT)
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    return True
 
 
 def handle_lan_auth_post(handler: Any, pathname: str, passphrase: str, signing_secret: str) -> bool:
-    """Handle POST /_auth/login and POST /_auth/logout for the local LAN preview server."""
+    """Handle POST /_logs/error, POST /_auth/login, and POST /_auth/logout."""
+    if pathname == "/_logs/error":
+        return _handle_error_beacon_post(handler, passphrase, signing_secret)
     if pathname == "/_auth/logout":
         target = "/_auth/login" if passphrase else "/"
         _send_redirect(handler, target, HTTPStatus.SEE_OTHER, set_cookie=build_cookie_header("", 0))
         return True
     if pathname != "/_auth/login" or not passphrase:
         return False
-    raw_len = (handler.headers.get("Content-Length") or "0").strip()
-    if not raw_len.isdigit():
-        handler.send_error(HTTPStatus.BAD_REQUEST, "Invalid Content-Length")
+    raw_body = _read_bounded_post_body(handler)
+    if raw_body is None:
         return True
-    length = int(raw_len)
-    if length < 0 or length > MAX_AUTH_POST_BYTES:
-        handler.send_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Form payload too large")
-        return True
-    raw_body = handler.rfile.read(length).decode("utf-8", errors="replace")
     parsed_form = parse_qs(raw_body, keep_blank_values=True)
     submitted = (parsed_form.get("passphrase") or [""])[0]
     raw_lang = (parsed_form.get("lang") or [""])[0]

@@ -400,6 +400,22 @@ class TestVidaaLanHttpServer(unittest.TestCase):
             self.assertEqual(r6.status, 200)
             self.assertEqual(r6.getheader("X-KTV-Auth"), "active")
 
+            # Authenticated POST /_logs/error persists diagnostics and GET /_logs/errors reads them back
+            err_payload = json.dumps({"ts": "2026-12-25T20:00:00Z", "kind": "hls_error", "channelId": "Zagros24.eu", "detail": "HTTP 500"})
+            conn.request(
+                "POST", "/_logs/error", body=err_payload,
+                headers={"Cookie": cookie_pair, "Content-Type": "application/json", "Content-Length": str(len(err_payload))},
+            )
+            r_log_post = conn.getresponse()
+            r_log_post.read()
+            self.assertEqual(r_log_post.status, 204)
+
+            conn.request("GET", "/_logs/errors", headers={"Cookie": cookie_pair})
+            r_log_get = conn.getresponse()
+            log_doc = json.loads(r_log_get.read().decode("utf-8"))
+            self.assertEqual(r_log_get.status, 200)
+            self.assertGreaterEqual(log_doc["count"], 1)
+
             # POST /_auth/logout clears cookie and redirects to login
             conn.request("POST", "/_auth/logout", headers={"Cookie": cookie_pair, "Content-Length": "0"})
             r7 = conn.getresponse()

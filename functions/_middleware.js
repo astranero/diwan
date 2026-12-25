@@ -322,38 +322,23 @@ function handleLogoutRequest(request, isHttps, hasPassphrase) {
 
 const LOGIN_COPY = {
   en: {
-    lang: "en",
-    dir: "ltr",
-    title: "Kurd TV — Family Access",
-    badge: "LIVE TV · KURDISH & ARABIC",
-    heading: "Kurd TV",
-    subtitle: "Private family live television",
-    placeholder: "Enter household passphrase",
-    submit: "Sign In",
+    lang: "en", dir: "ltr", title: "Kurd TV — Family Access", badge: "LIVE TV · KURDISH & ARABIC",
+    heading: "Kurd TV", subtitle: "Private family live television",
+    placeholder: "Enter household passphrase", submit: "Sign In",
     error: "Incorrect passphrase. Please try again.",
     persist: "Stays signed in on this TV across stops & restarts until browser memory is cleared.",
   },
   ckb: {
-    lang: "ckb",
-    dir: "rtl",
-    title: "کورد تیڤی — چوونەژوورەوە",
-    badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
-    heading: "کورد تیڤی",
-    subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
-    placeholder: "وشەی نهێنی بنووسە",
-    submit: "چوونەژوورەوە",
+    lang: "ckb", dir: "rtl", title: "کورد تیڤی — چوونەژوورەوە", badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
+    heading: "کورد تیڤی", subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
+    placeholder: "وشەی نهێنی بنووسە", submit: "چوونەژوورەوە",
     error: "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
     persist: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
   },
   kmr: {
-    lang: "kmr",
-    dir: "ltr",
-    title: "Kurd TV — Têketina Malbatî",
-    badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
-    heading: "Kurd TV",
-    subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
-    placeholder: "Şîfreya malbatê binivîse",
-    submit: "Têkeve",
+    lang: "kmr", dir: "ltr", title: "Kurd TV — Têketina Malbatî", badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
+    heading: "Kurd TV", subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
+    placeholder: "Şîfreya malbatê binivîse", submit: "Têkeve",
     error: "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
     persist: "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
   },
@@ -521,6 +506,47 @@ async function handleTvSyncRequest(request, url, env, next) {
   });
 }
 
+async function parseBoundedJsonBody(request) {
+  try {
+    const raw = await request.text();
+    if (raw.length > 4096) { return { status: 413, body: null }; }
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? { status: 200, body: parsed } : { status: 400, body: null };
+  } catch {
+    return { status: 400, body: null };
+  }
+}
+
+function sanitizeClientErrorEntry(body) {
+  return {
+    ts: String(body.ts || new Date().toISOString()).slice(0, 40),
+    kind: String(body.kind || "runtime_error").slice(0, 40),
+    channelId: String(body.channelId || "").slice(0, 64),
+    channelName: String(body.channelName || "").slice(0, 80),
+    detail: String(body.detail || "").slice(0, 260),
+    meta: body.meta && typeof body.meta === "object" ? body.meta : {},
+  };
+}
+
+async function handleErrorLogRequest(request, env) {
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+  }
+  const passphrase = String(env?.ACCESS_PASSPHRASE || "");
+  if (passphrase) {
+    const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
+    if (!(await verifySessionToken(cookieToken, String(env.SESSION_SIGNING_SECRET || passphrase)))) {
+      return new Response("Unauthorized", { status: 401, headers: { "Cache-Control": "no-store" } });
+    }
+  }
+  const parsed = await parseBoundedJsonBody(request);
+  if (!parsed.body) {
+    return new Response(parsed.status === 413 ? "Payload Too Large" : "Bad Request", { status: parsed.status, headers: { "Cache-Control": "no-store" } });
+  }
+  console.error("[KTV_CLIENT_ERROR]", JSON.stringify(sanitizeClientErrorEntry(parsed.body)));
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 /**
  * Cloudflare Pages Middleware entrypoint.
  *
@@ -530,6 +556,9 @@ async function handleTvSyncRequest(request, url, env, next) {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+  if (url.pathname === "/_logs/error") {
+    return handleErrorLogRequest(request, env);
+  }
   if (isTvSyncPath(url.pathname)) {
     return handleTvSyncRequest(request, url, env, next);
   }

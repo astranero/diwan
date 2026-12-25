@@ -68,6 +68,10 @@ const MESSAGES = {
     settingsSession: "دانیشتنی ئەم ئامێرە",
     settingsSessionNote: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا چوونەدەرەوە بکەیت یان بیرگەی وێبگەڕ بسڕیتەوە.",
     signOutBtn: "چوونەدەرەوە",
+    settingsDiagTitle: "تۆماری هەڵەکان و پشکنین", settingsDiagCount: "{count} هەڵە",
+    settingsDiagEmpty: "هیچ هەڵەیەک تۆمار نەکراوە.",
+    settingsDiagCopy: "کۆپیکردنی تۆمار", settingsDiagDownload: "داگرتنی JSON", settingsDiagClear: "سڕینەوە",
+    settingsDiagCopied: "تۆماری هەڵەکان کۆپیکرا.", settingsDiagDownloaded: "فایلی تۆمار داگیرا.", settingsDiagCleared: "تۆمار سڕایەوە.",
     volumeLabel: "دەنگ", playBtn: "پەخش", pauseBtn: "وەستان",
     quadAudioHint: "کلیک لەسەر هەر شاشەیەک بکە بۆ دەنگ · دوو کلیک بۆ گەورەکردن",
     quadSwapBtn: "گۆڕینی کەناڵ", quadExpandBtn: "کردنەوە بە تەنها", quadPickTitle: "کەناڵێک هەڵبژێرە بۆ ئەم چوارگۆشەیە",
@@ -155,6 +159,10 @@ const MESSAGES = {
     settingsSession: "Rûniştina Amûrê",
     settingsSessionNote: "Ev TV û amûr piştî rawestandin û ji nû ve vekirinê jî têketî dimîne heta ku tu derkevî an çerezan paqij bikî.",
     signOutBtn: "Derkeve",
+    settingsDiagTitle: "Tomara Çewtiyan", settingsDiagCount: "{count} çewtî",
+    settingsDiagEmpty: "Tu çewtî nehatiye tomarkirin.",
+    settingsDiagCopy: "Tomarê Kopî Bike", settingsDiagDownload: "JSON Daxe", settingsDiagClear: "Paqij Bike",
+    settingsDiagCopied: "Tomara çewtiyan hat kopîkirin.", settingsDiagDownloaded: "Pelê tomarê hat daxistin.", settingsDiagCleared: "Tomar hat paqijkirin.",
     volumeLabel: "Deng", playBtn: "Lêde", pauseBtn: "Rawestîne",
     quadAudioHint: "Ji bo dengî li dîmenekê bitikîne · Du caran ji bo tam-dîmen",
     quadSwapBtn: "Qenalê biguherîne", quadExpandBtn: "Bi tenê veke", quadPickTitle: "Qenalekê ji bo vê çargoşeyê hilbijêre",
@@ -242,6 +250,10 @@ const MESSAGES = {
     settingsSession: "Device Session",
     settingsSessionNote: "This TV stays signed in across stops and restarts until you sign out or clear browser memory.",
     signOutBtn: "Sign Out",
+    settingsDiagTitle: "Diagnostics & Error Log", settingsDiagCount: "{count} logged",
+    settingsDiagEmpty: "No playback or runtime errors recorded.",
+    settingsDiagCopy: "Copy Log", settingsDiagDownload: "Download JSON", settingsDiagClear: "Clear",
+    settingsDiagCopied: "Diagnostics report copied.", settingsDiagDownloaded: "Diagnostics JSON downloaded.", settingsDiagCleared: "Error log cleared.",
     volumeLabel: "Volume", playBtn: "Play", pauseBtn: "Pause",
     quadAudioHint: "Click any tile for audio · Double-click to expand solo",
     quadSwapBtn: "Swap channel", quadExpandBtn: "Expand solo", quadPickTitle: "Pick a channel for this slot",
@@ -349,6 +361,21 @@ export function syncFavToggleChrome(btn, active, lang) {
   });
 }
 
+function syncSettingsChrome(dom, code) {
+  const textMap = [
+    [dom.settingsTitle, "settingsTitle"], [dom.settingsPlaybackTitle, "settingsPlayback"],
+    [dom.settingsFiltersTitle, "settingsFilters"], [dom.settingsExportsTitle, "settingsExports"],
+    [dom.settingsShortcutsTitle, "settingsShortcuts"], [dom.settingsSessionTitle, "settingsSession"],
+    [dom.settingsSessionNote, "settingsSessionNote"], [dom.settingsDiagTitle, "settingsDiagTitle"],
+    [dom.diagCopyBtn, "settingsDiagCopy"], [dom.diagDownloadBtn, "settingsDiagDownload"],
+    [dom.diagClearBtn, "settingsDiagClear"],
+  ];
+  for (const [el, key] of textMap) {
+    if (el) { el.textContent = t(code, key); }
+  }
+  ktvIconSetButton(dom.signOutBtn, "logout", t(code, "signOutBtn"), { title: t(code, "signOutBtn") });
+}
+
 function syncCinemaV2Chrome(dom, code) {
   const searchIco = createIconSvg("search", "ktv-ico search-ico");
   if (dom.searchIconSlot && searchIco && typeof dom.searchIconSlot.replaceChildren === "function") {
@@ -360,14 +387,7 @@ function syncCinemaV2Chrome(dom, code) {
   ktvIconSetButton(dom.settingsBtn, "settings", "", { iconOnly: true, title: t(code, "settingsBtn"), ariaLabel: t(code, "settingsBtn") });
   ktvIconSetButton(dom.settingsCloseBtn, "close", "", { iconOnly: true, title: t(code, "closeBtn"), ariaLabel: t(code, "closeBtn") });
   ktvIconSetButton(dom.wallShortcutBtn, "wall", "", { iconOnly: true, title: t(code, "modeWall"), ariaLabel: t(code, "modeWall") });
-  if (dom.settingsTitle) { dom.settingsTitle.textContent = t(code, "settingsTitle"); }
-  if (dom.settingsPlaybackTitle) { dom.settingsPlaybackTitle.textContent = t(code, "settingsPlayback"); }
-  if (dom.settingsFiltersTitle) { dom.settingsFiltersTitle.textContent = t(code, "settingsFilters"); }
-  if (dom.settingsExportsTitle) { dom.settingsExportsTitle.textContent = t(code, "settingsExports"); }
-  if (dom.settingsShortcutsTitle) { dom.settingsShortcutsTitle.textContent = t(code, "settingsShortcuts"); }
-  if (dom.settingsSessionTitle) { dom.settingsSessionTitle.textContent = t(code, "settingsSession"); }
-  if (dom.settingsSessionNote) { dom.settingsSessionNote.textContent = t(code, "settingsSessionNote"); }
-  ktvIconSetButton(dom.signOutBtn, "logout", t(code, "signOutBtn"), { title: t(code, "signOutBtn") });
+  syncSettingsChrome(dom, code);
 }
 
 function syncOptionalChromeButtons(dom, code) {

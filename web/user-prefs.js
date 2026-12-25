@@ -279,6 +279,9 @@ const USER_PREFS_DOM_ID_MAP = {
   settingsShortcutsTitle: "settings-shortcuts-title", settingsAuthSection: "settings-auth-section",
   settingsSessionTitle: "settings-session-title", settingsSessionNote: "settings-session-note",
   signOutBtn: "sign-out-btn",
+  settingsDiagTitle: "settings-diag-title", settingsDiagCount: "settings-diag-count",
+  diagCopyBtn: "diag-copy-btn", diagDownloadBtn: "diag-download-btn",
+  diagClearBtn: "diag-clear-btn", diagStatus: "diag-status", diagLogList: "diag-log-list",
   watchView: "watch-view", channelWallView: "channel-wall-view", multiviewStage: "multiview-stage",
   searchIconSlot: "search-icon-slot",
 };

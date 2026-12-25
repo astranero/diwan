@@ -198,6 +198,20 @@
         <p id="keyboard-hint" class="settings-hint"></p>
       </section>
 
+      <section id="settings-diag-section" class="settings-section">
+        <div class="diag-head-row">
+          <h3 id="settings-diag-title" class="settings-section-title">Diagnostics &amp; Error Log</h3>
+          <span id="settings-diag-count" class="diag-count-pill" dir="ltr">0</span>
+        </div>
+        <div class="settings-btn-row">
+          <button type="button" id="diag-copy-btn" class="action-btn">Copy Log</button>
+          <button type="button" id="diag-download-btn" class="action-btn">Download JSON</button>
+          <button type="button" id="diag-clear-btn" class="action-btn">Clear</button>
+        </div>
+        <p id="diag-status" class="settings-hint" role="status" aria-live="polite"></p>
+        <div id="diag-log-list" class="diag-log-list"></div>
+      </section>
+
       <section id="settings-auth-section" class="settings-section" hidden>
         <h3 id="settings-session-title" class="settings-section-title">دانیشتنی ئەم ئامێرە</h3>
         <p id="settings-session-note" class="settings-note">ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا چوونەدەرەوە بکەیت یان بیرگەی وێبگەڕ بسڕیتەوە.</p>

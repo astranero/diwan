@@ -481,6 +481,34 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     assert.equal(loadedUrls[1], "https://cdn.example.org/backup.m3u8", "Stall watchdog must fail over to backup URL");
     player.stop();
   });
+
+  it("records sanitized playback diagnostics in localStorage without leaking URL query tokens", async () => {
+    const { errLogClear, errLogLoad, errLogRecord, errLogSanitizeUrl } = await import("../web/error-log.js");
+    const store = new Map();
+    const prevStorage = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => { store.set(k, String(v)); },
+    };
+    try {
+      errLogClear();
+      assert.equal(errLogSanitizeUrl("https://cdn.example.org/live/a.m3u8?token=secret123"), "https://cdn.example.org/live/a.m3u8");
+      errLogRecord("hls_error", "networkError/fragLoadError", {
+        channelId: "Zagros24.eu",
+        channelName: "Zagros 24",
+        httpStatus: 500,
+        url: "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/seg.ts?hdnts=secret",
+        skipBeacon: true,
+      });
+      const list = errLogLoad();
+      assert.equal(list.length, 1);
+      assert.equal(list[0].channelId, "Zagros24.eu");
+      assert.equal(list[0].meta.httpStatus, 500);
+      assert.ok(!list[0].meta.url.includes("secret"), "Sanitized log URL must never include query tokens");
+    } finally {
+      if (prevStorage === undefined) { delete globalThis.localStorage; } else { globalThis.localStorage = prevStorage; }
+    }
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {
