@@ -125,22 +125,77 @@ def build_cookie_header(value: str, max_age: int, *, secure: bool = False, now_s
     return "; ".join(attrs)
 
 
-def render_login_html(has_error: bool) -> bytes:
-    """Render the Cinema v2 trilingual household login HTML matching _middleware.js."""
-    err_block = (
-        '<p class="login-error" role="alert">وشەی نهێنی هەڵەیە · '
-        '<span dir="ltr">Şîfre çewt e · Passphrase incorrect</span></p>'
-        if has_error
-        else ""
+LOGIN_COPY: dict[str, dict[str, str]] = {
+    "en": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "Kurd TV — Family Access",
+        "badge": "LIVE TV · KURDISH & ARABIC",
+        "heading": "Kurd TV",
+        "subtitle": "Private family live television",
+        "placeholder": "Enter household passphrase",
+        "submit": "Sign In",
+        "error": "Incorrect passphrase. Please try again.",
+        "persist": "Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.",
+    },
+    "ckb": {
+        "lang": "ckb",
+        "dir": "rtl",
+        "title": "کورد تیڤی — چوونەژوورەوە",
+        "badge": "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
+        "heading": "کورد تیڤی",
+        "subtitle": "تەلەڤیزیۆنی تایبەتی خێزانی",
+        "placeholder": "وشەی نهێنی بنووسە",
+        "submit": "چوونەژوورەوە",
+        "error": "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
+        "persist": "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
+    },
+    "kmr": {
+        "lang": "kmr",
+        "dir": "ltr",
+        "title": "Kurd TV — Têketina Malbatî",
+        "badge": "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
+        "heading": "Kurd TV",
+        "subtitle": "Televîzyona zindî ya taybet ji bo malbatê",
+        "placeholder": "Şîfreya malbatê binivîse",
+        "submit": "Têkeve",
+        "error": "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
+        "persist": "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
+    },
+}
+LOGIN_LANG_TABS = (("en", "English"), ("ckb", "سۆرانی"), ("kmr", "Kurmancî"))
+
+
+def resolve_login_lang(query_lang: str | None, accept_lang: str | None) -> str:
+    """Resolve login UI language (en, ckb, or kmr) from query param or Accept-Language."""
+    clean = str(query_lang or "").strip().lower()
+    if clean in LOGIN_COPY:
+        return clean
+    accept = str(accept_lang or "").lower()
+    if "ckb" in accept:
+        return "ckb"
+    if "kmr" in accept or re.search(r"\bku\b", accept):
+        return "kmr"
+    return "en"
+
+
+def render_login_html(has_error: bool, lang_code: str = "en") -> bytes:
+    """Render the clean Cinema v2 login HTML with EN / Sorani / Kurmanji switcher."""
+    copy = LOGIN_COPY.get(lang_code, LOGIN_COPY["en"])
+    err_block = f'<p class="login-error" role="alert">{copy["error"]}</p>' if has_error else ""
+    tabs_html = "".join(
+        f'<a class="login-lang-link{" active\" aria-current=\"page" if code == copy["lang"] else ""}" '
+        f'href="/_auth/login?lang={code}{"&amp;err=1" if has_error else ""}">{label}</a>'
+        for code, label in LOGIN_LANG_TABS
     )
     html = f"""<!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="{copy['lang']}" dir="{copy['dir']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#06080e">
-  <title>کورد تیڤی · Kurd TV — Household Access</title>
+  <meta name="theme-color" content="#05070d">
+  <title>{copy['title']}</title>
   <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="/manifest.webmanifest">
@@ -150,12 +205,16 @@ def render_login_html(has_error: bool) -> bytes:
 </head>
 <body class="login-shell">
   <main class="login-card">
-    <img class="login-crest" src="/icons/icon.svg" width="64" height="64" alt="Kurd TV">
-    <h1>کورد تیڤی · Kurd TV</h1>
-    <p class="login-subtitle">چوونەژوورەوەی تایبەتی خێزانی<span class="login-subtitle-ltr" dir="ltr">Têketina malbatî · Household Access</span></p>
+    <nav class="login-lang-nav" aria-label="Language">{tabs_html}</nav>
+    <div class="login-crest-wrap">
+      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Kurd TV">
+    </div>
+    <p class="login-badge">{copy['badge']}</p>
+    <h1>{copy['heading']}</h1>
+    <p class="login-subtitle">{copy['subtitle']}</p>
     {err_block}
     <form class="login-form" method="POST" action="/_auth/login">
-      <label class="sr-only" for="login-passphrase">وشەی نهێنی · Şîfre · Passphrase</label>
+      <input type="hidden" name="lang" value="{copy['lang']}">
       <input
         id="login-passphrase"
         class="login-input"
@@ -163,17 +222,14 @@ def render_login_html(has_error: bool) -> bytes:
         name="passphrase"
         autocomplete="current-password"
         enterkeyhint="go"
-        placeholder="وشەی نهێنی · Şîfre · Passphrase"
+        aria-label="{copy['placeholder']}"
+        placeholder="{copy['placeholder']}"
         required
         autofocus
       >
-      <button class="login-submit" type="submit">کردنەوە · Veke · Unlock</button>
+      <button class="login-submit" type="submit">{copy['submit']}</button>
     </form>
-    <div class="login-persist-note">
-      <p>ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.</p>
-      <p dir="ltr">Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.</p>
-      <p dir="ltr">Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.</p>
-    </div>
+    <p class="login-persist-note">{copy['persist']}</p>
   </main>
 </body>
 </html>"""
@@ -195,8 +251,10 @@ def handle_lan_auth_get(handler: Any, pathname: str, passphrase: str, signing_se
     if not passphrase:
         return False, None
     if pathname == "/_auth/login":
-        has_err = "err=1" in (urlsplit(handler.path).query or "")
-        body = render_login_html(has_err)
+        qs = parse_qs(urlsplit(handler.path).query or "", keep_blank_values=True)
+        has_err = (qs.get("err") or [""])[0] == "1"
+        lang_code = resolve_login_lang((qs.get("lang") or [""])[0], handler.headers.get("Accept-Language"))
+        body = render_login_html(has_err, lang_code)
         handler.send_response(HTTPStatus.OK)
         handler.send_header("Content-Type", "text/html; charset=utf-8")
         handler.send_header("Content-Length", str(len(body)))
@@ -238,9 +296,12 @@ def handle_lan_auth_post(handler: Any, pathname: str, passphrase: str, signing_s
         handler.send_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Form payload too large")
         return True
     raw_body = handler.rfile.read(length).decode("utf-8", errors="replace")
-    submitted = (parse_qs(raw_body, keep_blank_values=True).get("passphrase") or [""])[0]
+    parsed_form = parse_qs(raw_body, keep_blank_values=True)
+    submitted = (parsed_form.get("passphrase") or [""])[0]
+    raw_lang = (parsed_form.get("lang") or [""])[0]
     if not verify_passphrase(submitted, passphrase):
-        _send_redirect(handler, "/_auth/login?err=1", HTTPStatus.SEE_OTHER)
+        err_loc = f"/_auth/login?lang={resolve_login_lang(raw_lang, None)}&err=1" if raw_lang else "/_auth/login?err=1"
+        _send_redirect(handler, err_loc, HTTPStatus.SEE_OTHER)
         return True
     token = sign_indefinite_token(signing_secret)
     _send_redirect(handler, "/", HTTPStatus.SEE_OTHER, set_cookie=build_cookie_header(token, COOKIE_MAX_AGE_SECONDS))

@@ -340,13 +340,22 @@ class TestVidaaLanHttpServer(unittest.TestCase):
             self.assertEqual(r1.status, 302)
             self.assertEqual(r1.getheader("Location"), "/_auth/login")
 
-            # GET /_auth/login renders Cinema v2 trilingual login screen
+            # GET /_auth/login defaults cleanly to English with EN / Sorani / Kurmanji switcher links
             conn.request("GET", "/_auth/login")
             r2 = conn.getresponse()
             login_html = r2.read().decode("utf-8")
             self.assertEqual(r2.status, 200)
             self.assertIn("login-shell", login_html)
+            self.assertIn('<html lang="en" dir="ltr">', login_html)
             self.assertIn("Stays signed in on this TV", login_html)
+            self.assertIn("/_auth/login?lang=ckb", login_html)
+            self.assertIn("/_auth/login?lang=kmr", login_html)
+
+            conn.request("GET", "/_auth/login?lang=ckb")
+            r2_ckb = conn.getresponse()
+            ckb_html = r2_ckb.read().decode("utf-8")
+            self.assertEqual(r2_ckb.status, 200)
+            self.assertIn('<html lang="ckb" dir="rtl">', ckb_html)
 
             # Wrong passphrase redirects to err=1 without Set-Cookie
             bad_body = "passphrase=wrong"

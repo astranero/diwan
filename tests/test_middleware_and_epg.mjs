@@ -288,12 +288,32 @@ describe("Cloudflare Pages Signed HttpOnly Cookie Middleware", () => {
     const html = await loginPage.text();
     assert.ok(html.includes('/icons/icon.svg'), "Login page must render Kurdish Sun crest");
     assert.ok(html.includes('action="/_auth/login"'));
-    assert.ok(html.includes("وشەی نهێنی هەڵەیە"));
-    assert.ok(html.includes("Şîfre çewt e"));
-    assert.ok(html.includes("Passphrase incorrect"));
+    assert.ok(html.includes('href="/_auth/login?lang=en'));
+    assert.ok(html.includes('href="/_auth/login?lang=ckb'));
+    assert.ok(html.includes('href="/_auth/login?lang=kmr'));
+    assert.ok(html.includes("Incorrect passphrase"));
     assert.ok(html.includes("Stays signed in on this TV across stops"));
     assert.ok(!/<script\b/i.test(html), "Login HTML must have zero scripts");
     assert.ok(!/\bstyle\s*=/i.test(html), "Login HTML must have zero inline style= attributes");
+
+    // Switching to Sorani (?lang=ckb) and Kurmanji (?lang=kmr) renders localized RTL / LTR views
+    const ckbPage = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/login?lang=ckb&err=1"),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    const ckbHtml = await ckbPage.text();
+    assert.ok(ckbHtml.includes('<html lang="ckb" dir="rtl">'));
+    assert.ok(ckbHtml.includes("وشەی نهێنی هەڵەیە"));
+
+    const kmrPage = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/login?lang=kmr&err=1"),
+      env: { ACCESS_PASSPHRASE: SECRET },
+      next: async () => new Response("unreachable", { status: 500 }),
+    });
+    const kmrHtml = await kmrPage.text();
+    assert.ok(kmrHtml.includes('<html lang="kmr" dir="ltr">'));
+    assert.ok(kmrHtml.includes("Şîfre çewt e"));
 
     // Logout sets both Max-Age=0 and Expires=Thu, 01 Jan 1970 00:00:00 GMT
     const logoutWithAuth = await onRequest({

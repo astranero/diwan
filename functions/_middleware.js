@@ -320,18 +320,84 @@ function handleLogoutRequest(request, isHttps, hasPassphrase) {
   });
 }
 
-function renderLoginHtml(hasError) {
+const LOGIN_COPY = {
+  en: {
+    lang: "en",
+    dir: "ltr",
+    title: "Kurd TV — Family Access",
+    badge: "LIVE TV · KURDISH & ARABIC",
+    heading: "Kurd TV",
+    subtitle: "Private family live television",
+    placeholder: "Enter household passphrase",
+    submit: "Sign In",
+    error: "Incorrect passphrase. Please try again.",
+    persist: "Stays signed in on this TV across stops & restarts until browser memory is cleared.",
+  },
+  ckb: {
+    lang: "ckb",
+    dir: "rtl",
+    title: "کورد تیڤی — چوونەژوورەوە",
+    badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
+    heading: "کورد تیڤی",
+    subtitle: "تەلەڤیزیۆنی تایبەتی خێزانی",
+    placeholder: "وشەی نهێنی بنووسە",
+    submit: "چوونەژوورەوە",
+    error: "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
+    persist: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
+  },
+  kmr: {
+    lang: "kmr",
+    dir: "ltr",
+    title: "Kurd TV — Têketina Malbatî",
+    badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
+    heading: "Kurd TV",
+    subtitle: "Televîzyona zindî ya taybet ji bo malbatê",
+    placeholder: "Şîfreya malbatê binivîse",
+    submit: "Têkeve",
+    error: "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
+    persist: "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
+  },
+};
+
+const LOGIN_LANG_TABS = [
+  ["en", "English"],
+  ["ckb", "سۆرانی"],
+  ["kmr", "Kurmancî"],
+];
+
+function resolveLoginLang(queryLang, acceptLangHeader) {
+  const q = String(queryLang || "").trim().toLowerCase();
+  if (q === "en" || q === "ckb" || q === "kmr") {
+    return q;
+  }
+  const accept = String(acceptLangHeader || "").toLowerCase();
+  if (accept.includes("ckb")) {
+    return "ckb";
+  }
+  if (accept.includes("kmr") || /\bku\b/.test(accept)) {
+    return "kmr";
+  }
+  return "en";
+}
+
+function renderLoginHtml(hasError, langCode = "en") {
+  const copy = LOGIN_COPY[langCode] || LOGIN_COPY.en;
   const errBlock = hasError
-    ? '<p class="login-error" role="alert">وشەی نهێنی هەڵەیە · <span dir="ltr">Şîfre çewt e · Passphrase incorrect</span></p>'
+    ? `<p class="login-error" role="alert">${copy.error}</p>`
     : "";
+  const langLinks = LOGIN_LANG_TABS.map(([code, label]) => {
+    const active = code === copy.lang ? ' active" aria-current="page' : "";
+    const href = hasError ? `/_auth/login?lang=${code}&amp;err=1` : `/_auth/login?lang=${code}`;
+    return `<a class="login-lang-link${active}" href="${href}">${label}</a>`;
+  }).join("");
   return `<!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="${copy.lang}" dir="${copy.dir}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#06080e">
-  <title>کورد تیڤی · Kurd TV — Household Access</title>
+  <meta name="theme-color" content="#05070d">
+  <title>${copy.title}</title>
   <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="/manifest.webmanifest">
@@ -341,12 +407,16 @@ function renderLoginHtml(hasError) {
 </head>
 <body class="login-shell">
   <main class="login-card">
-    <img class="login-crest" src="/icons/icon.svg" width="64" height="64" alt="Kurd TV">
-    <h1>کورد تیڤی · Kurd TV</h1>
-    <p class="login-subtitle">چوونەژوورەوەی تایبەتی خێزانی<span class="login-subtitle-ltr" dir="ltr">Têketina malbatî · Household Access</span></p>
+    <nav class="login-lang-nav" aria-label="Language">${langLinks}</nav>
+    <div class="login-crest-wrap">
+      <img class="login-crest" src="/icons/icon.svg" width="68" height="68" alt="Kurd TV">
+    </div>
+    <p class="login-badge">${copy.badge}</p>
+    <h1>${copy.heading}</h1>
+    <p class="login-subtitle">${copy.subtitle}</p>
     ${errBlock}
     <form class="login-form" method="POST" action="/_auth/login">
-      <label class="sr-only" for="login-passphrase">وشەی نهێنی · Şîfre · Passphrase</label>
+      <input type="hidden" name="lang" value="${copy.lang}">
       <input
         id="login-passphrase"
         class="login-input"
@@ -354,17 +424,14 @@ function renderLoginHtml(hasError) {
         name="passphrase"
         autocomplete="current-password"
         enterkeyhint="go"
-        placeholder="وشەی نهێنی · Şîfre · Passphrase"
+        aria-label="${copy.placeholder}"
+        placeholder="${copy.placeholder}"
         required
         autofocus
       >
-      <button class="login-submit" type="submit">کردنەوە · Veke · Unlock</button>
+      <button class="login-submit" type="submit">${copy.submit}</button>
     </form>
-    <div class="login-persist-note">
-      <p>ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.</p>
-      <p dir="ltr">Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.</p>
-      <p dir="ltr">Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.</p>
-    </div>
+    <p class="login-persist-note">${copy.persist}</p>
   </main>
 </body>
 </html>`;
@@ -372,8 +439,10 @@ function renderLoginHtml(hasError) {
 
 async function handleLoginRequest(request, env, isHttps) {
   if (request.method === "GET") {
-    const hasError = new URL(request.url).searchParams.get("err") === "1";
-    return new Response(renderLoginHtml(hasError), {
+    const reqUrl = new URL(request.url);
+    const hasError = reqUrl.searchParams.get("err") === "1";
+    const langCode = resolveLoginLang(reqUrl.searchParams.get("lang"), request.headers.get("Accept-Language"));
+    return new Response(renderLoginHtml(hasError, langCode), {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
@@ -395,10 +464,12 @@ async function handleLoginRequest(request, env, isHttps) {
     return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
   }
   const submitted = String(form.get("passphrase") || "");
+  const formLang = resolveLoginLang(form.get("lang"), request.headers.get("Accept-Language"));
   const expected = String(env.ACCESS_PASSPHRASE || "");
   const valid = await verifyPassphraseConstantTime(submitted, expected);
   if (!valid) {
-    return new Response(null, { status: 303, headers: { Location: "/_auth/login?err=1", "Cache-Control": "no-store" } });
+    const errLoc = form.get("lang") ? `/_auth/login?lang=${formLang}&err=1` : "/_auth/login?err=1";
+    return new Response(null, { status: 303, headers: { Location: errLoc, "Cache-Control": "no-store" } });
   }
   const signingSecret = String(env.SESSION_SIGNING_SECRET || expected);
   const token = await signSessionToken(signingSecret);
