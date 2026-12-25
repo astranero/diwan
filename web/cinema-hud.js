@@ -77,11 +77,15 @@ function cinemaHudRenderBar(hudEl, opts, actions) {
   const lang = opts.getLang();
   const actionRow = document.createElement("div");
   actionRow.className = "cinema-hud-actions";
-  actionRow.appendChild(cinemaHudMakeBtn("CH−", "zap-btn", () => opts.onZap?.(-1), t(lang, "prevChannel")));
+  const prevBtn = cinemaHudMakeBtn("CH−", "zap-btn", () => opts.onZap?.(-1), t(lang, "prevChannel"));
+  prevBtn.setAttribute("dir", "ltr");
+  actionRow.appendChild(prevBtn);
   if (opts.hasPreviousChannel?.()) {
     actionRow.appendChild(cinemaHudMakeBtn("↩", "zap-btn", () => opts.onLastChannel?.(), t(lang, "lastChannel")));
   }
-  actionRow.appendChild(cinemaHudMakeBtn("CH+", "zap-btn", () => opts.onZap?.(1), t(lang, "nextChannel")));
+  const nextBtn = cinemaHudMakeBtn("CH+", "zap-btn", () => opts.onZap?.(1), t(lang, "nextChannel"));
+  nextBtn.setAttribute("dir", "ltr");
+  actionRow.appendChild(nextBtn);
   actionRow.appendChild(cinemaHudMakeBtn(t(lang, "guideDrawerBtn"), "action-btn", actions.openGuide));
   actionRow.appendChild(cinemaHudMakeBtn(t(lang, "epgGuideBtn"), "action-btn", () => opts.onOpenEpg?.()));
   actionRow.appendChild(cinemaHudMakeBtn("✕", "action-btn", () => opts.onExitFullscreen?.(), t(lang, "fullscreenExit")));

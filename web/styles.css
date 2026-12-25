@@ -536,6 +536,12 @@ html[dir="rtl"] .cinema-signal-pill {
   transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
 }
 
+.cinema-hero-tile .channel-logo {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
 .cinema-hero-tile:hover {
   border-color: var(--accent);
   background: rgba(24, 33, 54, 0.96);
@@ -2086,15 +2092,56 @@ body.theater-mode .channel-panel {
     position: relative;
     flex: 1 1 auto;
     max-height: none;
-    height: 100%;
+    height: auto;
+    min-height: 175px;
+  }
+
+  .cinema-hero {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .cinema-hero:not(.is-idle-empty) .player-placeholder,
+  .cinema-hero-tile-sub {
+    display: none;
+  }
+
+  .cinema-resume-btn {
+    padding: 0.38rem 0.9rem;
+    font-size: 0.82rem;
+    margin-block-end: 0.45rem;
+  }
+
+  .cinema-hero-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 0.4rem;
+  }
+
+  .cinema-hero-tile {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-gap: 0.4rem;
+    padding: 0.32rem 0.48rem;
+  }
+
+  .cinema-hero-tile .channel-logo {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
   }
 
   .player-meta {
-    padding: 0.45rem 0.65rem;
-    grid-gap: 0.35rem;
+    padding: 0.35rem 0.55rem;
+    grid-gap: 0.25rem;
   }
 
-  .now-epg-desc {
+  .player-controls .action-btn {
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    font-size: 0.74rem;
+    min-height: 30px;
+  }
+
+  .now-epg-desc,
+  .now-secondary {
     display: none;
   }
 
@@ -2119,9 +2166,35 @@ body.theater-mode .channel-panel {
     display: none;
   }
 
+  .cinema-hero {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .cinema-hero:not(.is-idle-empty) .player-placeholder,
+  .cinema-hero-tile-sub {
+    display: none;
+  }
+
   .cinema-resume-btn {
-    font-size: 0.88rem;
-    padding: 0.58rem 1.05rem;
+    font-size: 0.82rem;
+    padding: 0.42rem 0.9rem;
+    margin-block-end: 0.45rem;
+  }
+
+  .cinema-hero-tiles {
+    grid-gap: 0.4rem;
+  }
+
+  .cinema-hero-tile {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-gap: 0.4rem;
+    padding: 0.36rem 0.5rem;
+  }
+
+  .cinema-hero-tile .channel-logo {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
   }
 }
 
@@ -2183,6 +2256,22 @@ body.tv-mode .channel-logo {
   height: 52px;
   flex-basis: 52px;
   border-radius: 12px;
+}
+
+body.tv-mode .cinema-hero-actions {
+  max-width: 54rem;
+}
+
+body.tv-mode .cinema-hero-tile {
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+}
+
+body.tv-mode .cinema-hero-tile .channel-logo {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
 }
 
 body.tv-mode .channel-row-name {
