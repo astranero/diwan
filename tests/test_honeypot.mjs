@@ -255,13 +255,26 @@ describe("Diwan Bot Rickroll & Hackable Honeypot Traps (Cloudflare Pages)", () =
     assert.equal(xssResp.headers.get("Cache-Control"), "no-store");
     assert.equal(xssResp.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
     const csp = xssResp.headers.get("Content-Security-Policy") || "";
-    assert.ok(csp.includes("script-src 'none'"));
+    assert.ok(csp.includes("script-src 'self' https://www.youtube.com"));
+    assert.ok(!csp.includes("unsafe-inline"), "CSP must never allow inline scripts");
     assert.ok(csp.includes("frame-src https://www.youtube.com https://www.youtube-nocookie.com"));
     const html = await xssResp.text();
-    assert.ok(!html.includes("<script"), "Must never reflect raw query input or include scripts");
+    assert.ok(!html.includes("alert(1)"), "Must never reflect raw query input");
+    assert.ok(html.includes('<script type="module" src="/rickroll.js"></script>'), "Must load external /rickroll.js controller");
+    assert.equal((html.match(/<script\b/gi) || []).length, 1, "Only external /rickroll.js script tag allowed");
     assert.ok(!/\bstyle\s*=/i.test(html), "Must have zero inline style= attributes");
     assert.ok(html.includes("ACCESS GRANTED"));
-    assert.ok(html.includes("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;rel=0"));
+    assert.ok(html.includes('id="rickroll-player"'));
+    assert.ok(html.includes('id="rickroll-unmute-btn"'));
+    assert.ok(html.includes("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fkurd.example.pages.dev&amp;rel=0"));
+
+    // /rickroll.js must stay publicly accessible so unauthenticated /_auth/rickroll can load it
+    const rrJsResp = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/rickroll.js"),
+      env,
+      next: async () => new Response("/* rickroll */", { status: 200 }),
+    });
+    assert.equal(rrJsResp.status, 200);
 
     // Open-redirect guard on optional RICKROLL_URL override
     assert.equal(resolveRickrollUrl({ RICKROLL_URL: "https://evil.example/phish" }), DEFAULT_RICKROLL_URL);

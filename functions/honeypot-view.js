@@ -105,11 +105,15 @@ export function renderFakeAdminHtml() {
 </html>`;
 }
 
-export function renderRickrollHtml(rawVia, youtubeUrl) {
+const SAFE_ORIGIN_RE = /^https?:\/\/[A-Za-z0-9.:-]+$/;
+
+export function renderRickrollHtml(rawVia, youtubeUrl, origin = "") {
   const safeVia = resolveRickrollVia(rawVia);
   const copy = RICKROLL_VIA_MAP[safeVia];
   const videoId = extractYoutubeVideoId(youtubeUrl);
-  const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=${videoId}&amp;rel=0`;
+  const cleanOrigin = SAFE_ORIGIN_RE.test(String(origin || "").trim()) ? String(origin).trim() : "";
+  const originSuffix = cleanOrigin ? `&amp;origin=${encodeURIComponent(cleanOrigin)}` : "";
+  const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=${videoId}&amp;enablejsapi=1${originSuffix}&amp;rel=0`;
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -121,7 +125,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="login-shell">
+<body class="login-shell rickroll-shell">
   <main class="login-card rickroll-card">
     <p class="rickroll-badge">ACCESS GRANTED · DIWAN ROOT ADMIN VAULT</p>
     <p class="rickroll-via-pill">${copy.badge}</p>
@@ -129,6 +133,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
     <p class="login-subtitle">${copy.note}</p>
     <div class="rickroll-frame-wrap">
       <iframe
+        id="rickroll-player"
         class="rickroll-frame"
         src="${embedSrc}"
         title="Diwan Root Admin Vault"
@@ -136,6 +141,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowfullscreen
       ></iframe>
+      <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button" hidden>Click or press any key for sound</button>
     </div>
     <div class="rickroll-actions">
       <a class="login-submit rickroll-yt-btn" href="${youtubeUrl}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
@@ -143,6 +149,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
     </div>
     <p class="login-persist-note">Never gonna give Diwan up. Real family authentication remains 100% locked.</p>
   </main>
+  <script type="module" src="/rickroll.js"></script>
 </body>
 </html>`;
 }
@@ -208,7 +215,7 @@ export async function handleDecoyEndpoint(request, url, env, isHttps) {
   }
   if (url.pathname === "/_auth/rickroll" && request.method === "GET") {
     const youtubeUrl = resolveRickrollUrl(env);
-    return new Response(renderRickrollHtml(url.searchParams.get("via"), youtubeUrl), {
+    return new Response(renderRickrollHtml(url.searchParams.get("via"), youtubeUrl, url.origin), {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
@@ -216,7 +223,7 @@ export async function handleDecoyEndpoint(request, url, env, isHttps) {
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
-        "Content-Security-Policy": "default-src 'self'; script-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' https://www.youtube.com; img-src 'self'; style-src 'self'; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
       },
     });
   }

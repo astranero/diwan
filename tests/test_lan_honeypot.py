@@ -169,15 +169,27 @@ class TestLanHoneypot(unittest.TestCase):
             self.assertEqual(r_rr_ip.status, 302)
             self.assertEqual(r_rr_ip.getheader("Location"), f"http://localhost:{port}/_auth/rickroll?via=admin")
 
-            # On localhost, /_auth/rickroll hardens ?via= against XSS and loads unmuted YouTube embed
+            # On localhost, /_auth/rickroll hardens ?via= against XSS and loads smart unmute-first YouTube embed
             conn.request("GET", "/_auth/rickroll?via=%3Cscript%3Ealert(1)%3C/script%3E", headers={"Host": f"localhost:{port}"})
             r_rr = conn.getresponse()
             rr_html = r_rr.read().decode("utf-8")
             self.assertEqual(r_rr.status, 200)
             self.assertEqual(r_rr.getheader("Referrer-Policy"), "strict-origin-when-cross-origin")
-            self.assertNotIn("<script", rr_html)
+            self.assertNotIn("alert(1)", rr_html)
+            self.assertIn('<script type="module" src="/rickroll.js"></script>', rr_html)
             self.assertIn("ACCESS GRANTED", rr_html)
-            self.assertIn("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;rel=0", rr_html)
+            self.assertIn('id="rickroll-unmute-btn"', rr_html)
+            self.assertIn(
+                f"https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;enablejsapi=1&amp;origin=http%3A%2F%2Flocalhost%3A{port}&amp;rel=0",
+                rr_html,
+            )
+
+            # /rickroll.js is publicly served for unauthenticated visitors on /_auth/rickroll
+            conn.request("GET", "/rickroll.js", headers={"Host": f"localhost:{port}"})
+            r_js = conn.getresponse()
+            js_body = r_js.read().decode("utf-8")
+            self.assertEqual(r_js.status, 200)
+            self.assertIn("initRickrollController", js_body)
 
             # On non-loopback raw LAN IP (where YouTube blocks iframe embeds), add 2s meta refresh fallback to YouTube
             conn.request("GET", "/_auth/rickroll?via=admin", headers={"Host": f"10.0.0.5:{port}"})

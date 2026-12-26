@@ -16,7 +16,7 @@ import sys
 import threading
 import time
 from typing import Any
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, quote
 
 sys.dont_write_bytecode = True
 
@@ -29,6 +29,7 @@ RICKROLL_URL_RE = re.compile(
 )
 LOOPBACK_IP_HOST_RE = re.compile(r"^(?:127\.0\.0\.1|\[::1\])(?::(\d{1,5}))?$")
 RAW_IPV4_HOST_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?$")
+SAFE_ORIGIN_RE = re.compile(r"^https?://[A-Za-z0-9.:-]+$")
 SQL_BOOLEAN_RE = re.compile(
     r"(?:^|[\s'\"`])(?:or|and)\s+['\"]?\d+['\"]?\s*=\s*['\"]?\d+",
     re.IGNORECASE,
@@ -349,12 +350,16 @@ def _resolve_loopback_localhost_url(host_header: str | None, safe_via: str) -> s
     return f"http://{host_part}/_auth/rickroll?via={safe_via}"
 
 
-def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect: bool = False) -> bytes:
-    """Render zero-JS Cinema v2 'ACCESS GRANTED' Rickroll reveal page."""
+def render_rickroll_html(
+    raw_via: str | None, youtube_url: str, *, auto_redirect: bool = False, origin: str = "",
+) -> bytes:
+    """Render Cinema v2 'ACCESS GRANTED' Rickroll reveal page with smart unmute-first autoplay."""
     safe_via = resolve_rickroll_via(raw_via)
     copy = RICKROLL_VIA_MAP[safe_via]
     video_id = extract_youtube_video_id(youtube_url)
-    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist={video_id}&amp;rel=0"
+    clean_origin = origin.strip() if SAFE_ORIGIN_RE.match(origin.strip()) else ""
+    origin_suffix = f"&amp;origin={quote(clean_origin, safe='')}" if clean_origin else ""
+    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist={video_id}&amp;enablejsapi=1{origin_suffix}&amp;rel=0"
     refresh_meta = f'  <meta http-equiv="refresh" content="2;url={youtube_url}">\n' if auto_redirect else ""
     html = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -367,7 +372,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="login-shell">
+<body class="login-shell rickroll-shell">
   <main class="login-card rickroll-card">
     <p class="rickroll-badge">ACCESS GRANTED · DIWAN ROOT ADMIN VAULT</p>
     <p class="rickroll-via-pill">{copy['badge']}</p>
@@ -375,6 +380,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
     <p class="login-subtitle">{copy['note']}</p>
     <div class="rickroll-frame-wrap">
       <iframe
+        id="rickroll-player"
         class="rickroll-frame"
         src="{embed_src}"
         title="Diwan Root Admin Vault"
@@ -382,6 +388,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowfullscreen
       ></iframe>
+      <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button" hidden>Click or press any key for sound</button>
     </div>
     <div class="rickroll-actions">
       <a class="login-submit rickroll-yt-btn" href="{youtube_url}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
@@ -389,6 +396,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
     </div>
     <p class="login-persist-note">Never gonna give Diwan up. Real family authentication remains 100% locked.</p>
   </main>
+  <script type="module" src="/rickroll.js"></script>
 </body>
 </html>"""
     return html.encode("utf-8")
@@ -450,12 +458,17 @@ def handle_lan_decoy_get(handler: Any, pathname: str, query_str: str, guard: Lan
             handler.end_headers()
             return True
         is_raw_lan_ip = bool(RAW_IPV4_HOST_RE.match(host_hdr))
+        origin = f"http://{host_hdr}" if host_hdr and SAFE_ORIGIN_RE.match(f"http://{host_hdr}") else ""
         csp = (
-            "default-src 'self'; script-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
+            "default-src 'self'; script-src 'self' https://www.youtube.com; img-src 'self'; style-src 'self'; font-src 'self'; "
             "frame-src https://www.youtube.com https://www.youtube-nocookie.com; "
             "form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
         )
-        _send_html_no_store(handler, render_rickroll_html(safe_via, guard.rickroll_url, auto_redirect=is_raw_lan_ip), csp)
+        _send_html_no_store(
+            handler,
+            render_rickroll_html(safe_via, guard.rickroll_url, auto_redirect=is_raw_lan_ip, origin=origin),
+            csp,
+        )
         return True
     if pathname.lower() in FAKE_ADMIN_PATHS:
         csp = (

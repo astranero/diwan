@@ -31,6 +31,7 @@ const PUBLIC_EXACT_PATHS = new Set([
   "/sw.js",
   "/favicon.ico",
   "/styles.css",
+  "/rickroll.js",
   "/_auth/login",
 ]);
 const PUBLIC_PREFIXES = ["/icons/", "/assets/fonts/"];

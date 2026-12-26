@@ -51,6 +51,7 @@ PUBLIC_EXACT_PATHS = frozenset({
     "/sw.js",
     "/favicon.ico",
     "/styles.css",
+    "/rickroll.js",
     "/_auth/login",
 })
 PUBLIC_PREFIXES = ("/icons/", "/assets/fonts/")
