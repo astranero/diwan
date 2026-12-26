@@ -157,6 +157,7 @@ async function fetchTextWithTimeout(url, fetchFn, timeoutMs) {
       method: "GET",
       mode: "cors",
       cache: "no-store",
+      referrerPolicy: "no-referrer",
       signal: controller.signal,
     });
     const finalUrl = resp.url || url;
@@ -208,6 +209,7 @@ async function probeSegmentStreaming(segUrl, fetchFn, timeoutMs) {
       method: "GET",
       mode: "cors",
       cache: "no-store",
+      referrerPolicy: "no-referrer",
       signal: controller.signal,
     });
     if (!isAllowedCustomUrl(resp.url || segUrl)) {

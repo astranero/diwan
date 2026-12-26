@@ -8,10 +8,12 @@
 
 import { errLogRecord } from "./error-log.js";
 import {
-  PLAYER_REC_BACKOFF_MS, PLAYER_REC_YT_RE, playerRecBuildHlsConfig, playerRecBuildYouTubeEmbedUrl,
-  playerRecCanAutoYoutube, playerRecCastStream, playerRecCreateReconnectGuard, playerRecCreateWakeLock,
-  playerRecFormatErrorCode, playerRecHandleNonFatal, playerRecInitCast, playerRecIsAppleSafari,
-  playerRecIsYoutubeOfflineMessage, playerRecSeekToLiveEdge, playerRecUpdateMediaSession,
+  PLAYER_REC_BACKOFF_MS, PLAYER_REC_YT_RE, playerRecApplyCacheBust, playerRecBuildHlsConfig,
+  playerRecCanAutoYoutube, playerRecCastStream, playerRecClassifyNetworkFatal, playerRecCreateReconnectGuard,
+  playerRecCreateWakeLock, playerRecFormatErrorCode, playerRecGetLoaderMode, playerRecGetQualityLevels,
+  playerRecHandleNonFatal, playerRecInitCast, playerRecIsAppleSafari, playerRecIsPermanentHttpError, playerRecIsYoutubeOfflineMessage,
+  playerRecMountYouTubeIframe, playerRecResetVideoElement, playerRecSeekToLiveEdge, playerRecUpdateMediaSession,
+  playerRecVideoDiag,
 } from "./player-recovery.js";
 
 const NATIVE_HLS_STALL_TIMEOUT_MS = 8000;
@@ -19,37 +21,22 @@ const HLS_STALL_TIMEOUT_MS = 10000;
 
 export class StreamPlayer {
   constructor(refs) {
-    this.videoEl = refs.videoEl;
-    this.youtubeHostEl = refs.youtubeHostEl;
-    this.statusEl = refs.statusEl;
-    this.castBtn = refs.castBtn;
-    this.unmuteBtn = refs.unmuteBtn || null;
-    this.onError = refs.onError;
-    this.onYoutubeOffline = refs.onYoutubeOffline || null;
-    this.onStateChange = refs.onStateChange || null;
-    this.onTelemetry = refs.onTelemetry || null;
-    this.onZap = refs.onZap || null;
-    this.nativeStallTimeoutMs = Number(refs.nativeStallTimeoutMs || NATIVE_HLS_STALL_TIMEOUT_MS);
-    this.hlsStallTimeoutMs = Number(refs.hlsStallTimeoutMs || HLS_STALL_TIMEOUT_MS);
-    this.hlsInstance = null;
-    this.hlsStallTimer = null;
-    this.hlsStallRetries = 0;
-    this.networkRecoveryCount = 0;
-    this.bustPlaylistCache = false;
-    this.activeHlsUrl = null;
-    this.activeChannel = null;
-    this.activeMode = "none";
-    this.lastRequestedMode = "auto";
-    this.castConfigured = false;
-    this.nativeErrorHandler = null;
-    this.nativeReadyHandler = null;
-    this.nativeStallTimer = null;
-    this.ytMessageHandler = null;
-    this.mediaRecoveryCount = 0;
-    this.audioSwapCount = 0;
-    this.lastErrorDetail = "";
-    this.wakeLock = playerRecCreateWakeLock();
-    this.reconnectGuard = playerRecCreateReconnectGuard(refs.reconnectDelaysMs ?? PLAYER_REC_BACKOFF_MS);
+    Object.assign(this, {
+      videoEl: refs.videoEl, youtubeHostEl: refs.youtubeHostEl, statusEl: refs.statusEl,
+      castBtn: refs.castBtn, unmuteBtn: refs.unmuteBtn || null, onError: refs.onError,
+      onYoutubeOffline: refs.onYoutubeOffline || null, onStateChange: refs.onStateChange || null,
+      onTelemetry: refs.onTelemetry || null, onZap: refs.onZap || null,
+      nativeStallTimeoutMs: Number(refs.nativeStallTimeoutMs || NATIVE_HLS_STALL_TIMEOUT_MS),
+      hlsStallTimeoutMs: Number(refs.hlsStallTimeoutMs || HLS_STALL_TIMEOUT_MS),
+      hlsInstance: null, hlsStallTimer: null, hlsStallRetries: 0, networkRecoveryCount: 0,
+      bustPlaylistCache: false, activeHlsUrl: null, activeRestUrls: [], activeChannel: null,
+      activeMode: "none", lastRequestedMode: "auto", castConfigured: false,
+      nativeErrorHandler: null, nativeReadyHandler: null, nativeStallTimer: null, ytMessageHandler: null,
+      mediaRecoveryCount: 0, nonFatalRecoveryCount: 0, audioSwapCount: 0,
+      lastErrorDetail: "", lastHttpStatus: 0, playbackPhase: "idle", tuneStartedAt: 0,
+      wakeLock: playerRecCreateWakeLock(),
+      reconnectGuard: playerRecCreateReconnectGuard(refs.reconnectDelaysMs ?? PLAYER_REC_BACKOFF_MS),
+    });
     this._initAudioListeners();
     this._initCastListener();
   }
@@ -64,76 +51,45 @@ export class StreamPlayer {
 
   /** Toggle muted state cleanly and return resulting muted boolean. */
   toggleMute() {
-    if (this.videoEl.muted || this.videoEl.volume === 0) {
-      this.unmute();
-      return false;
-    }
-    this.videoEl.muted = true;
-    this._updateUnmuteButton();
-    return true;
+    if (this.videoEl.muted || this.videoEl.volume === 0) { this.unmute(); return false; }
+    this.videoEl.muted = true; this._updateUnmuteButton(); return true;
   }
 
   /** Set volume cleanly (0..1), unmuting when > 0 and muting when 0. */
   setVolume(level) {
     const clamped = Math.max(0, Math.min(1, Number(level)));
     if (Number.isNaN(clamped)) { return 0; }
-    this.videoEl.volume = clamped;
-    this.videoEl.muted = clamped === 0;
-    this._updateUnmuteButton();
-    return clamped;
+    this.videoEl.volume = clamped; this.videoEl.muted = clamped === 0; this._updateUnmuteButton(); return clamped;
   }
 
   /** Toggle Play/Pause on the active HLS video element; jumps back to live edge or retries if detached. */
   togglePlayPause() {
-    if (this.activeMode === "none" && this.activeChannel) {
-      return this.retry() === "hls";
-    }
+    if (this.activeMode === "none" && this.activeChannel) { return this.retry() === "hls"; }
     if (this.activeMode !== "hls" || this.videoEl.hidden) { return false; }
-    if (this.videoEl.paused) {
-      if (!this.hlsInstance && !this.videoEl.src && !globalThis.__KTV_TV_ADAPTER__ && this.activeChannel) {
-        return this.retry() === "hls";
-      }
-      playerRecSeekToLiveEdge(this.videoEl, this.hlsInstance);
-      if (typeof this.hlsInstance?.startLoad === "function") {
-        this.hlsInstance.startLoad();
-      }
-      this._playVideoWithRecovery(this.activeHlsUrl);
-      return true;
-    }
-    this.videoEl.pause();
-    return false;
+    if (!this.videoEl.paused) { this.videoEl.pause(); return false; }
+    if (!this.hlsInstance && !this.videoEl.src && !globalThis.__KTV_TV_ADAPTER__ && this.activeChannel) { return this.retry() === "hls"; }
+    playerRecSeekToLiveEdge(this.videoEl, this.hlsInstance);
+    this.hlsInstance?.startLoad?.();
+    this._playVideoWithRecovery(this.activeHlsUrl);
+    return true;
   }
 
   /** Retry active channel using its last requested playback mode. */
-  retry() {
-    return this.activeChannel ? this.play(this.activeChannel, this.lastRequestedMode || "auto") : "none";
-  }
+  retry() { return this.activeChannel ? this.play(this.activeChannel, this.lastRequestedMode || "auto") : "none"; }
 
   /** Return selectable HLS quality levels (empty when single-level or native/YouTube). */
-  getQualityLevels() {
-    const levels = this.hlsInstance?.levels;
-    if (!Array.isArray(levels) || levels.length <= 1) { return []; }
-    const activeIdx = typeof this.hlsInstance.currentLevel === "number" ? this.hlsInstance.currentLevel : -1;
-    const out = [{ index: -1, height: 0, bitrate: 0, active: activeIdx === -1 }];
-    for (let i = levels.length - 1; i >= 0; i -= 1) {
-      out.push({ index: i, height: levels[i].height || 0, bitrate: levels[i].bitrate || 0, active: activeIdx === i });
-    }
-    return out;
-  }
+  getQualityLevels() { return playerRecGetQualityLevels(this.hlsInstance); }
 
   /** Switch hls.js quality level (-1 = Auto, or explicit level index). */
   setQualityLevel(levelIndex) {
     if (!this.hlsInstance || typeof levelIndex !== "number") { return false; }
-    this.hlsInstance.currentLevel = levelIndex;
-    this._emitHlsTelemetry(levelIndex);
-    return true;
+    this.hlsInstance.currentLevel = levelIndex; this._emitHlsTelemetry(levelIndex); return true;
   }
 
   /** Trigger native Safari AirPlay device picker when supported. */
   showAirPlayPicker() {
     if (typeof this.videoEl.webkitShowPlaybackTargetPicker !== "function") { return false; }
-    this.videoEl.webkitShowPlaybackTargetPicker();
-    return true;
+    this.videoEl.webkitShowPlaybackTargetPicker(); return true;
   }
 
   /** Stop and detach any active HLS instance, TV adapter, or YouTube iframe. */
@@ -149,18 +105,21 @@ export class StreamPlayer {
       this.hlsInstance = null;
     }
     this.videoEl.pause();
-    if (resetMedia) {
-      this.videoEl.removeAttribute("src");
-      this.videoEl.load();
-    }
+    if (resetMedia) { playerRecResetVideoElement(this.videoEl); }
     this.videoEl.hidden = true;
     this.youtubeHostEl.replaceChildren();
     this.youtubeHostEl.hidden = true;
     this.activeHlsUrl = null;
+    this.activeRestUrls = [];
     this.activeMode = "none";
     this._updateUnmuteButton();
     this._updateCastButton();
-    if (resetMedia) { this.onStateChange?.("idle", null); }
+    if (resetMedia) { this._emitPhase("idle", null); }
+  }
+
+  _emitPhase(phase, detail) {
+    this.playbackPhase = phase;
+    this.onStateChange?.(phase, detail);
   }
 
   /** Determine whether a channel's HLS stream can be played in this environment. */
@@ -178,16 +137,19 @@ export class StreamPlayer {
   /** Play a channel in "hls" or "youtube" mode (auto-selects best default). */
   play(channel, requestedMode = "auto") {
     const mode = this._chooseMode(channel, requestedMode);
-    this.stop(mode !== "hls");
+    this.stop(mode !== "hls" || Boolean(this.videoEl.error));
     this.activeChannel = channel;
     this.lastRequestedMode = requestedMode;
+    this.tuneStartedAt = Date.now();
+    this.lastHttpStatus = 0;
     playerRecUpdateMediaSession(channel, {
-      onPrev: this.onZap ? () => this.onZap(-1) : null,
-      onNext: this.onZap ? () => this.onZap(1) : null,
-      onPlay: () => this.togglePlayPause(),
-      onPause: () => this.videoEl.pause(),
+      onPrev: this.onZap ? () => this.onZap(-1) : null, onNext: this.onZap ? () => this.onZap(1) : null,
+      onPlay: () => this.togglePlayPause(), onPause: () => this.videoEl.pause(),
     });
-    this.onStateChange?.("tuning", channel);
+    this._emitPhase("tuning", channel);
+    this._logPlayerEvent("tune_start", `Tuning ${channel.name_en || channel.id} (${mode})`, {
+      level: "info", loader: playerRecGetLoaderMode(), url: channel.hls_url || "", skipBeacon: true,
+    });
     if (mode === "hls") {
       this._playHlsQueue(channel, [channel.hls_url, ...(channel.backup_hls || [])].filter(Boolean));
       return "hls";
@@ -198,7 +160,7 @@ export class StreamPlayer {
     }
     this.activeMode = "native_only";
     this.statusEl.hidden = false;
-    this.onStateChange?.("error", { key: "nativeOnlyNote", channel });
+    this._emitPhase("error", { key: "nativeOnlyNote", channel });
     this.onError("nativeOnlyNote");
     return "native_only";
   }
@@ -225,19 +187,34 @@ export class StreamPlayer {
     return !(globalThis.Hls && globalThis.Hls.isSupported()) && this._supportsNativeHls();
   }
 
+  _markPlaying() {
+    const wasLoading = this.playbackPhase === "tuning" || this.playbackPhase === "buffering";
+    this._clearHlsStallTimer();
+    this.reconnectGuard.reset();
+    this.wakeLock.acquire();
+    this._updateUnmuteButton();
+    if (this.activeMode !== "hls") { return; }
+    this._emitPhase("playing", this.activeChannel);
+    this._emitVideoTelemetry();
+    if (wasLoading && this.tuneStartedAt > 0) {
+      this._logPlayerEvent("playback_playing", "Live playback active", {
+        level: "info", ttffMs: Math.max(0, Date.now() - this.tuneStartedAt), loader: playerRecGetLoaderMode(), skipBeacon: true,
+      });
+    }
+  }
+
   _initAudioListeners() {
     this.videoEl.addEventListener("volumechange", () => this._updateUnmuteButton());
     this.videoEl.addEventListener("waiting", () => {
-      if (this.activeMode === "hls") { this.onStateChange?.("buffering", this.activeChannel); }
+      if (this.activeMode !== "hls") { return; }
+      this._emitPhase("buffering", this.activeChannel);
+      if (this.hlsInstance) { this._armHlsStallWatchdog(this.hlsInstance, this.activeChannel, this.activeRestUrls); }
     });
-    this.videoEl.addEventListener("playing", () => {
-      this._clearHlsStallTimer();
-      this.reconnectGuard.reset();
-      this.wakeLock.acquire();
-      this._updateUnmuteButton();
-      if (this.activeMode === "hls") {
-        this.onStateChange?.("playing", this.activeChannel);
-        this._emitVideoTelemetry();
+    this.videoEl.addEventListener("playing", () => this._markPlaying());
+    this.videoEl.addEventListener("timeupdate", () => {
+      const stuck = this.playbackPhase === "tuning" || this.playbackPhase === "buffering";
+      if (stuck && this.activeMode === "hls" && !this.videoEl.paused && Number(this.videoEl.readyState || 0) >= 3 && Number(this.videoEl.currentTime || 0) > 0) {
+        this._markPlaying();
       }
     });
     this.videoEl.addEventListener("pause", () => this.wakeLock.release());
@@ -276,7 +253,11 @@ export class StreamPlayer {
       if (err && err.name === "NotAllowedError") {
         this.videoEl.muted = true;
         this._updateUnmuteButton();
-        try { await this.videoEl.play(); } catch { /* User click on Unmute pill starts playback. */ }
+        try { await this.videoEl.play(); } catch {
+          this._clearHlsStallTimer();
+          this._emitPhase("playing", this.activeChannel);
+          this._logPlayerEvent("autoplay_blocked", "Browser blocked muted autoplay; awaiting user tap", { level: "warn", skipBeacon: true });
+        }
       }
     }
     if (this.activeMode === "hls" && (!expectedUrl || this.activeHlsUrl === expectedUrl)) {
@@ -309,9 +290,24 @@ export class StreamPlayer {
       mode: this.activeMode,
       readyState: typeof this.videoEl?.readyState === "number" ? this.videoEl.readyState : undefined,
       networkState: typeof this.videoEl?.networkState === "number" ? this.videoEl.networkState : undefined,
+      ...playerRecVideoDiag(this.videoEl),
       url: extra.url || this.activeHlsUrl || "",
       ...extra,
     });
+  }
+
+  _retryStalledHls(hls) {
+    this.hlsStallRetries += 1;
+    this.bustPlaylistCache = true;
+    const noLevels = Array.isArray(hls.levels) && hls.levels.length === 0;
+    this._logPlayerEvent("hls_stall_retry", `Playback stalled after ${this.hlsStallTimeoutMs}ms; retrying live edge`, {
+      level: "warn", hlsLevel: hls.currentLevel, audioTrack: hls.audioTrack,
+    });
+    if (noLevels && typeof hls.loadSource === "function" && this.activeHlsUrl) {
+      hls.loadSource(playerRecApplyCacheBust(this.activeHlsUrl, true));
+    } else if (typeof hls.startLoad === "function") {
+      hls.startLoad(-1);
+    }
   }
 
   _armHlsStallWatchdog(hls, channel, restUrls) {
@@ -320,18 +316,13 @@ export class StreamPlayer {
     this.hlsStallTimer = setTimeout(() => {
       this.hlsStallTimer = null;
       if (this.hlsInstance !== hls || this.activeMode !== "hls") { return; }
-      if (this.hlsStallRetries < 1 && typeof hls.startLoad === "function") {
-        this.hlsStallRetries += 1;
-        this.bustPlaylistCache = true;
-        this._logPlayerEvent("hls_stall_retry", `Playback stalled after ${this.hlsStallTimeoutMs}ms; retrying live edge`, {
-          level: hls.currentLevel, audioTrack: hls.audioTrack,
-        });
-        hls.startLoad(-1);
+      if (this.hlsStallRetries < 1 && (typeof hls.startLoad === "function" || typeof hls.loadSource === "function")) {
+        this._retryStalledHls(hls);
         this._armHlsStallWatchdog(hls, channel, restUrls);
         return;
       }
       this._logPlayerEvent("hls_stall_failover", `Playback stalled permanently after retry (${this.hlsStallTimeoutMs}ms)`, {
-        fatal: true, level: hls.currentLevel, audioTrack: hls.audioTrack,
+        fatal: true, hlsLevel: hls.currentLevel, audioTrack: hls.audioTrack,
       });
       this.lastErrorDetail = "STALL";
       hls.destroy();
@@ -349,20 +340,19 @@ export class StreamPlayer {
   }
 
   _playHlsQueue(channel, urls) {
-    if (!urls.length) {
-      this.onStateChange?.("error", { key: "streamError", channel });
-      this.onError("streamError");
-      return;
-    }
+    if (!urls.length) { this._emitPhase("error", { key: "streamError", channel }); this.onError("streamError"); return; }
     const [currentUrl, ...restUrls] = urls;
     this.activeHlsUrl = currentUrl;
+    this.activeRestUrls = restUrls;
     this.activeMode = "hls";
     this.mediaRecoveryCount = 0;
+    this.nonFatalRecoveryCount = 0;
     this.audioSwapCount = 0;
     this.networkRecoveryCount = 0;
     this.hlsStallRetries = 0;
     this.bustPlaylistCache = false;
     this.lastErrorDetail = "";
+    this.lastHttpStatus = 0;
     this.statusEl.hidden = true;
     this._updateCastButton();
 
@@ -377,12 +367,13 @@ export class StreamPlayer {
     const HlsCtor = globalThis.Hls;
     if (HlsCtor && HlsCtor.isSupported()) { this._attachHlsJs(HlsCtor, channel, currentUrl, restUrls); return; }
     if (this._supportsNativeHls()) { this._attachNativeHls(channel, currentUrl, restUrls); return; }
-    this.onStateChange?.("error", { key: "streamError", channel });
+    this._emitPhase("error", { key: "streamError", channel });
     this.onError("streamError");
   }
 
   _failoverHls(channel, restUrls) {
     if (restUrls.length > 0) {
+      this._logPlayerEvent("hls_failover", `Switching to backup stream (${restUrls.length} left)`, { level: "warn", url: restUrls[0], skipBeacon: true });
       this._playHlsQueue(channel, restUrls);
       return;
     }
@@ -397,53 +388,58 @@ export class StreamPlayer {
     this._updateUnmuteButton();
     this._updateCastButton();
     const errorCode = playerRecFormatErrorCode(channel, this.lastErrorDetail || "STREAM");
-    this.onStateChange?.("error", { key: "streamError", channel, errorCode });
+    this._emitPhase("error", { key: "streamError", channel, errorCode });
     this.onError("streamError");
+    if (playerRecIsPermanentHttpError(this.lastHttpStatus)) { return; }
     this.reconnectGuard.schedule((trigger) => {
       if (this.activeChannel !== channel || this.activeMode !== "none") { return; }
-      this._logPlayerEvent("hls_auto_reconnect", `Auto-reconnecting HLS after ${trigger}`, { fatal: false });
+      this._logPlayerEvent("hls_auto_reconnect", `Auto-reconnecting HLS after ${trigger}`, { fatal: false, level: "warn" });
       this.bustPlaylistCache = true;
       this._playHlsQueue(channel, [channel.hls_url, ...(channel.backup_hls || [])].filter(Boolean));
     });
   }
 
   _recoverFatalMediaError(hls) {
-    if (typeof hls.recoverMediaError !== "function") { return false; }
-    if (this.mediaRecoveryCount < 1) {
+    if (this.videoEl.error && this.mediaRecoveryCount < 1 && typeof hls.detachMedia === "function") {
       this.mediaRecoveryCount += 1;
-      hls.recoverMediaError();
+      hls.detachMedia();
+      playerRecResetVideoElement(this.videoEl);
+      hls.attachMedia(this.videoEl);
+      if (this.activeHlsUrl && typeof hls.loadSource === "function") {
+        hls.loadSource(playerRecApplyCacheBust(this.activeHlsUrl, true));
+      }
       return true;
     }
+    if (typeof hls.recoverMediaError !== "function") { return false; }
+    if (this.mediaRecoveryCount < 1) { this.mediaRecoveryCount += 1; hls.recoverMediaError(); return true; }
     if (this.audioSwapCount < 1 && typeof hls.swapAudioCodec === "function") {
-      this.audioSwapCount += 1;
-      hls.swapAudioCodec();
-      hls.recoverMediaError();
-      return true;
+      this.audioSwapCount += 1; hls.swapAudioCodec(); hls.recoverMediaError(); return true;
     }
     return false;
   }
 
-  _recoverFatalNetworkError(hls) {
-    if (this.networkRecoveryCount >= 1 || typeof hls.startLoad !== "function") { return false; }
+  _recoverFatalNetworkError(hls, data) {
+    const action = playerRecClassifyNetworkFatal(data);
+    if (action === "fail_fast" || this.networkRecoveryCount >= 1) { return false; }
     this.networkRecoveryCount += 1;
     this.bustPlaylistCache = true;
-    hls.startLoad(-1);
-    return true;
+    if (action === "reload_manifest" && typeof hls.loadSource === "function" && this.activeHlsUrl) {
+      hls.loadSource(playerRecApplyCacheBust(this.activeHlsUrl, true));
+      return true;
+    }
+    if (typeof hls.startLoad === "function") { hls.startLoad(-1); return true; }
+    return false;
   }
 
   _logHlsError(hls, data) {
     const httpCode = Number(data?.response?.code || 0);
-    if (httpCode > 0) { this.lastErrorDetail = `HTTP ${httpCode}`; }
+    if (httpCode > 0) { this.lastHttpStatus = httpCode; this.lastErrorDetail = `HTTP ${httpCode}`; }
     else if (data?.details) { this.lastErrorDetail = String(data.details).replace(/Error$/i, "").toUpperCase(); }
     this._logPlayerEvent("hls_error", `${data?.type || "unknown"}/${data?.details || "error"}`, {
-      fatal: Boolean(data?.fatal),
-      type: data?.type,
-      details: data?.details,
-      httpStatus: data?.response?.code,
+      fatal: Boolean(data?.fatal), type: data?.type, details: data?.details, httpStatus: data?.response?.code,
       url: data?.frag?.url || data?.url || this.activeHlsUrl || "",
       reason: data?.reason || data?.err?.message || "",
-      level: hls.currentLevel,
-      audioTrack: hls.audioTrack,
+      hlsLevel: hls.currentLevel, audioTrack: hls.audioTrack, loader: playerRecGetLoaderMode(),
     });
   }
 
@@ -456,13 +452,13 @@ export class StreamPlayer {
       playerRecHandleNonFatal(hls, data, mediaErrType, {
         onBustCache: () => { this.bustPlaylistCache = true; },
         onRecoverMedia: (inst) => {
-          if (this.mediaRecoveryCount === 0) { this.mediaRecoveryCount += 1; inst.recoverMediaError(); }
+          if (this.nonFatalRecoveryCount === 0) { this.nonFatalRecoveryCount += 1; inst.recoverMediaError(); }
         },
       });
       return;
     }
     if (data.type === mediaErrType && this._recoverFatalMediaError(hls)) { return; }
-    if (data.type === netErrType && this._recoverFatalNetworkError(hls)) { return; }
+    if (data.type === netErrType && this._recoverFatalNetworkError(hls, data)) { return; }
     this._clearHlsStallTimer();
     hls.destroy();
     this.hlsInstance = null;
@@ -478,7 +474,11 @@ export class StreamPlayer {
     this.hlsInstance = hls;
     const mediaAttachedEvt = HlsCtor.Events?.MEDIA_ATTACHED;
     if (mediaAttachedEvt) { hls.on(mediaAttachedEvt, () => hls.loadSource(currentUrl)); }
-    hls.on(HlsCtor.Events.MANIFEST_PARSED, () => {
+    hls.on(HlsCtor.Events.MANIFEST_PARSED, (_evt, data) => {
+      this._logPlayerEvent("manifest_parsed", `Manifest parsed (${Array.isArray(data?.levels) ? data.levels.length : 1} levels)`, {
+        level: "info", elapsedMs: this.tuneStartedAt ? Math.max(0, Date.now() - this.tuneStartedAt) : 0,
+        loader: playerRecGetLoaderMode(), skipBeacon: true,
+      });
       this._emitHlsTelemetry(-1);
       this._playVideoWithRecovery(currentUrl);
       this._armHlsStallWatchdog(hls, channel, restUrls);
@@ -502,35 +502,33 @@ export class StreamPlayer {
     return true;
   }
 
+  _armNativeStallWatchdog(channel, currentUrl, restUrls) {
+    if (!(this.nativeStallTimeoutMs > 0)) { return; }
+    this.nativeStallTimer = setTimeout(() => {
+      this.nativeStallTimer = null;
+      if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
+      this._clearNativeErrorHandler();
+      if (!this._fallbackNativeToHlsJs(channel, currentUrl, restUrls)) { this._failoverHls(channel, restUrls); }
+    }, this.nativeStallTimeoutMs);
+    this.nativeStallTimer?.unref?.();
+  }
+
   _attachNativeHls(channel, currentUrl, restUrls) {
     this._clearNativeErrorHandler();
     this.videoEl.disableRemotePlayback = false;
-    const clearStallWatchdog = () => {
-      if (this.nativeStallTimer) { clearTimeout(this.nativeStallTimer); this.nativeStallTimer = null; }
-    };
+    const clearStallWatchdog = () => { if (this.nativeStallTimer) { clearTimeout(this.nativeStallTimer); this.nativeStallTimer = null; } };
     const onNativeError = () => {
       this._clearNativeErrorHandler();
       if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
-      this._logPlayerEvent("video_error", this.videoEl?.error?.message || "Native HLS video error", {
-        fatal: true, code: this.videoEl?.error?.code, url: currentUrl,
-      });
-      if (this._fallbackNativeToHlsJs(channel, currentUrl, restUrls)) { return; }
-      this._failoverHls(channel, restUrls);
+      this._logPlayerEvent("video_error", this.videoEl?.error?.message || "Native HLS video error", { fatal: true, code: this.videoEl?.error?.code, url: currentUrl });
+      if (!this._fallbackNativeToHlsJs(channel, currentUrl, restUrls)) { this._failoverHls(channel, restUrls); }
     };
     this.nativeErrorHandler = onNativeError;
     this.nativeReadyHandler = clearStallWatchdog;
     this.videoEl.addEventListener("error", onNativeError);
     this.videoEl.addEventListener("loadedmetadata", clearStallWatchdog);
     this.videoEl.addEventListener("playing", clearStallWatchdog);
-    if (globalThis.Hls?.isSupported?.() && channel?.browser_ok && this.nativeStallTimeoutMs > 0) {
-      this.nativeStallTimer = setTimeout(() => {
-        this.nativeStallTimer = null;
-        if (this.activeMode !== "hls" || this.activeHlsUrl !== currentUrl) { return; }
-        this._clearNativeErrorHandler();
-        this._fallbackNativeToHlsJs(channel, currentUrl, restUrls);
-      }, this.nativeStallTimeoutMs);
-      this.nativeStallTimer?.unref?.();
-    }
+    this._armNativeStallWatchdog(channel, currentUrl, restUrls);
     this.videoEl.src = currentUrl;
     this._playVideoWithRecovery(currentUrl);
   }
@@ -551,29 +549,17 @@ export class StreamPlayer {
     if (!PLAYER_REC_YT_RE.test(channelId) || typeof document === "undefined") { this.onError("streamError"); return; }
     if (globalThis.location?.protocol === "file:") {
       if (globalThis.__KTV_TV_ADAPTER__?.launchYouTube?.(channelId)) { this.activeMode = "youtube"; return; }
-      this.activeMode = "none";
-      this.onError("streamError");
-      return;
+      this.activeMode = "none"; this.onError("streamError"); return;
     }
-    const iframe = document.createElement("iframe");
-    iframe.className = "yt-embed";
-    iframe.title = `${title} Live`;
-    iframe.src = playerRecBuildYouTubeEmbedUrl(channelId);
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.addEventListener?.("load", () => {
-      try { iframe.contentWindow?.postMessage(JSON.stringify({ event: "listening" }), "https://www.youtube.com"); } catch { /* ignore */ }
-    });
+    playerRecMountYouTubeIframe(this.youtubeHostEl, channelId, title);
     this._clearYoutubeMessageHandler();
     if (typeof globalThis.addEventListener === "function") {
       this.ytMessageHandler = (evt) => this._handleYoutubeMessage(evt);
       globalThis.addEventListener("message", this.ytMessageHandler);
     }
-    this.youtubeHostEl.replaceChildren(iframe);
-    this.youtubeHostEl.hidden = false;
     this.statusEl.hidden = true;
     this.activeMode = "youtube";
-    this.onStateChange?.("playing", this.activeChannel);
+    this._emitPhase("playing", this.activeChannel);
     this.onTelemetry?.({ height: 0, bitrate: 0, mode: "youtube" });
     this._updateUnmuteButton();
     this._updateCastButton();

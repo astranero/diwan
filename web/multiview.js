@@ -13,6 +13,7 @@ import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
 import { classifyChannelRegion, getRegionFlagshipIds, normalizeMainRegion } from "./regions.js";
 import { ktvIconSetButton } from "./icons.js";
 import { modalA11yCreateFocusManager, modalA11yTrapFocus } from "./modal-a11y.js";
+import { playerRecBuildHlsConfig } from "./player-recovery.js";
 import { userPrefsLoadMultiviewSlots, userPrefsSaveMultiviewSlots } from "./user-prefs.js";
 
 export const MULTIVIEW_DEFAULT_IDS = [
@@ -166,18 +167,7 @@ function multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls) {
 }
 
 function multiviewBuildHlsConfig() {
-  return {
-    enableWorker: true,
-    lowLatencyMode: false,
-    startFragPrefetch: false,
-    capLevelToPlayerSize: true,
-    backBufferLength: 15,
-    xhrSetup: (xhr, reqUrl) => {
-      if (typeof reqUrl === "string" && /^https:\/\/hlspackager\.akamaized\.net\//i.test(reqUrl) && !reqUrl.includes("?") && /\.m3u8$/i.test(reqUrl)) {
-        xhr.open("GET", `${reqUrl}?_ktv=${Date.now()}`, true);
-      }
-    },
-  };
+  return playerRecBuildHlsConfig(() => false, { capLevelToPlayerSize: true, backBufferLength: 15 });
 }
 
 function multiviewAttachUrlQueue(slot, channel, urls) {

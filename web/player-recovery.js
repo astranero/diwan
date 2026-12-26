@@ -7,9 +7,81 @@
 export const PLAYER_REC_YT_RE = /^UC[A-Za-z0-9_-]{18,32}$/;
 export const PLAYER_REC_BACKOFF_MS = [3000, 8000, 18000];
 const PLAYER_REC_NONFATAL_MEDIA = new Set(["bufferAddCodecError", "bufferAppendError", "fragParsingError"]);
+const PLAYER_REC_PERMANENT_HTTP = new Set([401, 403, 404, 410, 451]);
+const PLAYER_REC_MANIFEST_ERRORS = new Set(["manifestLoadError", "manifestLoadTimeOut", "manifestParsingError"]);
 const PLAYER_REC_YT_ORIGINS = new Set(["https://www.youtube.com", "https://www.youtube-nocookie.com"]);
 const PLAYER_REC_YT_FATAL = new Set([100, 101, 150, 153]);
 const PLAYER_REC_CAST_APP_ID = "CC1AD845";
+
+/** Return true when native Fetch + AbortSignal + ReadableStream are available (excludes Tizen 5.0 polyfill & file://). */
+export function playerRecSupportsNoReferrerFetch() {
+  if (globalThis.location?.protocol === "file:") { return false; }
+  return typeof globalThis.Request === "function"
+    && typeof globalThis.AbortSignal === "function"
+    && typeof globalThis.ReadableStream === "function";
+}
+
+/** Return active hls.js transport loader name for diagnostics telemetry. */
+export function playerRecGetLoaderMode() {
+  return playerRecSupportsNoReferrerFetch() ? "fetch-no-referrer" : "xhr";
+}
+
+/** Append a one-shot cache-busting query token to Akamai or busted .m3u8 manifest URLs. */
+export function playerRecApplyCacheBust(url, forceBust = false) {
+  if (typeof url !== "string" || !url || url.includes("?") || !/\.m3u8$/i.test(url)) { return url; }
+  const isAkamai = /^https:\/\/hlspackager\.akamaized\.net\//i.test(url);
+  return isAkamai || forceBust ? `${url}?_ktv=${Date.now()}` : url;
+}
+
+/** Return true if an HTTP status code represents a permanent error that should fail over immediately. */
+export function playerRecIsPermanentHttpError(httpCode) {
+  return PLAYER_REC_PERMANENT_HTTP.has(Number(httpCode || 0));
+}
+
+/** Classify a fatal HLS network error into "fail_fast", "reload_manifest", or "start_load". */
+export function playerRecClassifyNetworkFatal(data) {
+  if (playerRecIsPermanentHttpError(data?.response?.code)) { return "fail_fast"; }
+  if (PLAYER_REC_MANIFEST_ERRORS.has(String(data?.details || ""))) { return "reload_manifest"; }
+  return "start_load";
+}
+
+/** Fully clear a video element's src and HTMLMediaElement.error state before re-attaching. */
+export function playerRecResetVideoElement(videoEl) {
+  if (!videoEl) { return; }
+  videoEl.pause?.();
+  videoEl.removeAttribute?.("src");
+  videoEl.load?.();
+}
+
+/** Return selectable HLS quality levels (empty when single-level or native/YouTube). */
+export function playerRecGetQualityLevels(hlsInstance) {
+  const levels = hlsInstance?.levels;
+  if (!Array.isArray(levels) || levels.length <= 1) { return []; }
+  const activeIdx = typeof hlsInstance.currentLevel === "number" ? hlsInstance.currentLevel : -1;
+  const out = [{ index: -1, height: 0, bitrate: 0, active: activeIdx === -1 }];
+  for (let i = levels.length - 1; i >= 0; i -= 1) {
+    out.push({ index: i, height: levels[i].height || 0, bitrate: levels[i].bitrate || 0, active: activeIdx === i });
+  }
+  return out;
+}
+
+/** Snapshot HTMLMediaElement.error & buffered duration for rich diagnostics logging. */
+export function playerRecVideoDiag(videoEl) {
+  const out = {};
+  const err = videoEl?.error;
+  if (err && typeof err.code === "number") {
+    out.videoErrorCode = err.code;
+    if (err.message) { out.videoErrorMessage = String(err.message).slice(0, 140); }
+  }
+  const buf = videoEl?.buffered;
+  if (buf && buf.length > 0 && typeof videoEl.currentTime === "number") {
+    try {
+      const ahead = Number(buf.end(buf.length - 1)) - Number(videoEl.currentTime || 0);
+      if (Number.isFinite(ahead)) { out.bufferedSec = Math.round(ahead * 10) / 10; }
+    } catch { /* ignore invalid TimeRanges */ }
+  }
+  return out;
+}
 
 /** Detect Apple Safari (which prioritizes native HLS + AirPlay). */
 export function playerRecIsAppleSafari() {
@@ -39,6 +111,22 @@ export function playerRecBuildYouTubeEmbedUrl(channelId) {
   const pageOrigin = globalThis.location?.origin;
   if (pageOrigin && pageOrigin.startsWith("http")) { params.set("origin", pageOrigin); }
   return `https://www.youtube.com/embed/live_stream?${params.toString()}`;
+}
+
+/** Mount a hardened YouTube live iframe inside `hostEl` with strict-origin-when-cross-origin. */
+export function playerRecMountYouTubeIframe(hostEl, channelId, title) {
+  const iframe = document.createElement("iframe");
+  iframe.className = "yt-embed";
+  iframe.title = `${title} Live`;
+  iframe.src = playerRecBuildYouTubeEmbedUrl(channelId);
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.addEventListener?.("load", () => {
+    try { iframe.contentWindow?.postMessage(JSON.stringify({ event: "listening" }), "https://www.youtube.com"); } catch { /* ignore */ }
+  });
+  hostEl.replaceChildren(iframe);
+  hostEl.hidden = false;
+  return iframe;
 }
 
 /** Return true if a YouTube postMessage event reports an offline or fatal live embed error. */
@@ -109,10 +197,10 @@ export function playerRecFormatErrorCode(channel, detail) {
   return `${prefix} · ${code}`;
 }
 
-/** Build hls.js configuration with Akamai / stale-manifest cache-busting. */
-export function playerRecBuildHlsConfig(shouldBustFn) {
+/** Build hls.js configuration with FetchLoader (referrerPolicy: no-referrer) & Akamai cache-busting. */
+export function playerRecBuildHlsConfig(shouldBustFn, extraOpts = null) {
   const retryCfg = { maxNumRetry: 2, retryDelayMs: 600, maxRetryDelayMs: 2500 };
-  return {
+  const cfg = {
     enableWorker: true,
     lowLatencyMode: false,
     startFragPrefetch: false,
@@ -122,15 +210,21 @@ export function playerRecBuildHlsConfig(shouldBustFn) {
       default: { maxTimeToFirstByteMs: 8000, maxLoadTimeMs: 16000, timeoutRetry: retryCfg, errorRetry: retryCfg },
     },
     xhrSetup: (xhr, url) => {
-      const isAkamai = typeof url === "string" && /^https:\/\/hlspackager\.akamaized\.net\//i.test(url);
-      if ((isAkamai || shouldBustFn()) && typeof url === "string" && !url.includes("?") && /\.m3u8$/i.test(url)) {
-        xhr.open("GET", `${url}?_ktv=${Date.now()}`, true);
-      }
+      const next = playerRecApplyCacheBust(url, shouldBustFn());
+      if (next !== url) { xhr.open("GET", next, true); }
     },
   };
+  if (playerRecSupportsNoReferrerFetch()) {
+    cfg.progressive = true;
+    cfg.fetchSetup = (context, initParams) => {
+      const reqUrl = playerRecApplyCacheBust(context?.url || "", shouldBustFn());
+      return new globalThis.Request(reqUrl, { ...(initParams || {}), referrerPolicy: "no-referrer" });
+    };
+  }
+  return extraOpts ? { ...cfg, ...extraOpts } : cfg;
 }
 
-/** Handle non-fatal hls.js fragment/media errors with cache-busting and single media recovery. */
+/** Handle non-fatal hls.js fragment/media errors without burning the fatal media recovery slot. */
 export function playerRecHandleNonFatal(hls, data, mediaErrType, callbacks) {
   if (data?.details === "fragLoadError") {
     const code = Number(data?.response?.code || 0);

@@ -597,6 +597,85 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     assert.equal(loads, 2, "Bounded backoff must retry HLS automatically once");
     player.stop();
   });
+
+  it("uses FetchLoader with referrerPolicy=no-referrer on modern browsers (guarded off on file://), fails fast on HTTP 403, and clears stuck tuning/buffering states", async () => {
+    const { playerRecBuildHlsConfig, playerRecClassifyNetworkFatal } = await import("../web/player-recovery.js");
+    // Modern browser: FetchLoader with referrerPolicy: "no-referrer"
+    const webCfg = playerRecBuildHlsConfig(() => false);
+    assert.equal(webCfg.progressive, true);
+    assert.equal(typeof webCfg.fetchSetup, "function");
+    const req = webCfg.fetchSetup({ url: "https://shd-gcp-live.edgenextcdn.net/live/mbc/index.m3u8" }, { mode: "cors" });
+    assert.equal(req.referrerPolicy, "no-referrer");
+
+    // file:// (Samsung Tizen 5.0): skips FetchLoader to stay safe on XhrLoader
+    const prevLoc = globalThis.location;
+    globalThis.location = { protocol: "file:" };
+    try {
+      const tizenCfg = playerRecBuildHlsConfig(() => false);
+      assert.equal(tizenCfg.progressive, undefined);
+      assert.equal(tizenCfg.fetchSetup, undefined);
+    } finally {
+      globalThis.location = prevLoc;
+    }
+
+    assert.equal(playerRecClassifyNetworkFatal({ details: "manifestLoadError", response: { code: 403 } }), "fail_fast");
+    assert.equal(playerRecClassifyNetworkFatal({ details: "manifestLoadError", response: { code: 503 } }), "reload_manifest");
+    assert.equal(playerRecClassifyNetworkFatal({ details: "fragLoadError", response: { code: 500 } }), "start_load");
+
+    // HTTP 403 manifestLoadError must fail over IMMEDIATELY without calling no-op startLoad(-1) or scheduling backoff
+    const startLoadCalls = [];
+    const loadedUrls = [];
+    let errorCb = null;
+    let loadCalls = 0;
+    globalThis.Hls = class FastFailHls {
+      static Events = { MANIFEST_PARSED: "mp", ERROR: "err" };
+      static ErrorTypes = { NETWORK_ERROR: "networkError", MEDIA_ERROR: "mediaError" };
+      static isSupported() { return true; }
+      constructor() { this.levels = []; }
+      loadSource(url) { loadCalls += 1; loadedUrls.push(url); }
+      attachMedia() {}
+      startLoad(pos) { startLoadCalls.push(pos); }
+      on(evt, fn) { if (evt === "err") { errorCb = fn; } }
+      destroy() {}
+    };
+    const dom = createFakeDom("");
+    let videoResetCount = 0;
+    dom.videoEl.load = () => { videoResetCount += 1; };
+    const phases = [];
+    const player = new StreamPlayer({
+      ...dom,
+      onError: () => {},
+      onStateChange: (p) => phases.push(p),
+      hlsStallTimeoutMs: 25,
+      reconnectDelaysMs: [20],
+    });
+
+    const mbc = { id: "MBCDrama.ae", hls_url: "https://shd-gcp-live.edgenextcdn.net/live/mbc/index.m3u8", native_ok: true, browser_ok: true };
+    player.play(mbc);
+    errorCb("err", { fatal: true, type: "networkError", details: "manifestLoadError", response: { code: 403 } });
+    assert.deepEqual(startLoadCalls, [], "HTTP 403 manifestLoadError must NOT call no-op startLoad(-1)");
+    assert.equal(phases[phases.length - 1], "error", "HTTP 403 must transition immediately to error state");
+    await new Promise((r) => setTimeout(r, 45));
+    assert.equal(loadCalls, 1, "Permanent HTTP 403 must NOT trigger blind reconnect backoff");
+
+    // Stale videoEl.error resets video element on HLS-to-HLS switch, waiting re-arms stall watchdog, timeupdate clears stuck spinner
+    dom.videoEl.error = { code: 3, message: "PIPELINE_ERROR_DECODE" };
+    videoResetCount = 0;
+    player.play({ id: "KurdsatNews.iq", hls_url: "https://cdn.example.org/kn.m3u8", native_ok: true, browser_ok: true });
+    assert.equal(videoResetCount, 1, "Stale HTMLMediaElement.error must force video element reset on next play()");
+    dom.videoEl.error = null;
+    dom.videoEl.emit("playing");
+    assert.equal(player.playbackPhase, "playing");
+    dom.videoEl.emit("waiting");
+    assert.equal(player.playbackPhase, "buffering");
+    assert.ok(player.hlsStallTimer, "Mid-playback waiting must re-arm the stall watchdog");
+    dom.videoEl.paused = false;
+    dom.videoEl.readyState = 4;
+    dom.videoEl.currentTime = 12.5;
+    dom.videoEl.emit("timeupdate");
+    assert.equal(player.playbackPhase, "playing", "Active timeupdate progress must clear stuck buffering overlay");
+    player.stop();
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {
