@@ -45,13 +45,6 @@
       "image": "https://i.imgur.com/1h0XQlb.png"
     },
     {
-      "title": "Maah TV",
-      "playerLabel": "Maah TV",
-      "label": "MOVIES · MULTI",
-      "action": "video:https://hls.maahtv.live/hls/stream.m3u8",
-      "image": "https://i.imgur.com/FkyueH6.png"
-    },
-    {
       "title": "EAC News TV",
       "playerLabel": "EAC News TV",
       "label": "NEWS · MULTI",

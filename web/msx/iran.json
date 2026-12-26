@@ -1,0 +1,234 @@
+{
+  "type": "pages",
+  "headline": "Iranian / Persian FTA (Independent & Diaspora)",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Iran International · ئێران ئینتەرناشناڵ",
+      "playerLabel": "Iran International",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8",
+      "image": "https://i.imgur.com/55RpaF3.png"
+    },
+    {
+      "title": "BBC News Persian · بی بی سی فارسی",
+      "playerLabel": "BBC News Persian",
+      "label": "NEWS · MULTI",
+      "action": "video:https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8"
+    },
+    {
+      "title": "VOA Persian · دەنگی ئەمریکا فارسی (VOA)",
+      "playerLabel": "VOA Persian",
+      "label": "NEWS · MULTI",
+      "action": "video:https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8",
+      "image": "https://i.imgur.com/TmqComb.png"
+    },
+    {
+      "title": "MBC Persia · ئێم بی سی پێرشیا",
+      "playerLabel": "MBC Persia",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8",
+      "image": "https://i.imgur.com/4FXiyjn.png"
+    },
+    {
+      "title": "Persiana Cinema · پێرسیانا سینەما",
+      "playerLabel": "Persiana Cinema",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://cinehls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/hgIro9r.png"
+    },
+    {
+      "title": "Persiana Family · پێرسیانا فامیلی",
+      "playerLabel": "Persiana Family",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://familyhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/lMZsuWi.png"
+    },
+    {
+      "title": "Persiana Series · پێرسیانا زنجیرە",
+      "playerLabel": "Persiana Series",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://onehls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Persiana Iranian · پێرسیانا ئێرانیان",
+      "playerLabel": "Persiana Iranian",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://irhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/vqrrpBi.png"
+    },
+    {
+      "title": "Persiana Comedy · پێرسیانا کۆمیدی",
+      "playerLabel": "Persiana Comedy",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://comedyhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/DBZ3Pi5.png"
+    },
+    {
+      "title": "Persiana Nostalgia · پێرسیانا نۆستالژیا",
+      "playerLabel": "Persiana Nostalgia",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://noshls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/SWO9CKA.png"
+    },
+    {
+      "title": "Persiana Junior · پێرسیانا منداڵان",
+      "playerLabel": "Persiana Junior",
+      "label": "KIDS · MULTI",
+      "action": "video:https://junhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/zeKHZYG.png"
+    },
+    {
+      "title": "Persiana Docs · پێرسیانا دۆکیومێنتاری",
+      "playerLabel": "Persiana Docs",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://scihls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Persiana Korea · پێرسیانا کۆریا",
+      "playerLabel": "Persiana Korea",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://korhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/si2ZnIA.png"
+    },
+    {
+      "title": "Persiana Plus · پێرسیانا پڵەس",
+      "playerLabel": "Persiana Plus",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://euhls.persiana.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/0xttibX.png"
+    },
+    {
+      "title": "Persiana Folk · پێرسیانا سوننەتی",
+      "playerLabel": "Persiana Folk",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://sonhls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Persiana Travel · پێرسیانا گەشت",
+      "playerLabel": "Persiana Travel",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://ptravelhls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Persiana Fight · پێرسیانا وەرزش",
+      "playerLabel": "Persiana Fight",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://fighthls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Persiana Turkiye · پێرسیانا تورکیە",
+      "playerLabel": "Persiana Turkiye",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://turkhls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "PMC · پی ئێم سی (PMC)",
+      "playerLabel": "PMC",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://pmchls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/AbrHI7K.png"
+    },
+    {
+      "title": "PMC Royale · پی ئێم سی ڕۆیاڵ",
+      "playerLabel": "PMC Royale",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://pmcrohls.wns.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Radio Javan TV · ڕادیۆ جوان تیڤی",
+      "playerLabel": "Radio Javan TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://rjtvhls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/a1zuW2C.png"
+    },
+    {
+      "title": "Avang TV · ئاڤانگ تیڤی",
+      "playerLabel": "Avang TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://hls.avang.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/3I1n7fO.png"
+    },
+    {
+      "title": "Navahang TV · نەواهەنگ تیڤی",
+      "playerLabel": "Navahang TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://hls.navahang.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/YteKXJy.png"
+    },
+    {
+      "title": "4 Music · ٤ میوزیک",
+      "playerLabel": "4 Music",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://musichls.persiana.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Tapesh TV · تەپش تیڤی",
+      "playerLabel": "Tapesh TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://iptv.tapesh.tv/tapesh/playlist.m3u8",
+      "image": "https://i.imgur.com/50JzsmH.png"
+    },
+    {
+      "title": "Iran e Farda TV · ئێران فەردا تیڤی",
+      "playerLabel": "Iran e Farda TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://iranefardalive.com/stream/live.m3u8",
+      "image": "https://i.imgur.com/ixgcgZY.png"
+    },
+    {
+      "title": "Ganj e Hozour TV · گەنجی حزوور تیڤی",
+      "playerLabel": "Ganj e Hozour TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8",
+      "image": "https://i.imgur.com/TnQYtKh.png"
+    },
+    {
+      "title": "4U TV · ٤ یو تیڤی",
+      "playerLabel": "4U TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://hls.4utv.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/PexhKwp.png"
+    },
+    {
+      "title": "Grand Cinema · گراند سینەما",
+      "playerLabel": "Grand Cinema",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://gcinemahls.wns.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Maah TV · ماهـ تیڤی",
+      "playerLabel": "Maah TV",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://hls.maahtv.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/FkyueH6.png"
+    },
+    {
+      "title": "Pars TV · پارس تیڤی",
+      "playerLabel": "Pars TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://parshls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/RQ5DzEE.png"
+    },
+    {
+      "title": "Kanal Jadid · کاناڵ جەدید",
+      "playerLabel": "Kanal Jadid",
+      "label": "NEWS · MULTI",
+      "action": "video:https://kjhls.wns.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/7oGGgfD.png"
+    },
+    {
+      "title": "Tin TV · تین تیڤی",
+      "playerLabel": "Tin TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8",
+      "image": "https://i.imgur.com/hMqGs94.png"
+    }
+  ]
+}

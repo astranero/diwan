@@ -1057,13 +1057,471 @@
       ]
     },
     {
+      "id": "iran_persian_fta",
+      "name_ckb": "ئێرانی و فارسی (سەربەخۆ و دیاسپۆرا)",
+      "name_kmr": "Îranî û Farisî (Serbixwe & Diyaspora)",
+      "name_en": "Iranian / Persian FTA (Independent & Diaspora)",
+      "description_ckb": "کەناڵە سەربەخۆ و نێودەوڵەتییە فارسییەکان: ئێران ئینتەرناشناڵ، BBC فارسی، VOA، MBC Persia، پێرسیانا فیلم و زنجیرە، PMC و ڕادیۆ جوان (بێ IRIB)",
+      "description_kmr": "Qenalên serbixwe yên Farisî: Iran International, BBC Persian, VOA, MBC Persia, Persiana, PMC û RJTV (bê IRIB)",
+      "description_en": "Independent international Persian FTA: Iran International, BBC News Persian, VOA, MBC Persia, Persiana Movies/Series/Kids, PMC & Radio Javan (IRIB excluded)",
+      "channels": [
+        {
+          "id": "IranInternational.uk",
+          "name_ckb": "ئێران ئینتەرناشناڵ",
+          "name_kmr": "Iran International",
+          "name_en": "Iran International",
+          "aliases": [
+            "Iran Intl",
+            "ایران اینترنشنال"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://i.imgur.com/55RpaF3.png",
+          "primary_hls": "https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BBCNewsPersian.uk",
+          "name_ckb": "بی بی سی فارسی",
+          "name_kmr": "BBC News Persian",
+          "name_en": "BBC News Persian",
+          "aliases": [
+            "BBC Persian",
+            "BBC Farsi",
+            "بی بی سی فارسی"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "",
+          "primary_hls": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "VoATVPersian.us",
+          "name_ckb": "دەنگی ئەمریکا فارسی (VOA)",
+          "name_kmr": "VOA Persian",
+          "name_en": "VOA TV Persian",
+          "aliases": [
+            "VOA Farsi",
+            "صدای آمریکا"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/TmqComb.png",
+          "primary_hls": "https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCPersia.ae",
+          "name_ckb": "ئێم بی سی پێرشیا",
+          "name_kmr": "MBC Persia",
+          "name_en": "MBC Persia",
+          "aliases": [
+            "ام بی سی پرشیا"
+          ],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "AE",
+          "logo": "https://i.imgur.com/4FXiyjn.png",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaCinema.fr",
+          "name_ckb": "پێرسیانا سینەما",
+          "name_kmr": "Persiana Cinema",
+          "name_en": "Persiana Cinema",
+          "aliases": [
+            "پرشیانا سینما"
+          ],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/hgIro9r.png",
+          "primary_hls": "https://cinehls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaFamily.fr",
+          "name_ckb": "پێرسیانا فامیلی",
+          "name_kmr": "Persiana Family",
+          "name_en": "Persiana Family",
+          "aliases": [
+            "پرشیانا فمیلی"
+          ],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/lMZsuWi.png",
+          "primary_hls": "https://familyhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaSeries.fr",
+          "name_ckb": "پێرسیانا زنجیرە",
+          "name_kmr": "Persiana Series",
+          "name_en": "Persiana Series",
+          "aliases": [
+            "پرشیانا سریز"
+          ],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://onehls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaIranian.fr",
+          "name_ckb": "پێرسیانا ئێرانیان",
+          "name_kmr": "Persiana Iranian",
+          "name_en": "Persiana Iranian",
+          "aliases": [
+            "پرشیانا ایرانیان"
+          ],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/vqrrpBi.png",
+          "primary_hls": "https://irhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaComedy.fr",
+          "name_ckb": "پێرسیانا کۆمیدی",
+          "name_kmr": "Persiana Comedy",
+          "name_en": "Persiana Comedy",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "FR",
+          "logo": "https://i.imgur.com/DBZ3Pi5.png",
+          "primary_hls": "https://comedyhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaNostalgia.fr",
+          "name_ckb": "پێرسیانا نۆستالژیا",
+          "name_kmr": "Persiana Nostalgia",
+          "name_en": "Persiana Nostalgia",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/SWO9CKA.png",
+          "primary_hls": "https://noshls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaJunior.fr",
+          "name_ckb": "پێرسیانا منداڵان",
+          "name_kmr": "Persiana Junior",
+          "name_en": "Persiana Junior",
+          "dialect": "multi",
+          "category": "kids",
+          "country": "FR",
+          "logo": "https://i.imgur.com/zeKHZYG.png",
+          "primary_hls": "https://junhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaDocs.fr",
+          "name_ckb": "پێرسیانا دۆکیومێنتاری",
+          "name_kmr": "Persiana Docs",
+          "name_en": "Persiana Docs",
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://scihls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaKorea.fr",
+          "name_ckb": "پێرسیانا کۆریا",
+          "name_kmr": "Persiana Korea",
+          "name_en": "Persiana Korea",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/si2ZnIA.png",
+          "primary_hls": "https://korhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaPlus.fr",
+          "name_ckb": "پێرسیانا پڵەس",
+          "name_kmr": "Persiana Plus",
+          "name_en": "Persiana Plus",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "FR",
+          "logo": "https://i.imgur.com/0xttibX.png",
+          "primary_hls": "https://euhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaFolk.fr",
+          "name_ckb": "پێرسیانا سوننەتی",
+          "name_kmr": "Persiana Folk",
+          "name_en": "Persiana Folk",
+          "dialect": "multi",
+          "category": "music",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://sonhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaTravel.fr",
+          "name_ckb": "پێرسیانا گەشت",
+          "name_kmr": "Persiana Travel",
+          "name_en": "Persiana Travel",
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://ptravelhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaFight.fr",
+          "name_ckb": "پێرسیانا وەرزش",
+          "name_kmr": "Persiana Fight",
+          "name_en": "Persiana Fight",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://fighthls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PersianaTurkiye.fr",
+          "name_ckb": "پێرسیانا تورکیە",
+          "name_kmr": "Persiana Turkiye",
+          "name_en": "Persiana Turkiye",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://turkhls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PMC.ae",
+          "name_ckb": "پی ئێم سی (PMC)",
+          "name_kmr": "PMC",
+          "name_en": "PMC Music",
+          "aliases": [
+            "Persian Music Channel"
+          ],
+          "dialect": "multi",
+          "category": "music",
+          "country": "AE",
+          "logo": "https://i.imgur.com/AbrHI7K.png",
+          "primary_hls": "https://pmchls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PMCRoyale.ae",
+          "name_ckb": "پی ئێم سی ڕۆیاڵ",
+          "name_kmr": "PMC Royale",
+          "name_en": "PMC Royale",
+          "dialect": "multi",
+          "category": "music",
+          "country": "AE",
+          "logo": "",
+          "primary_hls": "https://pmcrohls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RJTV.us",
+          "name_ckb": "ڕادیۆ جوان تیڤی",
+          "name_kmr": "Radio Javan TV",
+          "name_en": "Radio Javan TV",
+          "aliases": [
+            "RJTV",
+            "رادیو جوان"
+          ],
+          "dialect": "multi",
+          "category": "music",
+          "country": "US",
+          "logo": "https://i.imgur.com/a1zuW2C.png",
+          "primary_hls": "https://rjtvhls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AvangTV.us",
+          "name_ckb": "ئاڤانگ تیڤی",
+          "name_kmr": "Avang TV",
+          "name_en": "Avang TV",
+          "aliases": [
+            "آونگ"
+          ],
+          "dialect": "multi",
+          "category": "music",
+          "country": "US",
+          "logo": "https://i.imgur.com/3I1n7fO.png",
+          "primary_hls": "https://hls.avang.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "NavahangTV.fi",
+          "name_ckb": "نەواهەنگ تیڤی",
+          "name_kmr": "Navahang TV",
+          "name_en": "Navahang TV",
+          "aliases": [
+            "نواهنگ"
+          ],
+          "dialect": "multi",
+          "category": "music",
+          "country": "FI",
+          "logo": "https://i.imgur.com/YteKXJy.png",
+          "primary_hls": "https://hls.navahang.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "4Music.fr",
+          "name_ckb": "٤ میوزیک",
+          "name_kmr": "4 Music",
+          "name_en": "4 Music",
+          "dialect": "multi",
+          "category": "music",
+          "country": "FR",
+          "logo": "",
+          "primary_hls": "https://musichls.persiana.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PBCTapeshTV.us",
+          "name_ckb": "تەپش تیڤی",
+          "name_kmr": "Tapesh TV",
+          "name_en": "Tapesh TV",
+          "aliases": [
+            "PBC Tapesh",
+            "طپش"
+          ],
+          "dialect": "multi",
+          "category": "general",
+          "country": "US",
+          "logo": "https://i.imgur.com/50JzsmH.png",
+          "primary_hls": "https://iptv.tapesh.tv/tapesh/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "IraneFardaTV.uk",
+          "name_ckb": "ئێران فەردا تیڤی",
+          "name_kmr": "Iran e Farda TV",
+          "name_en": "Iran e Farda TV",
+          "aliases": [
+            "ایران فردا"
+          ],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://i.imgur.com/ixgcgZY.png",
+          "primary_hls": "https://iranefardalive.com/stream/live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "GanjeHozourTV.us",
+          "name_ckb": "گەنجی حزوور تیڤی",
+          "name_kmr": "Ganj e Hozour TV",
+          "name_en": "Ganj e Hozour TV",
+          "aliases": [
+            "گنج حضور"
+          ],
+          "dialect": "multi",
+          "category": "culture",
+          "country": "US",
+          "logo": "https://i.imgur.com/TnQYtKh.png",
+          "primary_hls": "https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "4UTV.tr",
+          "name_ckb": "٤ یو تیڤی",
+          "name_kmr": "4U TV",
+          "name_en": "4U TV Persian",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "TR",
+          "logo": "https://i.imgur.com/PexhKwp.png",
+          "primary_hls": "https://hls.4utv.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "GrandCinema.tr",
+          "name_ckb": "گراند سینەما",
+          "name_kmr": "Grand Cinema",
+          "name_en": "Grand Cinema",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "TR",
+          "logo": "",
+          "primary_hls": "https://gcinemahls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MaahTV.my",
+          "name_ckb": "ماهـ تیڤی",
+          "name_kmr": "Maah TV",
+          "name_en": "Maah TV",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "MY",
+          "logo": "https://i.imgur.com/FkyueH6.png",
+          "primary_hls": "https://hls.maahtv.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ParsTV.us",
+          "name_ckb": "پارس تیڤی",
+          "name_kmr": "Pars TV",
+          "name_en": "Pars TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "US",
+          "logo": "https://i.imgur.com/RQ5DzEE.png",
+          "primary_hls": "https://parshls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "KanalJadid.uk",
+          "name_ckb": "کاناڵ جەدید",
+          "name_kmr": "Kanal Jadid",
+          "name_en": "Kanal Jadid",
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://i.imgur.com/7oGGgfD.png",
+          "primary_hls": "https://kjhls.wns.live/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TinTV.us",
+          "name_ckb": "تین تیڤی",
+          "name_kmr": "Tin TV",
+          "name_en": "Tin TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "US",
+          "logo": "https://i.imgur.com/hMqGs94.png",
+          "primary_hls": "https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8",
+          "backup_hls": []
+        }
+      ]
+    },
+    {
       "id": "turkish_fta",
       "name_ckb": "کەناڵە تورکییە خۆڕاییەکان",
       "name_kmr": "Qenalên Tirkî yên Belaş",
       "name_en": "Turkish FTA",
-      "description_ckb": "پەخشی فەرمیی کەناڵەکانی TRT، هابەرتورک و هاڵک تیڤی",
-      "description_kmr": "Weşanên fermî yên TRT, Habertürk û Halk TV",
-      "description_en": "Official free-to-air Turkish public & news broadcasts",
+      "description_ckb": "پەخشی فەرمیی کەناڵەکانی TRT، ATV، Show TV، Kanal 7، هابەرتورک، هاڵک تیڤی، A Haber، A Spor و میوزیکی تورکی",
+      "description_kmr": "Weşanên fermî yên TRT, ATV, Show TV, Kanal 7, Habertürk, Halk TV, A Haber, A Spor û muzîka Tirkî",
+      "description_en": "Official free-to-air Turkish TV: TRT 1/Haber/Çocuk/Müzik, ATV, Show Türk, Kanal 7, Habertürk, Halk TV, A Haber, A Spor & Turkish Music",
       "channels": [
         {
           "id": "TRTHaber.tr",
@@ -1142,6 +1600,340 @@
           "category": "turkish",
           "country": "TR",
           "primary_hls": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ATV.tr",
+          "name_ckb": "ئەی تی ڤی (ATV)",
+          "name_kmr": "ATV",
+          "name_en": "ATV Türkiye",
+          "aliases": [
+            "ATV Turkey"
+          ],
+          "dialect": "multi",
+          "category": "general",
+          "country": "TR",
+          "logo": "https://i.imgur.com/HyVUwFC.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ShowTurk.tr",
+          "name_ckb": "شۆو تورک",
+          "name_kmr": "Show Türk",
+          "name_en": "Show Türk",
+          "aliases": [
+            "Show TV"
+          ],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "TR",
+          "logo": "https://i.imgur.com/fdZpGDj.png",
+          "primary_hls": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ShowTV.tr",
+          "name_ckb": "شۆو تیڤی",
+          "name_kmr": "Show TV",
+          "name_en": "Show TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "TR",
+          "logo": "https://i.imgur.com/1l7SCCu.png",
+          "primary_hls": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "A2TV.tr",
+          "name_ckb": "ئەی ٢ تیڤی (A2)",
+          "name_kmr": "A2 TV",
+          "name_en": "A2 TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TR",
+          "logo": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Kanal7.tr",
+          "name_ckb": "کەناڵ ٧",
+          "name_kmr": "Kanal 7",
+          "name_en": "Kanal 7",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "TR",
+          "logo": "https://i.imgur.com/0gq9xOm.png",
+          "primary_hls": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+          "backup_hls": [
+            "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "Kanal7Avrupa.tr",
+          "name_ckb": "کەناڵ ٧ ئەورووپا",
+          "name_kmr": "Kanal 7 Avrupa",
+          "name_en": "Kanal 7 Avrupa",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "TR",
+          "logo": "https://i.imgur.com/wlfyj5l.png",
+          "primary_hls": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AHaber.tr",
+          "name_ckb": "ئەی هەبەر",
+          "name_kmr": "A Haber",
+          "name_en": "A Haber",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ASpor.tr",
+          "name_ckb": "ئەی سپۆرت",
+          "name_kmr": "A Spor",
+          "name_en": "A Spor",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "TR",
+          "logo": "https://i.imgur.com/ZhkZzLf.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "APara.tr",
+          "name_ckb": "ئەی پارا",
+          "name_kmr": "A Para",
+          "name_en": "A Para",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://i.imgur.com/GjHnq0c.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "HaberGlobal.tr",
+          "name_ckb": "هەبەر گڵۆباڵ",
+          "name_kmr": "Haber Global",
+          "name_en": "Haber Global",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://i.imgur.com/fu6XeGS.png",
+          "primary_hls": "https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "24TV.tr",
+          "name_ckb": "٢٤ تیڤی",
+          "name_kmr": "24 TV",
+          "name_en": "24 TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://i.imgur.com/8FO41es.png",
+          "primary_hls": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "360.tr",
+          "name_ckb": "٣٦٠ تیڤی",
+          "name_kmr": "360 TV",
+          "name_en": "360 TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TR",
+          "logo": "https://i.imgur.com/agn47sQ.png",
+          "primary_hls": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BeyazTV.tr",
+          "name_ckb": "بەیاز تیڤی",
+          "name_kmr": "Beyaz TV",
+          "name_en": "Beyaz TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TR",
+          "logo": "https://i.imgur.com/uykIdML.png",
+          "primary_hls": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TGRTHaber.tr",
+          "name_ckb": "تی جی ئاڕ تی هەبەر",
+          "name_kmr": "TGRT Haber",
+          "name_en": "TGRT Haber",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://i.imgur.com/PrxwKDw.png",
+          "primary_hls": "https://canli.tgrthaber.com/tgrt.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "CNBCe.tr",
+          "name_ckb": "سی ئێن بی سی تورکیا",
+          "name_kmr": "CNBC-e",
+          "name_en": "CNBC-e Türkiye",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://s.cnbce.com/dist/images/logo-nav.png",
+          "primary_hls": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TRTAvaz.tr",
+          "name_ckb": "تی ئاڕ تی ئاڤاز",
+          "name_kmr": "TRT Avaz",
+          "name_en": "TRT Avaz",
+          "dialect": "multi",
+          "category": "culture",
+          "country": "TR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TRT_Avaz_logo.svg/960px-TRT_Avaz_logo.svg.png",
+          "primary_hls": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MinikaGo.tr",
+          "name_ckb": "مینیکا گۆ",
+          "name_kmr": "Minika Go",
+          "name_en": "Minika Go",
+          "dialect": "multi",
+          "category": "kids",
+          "country": "TR",
+          "logo": "https://i.imgur.com/qIoipDq.png",
+          "primary_hls": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TRTDiyanetCocuk.tr",
+          "name_ckb": "تی ئاڕ تی منداڵانی دیانەت",
+          "name_kmr": "TRT Diyanet Çocuk",
+          "name_en": "TRT Diyanet Çocuk",
+          "dialect": "multi",
+          "category": "kids",
+          "country": "TR",
+          "logo": "https://i.imgur.com/8PmXz9t.png",
+          "primary_hls": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PowerTurkTV.tr",
+          "name_ckb": "پاوەر تورک تیڤی",
+          "name_kmr": "PowerTürk TV",
+          "name_en": "PowerTürk TV",
+          "dialect": "multi",
+          "category": "music",
+          "country": "TR",
+          "logo": "https://i.imgur.com/9OPoXQG.png",
+          "primary_hls": "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8",
+          "backup_hls": [
+            "https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "PowerTV.tr",
+          "name_ckb": "پاوەر تیڤی",
+          "name_kmr": "Power TV",
+          "name_en": "Power TV",
+          "dialect": "multi",
+          "category": "music",
+          "country": "TR",
+          "logo": "https://i.imgur.com/XSL1gd7.png",
+          "primary_hls": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Number1TV.tr",
+          "name_ckb": "نەمبەر وەن تیڤی",
+          "name_kmr": "Number 1 TV",
+          "name_en": "Number 1 TV",
+          "dialect": "multi",
+          "category": "music",
+          "country": "TR",
+          "logo": "https://i.imgur.com/02cDIBi.png",
+          "primary_hls": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TV4.tr",
+          "name_ckb": "تیڤی ٤",
+          "name_kmr": "TV 4",
+          "name_en": "TV 4",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TR",
+          "logo": "https://i.imgur.com/UpsQsbd.png",
+          "primary_hls": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Ekoturk.tr",
+          "name_ckb": "ئێکۆتورک",
+          "name_kmr": "Ekotürk",
+          "name_en": "Ekotürk",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "",
+          "primary_hls": "https://cdn.ekoturk.net/hls/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "FlashHaberTV.tr",
+          "name_ckb": "فلاش هەبەر",
+          "name_kmr": "Flash Haber TV",
+          "name_en": "Flash Haber TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "",
+          "primary_hls": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "YOLTV.de",
+          "name_ckb": "یۆڵ تیڤی",
+          "name_kmr": "YOL TV",
+          "name_en": "YOL TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "DE",
+          "logo": "https://i.imgur.com/rTBX6lS.png",
+          "primary_hls": "https://live.yoltv.com/hls/stream.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "DiyanetTV.tr",
+          "name_ckb": "دیانەت تیڤی",
+          "name_kmr": "Diyanet TV",
+          "name_en": "Diyanet TV",
+          "dialect": "multi",
+          "category": "religious",
+          "country": "TR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Diyanet_TV_logo.svg/960px-Diyanet_TV_logo.svg.png",
+          "primary_hls": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TBMMTV.tr",
+          "name_ckb": "پەرلەمانی تورکیا (TBMM)",
+          "name_kmr": "TBMM TV",
+          "name_en": "TBMM TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png",
+          "primary_hls": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
           "backup_hls": []
         }
       ]
@@ -4126,18 +4918,6 @@
           "primary_hls": "https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8",
           "backup_hls": [],
           "logo": "https://i.imgur.com/1h0XQlb.png"
-        },
-        {
-          "id": "MaahTV.my",
-          "name_ckb": "Maah TV",
-          "name_kmr": "Maah TV",
-          "name_en": "Maah TV",
-          "dialect": "multi",
-          "category": "movies",
-          "country": "MY",
-          "primary_hls": "https://hls.maahtv.live/hls/stream.m3u8",
-          "backup_hls": [],
-          "logo": "https://i.imgur.com/FkyueH6.png"
         },
         {
           "id": "EACNewsTV.kh",

@@ -36,7 +36,7 @@
         },
         {
           "title": "SE Asia · باشووری ڕۆژهەڵاتی ئاسیا",
-          "label": "20 LIVE",
+          "label": "19 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/southeast-asia.json"
         },

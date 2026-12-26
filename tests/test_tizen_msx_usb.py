@@ -235,6 +235,7 @@ class TestMsxMultiTabGenerator(unittest.TestCase):
         }
         packs = {
             "packs": [
+                {"id": "iran_persian_fta", "channels": [sample_ch("IranInternational.uk", "https://example.org/iranintl.m3u8")]},
                 {"id": "nordic_fta", "channels": [sample_ch("YleTV1.fi", "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8")]},
                 {"id": "eu_fta", "channels": [sample_ch("ZDF.de", "https://example.org/zdf.m3u8")]},
                 {"id": "usa_fta", "channels": [sample_ch("ABCNewsLive1.us", "https://example.org/abc.m3u8")]},
@@ -244,14 +245,14 @@ class TestMsxMultiTabGenerator(unittest.TestCase):
             ]
         }
         docs = build_msx.build_msx_documents(catalog, packs)
-        for tab in ("nordic.json", "eu.json", "usa.json", "british.json", "canada.json", "oceania.json"):
+        for tab in ("iran.json", "nordic.json", "eu.json", "usa.json", "british.json", "canada.json", "oceania.json"):
             self.assertIn(tab, docs)
             self.assertEqual(len(docs[tab]["items"]), 1)
         self.assertIn("world-regions.json", docs)
         hub_actions = [it["action"] for it in docs["world-regions.json"]["pages"][0]["items"]]
         self.assertIn("content:https://{SERVER}/msx/canada.json", hub_actions)
         self.assertIn("content:https://{SERVER}/msx/oceania.json", hub_actions)
-        self.assertEqual(len(docs["menu.json"]["menu"]), 11)
+        self.assertEqual(len(docs["menu.json"]["menu"]), 12)
 
     def test_tizen_module_manifest_matches_service_worker_shell_assets(self) -> None:
         sw_text = (PROJECT_ROOT / "web" / "sw.js").read_text(encoding="utf-8")

@@ -13,43 +13,224 @@
       "title": "TRT Haber · تی ئاڕ تی هەبەر",
       "playerLabel": "TRT Haber",
       "label": "TURKISH · MULTI",
-      "action": "video:https://tv-trthaber.medya.trt.com.tr/master.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png"
+      "action": "video:https://tv-trthaber.medya.trt.com.tr/master.m3u8"
     },
     {
       "title": "TRT Müzik · تی ئاڕ تی میوزیک",
       "playerLabel": "TRT Müzik",
       "label": "MUSIC · MULTI",
-      "action": "video:https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
-      "image": "https://i.imgur.com/JgUzRH8.png"
+      "action": "video:https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
     },
     {
       "title": "TRT Türk · تی ئاڕ تی تورک",
       "playerLabel": "TRT Türk",
       "label": "TURKISH · MULTI",
-      "action": "video:https://tv-trtturk.medya.trt.com.tr/master.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png"
+      "action": "video:https://tv-trtturk.medya.trt.com.tr/master.m3u8"
     },
     {
       "title": "Habertürk TV · هابەرتورک تیڤی",
       "playerLabel": "Habertürk TV",
       "label": "TURKISH · MULTI",
-      "action": "video:https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
-      "image": "https://i.imgur.com/6Tw3rUp.png"
+      "action": "video:https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
     },
     {
       "title": "Halk TV · هاڵک تیڤی",
       "playerLabel": "Halk TV",
       "label": "TURKISH · MULTI",
-      "action": "video:https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
-      "image": "https://i.imgur.com/xM0HA30.png"
+      "action": "video:https://halktv-live.daioncdn.net/halktv/halktv.m3u8"
     },
     {
       "title": "TRT 1 · تی ئاڕ تی ١",
       "playerLabel": "TRT 1",
       "label": "TURKISH · MULTI",
-      "action": "video:https://tv-trt1.medya.trt.com.tr/master.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png"
+      "action": "video:https://tv-trt1.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "title": "ATV · ئەی تی ڤی (ATV)",
+      "playerLabel": "ATV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8",
+      "image": "https://i.imgur.com/HyVUwFC.png"
+    },
+    {
+      "title": "Show Türk · شۆو تورک",
+      "playerLabel": "Show Türk",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
+      "image": "https://i.imgur.com/fdZpGDj.png"
+    },
+    {
+      "title": "Show TV · شۆو تیڤی",
+      "playerLabel": "Show TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
+      "image": "https://i.imgur.com/1l7SCCu.png"
+    },
+    {
+      "title": "A2 TV · ئەی ٢ تیڤی (A2)",
+      "playerLabel": "A2 TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+      "image": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png"
+    },
+    {
+      "title": "Kanal 7 · کەناڵ ٧",
+      "playerLabel": "Kanal 7",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+      "image": "https://i.imgur.com/0gq9xOm.png"
+    },
+    {
+      "title": "Kanal 7 Avrupa · کەناڵ ٧ ئەورووپا",
+      "playerLabel": "Kanal 7 Avrupa",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
+      "image": "https://i.imgur.com/wlfyj5l.png"
+    },
+    {
+      "title": "A Haber · ئەی هەبەر",
+      "playerLabel": "A Haber",
+      "label": "NEWS · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png"
+    },
+    {
+      "title": "A Spor · ئەی سپۆرت",
+      "playerLabel": "A Spor",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "image": "https://i.imgur.com/ZhkZzLf.png"
+    },
+    {
+      "title": "A Para · ئەی پارا",
+      "playerLabel": "A Para",
+      "label": "NEWS · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8",
+      "image": "https://i.imgur.com/GjHnq0c.png"
+    },
+    {
+      "title": "Haber Global · هەبەر گڵۆباڵ",
+      "playerLabel": "Haber Global",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8",
+      "image": "https://i.imgur.com/fu6XeGS.png"
+    },
+    {
+      "title": "24 TV · ٢٤ تیڤی",
+      "playerLabel": "24 TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8",
+      "image": "https://i.imgur.com/8FO41es.png"
+    },
+    {
+      "title": "360 TV · ٣٦٠ تیڤی",
+      "playerLabel": "360 TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
+      "image": "https://i.imgur.com/agn47sQ.png"
+    },
+    {
+      "title": "Beyaz TV · بەیاز تیڤی",
+      "playerLabel": "Beyaz TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+      "image": "https://i.imgur.com/uykIdML.png"
+    },
+    {
+      "title": "TGRT Haber · تی جی ئاڕ تی هەبەر",
+      "playerLabel": "TGRT Haber",
+      "label": "NEWS · MULTI",
+      "action": "video:https://canli.tgrthaber.com/tgrt.m3u8",
+      "image": "https://i.imgur.com/PrxwKDw.png"
+    },
+    {
+      "title": "CNBC-e · سی ئێن بی سی تورکیا",
+      "playerLabel": "CNBC-e",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8",
+      "image": "https://s.cnbce.com/dist/images/logo-nav.png"
+    },
+    {
+      "title": "TRT Avaz · تی ئاڕ تی ئاڤاز",
+      "playerLabel": "TRT Avaz",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TRT_Avaz_logo.svg/960px-TRT_Avaz_logo.svg.png"
+    },
+    {
+      "title": "Minika Go · مینیکا گۆ",
+      "playerLabel": "Minika Go",
+      "label": "KIDS · MULTI",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+      "image": "https://i.imgur.com/qIoipDq.png"
+    },
+    {
+      "title": "TRT Diyanet Çocuk · تی ئاڕ تی منداڵانی دیانەت",
+      "playerLabel": "TRT Diyanet Çocuk",
+      "label": "KIDS · MULTI",
+      "action": "video:https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
+      "image": "https://i.imgur.com/8PmXz9t.png"
+    },
+    {
+      "title": "PowerTürk TV · پاوەر تورک تیڤی",
+      "playerLabel": "PowerTürk TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8",
+      "image": "https://i.imgur.com/9OPoXQG.png"
+    },
+    {
+      "title": "Power TV · پاوەر تیڤی",
+      "playerLabel": "Power TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/XSL1gd7.png"
+    },
+    {
+      "title": "Number 1 TV · نەمبەر وەن تیڤی",
+      "playerLabel": "Number 1 TV",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/02cDIBi.png"
+    },
+    {
+      "title": "TV 4 · تیڤی ٤",
+      "playerLabel": "TV 4",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
+      "image": "https://i.imgur.com/UpsQsbd.png"
+    },
+    {
+      "title": "Ekotürk · ئێکۆتورک",
+      "playerLabel": "Ekotürk",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.ekoturk.net/hls/master.m3u8"
+    },
+    {
+      "title": "Flash Haber TV · فلاش هەبەر",
+      "playerLabel": "Flash Haber TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8"
+    },
+    {
+      "title": "YOL TV · یۆڵ تیڤی",
+      "playerLabel": "YOL TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live.yoltv.com/hls/stream.m3u8",
+      "image": "https://i.imgur.com/rTBX6lS.png"
+    },
+    {
+      "title": "Diyanet TV · دیانەت تیڤی",
+      "playerLabel": "Diyanet TV",
+      "label": "RELIGIOUS · MULTI",
+      "action": "video:https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Diyanet_TV_logo.svg/960px-Diyanet_TV_logo.svg.png"
+    },
+    {
+      "title": "TBMM TV · پەرلەمانی تورکیا (TBMM)",
+      "playerLabel": "TBMM TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png"
     }
   ]
 }

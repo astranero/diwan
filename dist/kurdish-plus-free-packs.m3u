@@ -185,18 +185,138 @@ https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8
 https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8
 #EXTINF:-1 tvg-id="MTVLebanon.lb" tvg-name="MTV Lebanon | ئێم تی ڤی لوبنان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png" tvg-language="multi" tvg-country="LB" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MTV Lebanon | ئێم تی ڤی لوبنان
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8
-#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
+#EXTINF:-1 tvg-id="IranInternational.uk" tvg-name="Iran International | ئێران ئینتەرناشناڵ" tvg-logo="https://i.imgur.com/55RpaF3.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Iran International | ئێران ئینتەرناشناڵ
+https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8
+#EXTINF:-1 tvg-id="BBCNewsPersian.uk" tvg-name="BBC News Persian | بی بی سی فارسی" tvg-logo="" tvg-language="multi" tvg-country="GB" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",BBC News Persian | بی بی سی فارسی
+https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8
+#EXTINF:-1 tvg-id="VoATVPersian.us" tvg-name="VOA Persian | دەنگی ئەمریکا فارسی (VOA)" tvg-logo="https://i.imgur.com/TmqComb.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",VOA Persian | دەنگی ئەمریکا فارسی (VOA)
+https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8
+#EXTINF:-1 tvg-id="MBCPersia.ae" tvg-name="MBC Persia | ئێم بی سی پێرشیا" tvg-logo="https://i.imgur.com/4FXiyjn.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",MBC Persia | ئێم بی سی پێرشیا
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8
+#EXTINF:-1 tvg-id="PersianaCinema.fr" tvg-name="Persiana Cinema | پێرسیانا سینەما" tvg-logo="https://i.imgur.com/hgIro9r.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Cinema | پێرسیانا سینەما
+https://cinehls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaFamily.fr" tvg-name="Persiana Family | پێرسیانا فامیلی" tvg-logo="https://i.imgur.com/lMZsuWi.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Family | پێرسیانا فامیلی
+https://familyhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaSeries.fr" tvg-name="Persiana Series | پێرسیانا زنجیرە" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Series | پێرسیانا زنجیرە
+https://onehls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaIranian.fr" tvg-name="Persiana Iranian | پێرسیانا ئێرانیان" tvg-logo="https://i.imgur.com/vqrrpBi.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Iranian | پێرسیانا ئێرانیان
+https://irhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaComedy.fr" tvg-name="Persiana Comedy | پێرسیانا کۆمیدی" tvg-logo="https://i.imgur.com/DBZ3Pi5.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Comedy | پێرسیانا کۆمیدی
+https://comedyhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaNostalgia.fr" tvg-name="Persiana Nostalgia | پێرسیانا نۆستالژیا" tvg-logo="https://i.imgur.com/SWO9CKA.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Nostalgia | پێرسیانا نۆستالژیا
+https://noshls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaJunior.fr" tvg-name="Persiana Junior | پێرسیانا منداڵان" tvg-logo="https://i.imgur.com/zeKHZYG.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Junior | پێرسیانا منداڵان
+https://junhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaDocs.fr" tvg-name="Persiana Docs | پێرسیانا دۆکیومێنتاری" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Docs | پێرسیانا دۆکیومێنتاری
+https://scihls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaKorea.fr" tvg-name="Persiana Korea | پێرسیانا کۆریا" tvg-logo="https://i.imgur.com/si2ZnIA.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Korea | پێرسیانا کۆریا
+https://korhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaPlus.fr" tvg-name="Persiana Plus | پێرسیانا پڵەس" tvg-logo="https://i.imgur.com/0xttibX.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Plus | پێرسیانا پڵەس
+https://euhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaFolk.fr" tvg-name="Persiana Folk | پێرسیانا سوننەتی" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Folk | پێرسیانا سوننەتی
+https://sonhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaTravel.fr" tvg-name="Persiana Travel | پێرسیانا گەشت" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Travel | پێرسیانا گەشت
+https://ptravelhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaFight.fr" tvg-name="Persiana Fight | پێرسیانا وەرزش" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Fight | پێرسیانا وەرزش
+https://fighthls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PersianaTurkiye.fr" tvg-name="Persiana Turkiye | پێرسیانا تورکیە" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Persiana Turkiye | پێرسیانا تورکیە
+https://turkhls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PMC.ae" tvg-name="PMC | پی ئێم سی (PMC)" tvg-logo="https://i.imgur.com/AbrHI7K.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",PMC | پی ئێم سی (PMC)
+https://pmchls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PMCRoyale.ae" tvg-name="PMC Royale | پی ئێم سی ڕۆیاڵ" tvg-logo="" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",PMC Royale | پی ئێم سی ڕۆیاڵ
+https://pmcrohls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="RJTV.us" tvg-name="Radio Javan TV | ڕادیۆ جوان تیڤی" tvg-logo="https://i.imgur.com/a1zuW2C.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Radio Javan TV | ڕادیۆ جوان تیڤی
+https://rjtvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="AvangTV.us" tvg-name="Avang TV | ئاڤانگ تیڤی" tvg-logo="https://i.imgur.com/3I1n7fO.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Avang TV | ئاڤانگ تیڤی
+https://hls.avang.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="NavahangTV.fi" tvg-name="Navahang TV | نەواهەنگ تیڤی" tvg-logo="https://i.imgur.com/YteKXJy.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Navahang TV | نەواهەنگ تیڤی
+https://hls.navahang.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="4Music.fr" tvg-name="4 Music | ٤ میوزیک" tvg-logo="" tvg-language="multi" tvg-country="FR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",4 Music | ٤ میوزیک
+https://musichls.persiana.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="PBCTapeshTV.us" tvg-name="Tapesh TV | تەپش تیڤی" tvg-logo="https://i.imgur.com/50JzsmH.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Tapesh TV | تەپش تیڤی
+https://iptv.tapesh.tv/tapesh/playlist.m3u8
+#EXTINF:-1 tvg-id="IraneFardaTV.uk" tvg-name="Iran e Farda TV | ئێران فەردا تیڤی" tvg-logo="https://i.imgur.com/ixgcgZY.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Iran e Farda TV | ئێران فەردا تیڤی
+https://iranefardalive.com/stream/live.m3u8
+#EXTINF:-1 tvg-id="GanjeHozourTV.us" tvg-name="Ganj e Hozour TV | گەنجی حزوور تیڤی" tvg-logo="https://i.imgur.com/TnQYtKh.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Ganj e Hozour TV | گەنجی حزوور تیڤی
+https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8
+#EXTINF:-1 tvg-id="4UTV.tr" tvg-name="4U TV | ٤ یو تیڤی" tvg-logo="https://i.imgur.com/PexhKwp.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",4U TV | ٤ یو تیڤی
+https://hls.4utv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="GrandCinema.tr" tvg-name="Grand Cinema | گراند سینەما" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Grand Cinema | گراند سینەما
+https://gcinemahls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="MaahTV.my" tvg-name="Maah TV | ماهـ تیڤی" tvg-logo="https://i.imgur.com/FkyueH6.png" tvg-language="multi" tvg-country="MY" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Maah TV | ماهـ تیڤی
+https://hls.maahtv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ParsTV.us" tvg-name="Pars TV | پارس تیڤی" tvg-logo="https://i.imgur.com/RQ5DzEE.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Pars TV | پارس تیڤی
+https://parshls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="KanalJadid.uk" tvg-name="Kanal Jadid | کاناڵ جەدید" tvg-logo="https://i.imgur.com/7oGGgfD.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Kanal Jadid | کاناڵ جەدید
+https://kjhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="TinTV.us" tvg-name="Tin TV | تین تیڤی" tvg-logo="https://i.imgur.com/hMqGs94.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - Iranian / Persian FTA (Independent & Diaspora)",Tin TV | تین تیڤی
+https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik | تی ئاڕ تی میوزیک" tvg-logo="https://i.imgur.com/JgUzRH8.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Müzik | تی ئاڕ تی میوزیک
+#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik | تی ئاڕ تی میوزیک" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Müzik | تی ئاڕ تی میوزیک
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk | تی ئاڕ تی تورک" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Türk | تی ئاڕ تی تورک
+#EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk | تی ئاڕ تی تورک" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Türk | تی ئاڕ تی تورک
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="HaberturkTV.tr" tvg-name="Habertürk TV | هابەرتورک تیڤی" tvg-logo="https://i.imgur.com/6Tw3rUp.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Habertürk TV | هابەرتورک تیڤی
+#EXTINF:-1 tvg-id="HaberturkTV.tr" tvg-name="Habertürk TV | هابەرتورک تیڤی" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Habertürk TV | هابەرتورک تیڤی
 https://tv.ensonhaber.com/haberturk/haberturk.m3u8
-#EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV | هاڵک تیڤی" tvg-logo="https://i.imgur.com/xM0HA30.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Halk TV | هاڵک تیڤی
+#EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV | هاڵک تیڤی" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Halk TV | هاڵک تیڤی
 https://halktv-live.daioncdn.net/halktv/halktv.m3u8
-#EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1 | تی ئاڕ تی ١" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT 1 | تی ئاڕ تی ١
+#EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1 | تی ئاڕ تی ١" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT 1 | تی ئاڕ تی ١
 https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV | ئەی تی ڤی (ATV)" tvg-logo="https://i.imgur.com/HyVUwFC.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",ATV | ئەی تی ڤی (ATV)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+#EXTINF:-1 tvg-id="ShowTurk.tr" tvg-name="Show Türk | شۆو تورک" tvg-logo="https://i.imgur.com/fdZpGDj.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Show Türk | شۆو تورک
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8
+#EXTINF:-1 tvg-id="ShowTV.tr" tvg-name="Show TV | شۆو تیڤی" tvg-logo="https://i.imgur.com/1l7SCCu.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Show TV | شۆو تیڤی
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
+#EXTINF:-1 tvg-id="A2TV.tr" tvg-name="A2 TV | ئەی ٢ تیڤی (A2)" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",A2 TV | ئەی ٢ تیڤی (A2)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
+#EXTINF:-1 tvg-id="Kanal7.tr" tvg-name="Kanal 7 | کەناڵ ٧" tvg-logo="https://i.imgur.com/0gq9xOm.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Kanal 7 | کەناڵ ٧
+https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
+#EXTINF:-1 tvg-id="Kanal7Avrupa.tr" tvg-name="Kanal 7 Avrupa | کەناڵ ٧ ئەورووپا" tvg-logo="https://i.imgur.com/wlfyj5l.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Kanal 7 Avrupa | کەناڵ ٧ ئەورووپا
+https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8
+#EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber | ئەی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",A Haber | ئەی هەبەر
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
+#EXTINF:-1 tvg-id="ASpor.tr" tvg-name="A Spor | ئەی سپۆرت" tvg-logo="https://i.imgur.com/ZhkZzLf.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",A Spor | ئەی سپۆرت
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+#EXTINF:-1 tvg-id="APara.tr" tvg-name="A Para | ئەی پارا" tvg-logo="https://i.imgur.com/GjHnq0c.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",A Para | ئەی پارا
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
+#EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global | هەبەر گڵۆباڵ" tvg-logo="https://i.imgur.com/fu6XeGS.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Haber Global | هەبەر گڵۆباڵ
+https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
+#EXTINF:-1 tvg-id="24TV.tr" tvg-name="24 TV | ٢٤ تیڤی" tvg-logo="https://i.imgur.com/8FO41es.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",24 TV | ٢٤ تیڤی
+https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
+#EXTINF:-1 tvg-id="360.tr" tvg-name="360 TV | ٣٦٠ تیڤی" tvg-logo="https://i.imgur.com/agn47sQ.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",360 TV | ٣٦٠ تیڤی
+https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
+#EXTINF:-1 tvg-id="BeyazTV.tr" tvg-name="Beyaz TV | بەیاز تیڤی" tvg-logo="https://i.imgur.com/uykIdML.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Beyaz TV | بەیاز تیڤی
+https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
+#EXTINF:-1 tvg-id="TGRTHaber.tr" tvg-name="TGRT Haber | تی جی ئاڕ تی هەبەر" tvg-logo="https://i.imgur.com/PrxwKDw.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TGRT Haber | تی جی ئاڕ تی هەبەر
+https://canli.tgrthaber.com/tgrt.m3u8
+#EXTINF:-1 tvg-id="CNBCe.tr" tvg-name="CNBC-e | سی ئێن بی سی تورکیا" tvg-logo="https://s.cnbce.com/dist/images/logo-nav.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",CNBC-e | سی ئێن بی سی تورکیا
+https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8
+#EXTINF:-1 tvg-id="TRTAvaz.tr" tvg-name="TRT Avaz | تی ئاڕ تی ئاڤاز" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TRT_Avaz_logo.svg/960px-TRT_Avaz_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Avaz | تی ئاڕ تی ئاڤاز
+https://tv-trtavaz.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="MinikaGo.tr" tvg-name="Minika Go | مینیکا گۆ" tvg-logo="https://i.imgur.com/qIoipDq.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Minika Go | مینیکا گۆ
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8
+#EXTINF:-1 tvg-id="TRTDiyanetCocuk.tr" tvg-name="TRT Diyanet Çocuk | تی ئاڕ تی منداڵانی دیانەت" tvg-logo="https://i.imgur.com/8PmXz9t.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Diyanet Çocuk | تی ئاڕ تی منداڵانی دیانەت
+https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="PowerTurkTV.tr" tvg-name="PowerTürk TV | پاوەر تورک تیڤی" tvg-logo="https://i.imgur.com/9OPoXQG.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",PowerTürk TV | پاوەر تورک تیڤی
+https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8
+#EXTINF:-1 tvg-id="PowerTV.tr" tvg-name="Power TV | پاوەر تیڤی" tvg-logo="https://i.imgur.com/XSL1gd7.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Power TV | پاوەر تیڤی
+https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="Number1TV.tr" tvg-name="Number 1 TV | نەمبەر وەن تیڤی" tvg-logo="https://i.imgur.com/02cDIBi.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Number 1 TV | نەمبەر وەن تیڤی
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TV4.tr" tvg-name="TV 4 | تیڤی ٤" tvg-logo="https://i.imgur.com/UpsQsbd.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TV 4 | تیڤی ٤
+https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8
+#EXTINF:-1 tvg-id="Ekoturk.tr" tvg-name="Ekotürk | ئێکۆتورک" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Ekotürk | ئێکۆتورک
+https://cdn.ekoturk.net/hls/master.m3u8
+#EXTINF:-1 tvg-id="FlashHaberTV.tr" tvg-name="Flash Haber TV | فلاش هەبەر" tvg-logo="" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Flash Haber TV | فلاش هەبەر
+https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="YOLTV.de" tvg-name="YOL TV | یۆڵ تیڤی" tvg-logo="https://i.imgur.com/rTBX6lS.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - Turkish FTA",YOL TV | یۆڵ تیڤی
+https://live.yoltv.com/hls/stream.m3u8
+#EXTINF:-1 tvg-id="DiyanetTV.tr" tvg-name="Diyanet TV | دیانەت تیڤی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Diyanet_TV_logo.svg/960px-Diyanet_TV_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",Diyanet TV | دیانەت تیڤی
+https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TBMMTV.tr" tvg-name="TBMM TV | پەرلەمانی تورکیا (TBMM)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TBMM TV | پەرلەمانی تورکیا (TBMM)
+https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8
 #EXTINF:-1 tvg-id="AlJazeeraEnglish.qa" tvg-name="Al Jazeera English | ئەلجەزیرە ئینگلیزی" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="QA" group-title="Free Pack - World News, Kids & Docs",Al Jazeera English | ئەلجەزیرە ئینگلیزی
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World | تی ئاڕ تی وۆرڵد" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - World News, Kids & Docs",TRT World | تی ئاڕ تی وۆرڵد
@@ -595,8 +715,6 @@ https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/ma
 https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8
 #EXTINF:-1 tvg-id="AbanteNewsTV.ph" tvg-name="Abante News TV | Abante News TV" tvg-logo="https://i.imgur.com/1h0XQlb.png" tvg-language="multi" tvg-country="PH" group-title="Free Pack - Southeast Asia Pack (SG, TH, ID, VN, PH, MY)",Abante News TV | Abante News TV
 https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8
-#EXTINF:-1 tvg-id="MaahTV.my" tvg-name="Maah TV | Maah TV" tvg-logo="https://i.imgur.com/FkyueH6.png" tvg-language="multi" tvg-country="MY" group-title="Free Pack - Southeast Asia Pack (SG, TH, ID, VN, PH, MY)",Maah TV | Maah TV
-https://hls.maahtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="EACNewsTV.kh" tvg-name="EAC News TV | EAC News TV" tvg-logo="https://i.imgur.com/EuYhS9Z.png" tvg-language="multi" tvg-country="KH" group-title="Free Pack - Southeast Asia Pack (SG, TH, ID, VN, PH, MY)",EAC News TV | EAC News TV
 https://live.eac-news.com/LiveApp/streams/eacnews.m3u8
 #EXTINF:-1 tvg-id="CNAOriginals.sg" tvg-name="CNA Originals | CNA Originals" tvg-logo="https://i.imgur.com/hlFQTrB.png" tvg-language="multi" tvg-country="SG" group-title="Free Pack - Southeast Asia Pack (SG, TH, ID, VN, PH, MY)",CNA Originals | CNA Originals

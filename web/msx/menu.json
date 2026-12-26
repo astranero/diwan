@@ -17,6 +17,16 @@
       "data": "https://{SERVER}/msx/arabic.json"
     },
     {
+      "icon": "tv",
+      "label": "Iranian / Persian · ئێرانی (33)",
+      "data": "https://{SERVER}/msx/iran.json"
+    },
+    {
+      "icon": "tv",
+      "label": "Turkish · تورکی (33)",
+      "data": "https://{SERVER}/msx/turkish.json"
+    },
+    {
       "icon": "ac-unit",
       "label": "Nordic · نۆردیک (19)",
       "data": "https://{SERVER}/msx/nordic.json"
@@ -40,11 +50,6 @@
       "icon": "explore",
       "label": "World Regions · هەرێمەکان (8)",
       "data": "https://{SERVER}/msx/world-regions.json"
-    },
-    {
-      "icon": "tv",
-      "label": "Turkish · تورکی (6)",
-      "data": "https://{SERVER}/msx/turkish.json"
     },
     {
       "icon": "language",
