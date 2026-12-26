@@ -504,6 +504,7 @@ const USER_PREFS_DOM_ID_MAP = {
   settingsDiagTitle: "settings-diag-title", settingsDiagCount: "settings-diag-count",
   diagCopyBtn: "diag-copy-btn", diagDownloadBtn: "diag-download-btn",
   diagClearBtn: "diag-clear-btn", diagStatus: "diag-status", diagLogList: "diag-log-list",
+  diagHealthStrip: "diag-health-strip", diagFilterBar: "diag-filter-bar",
   watchView: "watch-view", channelWallView: "channel-wall-view", multiviewStage: "multiview-stage",
   searchIconSlot: "search-icon-slot",
 };

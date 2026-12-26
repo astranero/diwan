@@ -3568,9 +3568,91 @@ html[dir="rtl"] .wall-search-field {
   color: var(--accent-strong);
 }
 
+.diag-health-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.diag-health-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  margin-right: 0.32rem;
+  margin-bottom: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+html[dir="rtl"] .diag-health-pill {
+  margin-right: 0;
+  margin-left: 0.32rem;
+}
+
+.diag-health-pill.is-primary {
+  background: rgba(245, 184, 24, 0.13);
+  border-color: rgba(245, 184, 24, 0.35);
+  color: var(--accent-strong);
+}
+
+.diag-health-pill.is-ok {
+  background: rgba(34, 197, 94, 0.13);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #86efac;
+}
+
+.diag-health-pill.is-err {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+.diag-filter-bar {
+  display: grid;
+  grid-gap: 0.42rem;
+  margin-top: 0.45rem;
+}
+
+.diag-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.diag-filter-chips > .chip-btn {
+  margin-right: 0.32rem;
+  margin-bottom: 0.25rem;
+}
+
+html[dir="rtl"] .diag-filter-chips > .chip-btn {
+  margin-right: 0;
+  margin-left: 0.32rem;
+}
+
+.diag-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0.34rem 0.65rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.diag-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(245, 184, 24, 0.2);
+}
+
 .diag-log-list {
   margin-top: 0.55rem;
-  max-height: 180px;
+  max-height: 290px;
   overflow-y: auto;
   display: grid;
   grid-gap: 0.38rem;
@@ -3583,10 +3665,34 @@ html[dir="rtl"] .wall-search-field {
 }
 
 .diag-row {
-  padding: 0.48rem 0.62rem;
   border-radius: 10px;
-  background: rgba(6, 10, 18, 0.75);
+  background: rgba(6, 10, 18, 0.78);
   border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.diag-row.is-error {
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.diag-row.is-warn {
+  border-color: rgba(245, 184, 24, 0.26);
+}
+
+.diag-row-btn {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 0.5rem 0.65rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.diag-row-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .diag-row-head {
@@ -3595,12 +3701,49 @@ html[dir="rtl"] .wall-search-field {
   justify-content: space-between;
   font-size: 0.72rem;
   color: var(--accent-strong);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.22rem;
+}
+
+.diag-row-left {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.diag-lvl {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.08rem 0.36rem;
+  border-radius: 5px;
+  margin-right: 0.4rem;
+}
+
+.diag-lvl.is-error {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.diag-lvl.is-warn {
+  background: rgba(245, 184, 24, 0.2);
+  color: var(--accent-strong);
+}
+
+.diag-lvl.is-info {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
 }
 
 .diag-ch {
   font-weight: 700;
   color: var(--text);
+  margin-left: 0.45rem;
+}
+
+html[dir="rtl"] .diag-ch {
+  margin-left: 0;
+  margin-right: 0.45rem;
 }
 
 .diag-detail {
@@ -3608,6 +3751,37 @@ html[dir="rtl"] .wall-search-field {
   font-size: 0.74rem;
   color: var(--text-muted);
   word-break: break-word;
+}
+
+.diag-row-meta {
+  padding: 0.42rem 0.65rem 0.52rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(3, 6, 12, 0.72);
+}
+
+.diag-meta-grid {
+  margin: 0;
+  display: grid;
+  grid-gap: 0.2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+}
+
+.diag-meta-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  grid-gap: 0.4rem;
+}
+
+.diag-meta-k {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.diag-meta-v {
+  margin: 0;
+  color: var(--text);
+  word-break: break-all;
 }
 
 /* ---------- Modal (+ Add Channels) z-index: 70 ---------- */

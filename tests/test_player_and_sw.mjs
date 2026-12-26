@@ -483,30 +483,125 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
   });
 
   it("records sanitized playback diagnostics in localStorage without leaking URL query tokens", async () => {
-    const { errLogClear, errLogLoad, errLogRecord, errLogSanitizeUrl } = await import("../web/error-log.js");
+    const {
+      ERR_LOG_MAX_ENTRIES, errLogAttachGlobalHandlers, errLogBuildReport, errLogClear,
+      errLogCopyText, errLogFilterEntries, errLogGetSessionId, errLogLoad,
+      errLogMountSettingsPanel, errLogRecord, errLogSanitizeUrl,
+    } = await import("../web/error-log.js");
     const store = new Map();
     const prevStorage = globalThis.localStorage;
+    const prevWindow = globalThis.window;
+    const prevNav = Object.getOwnPropertyDescriptor(globalThis, "navigator");
     globalThis.localStorage = {
+      get length() { return store.size; },
+      key: (i) => [...store.keys()][i] || null,
       getItem: (k) => (store.has(k) ? store.get(k) : null),
       setItem: (k, v) => { store.set(k, String(v)); },
     };
+    const winListeners = new Map();
+    globalThis.window = {
+      innerWidth: 1280, innerHeight: 820,
+      addEventListener: (t, fn) => { winListeners.set(t, fn); },
+    };
     try {
+      assert.equal(ERR_LOG_MAX_ENTRIES, 250);
       errLogClear();
       assert.equal(errLogSanitizeUrl("https://cdn.example.org/live/a.m3u8?token=secret123"), "https://cdn.example.org/live/a.m3u8");
       errLogRecord("hls_error", "networkError/fragLoadError", {
-        channelId: "Zagros24.eu",
-        channelName: "Zagros 24",
-        httpStatus: 500,
+        channelId: "Zagros24.eu", channelName: "Zagros 24", httpStatus: 500, fatal: true,
+        videoErrorCode: 3, videoErrorMessage: "PIPELINE_ERROR_DECODE",
         url: "https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/seg.ts?hdnts=secret",
         skipBeacon: true,
       });
+      errLogRecord("playback_playing", "Playing MBC Drama", {
+        channelId: "MBCDrama.ae", channelName: "MBC Drama", ttffMs: 420, loader: "fetch-no-referrer", skipBeacon: true,
+      });
+      errLogRecord("world_probe_complete", "Estonia done", {
+        channelId: "wl:countries:ee", channelName: "Estonia", liveCount: 10, deadCount: 2, skipBeacon: true,
+      });
+
+      // Global unhandledrejection must log under kind="unhandledrejection" with sanitized stack
+      errLogAttachGlobalHandlers(() => ({ channelId: "Test.iq" }));
+      winListeners.get("unhandledrejection")({
+        reason: { message: "Boom rejection", stack: "Error: Boom\n    at https://app.example/a.js?tok=hide:1:1" },
+      });
+
       const list = errLogLoad();
-      assert.equal(list.length, 1);
-      assert.equal(list[0].channelId, "Zagros24.eu");
-      assert.equal(list[0].meta.httpStatus, 500);
+      assert.equal(list.length, 4);
+      assert.equal(list[0].level, "error");
+      assert.equal(list[0].session, errLogGetSessionId());
+      assert.equal(list[0].meta.videoErrorCode, 3);
       assert.ok(!list[0].meta.url.includes("secret"), "Sanitized log URL must never include query tokens");
+      assert.equal(list[1].level, "info");
+      assert.equal(list[1].meta.ttffMs, 420);
+      assert.equal(list[1].meta.loader, "fetch-no-referrer");
+      assert.equal(list[2].meta.liveCount, 10);
+      assert.equal(list[3].kind, "unhandledrejection");
+      assert.equal(list[3].level, "error");
+      assert.ok(!String(list[3].meta.stack || "").includes("tok=hide"));
+
+      assert.equal(errLogFilterEntries(list, "error").length, 2);
+      assert.equal(errLogFilterEntries(list, "playback").length, 2);
+      assert.equal(errLogFilterEntries(list, "probe").length, 1);
+      assert.equal(errLogFilterEntries(list, "session").length, 4);
+      assert.equal(errLogFilterEntries(list, "all", "estonia").length, 1);
+
+      const report = errLogBuildReport({ activeChannel: "MBCDrama.ae", loaderMode: "fetch-no-referrer" });
+      assert.equal(report.sessionId, errLogGetSessionId());
+      assert.equal(report.count, 4);
+
+      // Console UI mounts Health strip, filter chips, expandable metadata rows, and clipboard fallback
+      const mkNode = (tag) => {
+        const listeners = new Map();
+        const attrs = new Map();
+        const classes = new Set();
+        const n = {
+          tagName: tag.toUpperCase(), children: [], dataset: {}, textContent: "", value: "", hidden: false,
+          get className() { return [...classes].join(" "); },
+          set className(v) { classes.clear(); for (const c of String(v || "").split(/\s+/).filter(Boolean)) { classes.add(c); } },
+          classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c), toggle: (c, f) => (f ? classes.add(c) : classes.delete(c)) },
+          setAttribute: (k, v) => attrs.set(k, String(v)),
+          getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+          appendChild: (c) => { if (c?.isFrag) { n.children.push(...c.children); } else { n.children.push(c); } return c; },
+          append: (...xs) => xs.forEach((x) => n.appendChild(x)),
+          replaceChildren: (...xs) => { n.children = []; xs.forEach((x) => n.appendChild(x)); },
+          addEventListener: (t, fn) => { listeners.set(t, fn); },
+          dispatch: (t, e = {}) => listeners.get(t)?.(e),
+          select() {}, remove() {},
+        };
+        return n;
+      };
+      let execCopied = 0;
+      globalThis.document = {
+        body: mkNode("body"),
+        createElement: mkNode,
+        createDocumentFragment: () => ({ isFrag: true, children: [], appendChild(c) { this.children.push(c); } }),
+        execCommand: (cmd) => { if (cmd === "copy") { execCopied += 1; return true; } return false; },
+      };
+      Object.defineProperty(globalThis, "navigator", { value: {}, configurable: true });
+      const health = mkNode("div");
+      const filterBar = mkNode("div");
+      const listEl = mkNode("div");
+      const countEl = mkNode("span");
+      const statusEl = mkNode("p");
+      errLogMountSettingsPanel(
+        { health, filterBar, list: listEl, count: countEl, status: statusEl },
+        { getLang: () => "en", getContext: () => ({ activeChannelName: "MBC Drama", activeMode: "hls", resolution: 1080, loaderMode: "fetch-no-referrer", channelCount: 66, enabledPacks: ["arabic_mbc_iraq"], online: true }) }
+      );
+      assert.ok(health.children.some((c) => c.textContent.includes("MBC Drama")), "Health strip must display active channel");
+      assert.ok(health.children.some((c) => c.textContent.includes("Fetch (no-ref)")), "Health strip must display loader mode");
+      assert.equal(listEl.children.length, 4);
+      const firstRowBtn = listEl.children[0].children[0];
+      const firstMetaBox = listEl.children[0].children[1];
+      assert.equal(firstMetaBox.hidden, true);
+      firstRowBtn.dispatch("click");
+      assert.equal(firstMetaBox.hidden, false, "Clicking a diagnostic row must expand structured metadata");
+      assert.equal(await errLogCopyText("fallback-report"), true);
+      assert.equal(execCopied, 1, "Clipboard fallback must use execCommand('copy') when navigator.clipboard is unavailable");
     } finally {
       if (prevStorage === undefined) { delete globalThis.localStorage; } else { globalThis.localStorage = prevStorage; }
+      if (prevWindow === undefined) { delete globalThis.window; } else { globalThis.window = prevWindow; }
+      if (prevNav) { Object.defineProperty(globalThis, "navigator", prevNav); } else { delete globalThis.navigator; }
     }
   });
 

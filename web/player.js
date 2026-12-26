@@ -33,6 +33,7 @@ export class StreamPlayer {
       activeMode: "none", lastRequestedMode: "auto", castConfigured: false,
       nativeErrorHandler: null, nativeReadyHandler: null, nativeStallTimer: null, ytMessageHandler: null,
       mediaRecoveryCount: 0, nonFatalRecoveryCount: 0, audioSwapCount: 0,
+      loaderMode: playerRecGetLoaderMode(),
       lastErrorDetail: "", lastHttpStatus: 0, playbackPhase: "idle", tuneStartedAt: 0,
       wakeLock: playerRecCreateWakeLock(),
       reconnectGuard: playerRecCreateReconnectGuard(refs.reconnectDelaysMs ?? PLAYER_REC_BACKOFF_MS),

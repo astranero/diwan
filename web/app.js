@@ -559,9 +559,18 @@ function registerGlobalAppBridge() {
 }
 
 function mountDiagnosticsSupport() {
+  const getContext = () => ({
+    activeChannel: state.activeChannel?.id || "", activeChannelName: state.activeChannel?.name_en || "",
+    activeMode: state.activeMode, playerPhase: player.playbackPhase || "idle",
+    resolution: cinemaStage.getLastTelemetry()?.height || 0, loaderMode: player.loaderMode,
+    swControlled: Boolean(typeof navigator !== "undefined" && navigator.serviceWorker?.controller),
+    online: typeof navigator !== "undefined" ? navigator.onLine !== false : true,
+    viewMode: state.viewMode, mainRegion: state.mainRegion, homeRegions: [...state.homeRegions],
+    enabledPacks: [...state.enabledPacks], customChannelCount: state.customChannels.length, channelCount: state.channels.length,
+  });
   const diagPanel = errLogMountSettingsPanel(
-    { list: dom.diagLogList, count: dom.settingsDiagCount, status: dom.diagStatus, copyBtn: dom.diagCopyBtn, downloadBtn: dom.diagDownloadBtn, clearBtn: dom.diagClearBtn },
-    { getLang: () => state.lang, getContext: () => ({ activeChannel: state.activeChannel?.id || "", viewMode: state.viewMode, mainRegion: state.mainRegion, enabledPacks: [...state.enabledPacks], channelCount: state.channels.length }) }
+    { list: dom.diagLogList, count: dom.settingsDiagCount, status: dom.diagStatus, health: dom.diagHealthStrip, filterBar: dom.diagFilterBar, copyBtn: dom.diagCopyBtn, downloadBtn: dom.diagDownloadBtn, clearBtn: dom.diagClearBtn },
+    { getLang: () => state.lang, getContext }
   );
   errLogAttachGlobalHandlers(() => ({ channelId: state.activeChannel?.id || "", channelName: state.activeChannel?.name_en || "" }));
   return diagPanel;
