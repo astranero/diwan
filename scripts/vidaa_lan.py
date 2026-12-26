@@ -530,7 +530,7 @@ def format_banner(lan_ip: str, port: int, devices: list[DiscoveredDevice], *, di
             "", f"VIDAA TV Browser   : {base}/", f"Kurdish M3U8       : {base}/data/kurdish.m3u",
             f"All Packs M3U8     : {base}/data/kurdish-plus-free-packs.m3u",
             f"XMLTV EPG          : {base}/data/epg.xml", f"MSX Start JSON     : {base}/msx/start.json",
-            f"Safari AirPlay 2   : http://127.0.0.1:{port}/", "",
+            f"Safari AirPlay 2   : http://localhost:{port}/", "",
             "macOS Firewall Note: Allow incoming Python connections so your TV reaches this Mac over Wi-Fi.",
         ])
     return "\n".join(lines)

@@ -483,13 +483,13 @@ def _send_lan_login_success(
 def _handle_lan_login_post(
     handler: Any, passphrase: str, signing_secret: str, guard: LanBotGuard | None,
 ) -> bool:
+    raw_body = _read_bounded_post_body(handler)
+    if raw_body is None:
+        return True
     active_guard = guard if (guard and guard.is_active(passphrase)) else None
     client_ip = get_handler_client_ip(handler)
     if active_guard and active_guard.is_in_cooldown(client_ip):
         send_youtube_rickroll(handler, active_guard, HTTPStatus.SEE_OTHER)
-        return True
-    raw_body = _read_bounded_post_body(handler)
-    if raw_body is None:
         return True
     parsed_form = parse_qs(raw_body, keep_blank_values=True)
     if active_guard and detect_honeypot_field(parsed_form):

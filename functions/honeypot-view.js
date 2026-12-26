@@ -109,7 +109,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
   const safeVia = resolveRickrollVia(rawVia);
   const copy = RICKROLL_VIA_MAP[safeVia];
   const videoId = extractYoutubeVideoId(youtubeUrl);
-  const embedSrc = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&amp;rel=0`;
+  const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0`;
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -132,6 +132,7 @@ export function renderRickrollHtml(rawVia, youtubeUrl) {
         class="rickroll-frame"
         src="${embedSrc}"
         title="Diwan Root Admin Vault"
+        referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowfullscreen
       ></iframe>

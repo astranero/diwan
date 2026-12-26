@@ -27,6 +27,8 @@ ROLE_COOKIE_NAME = "ktv_role"
 RICKROLL_URL_RE = re.compile(
     r"^https://(?:www\.youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})$"
 )
+LOOPBACK_IP_HOST_RE = re.compile(r"^(?:127\.0\.0\.1|\[::1\])(?::(\d{1,5}))?$")
+RAW_IPV4_HOST_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?$")
 SQL_BOOLEAN_RE = re.compile(
     r"(?:^|[\s'\"`])(?:or|and)\s+['\"]?\d+['\"]?\s*=\s*['\"]?\d+",
     re.IGNORECASE,
@@ -337,12 +339,23 @@ def render_fake_admin_html() -> bytes:
 </html>""".encode("utf-8")
 
 
-def render_rickroll_html(raw_via: str | None, youtube_url: str) -> bytes:
+def _resolve_loopback_localhost_url(host_header: str | None, safe_via: str) -> str:
+    """Upgrade raw loopback IP Host (127.0.0.1 / [::1]) to localhost so YouTube embeds play."""
+    match = LOOPBACK_IP_HOST_RE.match(str(host_header or "").strip())
+    if not match:
+        return ""
+    port = match.group(1)
+    host_part = f"localhost:{port}" if port else "localhost"
+    return f"http://{host_part}/_auth/rickroll?via={safe_via}"
+
+
+def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect: bool = False) -> bytes:
     """Render zero-JS Cinema v2 'ACCESS GRANTED' Rickroll reveal page."""
     safe_via = resolve_rickroll_via(raw_via)
     copy = RICKROLL_VIA_MAP[safe_via]
     video_id = extract_youtube_video_id(youtube_url)
-    embed_src = f"https://www.youtube-nocookie.com/embed/{video_id}?autoplay=1&amp;rel=0"
+    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0"
+    refresh_meta = f'  <meta http-equiv="refresh" content="2;url={youtube_url}">\n' if auto_redirect else ""
     html = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -350,7 +363,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str) -> bytes:
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#05070d">
-  <title>ACCESS GRANTED — Diwan Root Vault</title>
+{refresh_meta}  <title>ACCESS GRANTED — Diwan Root Vault</title>
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -365,6 +378,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str) -> bytes:
         class="rickroll-frame"
         src="{embed_src}"
         title="Diwan Root Admin Vault"
+        referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowfullscreen
       ></iframe>
@@ -426,13 +440,22 @@ def handle_lan_decoy_get(handler: Any, pathname: str, query_str: str, guard: Lan
         return True
     if pathname == "/_auth/rickroll":
         qs = parse_qs(query_str[:MAX_INSPECT_LEN], keep_blank_values=True)
-        via = (qs.get("via") or [""])[0]
+        safe_via = resolve_rickroll_via((qs.get("via") or [""])[0])
+        host_hdr = str(handler.headers.get("Host") or "").strip()
+        localhost_target = _resolve_loopback_localhost_url(host_hdr, safe_via)
+        if localhost_target:
+            handler.send_response(HTTPStatus.FOUND)
+            handler.send_header("Location", localhost_target)
+            handler.send_header("Cache-Control", "no-store")
+            handler.end_headers()
+            return True
+        is_raw_lan_ip = bool(RAW_IPV4_HOST_RE.match(host_hdr))
         csp = (
             "default-src 'self'; script-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
             "frame-src https://www.youtube.com https://www.youtube-nocookie.com; "
             "form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
         )
-        _send_html_no_store(handler, render_rickroll_html(via, guard.rickroll_url), csp)
+        _send_html_no_store(handler, render_rickroll_html(safe_via, guard.rickroll_url, auto_redirect=is_raw_lan_ip), csp)
         return True
     if pathname.lower() in FAKE_ADMIN_PATHS:
         csp = (

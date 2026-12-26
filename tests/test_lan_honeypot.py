@@ -162,15 +162,29 @@ class TestLanHoneypot(unittest.TestCase):
             r_hdr.read()
             self.assertEqual(r_hdr.status, 404)
 
-            # /_auth/rickroll hardens ?via= against XSS and embeds YouTube with safe Referrer-Policy
-            conn.request("GET", "/_auth/rickroll?via=%3Cscript%3Ealert(1)%3C/script%3E")
+            # /_auth/rickroll upgrades raw loopback IP (127.0.0.1) to localhost so YouTube embeds stay playable
+            conn.request("GET", "/_auth/rickroll?via=admin")
+            r_rr_ip = conn.getresponse()
+            r_rr_ip.read()
+            self.assertEqual(r_rr_ip.status, 302)
+            self.assertEqual(r_rr_ip.getheader("Location"), f"http://localhost:{port}/_auth/rickroll?via=admin")
+
+            # On localhost, /_auth/rickroll hardens ?via= against XSS and auto-plays muted YouTube embed
+            conn.request("GET", "/_auth/rickroll?via=%3Cscript%3Ealert(1)%3C/script%3E", headers={"Host": f"localhost:{port}"})
             r_rr = conn.getresponse()
             rr_html = r_rr.read().decode("utf-8")
             self.assertEqual(r_rr.status, 200)
             self.assertEqual(r_rr.getheader("Referrer-Policy"), "strict-origin-when-cross-origin")
             self.assertNotIn("<script", rr_html)
             self.assertIn("ACCESS GRANTED", rr_html)
-            self.assertIn("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ", rr_html)
+            self.assertIn("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0", rr_html)
+
+            # On non-loopback raw LAN IP (where YouTube blocks iframe embeds), add 2s meta refresh fallback to YouTube
+            conn.request("GET", "/_auth/rickroll?via=admin", headers={"Host": f"10.0.0.5:{port}"})
+            r_rr_lan = conn.getresponse()
+            lan_html = r_rr_lan.read().decode("utf-8")
+            self.assertEqual(r_rr_lan.status, 200)
+            self.assertIn('http-equiv="refresh" content="2;url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"', lan_html)
 
             # Valid login works cleanly & clears ktv_role while leaving authenticated user untouched
             r_ok = _post_form(conn, "/_auth/login", {"passphrase": "family-pass-2026"}, {"Cookie": "ktv_role=guest"})
