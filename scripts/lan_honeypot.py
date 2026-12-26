@@ -354,7 +354,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
     safe_via = resolve_rickroll_via(raw_via)
     copy = RICKROLL_VIA_MAP[safe_via]
     video_id = extract_youtube_video_id(youtube_url)
-    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0"
+    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;playsinline=1&amp;rel=0"
     refresh_meta = f'  <meta http-equiv="refresh" content="2;url={youtube_url}">\n' if auto_redirect else ""
     html = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">

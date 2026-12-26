@@ -261,7 +261,7 @@ describe("Diwan Bot Rickroll & Hackable Honeypot Traps (Cloudflare Pages)", () =
     assert.ok(!html.includes("<script"), "Must never reflect raw query input or include scripts");
     assert.ok(!/\bstyle\s*=/i.test(html), "Must have zero inline style= attributes");
     assert.ok(html.includes("ACCESS GRANTED"));
-    assert.ok(html.includes("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0"));
+    assert.ok(html.includes("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;playsinline=1&amp;rel=0"));
 
     // Open-redirect guard on optional RICKROLL_URL override
     assert.equal(resolveRickrollUrl({ RICKROLL_URL: "https://evil.example/phish" }), DEFAULT_RICKROLL_URL);
