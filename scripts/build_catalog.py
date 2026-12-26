@@ -216,17 +216,16 @@ def merge_channel_candidates(
     return curated + extras
 
 
-def _select_probed_winner(
-    probed: list[tuple[str, ProbeResult]],
-    *,
-    preserve_geo_primary: bool = False,
-) -> tuple[str, list[str], ProbeResult]:
+def _is_geo_blocked_primary(first_res: ProbeResult, preserve_geo_primary: bool) -> bool:
+    return preserve_geo_primary and not first_res.browser_ok and "403" in str(first_res.status)
+
+
+def _select_probed_winner(probed: list[tuple[str, ProbeResult]], *, preserve_geo_primary: bool = False) -> tuple[str, list[str], ProbeResult]:
     """Pick best browser_ok URL (with browser-safe backups), else best native_ok."""
     browser_hits = [pair for pair in probed if pair[1].browser_ok]
     if browser_hits:
-        first_url, first_res = probed[0]
-        if preserve_geo_primary and not first_res.browser_ok and "403" in str(first_res.status):
-            return first_url, [url for url, _ in browser_hits], browser_hits[0][1]
+        if _is_geo_blocked_primary(probed[0][1], preserve_geo_primary):
+            return probed[0][0], [url for url, _ in browser_hits], browser_hits[0][1]
         return browser_hits[0][0], [url for url, _ in browser_hits[1:]], browser_hits[0][1]
     native_hits = [pair for pair in probed if pair[1].native_ok]
     if native_hits:
