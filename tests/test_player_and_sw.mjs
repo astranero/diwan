@@ -803,6 +803,78 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     assert.equal(player.playbackPhase, "playing", "Active timeupdate progress must clear stuck buffering overlay");
     player.stop();
   });
+
+  it("recovers fatal bufferStalledError via live-edge seek & clean re-attach without swapAudioCodec, clears stale error state, and guards paused stall failovers", async () => {
+    let errorCb = null;
+    let swapCalls = 0;
+    let detachCalls = 0;
+    let startLoadCalls = 0;
+    let loadedUrls = [];
+    globalThis.Hls = class StallRecoveryHls {
+      static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp", ERROR: "err" };
+      static ErrorTypes = { MEDIA_ERROR: "mediaError", NETWORK_ERROR: "networkError" };
+      static isSupported() { return true; }
+      constructor() { this.liveSyncPosition = 52; this.levels = [{ height: 1080 }]; }
+      on(evt, fn) { if (evt === "err") { errorCb = fn; } if (evt === "ma") { this._ma = fn; } }
+      attachMedia() { this._ma?.(); }
+      detachMedia() { detachCalls += 1; }
+      loadSource(url) { loadedUrls.push(url); }
+      startLoad() { startLoadCalls += 1; }
+      swapAudioCodec() { swapCalls += 1; }
+      recoverMediaError() {}
+      destroy() {}
+    };
+    const dom = createFakeDom("");
+    let videoResetCount = 0;
+    dom.videoEl.load = () => { videoResetCount += 1; };
+    dom.videoEl.currentTime = 10;
+    dom.videoEl.paused = false;
+
+    const player = new StreamPlayer({ ...dom, hlsStallTimeoutMs: 25, onError: () => {} });
+    const rudaw = {
+      id: "RudawTV.iq", name_en: "Rudaw TV",
+      hls_url: "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+      backup_hls: ["https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"],
+      native_ok: true, browser_ok: true,
+    };
+    player.play(rudaw);
+
+    // Non-fatal bufferStalledError must NOT poison lastErrorDetail
+    errorCb("err", { fatal: false, type: "mediaError", details: "bufferStalledError", error: new Error("low buffer") });
+    assert.equal(player.lastErrorDetail, "");
+
+    // 1st fatal bufferStalledError -> seeks to liveSyncPosition (52) & calls startLoad(-1), NEVER swapAudioCodec
+    errorCb("err", { fatal: true, type: "mediaError", details: "bufferStalledError", error: new Error("Playhead not moving") });
+    assert.equal(dom.videoEl.currentTime, 52);
+    assert.equal(startLoadCalls, 1);
+    assert.equal(swapCalls, 0);
+
+    // 2nd fatal bufferStalledError -> detaches, resets videoEl, re-attaches & reloads live manifest, still NEVER swapAudioCodec
+    videoResetCount = 0;
+    errorCb("err", { fatal: true, type: "mediaError", details: "bufferStalledError" });
+    assert.equal(detachCalls, 1);
+    assert.equal(videoResetCount, 1);
+    assert.equal(swapCalls, 0);
+
+    // Healthy playing resets lastErrorDetail and stall retries
+    player.lastErrorDetail = "BUFFERSTALLED";
+    dom.videoEl.emit("playing");
+    assert.equal(player.lastErrorDetail, "");
+
+    // Paused video must NOT be killed by stall watchdog
+    dom.videoEl.paused = true;
+    const prevLoads = loadedUrls.length;
+    player._armHlsStallWatchdog(player.hlsInstance, rudaw, rudaw.backup_hls);
+    await new Promise((r) => setTimeout(r, 45));
+    assert.equal(loadedUrls.length, prevLoads, "Stall watchdog must not fail over a paused video");
+
+    // Failover to Akamai backup resets videoEl cleanly before switching muxed -> demuxed
+    dom.videoEl.paused = false;
+    videoResetCount = 0;
+    player._failoverHls(rudaw, rudaw.backup_hls);
+    assert.equal(videoResetCount, 1, "Failover to backup HLS must reset HTMLMediaElement before attaching backup");
+    player.stop();
+  });
 });
 
 describe("Service Worker auth-redirect safety", () => {

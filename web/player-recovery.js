@@ -52,7 +52,90 @@ export function playerRecIsAudioCodecError(data, videoEl) {
     return false;
   }
   const vCode = Number(videoEl?.error?.code || 0);
-  return PLAYER_REC_NONFATAL_MEDIA.has(details) || vCode === 3 || vCode === 4;
+  return !details || PLAYER_REC_NONFATAL_MEDIA.has(details) || vCode === 3 || vCode === 4;
+}
+
+function playerRecReattachClean(hls, videoEl, activeHlsUrl) {
+  hls.detachMedia();
+  playerRecResetVideoElement(videoEl);
+  hls.attachMedia(videoEl);
+  if (activeHlsUrl && typeof hls.loadSource === "function") {
+    hls.loadSource(playerRecApplyCacheBust(activeHlsUrl, true));
+  }
+}
+
+function playerRecRecoverStall(hls, videoEl, activeHlsUrl, state) {
+  if (state.mediaRecoveryCount === 0 && typeof hls.startLoad === "function") {
+    state.mediaRecoveryCount += 1;
+    playerRecSeekToLiveEdge(videoEl, hls);
+    hls.startLoad(-1);
+    return true;
+  }
+  if (state.mediaRecoveryCount < 2 && typeof hls.detachMedia === "function") {
+    state.mediaRecoveryCount += 1;
+    playerRecReattachClean(hls, videoEl, activeHlsUrl);
+    return true;
+  }
+  return false;
+}
+
+/** Recover fatal mediaError safely: live-edge seek / clean re-attach on stalls, swapAudioCodec only on codec errors. */
+export function playerRecRecoverFatalMedia(hls, videoEl, data, activeHlsUrl, state) {
+  if (data?.details === "bufferStalledError") {
+    return playerRecRecoverStall(hls, videoEl, activeHlsUrl, state);
+  }
+  if (Boolean(videoEl?.error) && state.mediaRecoveryCount < 1 && typeof hls.detachMedia === "function") {
+    state.mediaRecoveryCount += 1;
+    playerRecReattachClean(hls, videoEl, activeHlsUrl);
+    return true;
+  }
+  if (typeof hls.recoverMediaError !== "function") { return false; }
+  if (state.mediaRecoveryCount < 1) { state.mediaRecoveryCount += 1; hls.recoverMediaError(); return true; }
+  if (playerRecIsAudioCodecError(data, videoEl) && state.audioSwapCount < 1 && typeof hls.swapAudioCodec === "function") {
+    state.audioSwapCount += 1;
+    hls.swapAudioCodec();
+    hls.recoverMediaError();
+    return true;
+  }
+  return false;
+}
+
+/** Format structured metadata & user-facing detail tag for an HLS error event. */
+export function playerRecFormatHlsErrorMeta(hls, data, activeHlsUrl) {
+  const d = data || {};
+  const httpCode = Number(d.response?.code) || 0;
+  const fatal = Boolean(d.fatal);
+  const detailTag = httpCode >= 400
+    ? `HTTP ${httpCode}`
+    : (fatal && d.details ? String(d.details).replace(/Error$/i, "").toUpperCase() : "");
+  return {
+    httpCode,
+    detailTag,
+    summary: `${d.type || "unknown"}/${d.details || "error"}`,
+    meta: {
+      fatal, type: d.type, details: d.details, httpStatus: d.response?.code,
+      url: [d.frag?.url, d.url, activeHlsUrl].find(Boolean) || "",
+      reason: [d.reason, d.error?.message, d.err?.message].find(Boolean) || "",
+      hlsLevel: hls.currentLevel, audioTrack: hls.audioTrack, loader: playerRecGetLoaderMode(),
+    },
+  };
+}
+
+/** True when live video progress proves a stuck tuning/buffering overlay should clear. */
+export function playerRecShouldAutoMarkPlaying(phase, activeMode, videoEl) {
+  if (activeMode !== "hls" || videoEl.paused) { return false; }
+  if (phase !== "tuning" && phase !== "buffering") { return false; }
+  return Number(videoEl.readyState || 0) >= 3 && Number(videoEl.currentTime || 0) > 0;
+}
+
+/** Snap back to live edge if a foregrounded browser tab fell far behind live. */
+export function playerRecResumeOnVisible(activeMode, hlsInstance, videoEl) {
+  if (document.hidden || activeMode !== "hls" || !hlsInstance || videoEl.paused) { return; }
+  const behind = Number(hlsInstance.liveSyncPosition || 0) - Number(videoEl.currentTime || 0);
+  if (behind > 8 || Number(videoEl.readyState || 0) < 3) {
+    playerRecSeekToLiveEdge(videoEl, hlsInstance);
+    hlsInstance.startLoad?.();
+  }
 }
 
 /** Fully clear a video element's src and HTMLMediaElement.error state before re-attaching. */

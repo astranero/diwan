@@ -10,10 +10,11 @@ import { errLogRecord } from "./error-log.js";
 import {
   PLAYER_REC_BACKOFF_MS, PLAYER_REC_YT_RE, playerRecApplyCacheBust, playerRecBuildHlsConfig,
   playerRecCanAutoYoutube, playerRecCastStream, playerRecClassifyNetworkFatal, playerRecCreateReconnectGuard,
-  playerRecCreateWakeLock, playerRecFormatErrorCode, playerRecGetLoaderMode, playerRecGetQualityLevels,
-  playerRecHandleNonFatal, playerRecInitCast, playerRecIsAppleSafari, playerRecIsPermanentHttpError, playerRecIsYoutubeOfflineMessage,
-  playerRecMountYouTubeIframe, playerRecResetVideoElement, playerRecSeekToLiveEdge, playerRecUpdateMediaSession,
-  playerRecVideoDiag,
+  playerRecCreateWakeLock, playerRecFormatErrorCode, playerRecFormatHlsErrorMeta, playerRecGetLoaderMode,
+  playerRecGetQualityLevels, playerRecHandleNonFatal, playerRecInitCast, playerRecIsAppleSafari,
+  playerRecIsPermanentHttpError, playerRecIsYoutubeOfflineMessage, playerRecMountYouTubeIframe,
+  playerRecRecoverFatalMedia, playerRecResetVideoElement, playerRecResumeOnVisible, playerRecSeekToLiveEdge,
+  playerRecShouldAutoMarkPlaying, playerRecUpdateMediaSession, playerRecVideoDiag,
 } from "./player-recovery.js";
 
 const NATIVE_HLS_STALL_TIMEOUT_MS = 8000;
@@ -191,6 +192,9 @@ export class StreamPlayer {
   _markPlaying() {
     const wasLoading = this.playbackPhase === "tuning" || this.playbackPhase === "buffering";
     this._clearHlsStallTimer();
+    this.hlsStallRetries = 0;
+    this.lastErrorDetail = "";
+    this.lastHttpStatus = 0;
     this.reconnectGuard.reset();
     this.wakeLock.acquire();
     this._updateUnmuteButton();
@@ -207,19 +211,19 @@ export class StreamPlayer {
   _initAudioListeners() {
     this.videoEl.addEventListener("volumechange", () => this._updateUnmuteButton());
     this.videoEl.addEventListener("waiting", () => {
-      if (this.activeMode !== "hls") { return; }
+      if (this.activeMode !== "hls" || this.videoEl.paused) { return; }
       this._emitPhase("buffering", this.activeChannel);
       if (this.hlsInstance) { this._armHlsStallWatchdog(this.hlsInstance, this.activeChannel, this.activeRestUrls); }
     });
     this.videoEl.addEventListener("playing", () => this._markPlaying());
     this.videoEl.addEventListener("timeupdate", () => {
-      const stuck = this.playbackPhase === "tuning" || this.playbackPhase === "buffering";
-      if (stuck && this.activeMode === "hls" && !this.videoEl.paused && Number(this.videoEl.readyState || 0) >= 3 && Number(this.videoEl.currentTime || 0) > 0) {
-        this._markPlaying();
-      }
+      if (playerRecShouldAutoMarkPlaying(this.playbackPhase, this.activeMode, this.videoEl)) { this._markPlaying(); }
     });
     this.videoEl.addEventListener("pause", () => this.wakeLock.release());
     this.videoEl.addEventListener("loadedmetadata", () => this._emitVideoTelemetry());
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", () => playerRecResumeOnVisible(this.activeMode, this.hlsInstance, this.videoEl));
+    }
     if (this.unmuteBtn) { this.unmuteBtn.addEventListener("click", () => this.unmute()); }
   }
 
@@ -307,6 +311,7 @@ export class StreamPlayer {
     if (noLevels && typeof hls.loadSource === "function" && this.activeHlsUrl) {
       hls.loadSource(playerRecApplyCacheBust(this.activeHlsUrl, true));
     } else if (typeof hls.startLoad === "function") {
+      playerRecSeekToLiveEdge(this.videoEl, hls);
       hls.startLoad(-1);
     }
   }
@@ -317,6 +322,7 @@ export class StreamPlayer {
     this.hlsStallTimer = setTimeout(() => {
       this.hlsStallTimer = null;
       if (this.hlsInstance !== hls || this.activeMode !== "hls") { return; }
+      if (this.videoEl.paused || (typeof document !== "undefined" && document.hidden)) { return; }
       if (this.hlsStallRetries < 1 && (typeof hls.startLoad === "function" || typeof hls.loadSource === "function")) {
         this._retryStalledHls(hls);
         this._armHlsStallWatchdog(hls, channel, restUrls);
@@ -375,6 +381,7 @@ export class StreamPlayer {
   _failoverHls(channel, restUrls) {
     if (restUrls.length > 0) {
       this._logPlayerEvent("hls_failover", `Switching to backup stream (${restUrls.length} left)`, { level: "warn", url: restUrls[0], skipBeacon: true });
+      playerRecResetVideoElement(this.videoEl);
       this._playHlsQueue(channel, restUrls);
       return;
     }
@@ -400,23 +407,8 @@ export class StreamPlayer {
     });
   }
 
-  _recoverFatalMediaError(hls) {
-    if (this.videoEl.error && this.mediaRecoveryCount < 1 && typeof hls.detachMedia === "function") {
-      this.mediaRecoveryCount += 1;
-      hls.detachMedia();
-      playerRecResetVideoElement(this.videoEl);
-      hls.attachMedia(this.videoEl);
-      if (this.activeHlsUrl && typeof hls.loadSource === "function") {
-        hls.loadSource(playerRecApplyCacheBust(this.activeHlsUrl, true));
-      }
-      return true;
-    }
-    if (typeof hls.recoverMediaError !== "function") { return false; }
-    if (this.mediaRecoveryCount < 1) { this.mediaRecoveryCount += 1; hls.recoverMediaError(); return true; }
-    if (this.audioSwapCount < 1 && typeof hls.swapAudioCodec === "function") {
-      this.audioSwapCount += 1; hls.swapAudioCodec(); hls.recoverMediaError(); return true;
-    }
-    return false;
+  _recoverFatalMediaError(hls, data) {
+    return playerRecRecoverFatalMedia(hls, this.videoEl, data, this.activeHlsUrl, this);
   }
 
   _recoverFatalNetworkError(hls, data) {
@@ -433,15 +425,10 @@ export class StreamPlayer {
   }
 
   _logHlsError(hls, data) {
-    const httpCode = Number(data?.response?.code || 0);
-    if (httpCode > 0) { this.lastHttpStatus = httpCode; this.lastErrorDetail = `HTTP ${httpCode}`; }
-    else if (data?.details) { this.lastErrorDetail = String(data.details).replace(/Error$/i, "").toUpperCase(); }
-    this._logPlayerEvent("hls_error", `${data?.type || "unknown"}/${data?.details || "error"}`, {
-      fatal: Boolean(data?.fatal), type: data?.type, details: data?.details, httpStatus: data?.response?.code,
-      url: data?.frag?.url || data?.url || this.activeHlsUrl || "",
-      reason: data?.reason || data?.err?.message || "",
-      hlsLevel: hls.currentLevel, audioTrack: hls.audioTrack, loader: playerRecGetLoaderMode(),
-    });
+    const info = playerRecFormatHlsErrorMeta(hls, data, this.activeHlsUrl);
+    if (info.httpCode >= 400) { this.lastHttpStatus = info.httpCode; }
+    if (info.detailTag) { this.lastErrorDetail = info.detailTag; }
+    this._logPlayerEvent("hls_error", info.summary, info.meta);
   }
 
   _handleHlsError(HlsCtor, hls, data, channel, restUrls) {
@@ -458,7 +445,7 @@ export class StreamPlayer {
       });
       return;
     }
-    if (data.type === mediaErrType && this._recoverFatalMediaError(hls)) { return; }
+    if (data.type === mediaErrType && this._recoverFatalMediaError(hls, data)) { return; }
     if (data.type === netErrType && this._recoverFatalNetworkError(hls, data)) { return; }
     this._clearHlsStallTimer();
     hls.destroy();
