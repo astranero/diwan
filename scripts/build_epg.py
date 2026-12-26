@@ -246,7 +246,7 @@ def build_xmltv_document(
     tv_el = ET.Element(
         "tv",
         {
-            "generator-info-name": "kurdish-tv-personal",
+            "generator-info-name": "diwan",
             "source-info-name": "tv.blue.ch + personal schedule.json",
         },
     )

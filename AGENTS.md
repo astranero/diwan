@@ -1,4 +1,4 @@
-# AGENTS.md — kurdish-tv-personal
+# AGENTS.md — Diwan (Live TV Platform)
 
 Personal-use, $0/month Kurdish Live TV platform (Hybrid Track A PWA + Track B Dispatcharr/Jellyfin Docker stack).
 

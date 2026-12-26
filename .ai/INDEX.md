@@ -1,4 +1,4 @@
-# AI Index — kurdish-tv-personal
+# AI Index — Diwan
 
 LLM agents: read this first alongside `AGENTS.md`.
 
