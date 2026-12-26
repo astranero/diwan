@@ -227,6 +227,26 @@ class TestMsxMultiTabGenerator(unittest.TestCase):
         self.assertEqual(len(docs["arabic.json"]["items"]), 1)
         self.assertEqual(len(docs["extras.json"]["items"]), 1)
 
+    def test_build_msx_documents_includes_regional_tabs_when_packs_present(self) -> None:
+        catalog = {"channels": []}
+        sample_ch = lambda cid, url: {
+            "id": cid, "name_kmr": cid, "name_ckb": cid, "category": "news",
+            "dialect": "multi", "hls_url": url, "native_ok": True, "browser_ok": True,
+        }
+        packs = {
+            "packs": [
+                {"id": "nordic_fta", "channels": [sample_ch("YleTV1.fi", "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8")]},
+                {"id": "eu_fta", "channels": [sample_ch("ZDF.de", "https://example.org/zdf.m3u8")]},
+                {"id": "usa_fta", "channels": [sample_ch("ABCNewsLive1.us", "https://example.org/abc.m3u8")]},
+                {"id": "uk_british_fta", "channels": [sample_ch("BBCNews.uk", "https://example.org/bbc.m3u8")]},
+            ]
+        }
+        docs = build_msx.build_msx_documents(catalog, packs)
+        for tab in ("nordic.json", "eu.json", "usa.json", "british.json"):
+            self.assertIn(tab, docs)
+            self.assertEqual(len(docs[tab]["items"]), 1)
+        self.assertEqual(len(docs["menu.json"]["menu"]), 10)
+
     def test_tizen_module_manifest_matches_service_worker_shell_assets(self) -> None:
         sw_text = (PROJECT_ROOT / "web" / "sw.js").read_text(encoding="utf-8")
         for mod in build_tizen.ORDERED_WEB_MODULES:

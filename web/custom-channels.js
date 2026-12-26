@@ -9,6 +9,9 @@
 
 import { categoryLabel, t, tFormat } from "./i18n.js";
 import {
+  normalizeMainRegion, packIdForRegion, prioritizeChannelsByMainRegion, regionForPackId,
+} from "./regions.js";
+import {
   exportCustomBackup, isAllowedCustomUrl, normalizeCustomChannel,
   parseCustomBackup, parseM3uPlaylist, probeHlsInBrowser, probeM3uBatch,
 } from "./stream-probe.js";
@@ -28,19 +31,11 @@ const CUSTOM_CATEGORIES = [
 ];
 
 export function safeGetStorage(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
+  try { return localStorage.getItem(key); } catch { return null; }
 }
 
 export function safeSetStorage(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Ignore restricted WebView / Private Mode storage errors.
-  }
+  try { localStorage.setItem(key, value); } catch { /* ignore private storage */ }
 }
 
 export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq"];
@@ -80,14 +75,10 @@ export function loadCustomChannels() {
   try {
     const parsed = JSON.parse(safeGetStorage(KEYS.custom) || "[]");
     return Array.isArray(parsed) ? parsed.filter((c) => c && isAllowedCustomUrl(c.hls_url)) : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
-export function saveCustomChannels(channels) {
-  safeSetStorage(KEYS.custom, JSON.stringify(channels));
-}
+export function saveCustomChannels(channels) { safeSetStorage(KEYS.custom, JSON.stringify(channels)); }
 
 export function loadRemoteSyncUrl() {
   const url = safeGetStorage(KEYS.syncUrl) || "";
@@ -135,17 +126,36 @@ function appendUniqueChannels(target, seen, list, overrides) {
 }
 
 /** Merge core catalog, enabled starter packs, remote sync, and user custom channels. */
-export function mergeAllChannels(coreChannels, starterPacks, enabledPacks, customChannels, syncedChannels = []) {
+export function mergeAllChannels(
+  coreChannels,
+  starterPacks,
+  enabledPacks,
+  customChannels,
+  syncedChannels = [],
+  mainRegion = "kurdish"
+) {
   const syncedById = indexChannelsById(syncedChannels);
   const merged = [];
   const seen = new Set();
+  const main = normalizeMainRegion(mainRegion);
+  const mainPackId = packIdForRegion(main);
+  const activePacks = (starterPacks || []).filter((p) => enabledPacks.has(p.id));
+  const orderedPacks = mainPackId
+    ? [...activePacks.filter((p) => p.id === mainPackId), ...activePacks.filter((p) => p.id !== mainPackId)]
+    : activePacks;
+
+  if (mainPackId) {
+    for (const pack of orderedPacks.filter((p) => p.id === mainPackId)) {
+      appendUniqueChannels(merged, seen, pack.channels, syncedById);
+    }
+  }
   appendUniqueChannels(merged, seen, coreChannels, syncedById);
-  for (const pack of (starterPacks || []).filter((p) => enabledPacks.has(p.id))) {
+  for (const pack of orderedPacks) {
     appendUniqueChannels(merged, seen, pack.channels, syncedById);
   }
   appendUniqueChannels(merged, seen, syncedChannels, null);
   appendUniqueChannels(merged, seen, customChannels, null);
-  return merged;
+  return main === "kurdish" ? merged : prioritizeChannelsByMainRegion(merged, main);
 }
 
 function el(tag, className, text) {
@@ -176,32 +186,66 @@ async function readM3uInputs(urlStr, fileObj, rawText, lang) {
   return rawText || "";
 }
 
+function buildMainRegionBtn(regionId, activeMain, lang, ctx) {
+  const isMain = regionId === activeMain;
+  const btn = el("button", isMain ? "ktv-main-btn is-main" : "ktv-main-btn", t(lang, isMain ? "mainPackBadge" : "setAsMainBtn"));
+  btn.type = "button";
+  btn.dataset.mainRegion = regionId;
+  btn.setAttribute("aria-pressed", String(isMain));
+  btn.addEventListener("click", (evt) => {
+    evt.preventDefault();
+    evt.stopPropagation();
+    ctx.opts.onSetMainRegion?.(regionId);
+    ctx.render();
+  });
+  return btn;
+}
+
+function buildCoreKurdishPackRow(activeMain, lang, ctx) {
+  const row = el("div", activeMain === "kurdish" ? "ktv-pack-row is-main-pack" : "ktv-pack-row");
+  const meta = el("div", "ktv-pack-meta");
+  const coreCount = typeof ctx.opts.getCoreCount === "function" ? ctx.opts.getCoreCount() : 0;
+  const title = coreCount > 0 ? `${t(lang, "coreKurdishPackName")} (${coreCount})` : t(lang, "coreKurdishPackName");
+  meta.append(el("strong", "", title), el("span", "ktv-muted", t(lang, "coreKurdishPackDesc")));
+  const actions = el("div", "ktv-pack-actions");
+  actions.appendChild(buildMainRegionBtn("kurdish", activeMain, lang, ctx));
+  row.append(meta, actions);
+  return row;
+}
+
+function buildPackRow(pack, enabled, activeMain, lang, ctx) {
+  const regionId = regionForPackId(pack.id);
+  const isMain = Boolean(regionId && regionId !== "kurdish" && regionId === activeMain);
+  const row = el("label", isMain ? "ktv-pack-row is-main-pack" : "ktv-pack-row");
+  const meta = el("div", "ktv-pack-meta");
+  meta.append(
+    el("strong", "", `${localizedPackField(pack, "name", lang)} (${pack.channels.length})`),
+    el("span", "ktv-muted", localizedPackField(pack, "description", lang))
+  );
+  const actions = el("div", "ktv-pack-actions");
+  if (typeof ctx.opts.onSetMainRegion === "function" && regionId && regionId !== "kurdish") {
+    actions.appendChild(buildMainRegionBtn(regionId, activeMain, lang, ctx));
+  }
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.className = "ktv-switch"; box.setAttribute("role", "switch");
+  box.dataset.packId = pack.id; box.checked = enabled.has(pack.id);
+  box.addEventListener("change", () => { ctx.opts.onTogglePack(pack.id, box.checked); ctx.render(); });
+  actions.appendChild(box);
+  row.append(meta, actions);
+  return row;
+}
+
 function renderPacksTab(body, ctx) {
   const lang = ctx.opts.getLang();
   const packs = ctx.opts.getStarterPacks();
   const enabled = ctx.opts.getEnabledPacks();
-  if (!packs.length) {
-    body.appendChild(el("p", "ktv-muted", t(lang, "packEmptyNote")));
-    return;
-  }
+  const activeMain = normalizeMainRegion(ctx.opts.getMainRegion ? ctx.opts.getMainRegion() : "kurdish");
+  if (!packs.length) { body.appendChild(el("p", "ktv-muted", t(lang, "packEmptyNote"))); return; }
   const list = el("div", "ktv-pack-list");
-  for (const pack of packs) {
-    const row = el("label", "ktv-pack-row");
-    const meta = el("div", "ktv-pack-meta");
-    meta.append(
-      el("strong", "", `${localizedPackField(pack, "name", lang)} (${pack.channels.length})`),
-      el("span", "ktv-muted", localizedPackField(pack, "description", lang))
-    );
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.className = "ktv-switch";
-    box.setAttribute("role", "switch");
-    box.dataset.packId = pack.id;
-    box.checked = enabled.has(pack.id);
-    box.addEventListener("change", () => ctx.opts.onTogglePack(pack.id, box.checked));
-    row.append(meta, box);
-    list.appendChild(row);
+  if (typeof ctx.opts.onSetMainRegion === "function") {
+    list.appendChild(buildCoreKurdishPackRow(activeMain, lang, ctx));
   }
+  for (const pack of packs) { list.appendChild(buildPackRow(pack, enabled, activeMain, lang, ctx)); }
   body.appendChild(list);
 }
 

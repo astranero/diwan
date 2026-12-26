@@ -5,6 +5,7 @@
  */
 
 import { SUPPORTED_LANGS } from "./i18n.js";
+import { CHANNEL_REGION_ORDER, normalizeMainRegion, packIdForRegion, regionForPackId } from "./regions.js";
 
 export const USER_PREF_KEYS = {
   lang: "kurdish_tv_lang",
@@ -20,6 +21,7 @@ export const USER_PREF_KEYS = {
   autoPlayTv: "kurdish_tv_autoplay_tv",
   pinFavorites: "kurdish_tv_pin_favorites",
   favPresetV1: "kurdish_tv_fav_preset_v1",
+  mainRegion: "kurdish_tv_main_region",
 };
 
 export const USER_PREFS_DEFAULT_FAVORITES = [
@@ -64,6 +66,42 @@ export function userPrefsLoadLang() {
 export function userPrefsSaveLang(lang) {
   if (SUPPORTED_LANGS[lang]) {
     userPrefsWrite(USER_PREF_KEYS.lang, lang);
+  }
+}
+
+export function userPrefsLoadMainRegion() {
+  return normalizeMainRegion(userPrefsRead(USER_PREF_KEYS.mainRegion));
+}
+
+export function userPrefsSaveMainRegion(region) {
+  const clean = normalizeMainRegion(region);
+  userPrefsWrite(USER_PREF_KEYS.mainRegion, clean);
+  return clean;
+}
+
+export function userPrefsPackIdForRegion(region) {
+  return packIdForRegion(region);
+}
+
+export function userPrefsRegionForPackId(packId) {
+  return regionForPackId(packId);
+}
+
+export function userPrefsPopulateMainRegionSelect(selectEl, selectedRegion, labelFn, starterPacks = []) {
+  if (!selectEl) { return; }
+  const availablePacks = new Set((starterPacks || []).map((p) => p.id));
+  const regions = CHANNEL_REGION_ORDER.filter((r) => {
+    const pid = packIdForRegion(r);
+    return !pid || availablePacks.size === 0 || availablePacks.has(pid);
+  });
+  const active = normalizeMainRegion(selectedRegion);
+  selectEl.replaceChildren();
+  for (const r of regions) {
+    const opt = document.createElement("option");
+    opt.value = r;
+    opt.textContent = labelFn(r);
+    opt.selected = r === active;
+    selectEl.appendChild(opt);
   }
 }
 
@@ -319,6 +357,26 @@ async function userPrefsFetchFallback(paths, fetchOpts = { cache: "no-cache" }) 
   return null;
 }
 
+async function userPrefsReadJsonArray(resp, fieldName) {
+  if (!resp) { return null; }
+  try {
+    const payload = await resp.json();
+    return Array.isArray(payload[fieldName]) ? payload[fieldName] : null;
+  } catch {
+    return null;
+  }
+}
+
+function userPrefsReadInlineDatasets(out, parseXmltv) {
+  const inline = globalThis.__KTV_INLINE_DATA__;
+  if (!inline) { return; }
+  out.coreChannels = Array.isArray(inline.catalog?.channels) ? inline.catalog.channels : [];
+  out.starterPacks = Array.isArray(inline.starterPacks?.packs) ? inline.starterPacks.packs : [];
+  if (typeof inline.epgXml === "string") {
+    out.epgByChannel = parseXmltv(inline.epgXml);
+  }
+}
+
 function userPrefsLoadCachedDatasets(out) {
   const raw = userPrefsRead(USER_PREF_KEYS.datasetCache);
   if (!raw) { return; }
@@ -413,7 +471,8 @@ const USER_PREFS_DOM_ID_MAP = {
   wallShortcutBtn: "wall-shortcut-btn", settingsBtn: "settings-btn", settingsDot: "settings-dot",
   settingsPopover: "settings-popover", settingsCloseBtn: "settings-close-btn",
   settingsTitle: "settings-title", settingsPlaybackTitle: "settings-playback-title",
-  settingsFiltersTitle: "settings-filters-title", settingsExportsTitle: "settings-exports-title",
+  settingsFiltersTitle: "settings-filters-title", settingsMainRegionLabel: "settings-main-region-label",
+  mainRegionSelect: "main-region-select", settingsExportsTitle: "settings-exports-title",
   settingsShortcutsTitle: "settings-shortcuts-title", settingsAuthSection: "settings-auth-section",
   settingsSessionTitle: "settings-session-title", settingsSessionNote: "settings-session-note",
   settingsDisclaimerTitle: "settings-disclaimer-title", settingsDisclaimerText: "settings-disclaimer-text",

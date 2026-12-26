@@ -5,34 +5,9 @@
 
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
-
-export const CHANNEL_REGION_ORDER = ["kurdish", "arabic", "turkish", "world"];
-const CHANNEL_REGION_SET = new Set(CHANNEL_REGION_ORDER);
-
-/** Classify a channel into its primary regional/language group (`kurdish`, `arabic`, `turkish`, `world`). */
-export function classifyChannelRegion(ch) {
-  const cat = String(ch?.category || "").toLowerCase();
-  const pack = String(ch?.pack_id || "").toLowerCase();
-  if (cat === "arabic" || pack.includes("arabic")) {
-    return "arabic";
-  }
-  if (cat === "turkish" || pack.includes("turkish")) {
-    return "turkish";
-  }
-  if (cat === "world" || pack.includes("world")) {
-    return "world";
-  }
-  return "kurdish";
-}
-
-/** Return ordered regional groups present in `channels`. */
-export function listPresentChannelRegions(channels) {
-  const present = new Set();
-  for (const ch of channels || []) {
-    present.add(classifyChannelRegion(ch));
-  }
-  return CHANNEL_REGION_ORDER.filter((region) => present.has(region));
-}
+import {
+  CHANNEL_REGION_SET, classifyChannelRegion, listPresentChannelRegions, normalizeMainRegion,
+} from "./regions.js";
 
 /** Format 0-based channel index as 1-based zero-padded TV channel number ("01"). */
 export function formatChannelNumber(index) {
@@ -466,7 +441,7 @@ export function renderFilterControls(dialectSelect, categorySelect, channels, ct
   ];
   populateFilterSelect(dialectSelect, dialectOptions, ctx.dialect);
 
-  const regions = listPresentChannelRegions(channels);
+  const regions = listPresentChannelRegions(channels, ctx.mainRegion);
   const showRegions = regions.length > 1;
   const rawCats = [...new Set(channels.map((c) => c.category).filter(Boolean))].sort();
   const cats = showRegions ? rawCats.filter((c) => !CHANNEL_REGION_SET.has(c)) : rawCats;
@@ -486,13 +461,29 @@ function channelMatchesCategoryFilter(ch, category) {
   return ch.category === category;
 }
 
-function pinFavoriteChannels(filtered, favorites) {
-  const pinned = [];
-  const rest = [];
-  for (const ch of filtered) {
-    if (favorites.has(ch.id)) { pinned.push(ch); } else { rest.push(ch); }
+function pinFavoriteChannels(filtered, favorites, mainRegion = "kurdish") {
+  const main = normalizeMainRegion(mainRegion);
+  if (main === "kurdish") {
+    const pinned = [];
+    const rest = [];
+    for (const ch of filtered) {
+      if (favorites.has(ch.id)) { pinned.push(ch); } else { rest.push(ch); }
+    }
+    return [...pinned, ...rest];
   }
-  return [...pinned, ...rest];
+  const mainFavs = [];
+  const mainRest = [];
+  const otherFavs = [];
+  const otherRest = [];
+  for (const ch of filtered) {
+    const isMain = classifyChannelRegion(ch) === main;
+    const isFav = favorites.has(ch.id);
+    if (isMain && isFav) { mainFavs.push(ch); }
+    else if (isMain) { mainRest.push(ch); }
+    else if (isFav) { otherFavs.push(ch); }
+    else { otherRest.push(ch); }
+  }
+  return [...mainFavs, ...mainRest, ...otherFavs, ...otherRest];
 }
 
 function channelMatchesFilters(ch, opts) {
@@ -506,7 +497,9 @@ function channelMatchesFilters(ch, opts) {
 /** Filter channels by favorites, browser HLS capability, dialect, category, and search query. */
 export function filterChannelList(channels, opts) {
   const filtered = channels.filter((ch) => channelMatchesFilters(ch, opts));
-  return opts.pinFavorites && opts.favorites?.size ? pinFavoriteChannels(filtered, opts.favorites) : filtered;
+  return opts.pinFavorites && opts.favorites?.size
+    ? pinFavoriteChannels(filtered, opts.favorites, opts.mainRegion)
+    : filtered;
 }
 
 /** Handle ArrowUp / ArrowDown / Home / End navigation inside the channel listbox. */

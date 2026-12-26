@@ -10,6 +10,7 @@ import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { channelDisplayName, t } from "./i18n.js";
 import { errLogRecord } from "./error-log.js";
 import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
+import { classifyChannelRegion, getRegionFlagshipIds, normalizeMainRegion } from "./regions.js";
 import { ktvIconSetButton } from "./icons.js";
 import { modalA11yCreateFocusManager, modalA11yTrapFocus } from "./modal-a11y.js";
 import { userPrefsLoadMultiviewSlots, userPrefsSaveMultiviewSlots } from "./user-prefs.js";
@@ -33,6 +34,23 @@ function multiviewIsHlsCandidate(ch) {
   return Boolean(ch?.id && ch.hls_url && ch.native_ok && ch.browser_ok !== false);
 }
 
+function multiviewBuildPriorityLists(byId, savedIds, prefs, mainRegion) {
+  if (mainRegion === "kurdish") {
+    return [savedIds, prefs?.topViewedIds, prefs?.favoriteIds, prefs?.recentIds, MULTIVIEW_DEFAULT_IDS];
+  }
+  const inMain = (ids) => (ids || []).filter((id) => {
+    const ch = byId.get(id);
+    return ch && classifyChannelRegion(ch) === mainRegion;
+  });
+  return [
+    savedIds,
+    inMain(prefs?.topViewedIds),
+    inMain(prefs?.favoriteIds),
+    inMain(prefs?.recentIds),
+    getRegionFlagshipIds(mainRegion),
+  ];
+}
+
 /**
  * Resolve 4 playable HLS channels by priority:
  * manual pinned slots -> most-viewed -> favorites -> recently watched -> flagships -> catalog.
@@ -40,6 +58,7 @@ function multiviewIsHlsCandidate(ch) {
 export function multiviewResolveSlots(channels, savedIds = [], prefs = {}) {
   const playable = (Array.isArray(channels) ? channels : []).filter(multiviewIsHlsCandidate);
   const byId = new Map(playable.map((c) => [c.id, c]));
+  const mainRegion = normalizeMainRegion(prefs?.mainRegion);
   const picked = [];
   const seen = new Set();
   const push = (ch) => {
@@ -48,14 +67,7 @@ export function multiviewResolveSlots(channels, savedIds = [], prefs = {}) {
       picked.push(ch);
     }
   };
-  const priorityLists = [
-    savedIds,
-    prefs?.topViewedIds,
-    prefs?.favoriteIds,
-    prefs?.recentIds,
-    MULTIVIEW_DEFAULT_IDS,
-  ];
-  for (const list of priorityLists) {
+  for (const list of multiviewBuildPriorityLists(byId, savedIds, prefs, mainRegion)) {
     for (const id of list || []) { push(byId.get(id)); }
   }
   for (const ch of playable) { push(ch); }
@@ -366,6 +378,7 @@ function multiviewCollectPrefs(opts) {
     topViewedIds: opts.getTopViewedIds ? opts.getTopViewedIds() : [],
     favoriteIds: opts.getFavoriteIds ? opts.getFavoriteIds() : [],
     recentIds: opts.getRecentIds ? opts.getRecentIds() : [],
+    mainRegion: opts.getMainRegion ? opts.getMainRegion() : "kurdish",
   };
 }
 

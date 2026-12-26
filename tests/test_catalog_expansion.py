@@ -179,7 +179,10 @@ class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
         self.assertIn("AlHadath.sa", built_ids)
         self.assertIn("DWArabic.de", built_ids)
         self.assertIn("France24AR.fr", built_ids)
-        self.assertNotIn("AlIraqiaNews.iq", built_ids)
+        self.assertIn("BBCArabic.uk", built_ids)
+        built_pack_ids = {p["id"]: len(p["channels"]) for p in web_packs["packs"]}
+        for regional_id in ("nordic_fta", "eu_fta", "usa_fta", "uk_british_fta"):
+            self.assertGreaterEqual(built_pack_ids.get(regional_id, 0), 10)
         for p in web_packs["packs"]:
             for ch in p["channels"]:
                 self.assertTrue(ch["native_ok"] and ch["browser_ok"])

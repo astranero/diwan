@@ -6,7 +6,7 @@
 
 import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, t } from "./i18n.js";
-import { CHANNEL_REGION_ORDER, listPresentChannelRegions } from "./channel-grid.js";
+import { CHANNEL_REGION_ORDER, listPresentChannelRegions, normalizeMainRegion } from "./regions.js";
 import { ktvIconSetButton } from "./icons.js";
 
 const DISCOVERY_REGION_SET = new Set(CHANNEL_REGION_ORDER);
@@ -43,16 +43,15 @@ function discoveryCreateChip(label, isActive, onClick, extraClass = "", filterKe
 }
 
 function discoveryAppendRegionChips(fragment, regions, opts, lang) {
+  const mainRegion = normalizeMainRegion(opts.mainRegion);
   for (const region of regions) {
     const active = opts.category === region && !opts.favoritesOnly;
+    const isMain = region === mainRegion;
+    const baseLabel = categoryLabel(lang, region);
+    const label = isMain ? `★ ${baseLabel}` : baseLabel;
+    const cls = isMain ? "chip-group chip-main" : "chip-group";
     fragment.appendChild(
-      discoveryCreateChip(
-        categoryLabel(lang, region),
-        active,
-        () => opts.onSelectCategory(region, true),
-        "chip-group",
-        region
-      )
+      discoveryCreateChip(label, active, () => opts.onSelectCategory(region, true), cls, region)
     );
   }
   const sep = document.createElement("span");
@@ -71,7 +70,7 @@ export function discoveryRenderCategoryChips(containerEl, channels, opts) {
   const lang = opts.lang || "ckb";
   const fragment = document.createDocumentFragment();
   const isAllActive = opts.category === "all" && !opts.favoritesOnly;
-  const regions = listPresentChannelRegions(channels);
+  const regions = listPresentChannelRegions(channels, opts.mainRegion);
   const showRegions = regions.length > 1;
 
   fragment.appendChild(

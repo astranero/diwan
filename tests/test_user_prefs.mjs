@@ -5,6 +5,7 @@ import {
   userPrefsGetTopViewedIds,
   userPrefsLoadFavorites,
   userPrefsLoadFlag,
+  userPrefsLoadInitialDatasets,
   userPrefsLoadLang,
   userPrefsLoadLastChannel,
   userPrefsLoadPreviousChannel,
@@ -13,6 +14,7 @@ import {
   userPrefsRecordRecent,
   userPrefsRecordSwitch,
   userPrefsRecordView,
+  userPrefsRefreshDatasets,
   userPrefsSaveFavorites,
   userPrefsSaveFlag,
   userPrefsSaveLang,
@@ -293,7 +295,8 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     });
 
     const buttons = chipsEl.children.filter((c) => c.tagName === "BUTTON");
-    assert.deepEqual(buttons.slice(0, 3).map((b) => b.textContent), ["All", "Kurdish", "Arabic"]);
+    assert.deepEqual(buttons.slice(0, 3).map((b) => b.textContent), ["All", "★ Kurdish", "Arabic"]);
+    assert.equal(buttons[1].classList.contains("chip-main"), true);
     assert.equal(buttons[2].classList.contains("active"), true);
     assert.equal(buttons.filter((b) => b.textContent === "Arabic").length, 1, "Arabic chip must not duplicate");
     assert.ok(chipsEl.children.some((c) => c.className === "chip-sep"));
@@ -376,5 +379,42 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     assert.equal(parsed.autoPlayTv, true);
     assert.equal(parsed.pinFavorites, true);
     assert.deepEqual(parsed.viewCounts, { "RudawTV.iq": 7 });
+  });
+
+  it("loads inline, network, and offline cached datasets without ReferenceError in userPrefsLoadInitialDatasets", async () => {
+    const prevFetch = globalThis.fetch;
+    const prevInline = globalThis.__KTV_INLINE_DATA__;
+    globalThis.__KTV_INLINE_DATA__ = {
+      catalog: { channels: [{ id: "InlineCh.iq" }] },
+      starterPacks: { packs: [{ id: "nordic_fta", channels: [{ id: "YleTV1.fi" }] }] },
+      epgXml: "<tv></tv>",
+    };
+    globalThis.fetch = async (url) => {
+      if (String(url).includes("catalog.json")) {
+        return { ok: true, status: 200, url, headers: { get: (h) => (h === "X-KTV-Auth" ? "active" : null) }, json: async () => ({ channels: [{ id: "RudawTV.iq" }, { id: "NRTTV.iq" }] }) };
+      }
+      if (String(url).includes("starter-packs.json")) {
+        return { ok: true, status: 200, url, headers: { get: () => null }, json: async () => ({ packs: [{ id: "nordic_fta", channels: [{ id: "YleTV1.fi" }] }] }) };
+      }
+      return { ok: true, status: 200, url, headers: { get: () => null }, text: async () => "<tv><programme/></tv>" };
+    };
+    try {
+      const parseXmltv = (xml) => new Map([["parsed", xml.length]]);
+      const loaded = await userPrefsLoadInitialDatasets({ parseXmltv, remoteSyncUrl: "", fetchRemote: async () => [] });
+      assert.equal(loaded.authActive, true);
+      assert.deepEqual(loaded.coreChannels.map((c) => c.id), ["RudawTV.iq", "NRTTV.iq"]);
+      assert.equal(loaded.starterPacks.length, 1);
+      assert.equal(loaded.epgByChannel.get("parsed"), 21);
+
+      delete globalThis.__KTV_INLINE_DATA__;
+      globalThis.fetch = async () => { throw new Error("offline"); };
+      const offline = await userPrefsLoadInitialDatasets({ parseXmltv, remoteSyncUrl: "", fetchRemote: async () => [] });
+      assert.deepEqual(offline.coreChannels.map((c) => c.id), ["RudawTV.iq", "NRTTV.iq"]);
+      const refreshed = await userPrefsRefreshDatasets({ ...offline, parseXmltv, remoteSyncUrl: "", fetchRemote: async () => [] });
+      assert.equal(refreshed.updated, false);
+    } finally {
+      globalThis.fetch = prevFetch;
+      if (prevInline === undefined) { delete globalThis.__KTV_INLINE_DATA__; } else { globalThis.__KTV_INLINE_DATA__ = prevInline; }
+    }
   });
 });

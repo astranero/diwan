@@ -437,6 +437,14 @@ export async function probeM3uBatch(candidates, options = {}) {
   return { live, dead };
 }
 
+function asArrayOrEmpty(val) {
+  return Array.isArray(val) ? val : [];
+}
+
+function asStringOrEmpty(val) {
+  return typeof val === "string" ? val : "";
+}
+
 /**
  * Serialize user settings (packs, custom channels, remote sync, favorites & TV prefs) as JSON.
  */
@@ -444,15 +452,16 @@ export function exportCustomBackup(data) {
   return JSON.stringify(
     {
       schema_version: 2,
-      enabled_packs: Array.isArray(data.enabledPacks) ? data.enabledPacks : [],
-      custom_channels: Array.isArray(data.customChannels) ? data.customChannels : [],
-      remote_sync_url: typeof data.remoteSyncUrl === "string" ? data.remoteSyncUrl : "",
-      favorites: Array.isArray(data.favorites) ? data.favorites : [],
-      lang: typeof data.lang === "string" ? data.lang : "",
-      tv_mode: typeof data.tvMode === "boolean" ? data.tvMode : null,
-      autoplay_tv: typeof data.autoPlayTv === "boolean" ? data.autoPlayTv : null,
-      pin_favorites: typeof data.pinFavorites === "boolean" ? data.pinFavorites : null,
-      multiview_slots: Array.isArray(data.multiviewSlots) ? data.multiviewSlots : [],
+      enabled_packs: asArrayOrEmpty(data.enabledPacks),
+      custom_channels: asArrayOrEmpty(data.customChannels),
+      remote_sync_url: asStringOrEmpty(data.remoteSyncUrl),
+      favorites: asArrayOrEmpty(data.favorites),
+      lang: asStringOrEmpty(data.lang),
+      tv_mode: parseBoolOrNull(data.tvMode),
+      autoplay_tv: parseBoolOrNull(data.autoPlayTv),
+      pin_favorites: parseBoolOrNull(data.pinFavorites),
+      main_region: asStringOrEmpty(data.mainRegion),
+      multiview_slots: asArrayOrEmpty(data.multiviewSlots),
       view_counts: data.viewCounts && typeof data.viewCounts === "object" ? data.viewCounts : {},
     },
     null,
@@ -488,12 +497,17 @@ function parseBoolOrNull(val) {
 
 function parseBackupPrefs(parsed) {
   const lang = typeof parsed.lang === "string" && ["ckb", "kmr", "en"].includes(parsed.lang) ? parsed.lang : "";
+  const validRegions = ["kurdish", "arabic", "nordic", "eu", "usa", "british", "turkish", "world"];
+  const mainRegion = typeof parsed.main_region === "string" && validRegions.includes(parsed.main_region)
+    ? parsed.main_region
+    : "";
   const viewCounts = parsed.view_counts && typeof parsed.view_counts === "object" && !Array.isArray(parsed.view_counts)
     ? parsed.view_counts
     : null;
   return {
     favorites: parseStringArray(parsed.favorites),
     lang,
+    mainRegion,
     tvMode: parseBoolOrNull(parsed.tv_mode),
     autoPlayTv: parseBoolOrNull(parsed.autoplay_tv),
     pinFavorites: parseBoolOrNull(parsed.pin_favorites),

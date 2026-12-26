@@ -9,17 +9,22 @@
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 import { epgFormatNowSnippet, epgGetNowProgress } from "./epg.js";
-import { classifyChannelRegion, createChannelCrest, formatChannelNumber } from "./channel-grid.js";
+import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
+import { classifyChannelRegion, normalizeMainRegion } from "./regions.js";
 import { createIconSvg } from "./icons.js";
 
 const CHANNEL_WALL_BUCKETS = [
-  { id: "kurdishNews", titleKey: "wallSectionKurdishNews" },
-  { id: "kurdishGeneral", titleKey: "wallSectionKurdishGeneral" },
-  { id: "arabicNews", titleKey: "wallSectionArabicNews" },
-  { id: "arabic", titleKey: "wallSectionArabic" },
-  { id: "turkish", titleKey: "wallSectionTurkish" },
-  { id: "world", titleKey: "wallSectionWorld" },
-  { id: "other", titleKey: "wallSectionOther" },
+  { id: "kurdishNews", region: "kurdish", titleKey: "wallSectionKurdishNews" },
+  { id: "kurdishGeneral", region: "kurdish", titleKey: "wallSectionKurdishGeneral" },
+  { id: "arabicNews", region: "arabic", titleKey: "wallSectionArabicNews" },
+  { id: "arabic", region: "arabic", titleKey: "wallSectionArabic" },
+  { id: "nordic", region: "nordic", titleKey: "wallSectionNordic" },
+  { id: "eu", region: "eu", titleKey: "wallSectionEu" },
+  { id: "usa", region: "usa", titleKey: "wallSectionUsa" },
+  { id: "british", region: "british", titleKey: "wallSectionBritish" },
+  { id: "turkish", region: "turkish", titleKey: "wallSectionTurkish" },
+  { id: "world", region: "world", titleKey: "wallSectionWorld" },
+  { id: "other", region: "other", titleKey: "wallSectionOther" },
 ];
 
 const CHANNEL_WALL_KURDISH_GENERAL_CATS = new Set([
@@ -54,11 +59,16 @@ export function channelWallGroupChannels(channels, opts = {}) {
   const sections = [];
   if (!query) { channelWallPushSpecialSections(sections, filtered, opts); }
 
-  const map = new Map(CHANNEL_WALL_BUCKETS.map((b) => [b.id, []]));
+  const main = normalizeMainRegion(opts.mainRegion);
+  const orderedBuckets = [
+    ...CHANNEL_WALL_BUCKETS.filter((b) => b.region === main),
+    ...CHANNEL_WALL_BUCKETS.filter((b) => b.region !== main),
+  ];
+  const map = new Map(orderedBuckets.map((b) => [b.id, []]));
   for (const ch of filtered) {
     map.get(channelWallClassifyBucket(ch)).push(ch);
   }
-  for (const def of CHANNEL_WALL_BUCKETS) {
+  for (const def of orderedBuckets) {
     const items = map.get(def.id);
     if (items.length) { sections.push({ id: def.id, titleKey: def.titleKey, channels: items }); }
   }
@@ -276,7 +286,12 @@ function channelWallRenderView(shell, wallQuery, opts) {
   shell.input.setAttribute("aria-label", t(lang, "wallSearchPlaceholder"));
   if (shell.input.value !== wallQuery) { shell.input.value = wallQuery; }
 
-  const sections = channelWallGroupChannels(channels, { query: wallQuery, favorites, recentIds });
+  const sections = channelWallGroupChannels(channels, {
+    query: wallQuery,
+    favorites,
+    recentIds,
+    mainRegion: opts.getMainRegion ? opts.getMainRegion() : "kurdish",
+  });
   channelWallRenderJumpBar(shell.jumpBar, sections, shell.body, lang);
   channelWallRenderSections(shell.body, sections, indexById, {
     lang,

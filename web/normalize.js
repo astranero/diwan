@@ -97,17 +97,23 @@ export function toCompactSearchKey(input) {
   return normalizeForSearch(input).replace(/\s+/g, "");
 }
 
+const REGION_SEARCH_RULES = [
+  ["arabic", ["arabic"], ["arabic", "عەرەبی", "عربي", "erebi"]],
+  ["nordic", ["nordic"], ["nordic", "نۆردیک", "nordik", "finland", "suomi", "sweden", "denmark", "iceland", "norway"]],
+  ["british", ["british", "uk_"], ["british", "uk", "britain", "england", "بەریتانیا", "britanya"]],
+  ["usa", ["usa"], ["usa", "us", "america", "american", "ئەمریکا", "dya"]],
+  ["eu", ["eu_"], ["eu", "europe", "european", "ئەورووپا", "ewropa"]],
+  ["turkish", ["turkish"], ["turkish", "تورکی", "tirki"]],
+  ["world", ["world"], ["world", "جیهانی", "cihani"]],
+];
+
 function normalizeRegionSearchTokens(channel) {
   const cat = String(channel?.category || "").toLowerCase();
   const pack = String(channel?.pack_id || "").toLowerCase();
-  if (cat === "arabic" || pack.includes("arabic")) {
-    return ["arabic", "عەرەبی", "عربي", "erebi"];
-  }
-  if (cat === "turkish" || pack.includes("turkish")) {
-    return ["turkish", "تورکی", "tirki"];
-  }
-  if (cat === "world" || pack.includes("world")) {
-    return ["world", "جیهانی", "cihani"];
+  for (const [region, packNeedles, tokens] of REGION_SEARCH_RULES) {
+    if (cat === region || packNeedles.some((needle) => pack.includes(needle))) {
+      return tokens;
+    }
   }
   return [];
 }

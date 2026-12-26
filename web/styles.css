@@ -1550,6 +1550,16 @@ html[dir="rtl"] .recent-pill:last-child {
   border-color: var(--accent);
 }
 
+.chip-btn.chip-main {
+  border-color: rgba(245, 184, 24, 0.55);
+  color: var(--accent);
+}
+
+.chip-btn.chip-main.active {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
 .chip-sep {
   flex: 0 0 auto;
   width: 1px;
@@ -3127,6 +3137,66 @@ html[dir="rtl"] .ktv-tabs > * {
 
 .ktv-pack-row:hover {
   border-color: var(--accent);
+}
+
+.ktv-pack-row.is-main-pack {
+  border-color: rgba(245, 184, 24, 0.6);
+  background: rgba(245, 184, 24, 0.08);
+}
+
+.ktv-pack-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ktv-main-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: 0.6rem;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+html[dir="rtl"] .ktv-main-btn {
+  margin-right: 0;
+  margin-left: 0.6rem;
+}
+
+.ktv-main-btn:last-child {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.ktv-main-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.ktv-main-btn.is-main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.main-region-row {
+  display: grid;
+  grid-gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.main-region-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .ktv-pack-meta {

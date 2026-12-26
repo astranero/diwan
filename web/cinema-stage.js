@@ -12,18 +12,10 @@ import { normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t, tFormat } from "./i18n.js";
 import { computeProgrammeProgress, findNowAndNext, formatLocalTime, pickLocalizedField } from "./epg.js";
 import { createChannelCrest, populateChannelCrest } from "./channel-grid.js";
+import { classifyChannelRegion, getRegionFlagshipIds, normalizeMainRegion } from "./regions.js";
 import { createIconSvg, ktvIconSetButton } from "./icons.js";
 import { ambientGlowCreateController } from "./ambient-glow.js";
 import { cinemaCtrlCreateController } from "./cinema-controls.js";
-
-const CINEMA_STAGE_FLAGSHIP_IDS = [
-  "RudawTV.iq",
-  "Kurdistan24.iq",
-  "Kurdsat.iq",
-  "AVAMedia.iq",
-  "TRTKurdi.tr",
-  "ZarokTV.tr",
-];
 
 /**
  * Format signal telemetry string ("LIVE · 1080p HD", "LIVE · 720p HD", or "LIVE").
@@ -57,25 +49,31 @@ function cinemaStagePushTile(picked, seen, ch, excludeId, limit) {
   picked.push(ch);
 }
 
+function cinemaStagePushFiltered(picked, seen, list, predicate, excludeId, limit) {
+  for (const ch of list) {
+    if (predicate(ch)) {
+      cinemaStagePushTile(picked, seen, ch, excludeId, limit);
+    }
+  }
+}
+
 /**
- * Pick up to 4 quick-launch tiles prioritizing favorites, then Kurdish flagships, then top channels.
+ * Pick up to 4 quick-launch tiles prioritizing the active Main region's favorites & flagships.
  */
-export function cinemaStageSelectFlagshipTiles(channels, favorites, excludeId = "", limit = 4) {
+export function cinemaStageSelectFlagshipTiles(channels, favorites, excludeId = "", limit = 4, mainRegion = "kurdish") {
   const list = Array.isArray(channels) ? channels : [];
   const favSet = favorites instanceof Set ? favorites : new Set();
   const byId = new Map(list.map((c) => [c.id, c]));
+  const main = normalizeMainRegion(mainRegion);
   const picked = [];
   const seen = new Set();
 
-  for (const ch of list) {
-    if (favSet.has(ch.id)) { cinemaStagePushTile(picked, seen, ch, excludeId, limit); }
-  }
-  for (const id of CINEMA_STAGE_FLAGSHIP_IDS) {
+  cinemaStagePushFiltered(picked, seen, list, (ch) => favSet.has(ch.id) && (main === "kurdish" || classifyChannelRegion(ch) === main), excludeId, limit);
+  for (const id of getRegionFlagshipIds(main)) {
     cinemaStagePushTile(picked, seen, byId.get(id), excludeId, limit);
   }
-  for (const ch of list) {
-    cinemaStagePushTile(picked, seen, ch, excludeId, limit);
-  }
+  cinemaStagePushFiltered(picked, seen, list, (ch) => classifyChannelRegion(ch) === main, excludeId, limit);
+  cinemaStagePushFiltered(picked, seen, list, () => true, excludeId, limit);
   if (picked.length < limit && excludeId) {
     cinemaStagePushTile(picked, seen, byId.get(excludeId), "", limit);
   }
@@ -140,7 +138,8 @@ function cinemaStageRenderHeroDom(els, opts) {
   if (!els.hero || !els.heroActions) { return; }
   const channels = opts.getChannels?.() || [];
   const resumeCh = opts.getResumeChannel?.() || null;
-  const tiles = cinemaStageSelectFlagshipTiles(channels, opts.getFavorites?.(), resumeCh?.id || "", 4);
+  const mainRegion = opts.getMainRegion ? opts.getMainRegion() : "kurdish";
+  const tiles = cinemaStageSelectFlagshipTiles(channels, opts.getFavorites?.(), resumeCh?.id || "", 4, mainRegion);
   const frag = document.createDocumentFragment();
   if (resumeCh) {
     frag.appendChild(cinemaStageBuildResumeBtn(resumeCh, opts));

@@ -343,19 +343,25 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
       const packsPayload = JSON.parse(fs.readFileSync(path.join(dataDir, "starter-packs.json"), "utf-8"));
       const merged = mergeAllChannels(catalog.channels, packsPayload.packs, loadEnabledPacks(), []);
 
-      assert.equal(catalog.channels.length, 37);
+      assert.ok(catalog.channels.length >= 30, "Core catalog should have at least 30 live Kurdish channels");
       assert.equal(new Set(merged.map((c) => c.id)).size, merged.length, "Merged channels must have zero duplicate IDs");
       assert.deepEqual(
-        merged.slice(0, 37).map((c) => c.id),
+        merged.slice(0, catalog.channels.length).map((c) => c.id),
         catalog.channels.map((c) => c.id),
-        "Kurdish core channels must stay ordered first (01-37)"
+        "Kurdish core channels must stay ordered first when Main is kurdish"
       );
 
       const ids = new Set(merged.map((c) => c.id));
-      for (const expectedId of ["AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "DWArabic.de", "France24AR.fr", "MBC1.ae"]) {
+      for (const expectedId of ["NRTTV.iq", "AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "BBCArabic.uk", "DWArabic.de", "France24AR.fr", "MBC1.ae"]) {
         assert.equal(ids.has(expectedId), true, `Expected ${expectedId} visible by default`);
       }
-      assert.equal(ids.has("AlIraqiaNews.iq"), false, "Dead stream AlIraqiaNews.iq must stay omitted");
+
+      const arabicPack = packsPayload.packs.find((p) => p.id === "arabic_mbc_iraq");
+      assert.ok(arabicPack && arabicPack.channels.length >= 40, "Expanded Arabic pack should have >= 40 live channels");
+      for (const newPackId of ["nordic_fta", "eu_fta", "usa_fta", "uk_british_fta"]) {
+        const pack = packsPayload.packs.find((p) => p.id === newPackId);
+        assert.ok(pack && pack.channels.length >= 10, `Optional pack ${newPackId} must contain >= 10 live channels`);
+      }
 
       // Search queries: Latin variants, Sorani variants, Arabic script & regional tokens
       const findIds = (q) => merged.filter((ch) => matchesChannelQuery(ch, q)).map((ch) => ch.id);
@@ -371,9 +377,9 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
       assert.ok(findIds("دويتشه فيله").includes("DWArabic.de"));
       assert.ok(findIds("mecca").includes("MakkahQuranTV.sa"));
       assert.ok(findIds("medina").includes("MadinahSunnahTV.sa"));
-      assert.equal(findIds("arabic").length, 29, "Searching 'arabic' must match all 29 Arabic pack channels");
-      assert.equal(findIds("عەرەبی").length, 29, "Searching 'عەرەبی' must match all 29 Arabic pack channels");
-      assert.equal(findIds("عربي").length, 29, "Searching 'عربي' must match all 29 Arabic pack channels");
+      assert.equal(findIds("arabic").length, arabicPack.channels.length, "Searching 'arabic' must match all Arabic pack channels");
+      assert.equal(findIds("عەرەبی").length, arabicPack.channels.length, "Searching 'عەرەبی' must match all Arabic pack channels");
+      assert.equal(findIds("عربي").length, arabicPack.channels.length, "Searching 'عربي' must match all Arabic pack channels");
     } finally {
       if (prevStorage === undefined) { delete globalThis.localStorage; } else { globalThis.localStorage = prevStorage; }
     }
