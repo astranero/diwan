@@ -20,6 +20,20 @@ export const REGION_REGISTRY = [
     flagships: ["AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "MBC1.ae", "BBCArabic.uk", "SkyNewsArabia.ae"],
   },
   {
+    id: "iran", packId: "iran_persian_fta",
+    labels: { en: "Iranian", kmr: "Îranî", ckb: "ئێرانی" },
+    wallTitles: { en: "Iranian / Persian (Independent & Diaspora)", kmr: "Îranî û Farisî (Serbixwe & Diyaspora)", ckb: "ئێرانی و فارسی (سەربەخۆ و دیاسپۆرا)" },
+    searchTokens: ["iran", "iranian", "persian", "farsi", "ئێران", "ئێرانی", "فارسی", "irani", "farisi", "ایران", "ایرانی"],
+    flagships: ["IranInternational.uk", "BBCNewsPersian.uk", "MBCPersia.ae", "PersianaCinema.fr", "PMC.ae", "VoATVPersian.us"],
+  },
+  {
+    id: "turkish", packId: "turkish_fta",
+    labels: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
+    wallTitles: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
+    searchTokens: ["turkish", "تورکی", "tirki", "turkey", "turkiye", "türkiye"],
+    flagships: ["ATV.tr", "TRT1.tr", "TRTHaber.tr", "ShowTurk.tr", "HaberGlobal.tr", "HaberturkTV.tr"],
+  },
+  {
     id: "nordic", packId: "nordic_fta",
     labels: { en: "Nordic", kmr: "Nordîk", ckb: "نۆردیک" },
     wallTitles: { en: "Nordic (FI, DK, SE, IS, NO)", kmr: "Nordîk (FI, DK, SE, IS, NO)", ckb: "نۆردیک (فینلاند، دانیمارک، سوید، ئایسلەند)" },
@@ -104,13 +118,6 @@ export const REGION_REGISTRY = [
     flagships: ["ABCTV.au", "FoxSportsNews.au", "SkyNewsExtra1.au", "ABCKids.au", "HGTV.nz", "WhakaataMaori.nz"],
   },
   {
-    id: "turkish", packId: "turkish_fta",
-    labels: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
-    wallTitles: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
-    searchTokens: ["turkish", "تورکی", "tirki", "turkey"],
-    flagships: ["TRTHaber.tr", "TRT1.tr", "HaberturkTV.tr", "HalkTV.tr", "TRTTurk.tr", "TRTCocuk.tr"],
-  },
-  {
     id: "world", packId: "world_news_kids_docs",
     labels: { en: "World", kmr: "Cîhanî", ckb: "جیهانی" },
     wallTitles: { en: "World News & Documentaries", kmr: "Nûçeyên Cîhanî & Belgefîlm", ckb: "هەواڵی جیهانی و دۆکیومێنتاری" },
@@ -121,7 +128,7 @@ export const REGION_REGISTRY = [
 
 export const CHANNEL_REGION_ORDER = REGION_REGISTRY.map((entry) => entry.id);
 export const CHANNEL_REGION_SET = new Set(CHANNEL_REGION_ORDER);
-export const DEFAULT_HOME_REGIONS = ["kurdish", "arabic", "nordic"];
+export const DEFAULT_HOME_REGIONS = ["kurdish", "arabic", "iran", "turkish", "nordic"];
 export const REGION_PACK_MAP = {};
 export const REGION_FLAGSHIP_IDS = {};
 const REGION_BY_ID = {};

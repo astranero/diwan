@@ -319,20 +319,26 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
     };
 
     try {
-      // Fresh user with no saved preference gets arabic_mbc_iraq + nordic_fta enabled by default
+      // Fresh user with no saved preference gets arabic + iran + turkish + nordic enabled by default
       const defaults = loadEnabledPacks();
       assert.deepEqual([...defaults], DEFAULT_ENABLED_PACKS);
       assert.equal(defaults.has("arabic_mbc_iraq"), true);
+      assert.equal(defaults.has("iran_persian_fta"), true);
+      assert.equal(defaults.has("turkish_fta"), true);
       assert.equal(defaults.has("nordic_fta"), true);
 
-      // Corrupted storage falls back to default packs; returning pre-v2 storage auto-enables Nordic once
+      // Corrupted storage falls back to default packs; returning pre-v3 storage auto-enables Iran & Turkish once
       store.set("kurdish_tv_enabled_packs", "{bad-json");
       assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true);
+      assert.equal(loadEnabledPacks().has("iran_persian_fta"), true);
+      assert.equal(loadEnabledPacks().has("turkish_fta"), true);
       assert.equal(loadEnabledPacks().has("nordic_fta"), true);
       store.clear();
       store.set("kurdish_tv_enabled_packs", "[]");
       const migrated = loadEnabledPacks();
       assert.equal(migrated.has("arabic_mbc_iraq"), true, "Pre-migration empty storage should enable Arabic pack once");
+      assert.equal(migrated.has("iran_persian_fta"), true, "Pre-v3 storage should enable Iranian/Persian pack once");
+      assert.equal(migrated.has("turkish_fta"), true, "Pre-v3 storage should enable Turkish pack once");
       assert.equal(migrated.has("nordic_fta"), true, "Pre-v2 storage should enable Nordic pack once");
       // Explicit opt-out after migration is respected permanently
       saveEnabledPacks(new Set());

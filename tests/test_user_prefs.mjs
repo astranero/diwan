@@ -431,9 +431,13 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     }
   });
 
-  it("defaults All feed to Kurdish + Arabic + Nordic, hides others until filtered, and drives structured Filter Panel & Settings Home Regions", () => {
-    // 1. Default Home Regions persistence + backup round-trip
-    assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "arabic", "nordic"]);
+  it("defaults All feed to Kurdish + Arabic + Iranian + Turkish + Nordic, hides others until filtered, and drives structured Filter Panel & Settings Home Regions", () => {
+    // 1. Default Home Regions persistence + one-time returning-user upgrade + backup round-trip
+    assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "arabic", "iran", "turkish", "nordic"]);
+    // Simulate legacy pre-v2 saved storage without homeRegionsV2 flag -> adds iran & turkish once
+    globalThis.localStorage.setItem(USER_PREF_KEYS.homeRegions, JSON.stringify(["kurdish", "arabic", "nordic"]));
+    globalThis.localStorage.setItem(USER_PREF_KEYS.homeRegionsV2, "");
+    assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "arabic", "nordic", "iran", "turkish"]);
     const savedHome = userPrefsSaveHomeRegions(["kurdish", "nordic", "usa"]);
     assert.deepEqual([...savedHome], ["kurdish", "nordic", "usa"]);
     assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "nordic", "usa"]);

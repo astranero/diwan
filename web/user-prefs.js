@@ -26,6 +26,7 @@ export const USER_PREF_KEYS = {
   favPresetV1: "kurdish_tv_fav_preset_v1",
   mainRegion: "kurdish_tv_main_region",
   homeRegions: "kurdish_tv_home_regions",
+  homeRegionsV2: "kurdish_tv_home_iran_tr_v1",
 };
 
 export const USER_PREFS_DEFAULT_FAVORITES = [
@@ -85,12 +86,19 @@ export function userPrefsSaveMainRegion(region) {
 
 export function userPrefsLoadHomeRegions() {
   const raw = userPrefsRead(USER_PREF_KEYS.homeRegions);
-  if (!raw) { return new Set(normalizeHomeRegions(null)); }
-  try { return new Set(normalizeHomeRegions(JSON.parse(raw))); } catch { return new Set(normalizeHomeRegions(null)); }
+  if (!raw) { userPrefsWrite(USER_PREF_KEYS.homeRegionsV2, "1"); return new Set(normalizeHomeRegions(null)); }
+  try {
+    const out = new Set(normalizeHomeRegions(JSON.parse(raw)));
+    if (userPrefsRead(USER_PREF_KEYS.homeRegionsV2) !== "1") {
+      out.add("iran"); out.add("turkish"); return userPrefsSaveHomeRegions(out);
+    }
+    return out;
+  } catch { userPrefsWrite(USER_PREF_KEYS.homeRegionsV2, "1"); return new Set(normalizeHomeRegions(null)); }
 }
 
 export function userPrefsSaveHomeRegions(regions) {
   const clean = normalizeHomeRegions(regions);
+  userPrefsWrite(USER_PREF_KEYS.homeRegionsV2, "1");
   userPrefsWrite(USER_PREF_KEYS.homeRegions, JSON.stringify(clean));
   return new Set(clean);
 }

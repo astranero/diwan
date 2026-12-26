@@ -22,46 +22,37 @@ import {
 import { worldDirRenderTab, worldDirUpgradeLegacyChannel } from "./world-directory.js";
 
 const KEYS = {
-  packs: "kurdish_tv_enabled_packs",
-  packsDefaultV1: "kurdish_tv_arabic_default_v1",
-  packsDefaultV2: "kurdish_tv_nordic_default_v2",
-  custom: "kurdish_tv_custom_channels",
-  syncUrl: "kurdish_tv_remote_sync_url",
+  packs: "kurdish_tv_enabled_packs", packsDefaultV1: "kurdish_tv_arabic_default_v1",
+  packsDefaultV2: "kurdish_tv_nordic_default_v2", packsDefaultV3: "kurdish_tv_iran_turkish_default_v3",
+  custom: "kurdish_tv_custom_channels", syncUrl: "kurdish_tv_remote_sync_url",
 };
-
 const CUSTOM_CATEGORIES = [
-  "general", "news", "arabic", "turkish", "world", "kids", "culture", "entertainment", "music", "sports", "documentary", "movies",
+  "general", "news", "arabic", "iran", "turkish", "world", "kids", "culture", "entertainment", "music", "sports", "documentary", "movies",
 ];
+export function safeGetStorage(key) { try { return localStorage.getItem(key); } catch { return null; } }
+export function safeSetStorage(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } }
 
-export function safeGetStorage(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-
-export function safeSetStorage(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* ignore private storage */ }
-}
-
-export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq", "nordic_fta"];
-
-function markPackMigrationsDone() {
-  safeSetStorage(KEYS.packsDefaultV1, "1");
-  safeSetStorage(KEYS.packsDefaultV2, "1");
+export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq", "iran_persian_fta", "turkish_fta", "nordic_fta"];
+const PACK_MIGRATIONS = [
+  [KEYS.packsDefaultV1, ["arabic_mbc_iraq"]], [KEYS.packsDefaultV2, ["nordic_fta"]],
+  [KEYS.packsDefaultV3, ["iran_persian_fta", "turkish_fta"]],
+];
+function markPackMigrationsDone() { for (const [k] of PACK_MIGRATIONS) { safeSetStorage(k, "1"); } }
+function applyPendingPackMigrations(out) {
+  let changed = false;
+  for (const [k, ids] of PACK_MIGRATIONS) {
+    if (safeGetStorage(k) !== "1") { ids.forEach((p) => out.add(p)); changed = true; }
+  }
+  if (changed) { markPackMigrationsDone(); safeSetStorage(KEYS.packs, JSON.stringify([...out])); }
 }
 
 export function loadEnabledPacks() {
   const raw = safeGetStorage(KEYS.packs);
-  const migratedV1 = safeGetStorage(KEYS.packsDefaultV1) === "1";
-  const migratedV2 = safeGetStorage(KEYS.packsDefaultV2) === "1";
   if (raw === null) { markPackMigrationsDone(); return new Set(DEFAULT_ENABLED_PACKS); }
   try {
     const parsed = JSON.parse(raw);
     const out = Array.isArray(parsed) ? new Set(parsed.filter((x) => typeof x === "string")) : new Set(DEFAULT_ENABLED_PACKS);
-    if (!migratedV1 || !migratedV2) {
-      if (!migratedV1) { out.add("arabic_mbc_iraq"); }
-      if (!migratedV2) { out.add("nordic_fta"); }
-      markPackMigrationsDone();
-      safeSetStorage(KEYS.packs, JSON.stringify([...out]));
-    }
+    applyPendingPackMigrations(out);
     return out;
   } catch { markPackMigrationsDone(); return new Set(DEFAULT_ENABLED_PACKS); }
 }

@@ -75,11 +75,11 @@ const SAMPLE_PACKS = [
 ];
 
 describe("Regional Starter Packs & Per-Device Main Pack Switcher", () => {
-  it("classifies all 16 world regions and resolves pack mappings symmetrically", () => {
+  it("classifies all 17 world regions and resolves pack mappings symmetrically", () => {
     assert.deepEqual(CHANNEL_REGION_ORDER, [
-      "kurdish", "arabic", "nordic", "eu", "usa", "british",
+      "kurdish", "arabic", "iran", "turkish", "nordic", "eu", "usa", "british",
       "canada", "latam", "eastern_eu", "east_asia", "south_asia", "southeast_asia", "africa", "oceania",
-      "turkish", "world",
+      "world",
     ]);
     assert.equal(classifyChannelRegion(SAMPLE_CORE[0]), "kurdish");
     assert.equal(classifyChannelRegion(SAMPLE_PACKS[0].channels[0]), "arabic");
