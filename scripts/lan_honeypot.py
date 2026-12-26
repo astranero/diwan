@@ -353,7 +353,7 @@ def _resolve_loopback_localhost_url(host_header: str | None, safe_via: str) -> s
 def render_rickroll_html(
     raw_via: str | None, youtube_url: str, *, auto_redirect: bool = False, origin: str = "",
 ) -> bytes:
-    """Render Cinema v2 'ACCESS GRANTED' Rickroll reveal page with smart unmute-first autoplay."""
+    """Render Cinema v2 'ACCESS GRANTED' Rickroll reveal page with muted autoplay + gesture unmute."""
     safe_via = resolve_rickroll_via(raw_via)
     copy = RICKROLL_VIA_MAP[safe_via]
     video_id = extract_youtube_video_id(youtube_url)
@@ -386,10 +386,10 @@ def render_rickroll_html(
         title="Diwan Root Admin Vault"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-        allowfullscreen
       ></iframe>
-      <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button" hidden>Click or press any key for sound</button>
     </div>
+    <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button">Click or press any key for sound</button>
+    <p id="rickroll-fallback-note" class="rickroll-fallback-note" hidden>Embedded player blocked by your browser — tap Watch on YouTube below.</p>
     <div class="rickroll-actions">
       <a class="login-submit rickroll-yt-btn" href="{youtube_url}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
       <a class="login-show-link" href="/_auth/login">Back to Family Login</a>

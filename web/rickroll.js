@@ -1,157 +1,175 @@
 /**
  * External strict-CSP ES module controller for /_auth/rickroll.
- * Attempts unmuted autoplay first; if the browser's autoplay policy rejects
- * unmuted audio (NotAllowedError), immediately plays muted (zero black screen)
- * and unlocks 100% audio on the first click, tap, or keypress.
+ * Keeps muted autoplay uninterrupted (never calls unMute() without a real
+ * user gesture, which causes Chrome to abort/blank the video at ~2s), never
+ * hijacks manual pause once playback starts, and unlocks 100% audio on the
+ * first trusted click, tap, or keypress.
  */
 
-const state = {
-  unmuteBtn: null,
-  player: null,
-  audioUnlocked: false,
-  checkTimer: null,
-  mutePollTimer: null,
-};
-
-function clearTimers() {
-  if (state.checkTimer) {
-    clearTimeout(state.checkTimer);
-    state.checkTimer = null;
-  }
-  if (state.mutePollTimer) {
-    clearInterval(state.mutePollTimer);
-    state.mutePollTimer = null;
+function hideUnmuteControl(ctx) {
+  if (ctx.unmuteBtn) { ctx.unmuteBtn.hidden = true; }
+  if (ctx.mutePollTimer) {
+    ctx.clearIntervalFn(ctx.mutePollTimer);
+    ctx.mutePollTimer = null;
   }
 }
 
-function hideUnmuteBtn() {
-  if (state.unmuteBtn) { state.unmuteBtn.hidden = true; }
-  if (state.mutePollTimer) {
-    clearInterval(state.mutePollTimer);
-    state.mutePollTimer = null;
-  }
-}
-
-function startMuteSyncPoll() {
-  if (state.mutePollTimer || state.audioUnlocked) { return; }
-  state.mutePollTimer = setInterval(() => {
-    if (!state.player || state.audioUnlocked) { hideUnmuteBtn(); return; }
+function showUnmuteControl(ctx) {
+  if (ctx.audioUnlocked || !ctx.unmuteBtn) { return; }
+  ctx.unmuteBtn.hidden = false;
+  if (ctx.mutePollTimer) { return; }
+  ctx.mutePollTimer = ctx.setIntervalFn(() => {
+    if (!ctx.player || ctx.audioUnlocked) { hideUnmuteControl(ctx); return; }
     try {
-      if (typeof state.player.isMuted === "function" && !state.player.isMuted()) {
-        state.audioUnlocked = true;
-        hideUnmuteBtn();
+      if (typeof ctx.player.isMuted === "function" && !ctx.player.isMuted()) {
+        ctx.audioUnlocked = true;
+        hideUnmuteControl(ctx);
       }
     } catch { /* ignore cross-origin teardown */ }
-  }, 1000);
+  }, 800);
 }
 
-function showUnmuteBtn() {
-  if (state.unmuteBtn && !state.audioUnlocked) {
-    state.unmuteBtn.hidden = false;
-    startMuteSyncPoll();
-  }
-}
-
-function unlockAudio() {
-  if (!state.player || state.audioUnlocked) { return; }
-  state.audioUnlocked = true;
-  clearTimers();
-  hideUnmuteBtn();
+function unlockRickrollAudio(ctx) {
+  if (!ctx.player || ctx.audioUnlocked) { return; }
+  ctx.audioUnlocked = true;
+  ctx.pendingUnlock = false;
+  hideUnmuteControl(ctx);
   try {
-    state.player.unMute?.();
-    state.player.setVolume?.(100);
-    state.player.playVideo?.();
+    ctx.player.unMute?.();
+    ctx.player.setVolume?.(100);
+    ctx.player.playVideo?.();
   } catch { /* ignore cross-origin teardown */ }
 }
 
-function enforcePlayingOrMutedFallback(allowBufferRetry) {
-  state.checkTimer = null;
-  if (!state.player || state.audioUnlocked) { return; }
+function ensureInitialMutedStart(ctx) {
+  if (!ctx.player || ctx.audioUnlocked) { return; }
   try {
-    const pState = typeof state.player.getPlayerState === "function" ? state.player.getPlayerState() : -1;
-    const muted = typeof state.player.isMuted === "function" ? state.player.isMuted() : true;
-    if (pState === 1 && !muted) {
-      state.audioUnlocked = true;
-      hideUnmuteBtn();
+    const pState = typeof ctx.player.getPlayerState === "function" ? ctx.player.getPlayerState() : -1;
+    if (pState === 1) {
+      ctx.hasPlayedOnce = true;
+      if (typeof ctx.player.isMuted === "function" && !ctx.player.isMuted()) {
+        ctx.audioUnlocked = true;
+        hideUnmuteControl(ctx);
+      } else {
+        showUnmuteControl(ctx);
+      }
       return;
     }
-    if (allowBufferRetry && pState === 3 && !muted) {
-      state.checkTimer = setTimeout(() => enforcePlayingOrMutedFallback(false), 800);
-      return;
+    if (pState === 3) { showUnmuteControl(ctx); return; }
+    if (!ctx.hasPlayedOnce && ctx.autoPlayRetries < 3) {
+      ctx.autoPlayRetries += 1;
+      ctx.player.mute?.();
+      ctx.player.playVideo?.();
     }
-    state.player.mute?.();
-    state.player.playVideo?.();
-    showUnmuteBtn();
+    showUnmuteControl(ctx);
   } catch {
-    showUnmuteBtn();
+    showUnmuteControl(ctx);
   }
 }
 
-function onPlayerReady() {
-  try {
-    state.player.unMute?.();
-    state.player.setVolume?.(100);
-    state.player.playVideo?.();
-  } catch { /* fallback handled by watchdog */ }
-  clearTimers();
-  state.checkTimer = setTimeout(() => enforcePlayingOrMutedFallback(true), 700);
-}
-
-function onPlayerStateChange(evt) {
-  if (!state.player) { return; }
+function handleRickrollStateChange(ctx, evt) {
+  if (!ctx.player) { return; }
   const code = evt?.data;
   if (code === 0) {
-    try {
-      state.player.seekTo?.(0, true);
-      state.player.playVideo?.();
-    } catch { /* ignore */ }
+    try { ctx.player.seekTo?.(0, true); ctx.player.playVideo?.(); } catch { /* ignore */ }
     return;
   }
-  if (code === 1 && typeof state.player.isMuted === "function") {
-    if (!state.player.isMuted()) {
-      state.audioUnlocked = true;
-      hideUnmuteBtn();
+  if (code === 1) {
+    ctx.hasPlayedOnce = true;
+    ctx.autoPlayRetries = 0;
+    if (typeof ctx.player.isMuted === "function" && !ctx.player.isMuted()) {
+      ctx.audioUnlocked = true;
+      hideUnmuteControl(ctx);
     } else {
-      showUnmuteBtn();
+      showUnmuteControl(ctx);
     }
+    return;
+  }
+  if (!ctx.audioUnlocked && !ctx.hasPlayedOnce && (code === -1 || code === 5)) {
+    ensureInitialMutedStart(ctx);
   }
 }
 
-function mountPlayer() {
-  if (state.player || !window.YT || typeof window.YT.Player !== "function") { return; }
-  state.player = new window.YT.Player("rickroll-player", {
+function handleRickrollError(ctx) {
+  hideUnmuteControl(ctx);
+  if (ctx.fallbackNote) { ctx.fallbackNote.hidden = false; }
+}
+
+function handleRickrollGesture(ctx, evt) {
+  if (evt && evt.isTrusted === false) { return; }
+  if (ctx.audioUnlocked) { return; }
+  if (!ctx.player) {
+    ctx.pendingUnlock = true;
+    hideUnmuteControl(ctx);
+    return;
+  }
+  unlockRickrollAudio(ctx);
+}
+
+function handleRickrollReady(ctx) {
+  if (ctx.pendingUnlock) { unlockRickrollAudio(ctx); return; }
+  ensureInitialMutedStart(ctx);
+}
+
+function mountRickrollPlayer(ctx) {
+  if (ctx.player || !ctx.win.YT || typeof ctx.win.YT.Player !== "function") { return; }
+  ctx.player = new ctx.win.YT.Player("rickroll-player", {
     events: {
-      onReady: onPlayerReady,
-      onStateChange: onPlayerStateChange,
-      onError: hideUnmuteBtn,
+      onReady: () => handleRickrollReady(ctx),
+      onStateChange: (evt) => handleRickrollStateChange(ctx, evt),
+      onError: () => handleRickrollError(ctx),
     },
   });
 }
 
-function loadYouTubeApi() {
-  if (window.YT && typeof window.YT.Player === "function") {
-    mountPlayer();
-    return;
-  }
-  const prevReady = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = function onApiReady() {
+function loadYouTubeIframeApi(ctx) {
+  if (ctx.win.YT && typeof ctx.win.YT.Player === "function") { mountRickrollPlayer(ctx); return; }
+  const prevReady = ctx.win.onYouTubeIframeAPIReady;
+  ctx.win.onYouTubeIframeAPIReady = function onApiReady() {
     if (typeof prevReady === "function") { prevReady(); }
-    mountPlayer();
+    mountRickrollPlayer(ctx);
   };
-  const apiScript = document.createElement("script");
+  const apiScript = ctx.doc.createElement("script");
   apiScript.src = "https://www.youtube.com/iframe_api";
   apiScript.async = true;
-  (document.head || document.documentElement).appendChild(apiScript);
+  (ctx.doc.head || ctx.doc.documentElement).appendChild(apiScript);
 }
 
-function initRickrollController() {
-  if (!document.getElementById("rickroll-player")) { return; }
-  state.unmuteBtn = document.getElementById("rickroll-unmute-btn");
-  if (state.unmuteBtn) { state.unmuteBtn.addEventListener("click", unlockAudio); }
-  const onGesture = () => { if (!state.audioUnlocked) { unlockAudio(); } };
-  document.addEventListener("pointerdown", onGesture, { capture: true });
-  document.addEventListener("keydown", onGesture, { capture: true });
-  loadYouTubeApi();
+export function createRickrollController(deps = {}) {
+  const doc = deps.document ?? (typeof document !== "undefined" ? document : null);
+  const win = deps.window ?? (typeof window !== "undefined" ? window : null);
+  if (!doc || !win || !doc.getElementById("rickroll-player")) { return null; }
+
+  const ctx = {
+    doc,
+    win,
+    unmuteBtn: doc.getElementById("rickroll-unmute-btn"),
+    fallbackNote: doc.getElementById("rickroll-fallback-note"),
+    player: null,
+    audioUnlocked: false,
+    pendingUnlock: false,
+    hasPlayedOnce: false,
+    autoPlayRetries: 0,
+    mutePollTimer: null,
+    setIntervalFn: deps.setInterval || setInterval,
+    clearIntervalFn: deps.clearInterval || clearInterval,
+  };
+
+  const onUserGesture = (evt) => handleRickrollGesture(ctx, evt);
+  if (ctx.unmuteBtn) {
+    ctx.unmuteBtn.hidden = false;
+    ctx.unmuteBtn.addEventListener("click", onUserGesture);
+  }
+  doc.addEventListener("pointerdown", onUserGesture, { capture: true });
+  doc.addEventListener("keydown", onUserGesture, { capture: true });
+  loadYouTubeIframeApi(ctx);
+  return { ctx, onUserGesture };
 }
 
-initRickrollController();
+export function initRickrollController() {
+  return createRickrollController();
+}
+
+if (typeof document !== "undefined" && typeof window !== "undefined") {
+  initRickrollController();
+}

@@ -169,7 +169,7 @@ class TestLanHoneypot(unittest.TestCase):
             self.assertEqual(r_rr_ip.status, 302)
             self.assertEqual(r_rr_ip.getheader("Location"), f"http://localhost:{port}/_auth/rickroll?via=admin")
 
-            # On localhost, /_auth/rickroll hardens ?via= against XSS and loads smart unmute-first YouTube embed
+            # On localhost, /_auth/rickroll hardens ?via= against XSS and loads muted autoplay + gesture unmute YouTube embed
             conn.request("GET", "/_auth/rickroll?via=%3Cscript%3Ealert(1)%3C/script%3E", headers={"Host": f"localhost:{port}"})
             r_rr = conn.getresponse()
             rr_html = r_rr.read().decode("utf-8")
@@ -179,6 +179,8 @@ class TestLanHoneypot(unittest.TestCase):
             self.assertIn('<script type="module" src="/rickroll.js"></script>', rr_html)
             self.assertIn("ACCESS GRANTED", rr_html)
             self.assertIn('id="rickroll-unmute-btn"', rr_html)
+            self.assertIn('id="rickroll-fallback-note"', rr_html)
+            self.assertNotIn("allowfullscreen", rr_html)
             self.assertIn(
                 f"https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;enablejsapi=1&amp;origin=http%3A%2F%2Flocalhost%3A{port}&amp;rel=0",
                 rr_html,

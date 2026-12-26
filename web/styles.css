@@ -5437,22 +5437,20 @@ body.rickroll-shell {
 }
 
 .rickroll-unmute-btn {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  z-index: 4;
-  padding: 0.56rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 0.75rem;
+  padding: 0.62rem 1.15rem;
   border-radius: 999px;
   border: 1.5px solid rgba(251, 191, 36, 0.72);
-  background: rgba(11, 15, 26, 0.9);
+  background: rgba(245, 184, 24, 0.14);
   color: #fde68a;
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
 }
 
 .rickroll-unmute-btn:hover,
@@ -5462,8 +5460,19 @@ body.rickroll-shell {
   border-color: #fde68a;
 }
 
-.rickroll-unmute-btn[hidden] {
+.rickroll-unmute-btn[hidden],
+.rickroll-fallback-note[hidden] {
   display: none;
+}
+
+.rickroll-fallback-note {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.36);
+  background: rgba(220, 38, 38, 0.14);
+  color: #fecaca;
+  font-size: 0.82rem;
 }
 
 .rickroll-actions {

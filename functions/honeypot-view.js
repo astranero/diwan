@@ -139,10 +139,10 @@ export function renderRickrollHtml(rawVia, youtubeUrl, origin = "") {
         title="Diwan Root Admin Vault"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-        allowfullscreen
       ></iframe>
-      <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button" hidden>Click or press any key for sound</button>
     </div>
+    <button id="rickroll-unmute-btn" class="rickroll-unmute-btn" type="button">Click or press any key for sound</button>
+    <p id="rickroll-fallback-note" class="rickroll-fallback-note" hidden>Embedded player blocked by your browser — tap Watch on YouTube below.</p>
     <div class="rickroll-actions">
       <a class="login-submit rickroll-yt-btn" href="${youtubeUrl}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
       <a class="login-show-link" href="/_auth/login">Back to Family Login</a>
@@ -207,15 +207,17 @@ async function handleFakeAdminRequest(request, url, isHttps) {
 
 /** Handle decoy endpoints (/robots.txt, /_auth/rickroll, /admin) when honeypot is active. */
 export async function handleDecoyEndpoint(request, url, env, isHttps) {
-  if (url.pathname === "/robots.txt" && request.method === "GET") {
-    return new Response(renderRobotsTxt(), {
+  const isRead = request.method === "GET" || request.method === "HEAD";
+  if (url.pathname === "/robots.txt" && isRead) {
+    return new Response(request.method === "HEAD" ? null : renderRobotsTxt(), {
       status: 200,
       headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
-  if (url.pathname === "/_auth/rickroll" && request.method === "GET") {
+  if (url.pathname === "/_auth/rickroll" && isRead) {
     const youtubeUrl = resolveRickrollUrl(env);
-    return new Response(renderRickrollHtml(url.searchParams.get("via"), youtubeUrl, url.origin), {
+    const body = request.method === "HEAD" ? null : renderRickrollHtml(url.searchParams.get("via"), youtubeUrl, url.origin);
+    return new Response(body, {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",

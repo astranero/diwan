@@ -266,7 +266,25 @@ describe("Diwan Bot Rickroll & Hackable Honeypot Traps (Cloudflare Pages)", () =
     assert.ok(html.includes("ACCESS GRANTED"));
     assert.ok(html.includes('id="rickroll-player"'));
     assert.ok(html.includes('id="rickroll-unmute-btn"'));
+    assert.ok(html.includes('id="rickroll-fallback-note"'));
+    assert.ok(!html.includes("\n        allowfullscreen\n"), "Must not duplicate deprecated allowfullscreen alongside allow='... fullscreen'");
     assert.ok(html.includes("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fkurd.example.pages.dev&amp;rel=0"));
+
+    // HEAD /_auth/rickroll and HEAD /robots.txt return 200 with empty body
+    const headRr = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/_auth/rickroll?via=admin", { method: "HEAD" }),
+      env,
+      next: UNREACHABLE,
+    });
+    assert.equal(headRr.status, 200);
+    assert.equal(await headRr.text(), "");
+    const headRobots = await onRequest({
+      request: new Request("https://kurd.example.pages.dev/robots.txt", { method: "HEAD" }),
+      env,
+      next: UNREACHABLE,
+    });
+    assert.equal(headRobots.status, 200);
+    assert.equal(await headRobots.text(), "");
 
     // /rickroll.js must stay publicly accessible so unauthenticated /_auth/rickroll can load it
     const rrJsResp = await onRequest({
