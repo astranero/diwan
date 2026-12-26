@@ -1,0 +1,146 @@
+{
+  "type": "pages",
+  "headline": "South Asia · باشووری ئاسیا",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "ABP Ananda",
+      "playerLabel": "ABP Ananda",
+      "label": "NEWS · MULTI",
+      "action": "video:https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8",
+      "image": "https://dtil.tmsimg.com/assets/s142518_ld_h15_aa.png?lock=720x540"
+    },
+    {
+      "title": "24 News HD",
+      "playerLabel": "24 News HD",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8",
+      "image": "https://i.imgur.com/IH6AaWm.jpeg"
+    },
+    {
+      "title": "Gazi TV",
+      "playerLabel": "Gazi TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
+      "image": "https://i.imgur.com/2Lzhiq6.png"
+    },
+    {
+      "title": "Talent TV",
+      "playerLabel": "Talent TV",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8",
+      "image": "https://talenttv.lk/logo-footer.png"
+    },
+    {
+      "title": "TV Today Janakpur",
+      "playerLabel": "TV Today Janakpur",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://tvtoday.rpmc.com.np/hls/bipashatech/1_2/index.m3u8",
+      "image": "https://i.ibb.co/Gf9VH1VN/TV-Today-Janakpur.png"
+    },
+    {
+      "title": "ABP Asmita",
+      "playerLabel": "ABP Asmita",
+      "label": "NEWS · MULTI",
+      "action": "video:https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/asmita-livetv/master.m3u8",
+      "image": "https://dtil.tmsimg.com/assets/s142519_ld_h15_aa.png?lock=720x540"
+    },
+    {
+      "title": "365 News",
+      "playerLabel": "365 News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn4.mjunoon.tv:8087/streamtest/140M/chunks.m3u8",
+      "image": "https://i.imgur.com/8I6PWof.png"
+    },
+    {
+      "title": "My TV",
+      "playerLabel": "My TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8",
+      "image": "https://i.imgur.com/475qK5T.png"
+    },
+    {
+      "title": "Hiru TV",
+      "playerLabel": "Hiru TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8",
+      "image": "https://i.imgur.com/M66UqPB.png"
+    },
+    {
+      "title": "Capital TV HD",
+      "playerLabel": "Capital TV HD",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://streaming.tvnepal.com:19360/capitaltv/720p.m3u8",
+      "image": "https://i.imgur.com/EICHpGd.png"
+    },
+    {
+      "title": "ABP Ganga",
+      "playerLabel": "ABP Ganga",
+      "label": "NEWS · MULTI",
+      "action": "video:https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8",
+      "image": "https://jiotvimages.cdn.jio.com/dare_images/images/ABP_Ganga.png"
+    },
+    {
+      "title": "Capital TV",
+      "playerLabel": "Capital TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8",
+      "image": "https://i.imgur.com/UxAE5O4.png"
+    },
+    {
+      "title": "Rajdhani TV",
+      "playerLabel": "Rajdhani TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+      "image": "https://i.imgur.com/MBm2gPz.jpeg"
+    },
+    {
+      "title": "Kantipur TV",
+      "playerLabel": "Kantipur TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://ktvhdsg.ekantipur.com:8443/high_quality_85840165/hd/playlist.m3u8",
+      "image": "https://i.imgur.com/HEVo2Gc.png"
+    },
+    {
+      "title": "ABP Majha",
+      "playerLabel": "ABP Majha",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.pishow.tv/ott/live/471/master.m3u8",
+      "image": "https://dtil.tmsimg.com/assets/s142521_ld_h15_aa.png?lock=720x540"
+    },
+    {
+      "title": "Dunya News",
+      "playerLabel": "Dunya News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8",
+      "image": "https://i.imgur.com/1PbtW0y.png"
+    },
+    {
+      "title": "Ananda TV",
+      "playerLabel": "Ananda TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8",
+      "image": "https://i.imgur.com/jkbo7Qe.png"
+    },
+    {
+      "title": "Ray TV HD",
+      "playerLabel": "Ray TV HD",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://streaming.tvnepal.com:19360/raynewsdaily/480p.m3u8",
+      "image": "https://i.ibb.co/HpXHd5bQ/Ray-TV-HD.png"
+    },
+    {
+      "title": "ABP News",
+      "playerLabel": "ABP News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+      "image": "https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540"
+    }
+  ]
+}

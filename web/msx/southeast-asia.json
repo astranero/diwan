@@ -1,0 +1,153 @@
+{
+  "type": "pages",
+  "headline": "SE Asia · باشووری ڕۆژهەڵاتی ئاسیا",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "CNA International",
+      "playerLabel": "CNA International",
+      "label": "NEWS · MULTI",
+      "action": "video:https://mumt05.tangotv.in/87NeALx2CNA/index.m3u8",
+      "image": "https://i.imgur.com/xWglicB.png"
+    },
+    {
+      "title": "13 Siam Thai",
+      "playerLabel": "13 Siam Thai",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.x2.co.th/live/13livetv-th.m3u8",
+      "image": "https://i.imgur.com/FvEp1S2.png"
+    },
+    {
+      "title": "BTV",
+      "playerLabel": "BTV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/BTV_%28Indonesia%29_logo_%282025%29.svg/960px-BTV_%28Indonesia%29_logo_%282025%29.svg.png"
+    },
+    {
+      "title": "Dong Nai TV 1",
+      "playerLabel": "Dong Nai TV 1",
+      "label": "NEWS · MULTI",
+      "action": "video:https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8",
+      "image": "https://i.imgur.com/oQyioVa.png"
+    },
+    {
+      "title": "Abante News TV",
+      "playerLabel": "Abante News TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8",
+      "image": "https://i.imgur.com/1h0XQlb.png"
+    },
+    {
+      "title": "Maah TV",
+      "playerLabel": "Maah TV",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://hls.maahtv.live/hls/stream.m3u8",
+      "image": "https://i.imgur.com/FkyueH6.png"
+    },
+    {
+      "title": "EAC News TV",
+      "playerLabel": "EAC News TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.eac-news.com/LiveApp/streams/eacnews.m3u8",
+      "image": "https://i.imgur.com/EuYhS9Z.png"
+    },
+    {
+      "title": "CNA Originals",
+      "playerLabel": "CNA Originals",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8",
+      "image": "https://i.imgur.com/hlFQTrB.png"
+    },
+    {
+      "title": "Nation TV",
+      "playerLabel": "Nation TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-us1.thaimomo.com/live-as/chNation-3/playlist.m3u8",
+      "image": "https://i.imgur.com/h3TY38F.png"
+    },
+    {
+      "title": "Jambi TV",
+      "playerLabel": "Jambi TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://jambitv.globaldigitalcore.com/hls/sah5tu7Eiveepohyieyie3OoteL2anga.m3u8",
+      "image": "https://static.wikia.nocookie.net/logopedia/images/1/15/Jambi_TV.png"
+    },
+    {
+      "title": "An Giang TV 1",
+      "playerLabel": "An Giang TV 1",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://luuchieu.truyenhinhso.vn/media/live/EC0F7C1B237EB60327827853/index.m3u8",
+      "image": "https://i.imgur.com/mgp6RAU.png"
+    },
+    {
+      "title": "Bilyonaryo News Channel",
+      "playerLabel": "Bilyonaryo News Channel",
+      "label": "NEWS · MULTI",
+      "action": "video:https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8",
+      "image": "https://i.imgur.com/iTH9Z0j.png"
+    },
+    {
+      "title": "Upin & Ipin Channel",
+      "playerLabel": "Upin & Ipin Channel",
+      "label": "KIDS · MULTI",
+      "action": "video:https://ta-sg1.vidinfra.com/ta-sg1/68569c4d-0568-4933-83b2-f3b3bc32fe45/master.m3u8",
+      "image": "https://videocdn.bamboo-cloud.com/p/11261/sp/1126100/thumbnail/entry_id/0_bfi3ryy4/version/100002/width/800"
+    },
+    {
+      "title": "Bayon TV",
+      "playerLabel": "Bayon TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/playlist.m3u8",
+      "image": "https://i.imgur.com/Gry2KEN.jpg"
+    },
+    {
+      "title": "KCM",
+      "playerLabel": "KCM",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8",
+      "image": "https://img1.wsimg.com/isteam/ip/31e9f2fb-aa91-4437-b7ce-f34ad0f7e457/blob-c09ea31.png"
+    },
+    {
+      "title": "Top News",
+      "playerLabel": "Top News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.topnews.co.th/hls/topnews_a_720.m3u8",
+      "image": "https://i.imgur.com/tRFnV9M.png"
+    },
+    {
+      "title": "Jogja TV",
+      "playerLabel": "Jogja TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://stream.jogjatv.co.id/jtvlive/stream/index.m3u8",
+      "image": "https://static.wikia.nocookie.net/logopedia/images/4/40/Jogjatvnew.png"
+    },
+    {
+      "title": "Da Nang TV 1",
+      "playerLabel": "Da Nang TV 1",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8",
+      "image": "https://i.imgur.com/EOMuO1z.png"
+    },
+    {
+      "title": "CLTV 36",
+      "playerLabel": "CLTV 36",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8",
+      "image": "https://i.imgur.com/2fGhl7q.png"
+    },
+    {
+      "title": "MSJ TV",
+      "playerLabel": "MSJ TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live.msjtv.com/live/streams/playlist.m3u8",
+      "image": "https://i.imgur.com/TilslGU.png"
+    }
+  ]
+}

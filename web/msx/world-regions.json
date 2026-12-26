@@ -1,0 +1,64 @@
+{
+  "type": "pages",
+  "headline": "Diwan · World Regions · هەرێمەکانی جیهان",
+  "pages": [
+    {
+      "items": [
+        {
+          "title": "Canada · کەنەدا",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/canada.json"
+        },
+        {
+          "title": "Latin America · ئەمریکای لاتین",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/latam.json"
+        },
+        {
+          "title": "Eastern Europe · ئەورووپای ڕۆژهەڵات",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/eastern-eu.json"
+        },
+        {
+          "title": "East Asia · ڕۆژهەڵاتی ئاسیا",
+          "label": "19 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/east-asia.json"
+        },
+        {
+          "title": "South Asia · باشووری ئاسیا",
+          "label": "19 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/south-asia.json"
+        },
+        {
+          "title": "SE Asia · باشووری ڕۆژهەڵاتی ئاسیا",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/southeast-asia.json"
+        },
+        {
+          "title": "Africa · ئەفریقا",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/africa.json"
+        },
+        {
+          "title": "Oceania · ئۆقیانووسیا",
+          "label": "20 LIVE",
+          "icon": "msx-white-soft:public",
+          "action": "content:https://{SERVER}/msx/oceania.json"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "type": "separate",
+    "layout": "0,0,4,2",
+    "color": "msx-glass",
+    "icon": "msx-white-soft:public"
+  }
+}

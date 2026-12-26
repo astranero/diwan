@@ -1,0 +1,153 @@
+{
+  "type": "pages",
+  "headline": "Latin America · ئەمریکای لاتین",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Times Brasil",
+      "playerLabel": "Times Brasil",
+      "label": "NEWS · MULTI",
+      "action": "video:https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8",
+      "image": "https://i.ibb.co/yTZgcyQ/timesbr.jpg"
+    },
+    {
+      "title": "Milenio Television",
+      "playerLabel": "Milenio Television",
+      "label": "NEWS · MULTI",
+      "action": "video:https://mdstrm.com/live-stream-playlist/610178c7db32a4112d994650.m3u8",
+      "image": "https://i.imgur.com/TG1T5Oh.png"
+    },
+    {
+      "title": "24/7 Canal de Noticias",
+      "playerLabel": "24/7 Canal de Noticias",
+      "label": "NEWS · MULTI",
+      "action": "video:https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8",
+      "image": "https://i.imgur.com/4hDCB1M.png"
+    },
+    {
+      "title": "ADN TV",
+      "playerLabel": "ADN TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/AVfTwNw.png"
+    },
+    {
+      "title": "Momento24",
+      "playerLabel": "Momento24",
+      "label": "NEWS · MULTI",
+      "action": "video:https://backupmaxmedia.hvmultiplay.com/hls/stream2/momento24.m3u8",
+      "image": "https://i.imgur.com/kLy6w9e.jpeg"
+    },
+    {
+      "title": "Conecta2TV",
+      "playerLabel": "Conecta2TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.obslivestream.com/conecta2/index.m3u8",
+      "image": "https://i.imgur.com/cfHaLt2.png"
+    },
+    {
+      "title": "Desde El Sur TV",
+      "playerLabel": "Desde El Sur TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://stmv.gmpro.top/surtv/surtv/playlist.m3u8",
+      "image": "https://i.imgur.com/y3vNkEU.jpeg"
+    },
+    {
+      "title": "Ecotel TV",
+      "playerLabel": "Ecotel TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://ecoteltv.streamseguro.com:5443/LiveApp/streams/streaming.m3u8",
+      "image": "https://i.imgur.com/pVlZUSV.png"
+    },
+    {
+      "title": "Aratu On",
+      "playerLabel": "Aratu On",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8",
+      "image": "https://i.imgur.com/Ht4jCab.png"
+    },
+    {
+      "title": "PSN",
+      "playerLabel": "PSN",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://srspsn.live/live/livestream.m3u8",
+      "image": "https://i.imgur.com/7i7GkSL.png"
+    },
+    {
+      "title": "Canal 26",
+      "playerLabel": "Canal 26",
+      "label": "NEWS · MULTI",
+      "action": "video:https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Canal_26_logo_%282022%29.svg/500px-Canal_26_logo_%282022%29.svg.png"
+    },
+    {
+      "title": "Contivision",
+      "playerLabel": "Contivision",
+      "label": "NEWS · MULTI",
+      "action": "video:https://unlimited6-cl.dps.live/cm/cm.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/Lz2OlKf.png"
+    },
+    {
+      "title": "Noticiero 90 Minutos",
+      "playerLabel": "Noticiero 90 Minutos",
+      "label": "NEWS · MULTI",
+      "action": "video:https://play.cdn.enetres.net/621B146D29C541AFB1507809F038F471021/021/playlist.m3u8",
+      "image": "https://i.imgur.com/ThaRRCN.png"
+    },
+    {
+      "title": "Latina Noticias 24/7",
+      "playerLabel": "Latina Noticias 24/7",
+      "label": "NEWS · MULTI",
+      "action": "video:https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
+      "image": "https://assets.rudo.video/assets/latina/live/logoApi_4b43aad719f5bbf7aa2813c2199e6e3e1755620584.png"
+    },
+    {
+      "title": "La Elegida Television",
+      "playerLabel": "La Elegida Television",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://stmv.gmpro.top/laelegidatv/laelegidatv/playlist.m3u8",
+      "image": "https://i.imgur.com/zdrbjDc.png"
+    },
+    {
+      "title": "Canal Sur",
+      "playerLabel": "Canal Sur",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://canalsur.streamseguro.com/hls/canalsur-master.m3u8",
+      "image": "https://i.imgur.com/LMoIpU2.jpg"
+    },
+    {
+      "title": "CNN Brasil",
+      "playerLabel": "CNN Brasil",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/CNN_Brasil.svg/960px-CNN_Brasil.svg.png"
+    },
+    {
+      "title": "PSN Canal 45.2",
+      "playerLabel": "PSN Canal 45.2",
+      "label": "NEWS · MULTI",
+      "action": "video:https://srspsn2.live/live/livestream.m3u8",
+      "image": "https://i.imgur.com/7i7GkSL.png"
+    },
+    {
+      "title": "Mercurio Noticias",
+      "playerLabel": "Mercurio Noticias",
+      "label": "NEWS · MULTI",
+      "action": "video:https://videostream.shockmedia.com.ar/hls/mercuriotv/mercuriotv.m3u8",
+      "image": "https://i.imgur.com/sfd87LX.png"
+    },
+    {
+      "title": "El Pinguino TV",
+      "playerLabel": "El Pinguino TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://redirector.dps.live/hls/pinguinotv/playlist.m3u8",
+      "image": "https://i.imgur.com/ikEs9b8.png"
+    }
+  ]
+}

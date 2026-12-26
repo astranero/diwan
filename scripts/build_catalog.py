@@ -24,6 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from build_world_index import build_world_index, fetch_world_meta, write_world_index  # noqa: E402
 from catalog_extras import (  # noqa: E402
     build_starter_packs,
     load_extra_source_candidates,
@@ -525,6 +526,22 @@ def validate_catalog_safety_floor(
     return errors
 
 
+def _maybe_write_world_index(
+    iptv_data: dict[str, list[dict[str, Any]]] | None,
+    overrides: dict[str, Any],
+    args: argparse.Namespace,
+) -> None:
+    """Optionally build and write compact world-index.json alongside catalog outputs."""
+    if iptv_data is None:
+        return
+    try:
+        blocklist = _apply_iptv_blocklist(load_blocklist(overrides), iptv_data)
+        world_idx = build_world_index(iptv_data, fetch_world_meta(timeout=max(args.timeout, 15.0)), blocklist)
+        write_world_index(world_idx, args.out_dir, args.sync_web_dir)
+    except Exception as exc:
+        print(f"[warn] world-index.json generation skipped: {exc}", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint."""
     args = parse_catalog_args(argv)
@@ -539,48 +556,33 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:
             print(f"[warn] iptv-org fetch failed, continuing with overrides only: {exc}", file=sys.stderr)
 
-    overrides_with_extras = {
-        **overrides,
-        "_extra_cfg": extra_cfg,
-        "_extra_m3u": args.extra_m3u,
-    }
     catalog = build_catalog(
-        overrides_with_extras,
-        iptv_data=iptv_data,
-        skip_probe=args.skip_probe,
-        timeout=args.timeout,
-        max_workers=args.workers,
+        {**overrides, "_extra_cfg": extra_cfg, "_extra_m3u": args.extra_m3u},
+        iptv_data=iptv_data, skip_probe=args.skip_probe, timeout=args.timeout, max_workers=args.workers,
     )
-
     starter_packs: dict[str, Any] | None = None
     if packs_cfg is not None:
         blocklist = _apply_iptv_blocklist(load_blocklist(overrides), iptv_data)
         logos = _index_logos((iptv_data or {}).get("logos", []))
         starter_packs = build_starter_packs(
-            packs_cfg,
-            blocklist,
-            logos,
-            lambda batch: _evaluate_all(
-                batch, blocklist, skip_probe=args.skip_probe, timeout=args.timeout, max_workers=args.workers, fetcher=http_fetch
-            ),
+            packs_cfg, blocklist, logos,
+            lambda batch: _evaluate_all(batch, blocklist, skip_probe=args.skip_probe, timeout=args.timeout, max_workers=args.workers, fetcher=http_fetch),
         )
 
-    floor_errors = validate_catalog_safety_floor(
-        catalog, starter_packs, min_core=args.min_core, min_arabic=args.min_arabic
-    )
+    floor_errors = validate_catalog_safety_floor(catalog, starter_packs, min_core=args.min_core, min_arabic=args.min_arabic)
     if floor_errors:
         for msg in floor_errors:
             print(f"[error] Catalog safety floor tripped: {msg}", file=sys.stderr)
         return 2
 
     write_catalog_outputs(catalog, args.out_dir, args.sync_web_dir, starter_packs)
+    _maybe_write_world_index(iptv_data, overrides, args)
     stats = catalog["stats"]
     pack_total = starter_packs["stats"]["total_channels"] if starter_packs else 0
     print(
-        f"Built catalog: total={stats['total_channels']} "
-        f"native_ok={stats['hls_native_ok']} browser_ok={stats['hls_browser_ok']} "
-        f"tizen_ok={stats['hls_tizen_ok']} dropped_dead={stats['dropped_dead']} "
-        f"starter_pack_live={pack_total}"
+        f"Built catalog: total={stats['total_channels']} native_ok={stats['hls_native_ok']} "
+        f"browser_ok={stats['hls_browser_ok']} tizen_ok={stats['hls_tizen_ok']} "
+        f"dropped_dead={stats['dropped_dead']} starter_pack_live={pack_total}"
     )
     return 0
 

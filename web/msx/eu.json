@@ -101,13 +101,6 @@
       "image": "https://i.imgur.com/n2u57y3.png"
     },
     {
-      "title": "RTP 1 (PT) · ئاڕ تی پی ١ (پۆرتوگال)",
-      "playerLabel": "RTP 1 (PT)",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png"
-    },
-    {
       "title": "ORF III (AT) · ئۆ ئاڕ ئێف ٣ (نەمسا)",
       "playerLabel": "ORF III (AT)",
       "label": "CULTURE · MULTI",

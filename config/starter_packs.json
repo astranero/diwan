@@ -657,7 +657,12 @@
           "name_ckb": "بی بی سی عەرەبی",
           "name_kmr": "BBC News Arabic",
           "name_en": "BBC News Arabic",
-          "aliases": ["BBC Arabic", "BBC عربي", "بي بي سي عربي", "بي بي سي"],
+          "aliases": [
+            "BBC Arabic",
+            "BBC عربي",
+            "بي بي سي عربي",
+            "بي بي سي"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -679,7 +684,11 @@
           "name_ckb": "ئەلعەرەبییە بزنس",
           "name_kmr": "Al Arabiya Business",
           "name_en": "Al Arabiya Business",
-          "aliases": ["Al Arabiya Aswaaq", "العربية بزنس", "الأسواق العربية"],
+          "aliases": [
+            "Al Arabiya Aswaaq",
+            "العربية بزنس",
+            "الأسواق العربية"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "AE",
@@ -692,7 +701,10 @@
           "name_ckb": "بەرنامەکانی ئەلعەرەبییە",
           "name_kmr": "Al Arabiya Programs",
           "name_en": "Al Arabiya Programs",
-          "aliases": ["العربية برامج", "برامج العربية"],
+          "aliases": [
+            "العربية برامج",
+            "برامج العربية"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "AE",
@@ -705,7 +717,10 @@
           "name_ckb": "سی ئێن بی سی عەرەبییە",
           "name_kmr": "CNBC Arabiya",
           "name_en": "CNBC Arabiya",
-          "aliases": ["CNBC Arabia", "سي إن بي سي عربية"],
+          "aliases": [
+            "CNBC Arabia",
+            "سي إن بي سي عربية"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "AE",
@@ -718,7 +733,11 @@
           "name_ckb": "ئەلغەد تیڤی",
           "name_kmr": "Al Ghad TV",
           "name_en": "Al Ghad TV",
-          "aliases": ["Al Ghad", "الغد", "قناة الغد"],
+          "aliases": [
+            "Al Ghad",
+            "الغد",
+            "قناة الغد"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "EG",
@@ -731,7 +750,10 @@
           "name_ckb": "سووریا تیڤی",
           "name_kmr": "Syria TV",
           "name_en": "Syria TV",
-          "aliases": ["تلفزيون سوريا", "سوريا"],
+          "aliases": [
+            "تلفزيون سوريا",
+            "سوريا"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "SY",
@@ -746,7 +768,10 @@
           "name_ckb": "ئەلشەرق دیسکەڤەری",
           "name_kmr": "Asharq Discovery",
           "name_en": "Asharq Discovery",
-          "aliases": ["الشرق ديسكفري", "Asharq"],
+          "aliases": [
+            "الشرق ديسكفري",
+            "Asharq"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "SA",
@@ -759,7 +784,10 @@
           "name_ckb": "ئەلشەرق دۆکیومێنتاری",
           "name_kmr": "Asharq Documentary",
           "name_en": "Asharq Documentary",
-          "aliases": ["الشرق الوثائقية", "Asharq Doc"],
+          "aliases": [
+            "الشرق الوثائقية",
+            "Asharq Doc"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "SA",
@@ -772,7 +800,11 @@
           "name_ckb": "سپەیستوون عەرەبی",
           "name_kmr": "Spacetoon Arabic",
           "name_en": "Spacetoon Arabic",
-          "aliases": ["Spacetoon", "سبيستون", "سبيس تون"],
+          "aliases": [
+            "Spacetoon",
+            "سبيستون",
+            "سبيس تون"
+          ],
           "dialect": "multi",
           "category": "kids",
           "country": "AE",
@@ -785,7 +817,10 @@
           "name_ckb": "ئێم بی سی میسر ٢",
           "name_kmr": "MBC Masr 2",
           "name_en": "MBC Masr 2",
-          "aliases": ["MBC Egypt 2", "إم بي سي مصر 2"],
+          "aliases": [
+            "MBC Egypt 2",
+            "إم بي سي مصر 2"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "EG",
@@ -798,7 +833,10 @@
           "name_ckb": "ئێم بی سی ٥",
           "name_kmr": "MBC 5",
           "name_en": "MBC 5",
-          "aliases": ["MBC5", "إم بي سي 5"],
+          "aliases": [
+            "MBC5",
+            "إم بي سي 5"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "AE",
@@ -811,7 +849,9 @@
           "name_ckb": "ئێم بی سی میسر دراما",
           "name_kmr": "MBC Masr Drama",
           "name_en": "MBC Masr Drama",
-          "aliases": ["إم بي سي مصر دراما"],
+          "aliases": [
+            "إم بي سي مصر دراما"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "SA",
@@ -824,7 +864,10 @@
           "name_ckb": "ئێم بی سی ئێف ئێم",
           "name_kmr": "MBC FM",
           "name_en": "MBC FM",
-          "aliases": ["MBCFM", "إم بي سي إف إم"],
+          "aliases": [
+            "MBCFM",
+            "إم بي سي إف إم"
+          ],
           "dialect": "multi",
           "category": "music",
           "country": "AE",
@@ -839,7 +882,11 @@
           "name_ckb": "ئەفلام (شاهد)",
           "name_kmr": "Shahid Aflam",
           "name_en": "Shahid Aflam",
-          "aliases": ["Aflam", "أفلام", "شاهد أفلام"],
+          "aliases": [
+            "Aflam",
+            "أفلام",
+            "شاهد أفلام"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "SA",
@@ -852,7 +899,10 @@
           "name_ckb": "فیلمی ئەکشن (شاهد)",
           "name_kmr": "Movies Action (Shahid)",
           "name_en": "Movies Action (Shahid)",
-          "aliases": ["Shahid Action", "أفلام أكشن"],
+          "aliases": [
+            "Shahid Action",
+            "أفلام أكشن"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "SA",
@@ -865,7 +915,10 @@
           "name_ckb": "فیلمی تریلەر (شاهد)",
           "name_kmr": "Movies Thriller (Shahid)",
           "name_en": "Movies Thriller (Shahid)",
-          "aliases": ["Shahid Thriller", "أفلام إثارة"],
+          "aliases": [
+            "Shahid Thriller",
+            "أفلام إثارة"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "SA",
@@ -878,7 +931,10 @@
           "name_ckb": "ڕۆتانا سینەما",
           "name_kmr": "Rotana Cinema",
           "name_en": "Rotana Cinema",
-          "aliases": ["Rotana", "روتانا سينما"],
+          "aliases": [
+            "Rotana",
+            "روتانا سينما"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "SA",
@@ -891,7 +947,9 @@
           "name_ckb": "ڕۆتانا کلاسیک",
           "name_kmr": "Rotana Classic",
           "name_en": "Rotana Classic",
-          "aliases": ["روتانا كلاسيك"],
+          "aliases": [
+            "روتانا كلاسيك"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "SA",
@@ -904,7 +962,9 @@
           "name_ckb": "بەحرەین وەرزشی ١",
           "name_kmr": "Bahrain Sports 1",
           "name_en": "Bahrain Sports 1",
-          "aliases": ["البحرين الرياضية 1"],
+          "aliases": [
+            "البحرين الرياضية 1"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "BH",
@@ -917,7 +977,9 @@
           "name_ckb": "بەحرەین وەرزشی ٢",
           "name_kmr": "Bahrain Sports 2",
           "name_en": "Bahrain Sports 2",
-          "aliases": ["البحرين الرياضية 2"],
+          "aliases": [
+            "البحرين الرياضية 2"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "BH",
@@ -930,7 +992,9 @@
           "name_ckb": "ئوردن وەرزشی",
           "name_kmr": "Jordan Sport",
           "name_en": "Jordan Sport",
-          "aliases": ["الأردن الرياضية"],
+          "aliases": [
+            "الأردن الرياضية"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "JO",
@@ -943,7 +1007,10 @@
           "name_ckb": "تەلەڤیزیۆنی قەتەر",
           "name_kmr": "Qatar TV",
           "name_en": "Qatar TV",
-          "aliases": ["تلفزيون قطر", "قطر"],
+          "aliases": [
+            "تلفزيون قطر",
+            "قطر"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "QA",
@@ -958,7 +1025,10 @@
           "name_ckb": "تەلەڤیزیۆنی عومان",
           "name_kmr": "Oman TV",
           "name_en": "Oman TV",
-          "aliases": ["تلفزيون عمان", "عمان"],
+          "aliases": [
+            "تلفزيون عمان",
+            "عمان"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "OM",
@@ -971,7 +1041,10 @@
           "name_ckb": "ئێم تی ڤی لوبنان",
           "name_kmr": "MTV Lebanon",
           "name_en": "MTV Lebanon",
-          "aliases": ["MTV LB", "إم تي في لبنان"],
+          "aliases": [
+            "MTV LB",
+            "إم تي في لبنان"
+          ],
           "dialect": "multi",
           "category": "arabic",
           "country": "LB",
@@ -1284,7 +1357,12 @@
           "name_ckb": "یوولێ تیڤی ١ (فینلاند)",
           "name_kmr": "Yle TV1",
           "name_en": "Yle TV1",
-          "aliases": ["Yle 1", "YLE TV1", "Suomi", "Finland"],
+          "aliases": [
+            "Yle 1",
+            "YLE TV1",
+            "Suomi",
+            "Finland"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FI",
@@ -1299,7 +1377,11 @@
           "name_ckb": "یوولێ تیڤی ٢ (فینلاند)",
           "name_kmr": "Yle TV2",
           "name_en": "Yle TV2",
-          "aliases": ["Yle 2", "YLE TV2", "Suomi"],
+          "aliases": [
+            "Yle 2",
+            "YLE TV2",
+            "Suomi"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FI",
@@ -1314,7 +1396,11 @@
           "name_ckb": "یوولێ تێما و فێم",
           "name_kmr": "Yle Teema & Fem",
           "name_en": "Yle Teema & Fem",
-          "aliases": ["Yle Teema", "Yle Fem", "YLE Teema"],
+          "aliases": [
+            "Yle Teema",
+            "Yle Fem",
+            "YLE Teema"
+          ],
           "dialect": "multi",
           "category": "culture",
           "country": "FI",
@@ -1329,7 +1415,10 @@
           "name_ckb": "دی ئاڕ تیڤی (دانیمارک)",
           "name_kmr": "DRTV (Denmark)",
           "name_en": "DRTV (Denmark)",
-          "aliases": ["DR TV", "Danmarks Radio"],
+          "aliases": [
+            "DR TV",
+            "Danmarks Radio"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DK",
@@ -1342,7 +1431,11 @@
           "name_ckb": "ئێکسپرێسێن تیڤی (سوید)",
           "name_kmr": "Expressen TV (Sweden)",
           "name_en": "Expressen TV",
-          "aliases": ["Expressen", "Sweden News", "Sverige"],
+          "aliases": [
+            "Expressen",
+            "Sweden News",
+            "Sverige"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "SE",
@@ -1355,7 +1448,10 @@
           "name_ckb": "دی ئای تیڤی (سوید)",
           "name_kmr": "Di TV (Sweden)",
           "name_en": "Di TV",
-          "aliases": ["Dagens Industri", "DI TV"],
+          "aliases": [
+            "Dagens Industri",
+            "DI TV"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "SE",
@@ -1368,7 +1464,10 @@
           "name_ckb": "ئاڕ یوو ڤی (ئایسلەند)",
           "name_kmr": "RÚV (Iceland)",
           "name_en": "RÚV",
-          "aliases": ["RUV", "Iceland TV"],
+          "aliases": [
+            "RUV",
+            "Iceland TV"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "IS",
@@ -1381,7 +1480,9 @@
           "name_ckb": "ئاڕ یوو ڤی ٢ (ئایسلەند)",
           "name_kmr": "RÚV 2 (Iceland)",
           "name_en": "RÚV 2",
-          "aliases": ["RUV 2"],
+          "aliases": [
+            "RUV 2"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "IS",
@@ -1394,7 +1495,9 @@
           "name_ckb": "ڤیسیر نیوز (ئایسلەند)",
           "name_kmr": "Vísir (Iceland)",
           "name_en": "Vísir",
-          "aliases": ["Visir"],
+          "aliases": [
+            "Visir"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "IS",
@@ -1407,7 +1510,10 @@
           "name_ckb": "ئۆننی تیڤی (فینلاند)",
           "name_kmr": "OnniTV (Finland)",
           "name_en": "OnniTV",
-          "aliases": ["Onni TV", "KotiTV"],
+          "aliases": [
+            "Onni TV",
+            "KotiTV"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FI",
@@ -1420,7 +1526,10 @@
           "name_ckb": "نار-تیڤی (فینلاند)",
           "name_kmr": "När-TV (Finland)",
           "name_en": "När-TV",
-          "aliases": ["Nar-TV", "NarTV"],
+          "aliases": [
+            "Nar-TV",
+            "NarTV"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FI",
@@ -1433,7 +1542,9 @@
           "name_ckb": "ئەی تی جی لایڤ (سوید)",
           "name_kmr": "ATG Live (Sweden)",
           "name_en": "ATG Live",
-          "aliases": ["ATG"],
+          "aliases": [
+            "ATG"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "SE",
@@ -1446,7 +1557,10 @@
           "name_ckb": "پەرلەمانی دانیمارک",
           "name_kmr": "Folketinget TV (Denmark)",
           "name_en": "Folketinget TV",
-          "aliases": ["Danish Parliament", "Folketinget"],
+          "aliases": [
+            "Danish Parliament",
+            "Folketinget"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "DK",
@@ -1459,7 +1573,9 @@
           "name_ckb": "کاناڵ مۆتۆر (نەرویج)",
           "name_kmr": "Canal Motor (Norway)",
           "name_en": "Canal Motor",
-          "aliases": ["Norway Motor"],
+          "aliases": [
+            "Norway Motor"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "NO",
@@ -1474,7 +1590,9 @@
           "name_ckb": "تایڤاس تیڤی ٧",
           "name_kmr": "Taivas TV7 (FI)",
           "name_en": "Taivas TV7",
-          "aliases": ["TV7 Finland"],
+          "aliases": [
+            "TV7 Finland"
+          ],
           "dialect": "multi",
           "category": "religious",
           "country": "FI",
@@ -1487,7 +1605,9 @@
           "name_ckb": "هیملێن تیڤی ٧",
           "name_kmr": "Himlen TV7 (SE/FI)",
           "name_en": "Himlen TV7",
-          "aliases": ["TV7 Sweden"],
+          "aliases": [
+            "TV7 Sweden"
+          ],
           "dialect": "multi",
           "category": "religious",
           "country": "FI",
@@ -1500,7 +1620,10 @@
           "name_ckb": "تی ڤی ساید+ (دانیمارک)",
           "name_kmr": "TV Syd+ (Denmark)",
           "name_en": "TV Syd+",
-          "aliases": ["TV SYD", "Denmark"],
+          "aliases": [
+            "TV SYD",
+            "Denmark"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DK",
@@ -1512,7 +1635,9 @@
           "name_ckb": "تی ڤی ٢ بۆرنهۆڵم (دانیمارک)",
           "name_kmr": "TV 2/Bornholm (Denmark)",
           "name_en": "TV 2/Bornholm",
-          "aliases": ["TV2 Bornholm"],
+          "aliases": [
+            "TV2 Bornholm"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DK",
@@ -1524,7 +1649,9 @@
           "name_ckb": "سوندسکاناڵێن (سوید)",
           "name_kmr": "Sundskanalen (Sweden)",
           "name_en": "Sundskanalen",
-          "aliases": ["Sweden"],
+          "aliases": [
+            "Sweden"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "SE",
@@ -1547,7 +1674,11 @@
           "name_ckb": "تاگێسشاو ٢٤ (ئەڵمانیا)",
           "name_kmr": "tagesschau24 (DE)",
           "name_en": "tagesschau24",
-          "aliases": ["ARD News", "Tagesschau", "Germany News"],
+          "aliases": [
+            "ARD News",
+            "Tagesschau",
+            "Germany News"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "DE",
@@ -1560,7 +1691,10 @@
           "name_ckb": "دەبلیو دی ئاڕ (ئەڵمانیا)",
           "name_kmr": "WDR Fernsehen (DE)",
           "name_en": "WDR Fernsehen",
-          "aliases": ["WDR", "ARD WDR"],
+          "aliases": [
+            "WDR",
+            "ARD WDR"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DE",
@@ -1575,7 +1709,10 @@
           "name_ckb": "زێت دی ئێف (ئەڵمانیا)",
           "name_kmr": "ZDF (DE)",
           "name_en": "ZDF",
-          "aliases": ["ZDF Germany", "ZDF HD"],
+          "aliases": [
+            "ZDF Germany",
+            "ZDF HD"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DE",
@@ -1588,7 +1725,10 @@
           "name_ckb": "بی ئێف ئێم تیڤی (فەرەنسا)",
           "name_kmr": "BFM TV (FR)",
           "name_en": "BFM TV",
-          "aliases": ["BFMTV", "France News"],
+          "aliases": [
+            "BFMTV",
+            "France News"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "FR",
@@ -1603,7 +1743,9 @@
           "name_ckb": "بی ئێف ئێم بزنس (فەرەنسا)",
           "name_kmr": "BFM Business (FR)",
           "name_en": "BFM Business",
-          "aliases": ["BFM"],
+          "aliases": [
+            "BFM"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "FR",
@@ -1616,7 +1758,9 @@
           "name_ckb": "فڕانس ٣",
           "name_kmr": "France 3",
           "name_en": "France 3",
-          "aliases": ["France3"],
+          "aliases": [
+            "France3"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FR",
@@ -1629,7 +1773,9 @@
           "name_ckb": "فڕانس ٤",
           "name_kmr": "France 4",
           "name_en": "France 4",
-          "aliases": ["France4"],
+          "aliases": [
+            "France4"
+          ],
           "dialect": "multi",
           "category": "kids",
           "country": "FR",
@@ -1642,7 +1788,10 @@
           "name_ckb": "تی ڤی ٥ مۆند ئەورووپا",
           "name_kmr": "TV5Monde Europe",
           "name_en": "TV5Monde Europe",
-          "aliases": ["TV5Monde", "TV5"],
+          "aliases": [
+            "TV5Monde",
+            "TV5"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "FR",
@@ -1655,7 +1804,9 @@
           "name_ckb": "تی ڤی ٥ مۆند ئینفۆ",
           "name_kmr": "TV5Monde Info",
           "name_en": "TV5Monde Info",
-          "aliases": ["TV5 Info"],
+          "aliases": [
+            "TV5 Info"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "FR",
@@ -1668,7 +1819,11 @@
           "name_ckb": "ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)",
           "name_kmr": "RTVE 24h (ES)",
           "name_en": "RTVE 24h",
-          "aliases": ["Canal 24 Horas", "24h Spain", "TVE 24h"],
+          "aliases": [
+            "Canal 24 Horas",
+            "24h Spain",
+            "TVE 24h"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "ES",
@@ -1681,7 +1836,10 @@
           "name_ckb": "تی ڤی ئی نێودەوڵەتی (ئیسپانیا)",
           "name_kmr": "TVE Internacional (ES)",
           "name_en": "TVE Internacional",
-          "aliases": ["RTVE Internacional", "TVE"],
+          "aliases": [
+            "RTVE Internacional",
+            "TVE"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "ES",
@@ -1694,7 +1852,10 @@
           "name_ckb": "ڕای ١ (ئیتاڵیا)",
           "name_kmr": "Rai 1 (IT)",
           "name_en": "Rai 1",
-          "aliases": ["RAI 1", "Italy"],
+          "aliases": [
+            "RAI 1",
+            "Italy"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "IT",
@@ -1707,7 +1868,9 @@
           "name_ckb": "ڕای نیوز ٢٤ (ئیتاڵیا)",
           "name_kmr": "Rai News 24 (IT)",
           "name_en": "Rai News 24",
-          "aliases": ["RAI News 24"],
+          "aliases": [
+            "RAI News 24"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "IT",
@@ -1720,7 +1883,10 @@
           "name_ckb": "ئاڕ تی پی ١ (پۆرتوگال)",
           "name_kmr": "RTP 1 (PT)",
           "name_en": "RTP 1",
-          "aliases": ["RTP1", "Portugal"],
+          "aliases": [
+            "RTP1",
+            "Portugal"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "PT",
@@ -1733,7 +1899,10 @@
           "name_ckb": "ئۆ ئاڕ ئێف ٣ (نەمسا)",
           "name_kmr": "ORF III (AT)",
           "name_en": "ORF III",
-          "aliases": ["ORF 3", "Austria"],
+          "aliases": [
+            "ORF 3",
+            "Austria"
+          ],
           "dialect": "multi",
           "category": "culture",
           "country": "AT",
@@ -1746,7 +1915,9 @@
           "name_ckb": "ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)",
           "name_kmr": "ORF Sport+ (AT)",
           "name_en": "ORF Sport+",
-          "aliases": ["ORF Sport"],
+          "aliases": [
+            "ORF Sport"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "AT",
@@ -1759,7 +1930,10 @@
           "name_ckb": "ئی تی ڤی (ئێستۆنیا)",
           "name_kmr": "ETV (Estonia)",
           "name_en": "ETV",
-          "aliases": ["ERR ETV", "Estonia"],
+          "aliases": [
+            "ERR ETV",
+            "Estonia"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "EE",
@@ -1772,7 +1946,9 @@
           "name_ckb": "ئی تی ڤی+ (ئێستۆنیا)",
           "name_kmr": "ETV+ (Estonia)",
           "name_en": "ETV+",
-          "aliases": ["ERR ETV+"],
+          "aliases": [
+            "ERR ETV+"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "EE",
@@ -1785,7 +1961,9 @@
           "name_ckb": "یورۆنیوز ئەڵمانی",
           "name_kmr": "Euronews Deutsch",
           "name_en": "Euronews German",
-          "aliases": ["Euronews DE"],
+          "aliases": [
+            "Euronews DE"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "DE",
@@ -1800,7 +1978,9 @@
           "name_ckb": "یورۆنیوز فەرەنسی",
           "name_kmr": "Euronews Français",
           "name_en": "Euronews French",
-          "aliases": ["Euronews FR"],
+          "aliases": [
+            "Euronews FR"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "FR",
@@ -1815,7 +1995,9 @@
           "name_ckb": "یورۆنیوز ئیسپانی",
           "name_kmr": "Euronews Español",
           "name_en": "Euronews Spanish",
-          "aliases": ["Euronews ES"],
+          "aliases": [
+            "Euronews ES"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "ES",
@@ -1830,7 +2012,9 @@
           "name_ckb": "یورۆنیوز ئیتاڵی",
           "name_kmr": "Euronews Italiano",
           "name_en": "Euronews Italian",
-          "aliases": ["Euronews IT"],
+          "aliases": [
+            "Euronews IT"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "IT",
@@ -1845,7 +2029,11 @@
           "name_ckb": "ئێن دی ئاڕ نێودەوڵەتی (ئەڵمانیا)",
           "name_kmr": "NDR International (DE)",
           "name_en": "NDR International",
-          "aliases": ["NDR", "ARD NDR", "Germany"],
+          "aliases": [
+            "NDR",
+            "ARD NDR",
+            "Germany"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "DE",
@@ -1857,7 +2045,9 @@
           "name_ckb": "دیلۆکس میوزیک (ئەڵمانیا)",
           "name_kmr": "DELUXE MUSIC (DE)",
           "name_en": "DELUXE MUSIC",
-          "aliases": ["Deluxe Music"],
+          "aliases": [
+            "Deluxe Music"
+          ],
           "dialect": "multi",
           "category": "music",
           "country": "DE",
@@ -1869,7 +2059,11 @@
           "name_ckb": "ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)",
           "name_kmr": "RTVE La 1 (ES)",
           "name_en": "RTVE La 1",
-          "aliases": ["La 1", "TVE La 1", "Spain"],
+          "aliases": [
+            "La 1",
+            "TVE La 1",
+            "Spain"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "ES",
@@ -1881,7 +2075,10 @@
           "name_ckb": "کەناڵ ٣/٢٤ (ئیسپانیا)",
           "name_kmr": "3/24 News (ES)",
           "name_en": "3/24 News",
-          "aliases": ["3Cat 324", "Catalonia News"],
+          "aliases": [
+            "3Cat 324",
+            "Catalonia News"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "ES",
@@ -1893,7 +2090,9 @@
           "name_ckb": "ئی تی بی ١ (ئیسپانیا)",
           "name_kmr": "ETB 1 (ES)",
           "name_en": "ETB 1",
-          "aliases": ["EITB 1"],
+          "aliases": [
+            "EITB 1"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "ES",
@@ -1905,7 +2104,9 @@
           "name_ckb": "ئی تی بی ٢ (ئیسپانیا)",
           "name_kmr": "ETB 2 (ES)",
           "name_en": "ETB 2",
-          "aliases": ["EITB 2"],
+          "aliases": [
+            "EITB 2"
+          ],
           "dialect": "multi",
           "category": "general",
           "country": "ES",
@@ -1928,7 +2129,10 @@
           "name_ckb": "ئەی بی سی نیوز لایڤ",
           "name_kmr": "ABC News Live",
           "name_en": "ABC News Live",
-          "aliases": ["ABC News", "ABC Live"],
+          "aliases": [
+            "ABC News",
+            "ABC Live"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -1948,7 +2152,10 @@
           "name_ckb": "سی بی ئێس نیوز ٢٤/٧",
           "name_kmr": "CBS News 24/7",
           "name_en": "CBS News 24/7",
-          "aliases": ["CBS News", "CBSN"],
+          "aliases": [
+            "CBS News",
+            "CBSN"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -1963,7 +2170,10 @@
           "name_ckb": "ئێن بی سی نیوز ناو",
           "name_kmr": "NBC News NOW",
           "name_en": "NBC News NOW",
-          "aliases": ["NBC News", "NBC"],
+          "aliases": [
+            "NBC News",
+            "NBC"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -1986,7 +2196,10 @@
           "name_ckb": "سی ئێن ئێن نێودەوڵەتی",
           "name_kmr": "CNN International",
           "name_en": "CNN International",
-          "aliases": ["CNN", "CNNI"],
+          "aliases": [
+            "CNN",
+            "CNNI"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2001,7 +2214,9 @@
           "name_ckb": "سی ئێن ئێن ئۆریجیناڵز",
           "name_kmr": "CNN Originals",
           "name_en": "CNN Originals",
-          "aliases": ["CNN Docs"],
+          "aliases": [
+            "CNN Docs"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "US",
@@ -2014,7 +2229,9 @@
           "name_ckb": "بلوومبێرگ تیڤی",
           "name_kmr": "Bloomberg TV",
           "name_en": "Bloomberg TV",
-          "aliases": ["Bloomberg"],
+          "aliases": [
+            "Bloomberg"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2036,7 +2253,9 @@
           "name_ckb": "بلوومبێرگ ئۆریجیناڵز",
           "name_kmr": "Bloomberg Originals",
           "name_en": "Bloomberg Originals",
-          "aliases": ["Bloomberg Quicktake"],
+          "aliases": [
+            "Bloomberg Quicktake"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "US",
@@ -2051,7 +2270,9 @@
           "name_ckb": "ڕۆیتەرز تیڤی",
           "name_kmr": "Reuters TV",
           "name_en": "Reuters TV",
-          "aliases": ["Reuters"],
+          "aliases": [
+            "Reuters"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2064,7 +2285,9 @@
           "name_ckb": "سکریپس نیوز",
           "name_kmr": "Scripps News",
           "name_en": "Scripps News",
-          "aliases": ["Newsy"],
+          "aliases": [
+            "Newsy"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2079,7 +2302,9 @@
           "name_ckb": "یاهوو فاینانس",
           "name_kmr": "Yahoo! Finance",
           "name_en": "Yahoo! Finance",
-          "aliases": ["Yahoo Finance"],
+          "aliases": [
+            "Yahoo Finance"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2094,7 +2319,9 @@
           "name_ckb": "چێدەر نیوز",
           "name_kmr": "Cheddar News",
           "name_en": "Cheddar News",
-          "aliases": ["Cheddar"],
+          "aliases": [
+            "Cheddar"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2107,7 +2334,10 @@
           "name_ckb": "لایڤ ناو لە فۆکسەوە",
           "name_kmr": "LiveNOW from FOX",
           "name_en": "LiveNOW from FOX",
-          "aliases": ["FOX LiveNOW", "LiveNOW"],
+          "aliases": [
+            "FOX LiveNOW",
+            "LiveNOW"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2120,7 +2350,10 @@
           "name_ckb": "ئەکیووێزەر ناو",
           "name_kmr": "AccuWeather NOW",
           "name_en": "AccuWeather NOW",
-          "aliases": ["AccuWeather", "Weather"],
+          "aliases": [
+            "AccuWeather",
+            "Weather"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2133,7 +2366,9 @@
           "name_ckb": "پی بی ئێس منداڵان",
           "name_kmr": "PBS Kids",
           "name_en": "PBS Kids",
-          "aliases": ["PBS Kids USA"],
+          "aliases": [
+            "PBS Kids USA"
+          ],
           "dialect": "multi",
           "category": "kids",
           "country": "US",
@@ -2148,7 +2383,9 @@
           "name_ckb": "کۆرت تیڤی",
           "name_kmr": "Court TV",
           "name_en": "Court TV",
-          "aliases": ["CourtTV"],
+          "aliases": [
+            "CourtTV"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "US",
@@ -2163,7 +2400,9 @@
           "name_ckb": "کلاسیک ئارتس",
           "name_kmr": "Classic Arts Showcase",
           "name_en": "Classic Arts Showcase",
-          "aliases": ["Classic Arts"],
+          "aliases": [
+            "Classic Arts"
+          ],
           "dialect": "multi",
           "category": "culture",
           "country": "US",
@@ -2176,7 +2415,10 @@
           "name_ckb": "کۆمێت (سای-فای)",
           "name_kmr": "Comet (Sci-Fi)",
           "name_en": "Comet",
-          "aliases": ["Comet TV", "Sci-Fi"],
+          "aliases": [
+            "Comet TV",
+            "Sci-Fi"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "US",
@@ -2189,7 +2431,9 @@
           "name_ckb": "چارج! (ئەکشن)",
           "name_kmr": "Charge! (Action)",
           "name_en": "Charge!",
-          "aliases": ["Charge TV"],
+          "aliases": [
+            "Charge TV"
+          ],
           "dialect": "multi",
           "category": "movies",
           "country": "US",
@@ -2202,7 +2446,9 @@
           "name_ckb": "فەیل ئارمی",
           "name_kmr": "FailArmy",
           "name_en": "FailArmy",
-          "aliases": ["Fail Army"],
+          "aliases": [
+            "Fail Army"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "US",
@@ -2217,7 +2463,9 @@
           "name_ckb": "کەناڵی بۆب ڕۆس",
           "name_kmr": "The Bob Ross Channel",
           "name_en": "The Bob Ross Channel",
-          "aliases": ["Bob Ross"],
+          "aliases": [
+            "Bob Ross"
+          ],
           "dialect": "multi",
           "category": "culture",
           "country": "US",
@@ -2229,7 +2477,10 @@
           "name_ckb": "بی ئین سپۆرتس ئێکسترا",
           "name_kmr": "beIN SPORTS XTRA",
           "name_en": "beIN SPORTS XTRA",
-          "aliases": ["beIN XTRA", "beIN Sports"],
+          "aliases": [
+            "beIN XTRA",
+            "beIN Sports"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "US",
@@ -2242,7 +2493,9 @@
           "name_ckb": "وێزەر نەیشن",
           "name_kmr": "WeatherNation",
           "name_en": "WeatherNation",
-          "aliases": ["US Weather"],
+          "aliases": [
+            "US Weather"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2254,7 +2507,10 @@
           "name_ckb": "درای بار کۆمیدی",
           "name_kmr": "Drybar Comedy",
           "name_en": "Drybar Comedy",
-          "aliases": ["Dry Bar Comedy", "Standup"],
+          "aliases": [
+            "Dry Bar Comedy",
+            "Standup"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "US",
@@ -2267,7 +2523,9 @@
           "name_ckb": "نیوزماکس تیڤی",
           "name_kmr": "Newsmax TV",
           "name_en": "Newsmax TV",
-          "aliases": ["Newsmax"],
+          "aliases": [
+            "Newsmax"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "US",
@@ -2290,7 +2548,12 @@
           "name_ckb": "بی بی سی نیوز",
           "name_kmr": "BBC News",
           "name_en": "BBC News",
-          "aliases": ["BBC", "BBC World", "BBC World News", "UK News"],
+          "aliases": [
+            "BBC",
+            "BBC World",
+            "BBC World News",
+            "UK News"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -2305,7 +2568,10 @@
           "name_ckb": "بی بی سی ئێرس (سروشت)",
           "name_kmr": "BBC Earth",
           "name_en": "BBC Earth",
-          "aliases": ["BBC Nature", "Earth"],
+          "aliases": [
+            "BBC Nature",
+            "Earth"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "GB",
@@ -2320,7 +2586,9 @@
           "name_ckb": "بی بی سی دراما",
           "name_kmr": "BBC Drama",
           "name_en": "BBC Drama",
-          "aliases": ["BBC Series"],
+          "aliases": [
+            "BBC Series"
+          ],
           "dialect": "multi",
           "category": "entertainment",
           "country": "GB",
@@ -2335,7 +2603,9 @@
           "name_ckb": "جی بی نیوز",
           "name_kmr": "GB News",
           "name_en": "GB News",
-          "aliases": ["GBNews"],
+          "aliases": [
+            "GBNews"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -2347,7 +2617,10 @@
           "name_ckb": "سی ئێن بی سی بەریتانیا",
           "name_kmr": "CNBC UK",
           "name_en": "CNBC UK",
-          "aliases": ["CNBC Europe", "CNBC"],
+          "aliases": [
+            "CNBC Europe",
+            "CNBC"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -2360,7 +2633,10 @@
           "name_ckb": "بلوومبێرگ ئەورووپا",
           "name_kmr": "Bloomberg TV Europe",
           "name_en": "Bloomberg TV Europe",
-          "aliases": ["Bloomberg UK", "Bloomberg Europe"],
+          "aliases": [
+            "Bloomberg UK",
+            "Bloomberg Europe"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -2373,7 +2649,9 @@
           "name_ckb": "تۆک تیڤی بەریتانیا",
           "name_kmr": "TalkTV",
           "name_en": "TalkTV",
-          "aliases": ["Talk TV"],
+          "aliases": [
+            "Talk TV"
+          ],
           "dialect": "multi",
           "category": "news",
           "country": "GB",
@@ -2386,7 +2664,10 @@
           "name_ckb": "تۆک سپۆرت",
           "name_kmr": "talkSPORT",
           "name_en": "talkSPORT",
-          "aliases": ["Talk Sport", "UK Football"],
+          "aliases": [
+            "Talk Sport",
+            "UK Football"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "GB",
@@ -2399,7 +2680,9 @@
           "name_ckb": "یورۆڤیژن سپۆرت",
           "name_kmr": "Eurovision Sport",
           "name_en": "Eurovision Sport",
-          "aliases": ["EBU Sport"],
+          "aliases": [
+            "EBU Sport"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "GB",
@@ -2412,7 +2695,10 @@
           "name_ckb": "فیفا پڵەس",
           "name_kmr": "FIFA+",
           "name_en": "FIFA+",
-          "aliases": ["FIFA Plus", "Football"],
+          "aliases": [
+            "FIFA Plus",
+            "Football"
+          ],
           "dialect": "multi",
           "category": "sports",
           "country": "GB",
@@ -2427,7 +2713,10 @@
           "name_ckb": "هیستۆری هیت",
           "name_kmr": "History Hit",
           "name_en": "History Hit",
-          "aliases": ["Timeline", "History"],
+          "aliases": [
+            "Timeline",
+            "History"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "GB",
@@ -2442,7 +2731,10 @@
           "name_ckb": "ڕیەڵ وایڵد (سروشت)",
           "name_kmr": "Real Wild",
           "name_en": "Real Wild",
-          "aliases": ["Wildlife", "Nature"],
+          "aliases": [
+            "Wildlife",
+            "Nature"
+          ],
           "dialect": "multi",
           "category": "documentary",
           "country": "GB",
@@ -2455,7 +2747,10 @@
           "name_ckb": "مستەر بین (کارتۆن)",
           "name_kmr": "Mr Bean Animated",
           "name_en": "Mr Bean Animated",
-          "aliases": ["Mr Bean", "Mr. Bean"],
+          "aliases": [
+            "Mr Bean",
+            "Mr. Bean"
+          ],
           "dialect": "multi",
           "category": "kids",
           "country": "GB",
@@ -2468,7 +2763,9 @@
           "name_ckb": "ناو ٧٠کان (میوزیک)",
           "name_kmr": "NOW 70s",
           "name_en": "NOW 70s",
-          "aliases": ["Now 70s Music"],
+          "aliases": [
+            "Now 70s Music"
+          ],
           "dialect": "multi",
           "category": "music",
           "country": "GB",
@@ -2481,7 +2778,9 @@
           "name_ckb": "ناو ٨٠کان (میوزیک)",
           "name_kmr": "NOW 80s",
           "name_en": "NOW 80s",
-          "aliases": ["Now 80s Music"],
+          "aliases": [
+            "Now 80s Music"
+          ],
           "dialect": "multi",
           "category": "music",
           "country": "GB",
@@ -2496,7 +2795,9 @@
           "name_ckb": "ناو ڕۆک (میوزیک)",
           "name_kmr": "NOW Rock",
           "name_en": "NOW Rock",
-          "aliases": ["Now Rock Music"],
+          "aliases": [
+            "Now Rock Music"
+          ],
           "dialect": "multi",
           "category": "music",
           "country": "GB",
@@ -2511,12 +2812,1999 @@
           "name_ckb": "پۆپ (منداڵان)",
           "name_kmr": "Pop Kids (UK)",
           "name_en": "Pop Kids",
-          "aliases": ["Pop UK", "Kids UK"],
+          "aliases": [
+            "Pop UK",
+            "Kids UK"
+          ],
           "dialect": "multi",
           "category": "kids",
           "country": "GB",
           "primary_hls": "https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8",
           "backup_hls": []
+        }
+      ]
+    },
+    {
+      "id": "canada_fta",
+      "name_ckb": "کەنەدا (CBC، CityNews، وەرزش و دۆکیومێنتاری)",
+      "name_kmr": "Kanada (CBC, CityNews, Werzîş û Belgefîlm)",
+      "name_en": "Canada Pack (CBC, CityNews, Sports & Docs)",
+      "description_ckb": "کەناڵە خۆڕاییەکانی کەنەدا بە ئینگلیزی و فەڕەنسی",
+      "description_kmr": "Qenalên belaş ên Kanadayê bi Îngilîzî û Fransî",
+      "description_en": "Free-to-air Canadian news, public TV, sports & docs",
+      "channels": [
+        {
+          "id": "CBCNewsNetwork.ca",
+          "name_ckb": "CBC News Network",
+          "name_kmr": "CBC News Network",
+          "name_en": "CBC News Network",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/SjTdhvJ.png"
+        },
+        {
+          "id": "CityNewsCalgary.ca",
+          "name_ckb": "CityNews Calgary",
+          "name_kmr": "CityNews Calgary",
+          "name_en": "CityNews Calgary",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+        },
+        {
+          "id": "CityNewsEdmonton.ca",
+          "name_ckb": "CityNews Edmonton",
+          "name_kmr": "CityNews Edmonton",
+          "name_en": "CityNews Edmonton",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/Video-2Mbps.m3u8",
+          "backup_hls": [],
+          "logo": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+        },
+        {
+          "id": "CityNewsToronto.ca",
+          "name_ckb": "CityNews Toronto",
+          "name_kmr": "CityNews Toronto",
+          "name_en": "CityNews Toronto",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+        },
+        {
+          "id": "CityNewsVancouver.ca",
+          "name_ckb": "CityNews Vancouver",
+          "name_kmr": "CityNews Vancouver",
+          "name_en": "CityNews Vancouver",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+        },
+        {
+          "id": "AzStarTV.ca",
+          "name_ckb": "Az Star TV",
+          "name_kmr": "Az Star TV",
+          "name_en": "Az Star TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CA",
+          "primary_hls": "https://live.livestreamtv.ca/azstar/ngrp:azstar/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/di3XX5L.png"
+        },
+        {
+          "id": "DeshiTV.ca",
+          "name_ckb": "Deshi TV",
+          "name_kmr": "Deshi TV",
+          "name_en": "Deshi TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CA",
+          "primary_hls": "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/PzqzgMm.png"
+        },
+        {
+          "id": "IciRadioCanadaTele.ca",
+          "name_ckb": "Ici Radio-Canada Tele",
+          "name_kmr": "Ici Radio-Canada Tele",
+          "name_en": "Ici Radio-Canada Tele",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CA",
+          "primary_hls": "https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ICI_Acadie_logo_2018.svg/960px-ICI_Acadie_logo_2018.svg.png"
+        },
+        {
+          "id": "PrimeAsiaTV.ca",
+          "name_ckb": "Prime Asia TV",
+          "name_kmr": "Prime Asia TV",
+          "name_en": "Prime Asia TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CA",
+          "primary_hls": "https://stream.ottlive.co.in/primeasia/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Prime_Asia_HD.png"
+        },
+        {
+          "id": "ApnaPunjabTV.ca",
+          "name_ckb": "Apna Punjab TV",
+          "name_kmr": "Apna Punjab TV",
+          "name_en": "Apna Punjab TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "CA",
+          "primary_hls": "https://plus.gigabitcdn.net/live-stream/apna-punjab-H3sE/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/IM4D8Wz.png"
+        },
+        {
+          "id": "EETTV.ca",
+          "name_ckb": "EET TV",
+          "name_kmr": "EET TV",
+          "name_en": "EET TV",
+          "dialect": "multi",
+          "category": "culture",
+          "country": "CA",
+          "primary_hls": "https://eu.streamjo.com/eetlive/eettv.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/rntSEDZ.png"
+        },
+        {
+          "id": "FightNetwork.ca",
+          "name_ckb": "Fight Network",
+          "name_kmr": "Fight Network",
+          "name_en": "Fight Network",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "CA",
+          "primary_hls": "https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/vlKPZHR.png"
+        },
+        {
+          "id": "GamePlus.ca",
+          "name_ckb": "Game+",
+          "name_kmr": "Game+",
+          "name_en": "Game+",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "CA",
+          "primary_hls": "https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Lj69WbR.png"
+        },
+        {
+          "id": "HamdardTV.ca",
+          "name_ckb": "Hamdard TV",
+          "name_kmr": "Hamdard TV",
+          "name_en": "Hamdard TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CA",
+          "primary_hls": "https://tv.hamdardtv.com/hamdard/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.ibb.co/JcD2xck/logo-hamda.png"
+        },
+        {
+          "id": "HyderTV.ca",
+          "name_ckb": "Hyder TV",
+          "name_kmr": "Hyder TV",
+          "name_en": "Hyder TV",
+          "dialect": "multi",
+          "category": "culture",
+          "country": "CA",
+          "primary_hls": "https://cdn.live247stream.com/hyder/tv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/reHjjRZ.png"
+        },
+        {
+          "id": "KnowledgeNetwork.ca",
+          "name_ckb": "Knowledge Network",
+          "name_kmr": "Knowledge Network",
+          "name_en": "Knowledge Network",
+          "dialect": "multi",
+          "category": "education",
+          "country": "CA",
+          "primary_hls": "https://d1wal6k3d7ssin.cloudfront.net/out/v1/ea91db0906c847a4931b46a9ec36e77b/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/VfofmZZ.png"
+        },
+        {
+          "id": "LovePets.ca",
+          "name_ckb": "Love Pets",
+          "name_kmr": "Love Pets",
+          "name_en": "Love Pets",
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "CA",
+          "primary_hls": "https://amg01576-blueskyeenterta-lovepetsemea-samsungse-ctamh.amagi.tv/playlist/amg01576-blueskyeenterta-lovepetsemea-samsungse/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://lovepetstv.com/wp-content/uploads/2022/12/LovePets_Logo_SecondaryColor.png"
+        },
+        {
+          "id": "MHZ.ca",
+          "name_ckb": "MHZ",
+          "name_kmr": "MHZ",
+          "name_en": "MHZ",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "CA",
+          "primary_hls": "https://mhz-samsung-linear-ca.samsung.wurl.tv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/a5fw83n.jpg"
+        },
+        {
+          "id": "MovieMusicbyStingray.ca",
+          "name_ckb": "Movie Music by Stingray",
+          "name_kmr": "Movie Music by Stingray",
+          "name_en": "Movie Music by Stingray",
+          "dialect": "multi",
+          "category": "music",
+          "country": "CA",
+          "primary_hls": "https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2CSpCdAxnLpqebMLZh6h7vMPk6LYpdqkVHA&s"
+        },
+        {
+          "id": "NatureTime.ca",
+          "name_ckb": "NatureTime",
+          "name_kmr": "NatureTime",
+          "name_en": "NatureTime",
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "CA",
+          "primary_hls": "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/72JmyjM.png"
+        }
+      ]
+    },
+    {
+      "id": "latam_fta",
+      "name_ckb": "ئەمریکای لاتین و کاریبی (BR, MX, AR, CL, CO, PE)",
+      "name_kmr": "Amerîkaya Latînî & Karîb (BR, MX, AR, CL, CO, PE)",
+      "name_en": "Latin America & Caribbean (BR, MX, AR, CL, CO, PE)",
+      "description_ckb": "هەواڵ و کەناڵە گشتییەکانی بەرازیل، مەکسیک، ئەرجەنتین و لاتین",
+      "description_kmr": "Nûçe û qenalên giştî yên Brezîlya, Meksîka, Arjantîn û Latînî",
+      "description_en": "Brazilian, Mexican, Argentine, Chilean, Colombian & Peruvian FTA",
+      "channels": [
+        {
+          "id": "TimesBrasil.br",
+          "name_ckb": "Times Brasil",
+          "name_kmr": "Times Brasil",
+          "name_en": "Times Brasil",
+          "dialect": "multi",
+          "category": "news",
+          "country": "BR",
+          "primary_hls": "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.ibb.co/yTZgcyQ/timesbr.jpg"
+        },
+        {
+          "id": "MilenioTelevision.mx",
+          "name_ckb": "Milenio Television",
+          "name_kmr": "Milenio Television",
+          "name_en": "Milenio Television",
+          "dialect": "multi",
+          "category": "news",
+          "country": "MX",
+          "primary_hls": "https://mdstrm.com/live-stream-playlist/610178c7db32a4112d994650.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/TG1T5Oh.png"
+        },
+        {
+          "id": "247CanaldeNoticias.ar",
+          "name_ckb": "24/7 Canal de Noticias",
+          "name_kmr": "24/7 Canal de Noticias",
+          "name_en": "24/7 Canal de Noticias",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AR",
+          "primary_hls": "https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/4hDCB1M.png"
+        },
+        {
+          "id": "ADNTV.cl",
+          "name_ckb": "ADN TV",
+          "name_kmr": "ADN TV",
+          "name_en": "ADN TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CL",
+          "primary_hls": "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/AVfTwNw.png"
+        },
+        {
+          "id": "Momento24.co",
+          "name_ckb": "Momento24",
+          "name_kmr": "Momento24",
+          "name_en": "Momento24",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CO",
+          "primary_hls": "https://backupmaxmedia.hvmultiplay.com/hls/stream2/momento24.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/kLy6w9e.jpeg"
+        },
+        {
+          "id": "Conecta2TV.pe",
+          "name_ckb": "Conecta2TV",
+          "name_kmr": "Conecta2TV",
+          "name_en": "Conecta2TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PE",
+          "primary_hls": "https://live.obslivestream.com/conecta2/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/cfHaLt2.png"
+        },
+        {
+          "id": "DesdeElSurTV.uy",
+          "name_ckb": "Desde El Sur TV",
+          "name_kmr": "Desde El Sur TV",
+          "name_en": "Desde El Sur TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "UY",
+          "primary_hls": "https://stmv.gmpro.top/surtv/surtv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/y3vNkEU.jpeg"
+        },
+        {
+          "id": "EcotelTV.ec",
+          "name_ckb": "Ecotel TV",
+          "name_kmr": "Ecotel TV",
+          "name_en": "Ecotel TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "EC",
+          "primary_hls": "https://ecoteltv.streamseguro.com:5443/LiveApp/streams/streaming.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/pVlZUSV.png"
+        },
+        {
+          "id": "AratuOn.br",
+          "name_ckb": "Aratu On",
+          "name_kmr": "Aratu On",
+          "name_en": "Aratu On",
+          "dialect": "multi",
+          "category": "news",
+          "country": "BR",
+          "primary_hls": "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Ht4jCab.png"
+        },
+        {
+          "id": "PSN.mx",
+          "name_ckb": "PSN",
+          "name_kmr": "PSN",
+          "name_en": "PSN",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "MX",
+          "primary_hls": "https://srspsn.live/live/livestream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/7i7GkSL.png"
+        },
+        {
+          "id": "Canal26.ar",
+          "name_ckb": "Canal 26",
+          "name_kmr": "Canal 26",
+          "name_en": "Canal 26",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AR",
+          "primary_hls": "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Canal_26_logo_%282022%29.svg/500px-Canal_26_logo_%282022%29.svg.png"
+        },
+        {
+          "id": "Contivision.cl",
+          "name_ckb": "Contivision",
+          "name_kmr": "Contivision",
+          "name_en": "Contivision",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CL",
+          "primary_hls": "https://unlimited6-cl.dps.live/cm/cm.smil/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Lz2OlKf.png"
+        },
+        {
+          "id": "Noticiero90Minutos.co",
+          "name_ckb": "Noticiero 90 Minutos",
+          "name_kmr": "Noticiero 90 Minutos",
+          "name_en": "Noticiero 90 Minutos",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CO",
+          "primary_hls": "https://play.cdn.enetres.net/621B146D29C541AFB1507809F038F471021/021/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ThaRRCN.png"
+        },
+        {
+          "id": "LatinaNoticias247.pe",
+          "name_ckb": "Latina Noticias 24/7",
+          "name_kmr": "Latina Noticias 24/7",
+          "name_en": "Latina Noticias 24/7",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PE",
+          "primary_hls": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://assets.rudo.video/assets/latina/live/logoApi_4b43aad719f5bbf7aa2813c2199e6e3e1755620584.png"
+        },
+        {
+          "id": "LaElegidaTelevision.uy",
+          "name_ckb": "La Elegida Television",
+          "name_kmr": "La Elegida Television",
+          "name_en": "La Elegida Television",
+          "dialect": "multi",
+          "category": "music",
+          "country": "UY",
+          "primary_hls": "https://stmv.gmpro.top/laelegidatv/laelegidatv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/zdrbjDc.png"
+        },
+        {
+          "id": "CanalSur.ec",
+          "name_ckb": "Canal Sur",
+          "name_kmr": "Canal Sur",
+          "name_en": "Canal Sur",
+          "dialect": "multi",
+          "category": "general",
+          "country": "EC",
+          "primary_hls": "https://canalsur.streamseguro.com/hls/canalsur-master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/LMoIpU2.jpg"
+        },
+        {
+          "id": "CNNBrasil.br",
+          "name_ckb": "CNN Brasil",
+          "name_kmr": "CNN Brasil",
+          "name_en": "CNN Brasil",
+          "dialect": "multi",
+          "category": "news",
+          "country": "BR",
+          "primary_hls": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/CNN_Brasil.svg/960px-CNN_Brasil.svg.png"
+        },
+        {
+          "id": "PSNCanal452.mx",
+          "name_ckb": "PSN Canal 45.2",
+          "name_kmr": "PSN Canal 45.2",
+          "name_en": "PSN Canal 45.2",
+          "dialect": "multi",
+          "category": "news",
+          "country": "MX",
+          "primary_hls": "https://srspsn2.live/live/livestream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/7i7GkSL.png"
+        },
+        {
+          "id": "MercurioNoticias.ar",
+          "name_ckb": "Mercurio Noticias",
+          "name_kmr": "Mercurio Noticias",
+          "name_en": "Mercurio Noticias",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AR",
+          "primary_hls": "https://videostream.shockmedia.com.ar/hls/mercuriotv/mercuriotv.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/sfd87LX.png"
+        },
+        {
+          "id": "ElPinguinoTV.cl",
+          "name_ckb": "El Pinguino TV",
+          "name_kmr": "El Pinguino TV",
+          "name_en": "El Pinguino TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CL",
+          "primary_hls": "https://redirector.dps.live/hls/pinguinotv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ikEs9b8.png"
+        }
+      ]
+    },
+    {
+      "id": "eastern_eu_fta",
+      "name_ckb": "ئەورووپای ڕۆژهەڵات و باڵکان (PL, RO, UA, GR, HU, CZ)",
+      "name_kmr": "Ewropaya Rojhilat & Balkan (PL, RO, UA, GR, HU, CZ)",
+      "name_en": "Eastern Europe & Balkans (PL, RO, UA, GR, HU, CZ)",
+      "description_ckb": "کەناڵە هەواڵی و گشتییەکانی پۆڵەندا، ڕۆمانیا، ئۆکراینا، یۆنان و باڵکان",
+      "description_kmr": "Qenalên Polonya, Romanya, Ûkrayna, Yewnanistan û Balkanan",
+      "description_en": "Polish, Romanian, Ukrainian, Greek, Hungarian, Czech & Balkan FTA",
+      "channels": [
+        {
+          "id": "Euronews.pl",
+          "name_ckb": "Euronews",
+          "name_kmr": "Euronews",
+          "name_en": "Euronews",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PL",
+          "primary_hls": "https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/bc84c3b7-6008-4ee3-8f6a-e4bb4365f082-width200-quality90.jpeg"
+        },
+        {
+          "id": "EuronewsRomania.ro",
+          "name_ckb": "Euronews Romania",
+          "name_kmr": "Euronews Romania",
+          "name_en": "Euronews Romania",
+          "dialect": "multi",
+          "category": "news",
+          "country": "RO",
+          "primary_hls": "https://hls02ns.antenaplay.ro/hls/euronews-ro-sd/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/jUOVUXt.png"
+        },
+        {
+          "id": "24Kanal.ua",
+          "name_ckb": "24 Kanal",
+          "name_kmr": "24 Kanal",
+          "name_en": "24 Kanal",
+          "dialect": "multi",
+          "category": "news",
+          "country": "UA",
+          "primary_hls": "https://cdn15.live-tv.cloud/ua_infinitas_tv/news24-abr/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://pbs.twimg.com/profile_images/1498285886714298374/EMSJzC-0_400x400.jpg"
+        },
+        {
+          "id": "AlertTV.gr",
+          "name_ckb": "Alert TV",
+          "name_kmr": "Alert TV",
+          "name_en": "Alert TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "GR",
+          "primary_hls": "https://itv.streams.ovh/ALEERT/ALEERT/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/xqa87lG.png"
+        },
+        {
+          "id": "HirTV.hu",
+          "name_ckb": "Hir TV",
+          "name_kmr": "Hir TV",
+          "name_en": "Hir TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "HU",
+          "primary_hls": "https://video11.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/xmIUDRN.png"
+        },
+        {
+          "id": "CurrentTimeTV.cz",
+          "name_ckb": "Current Time TV",
+          "name_kmr": "Current Time TV",
+          "name_en": "Current Time TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CZ",
+          "primary_hls": "https://rfe-ingest.akamaized.net/hls/live/2033043/tvmc05/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/hKo8ApU.png"
+        },
+        {
+          "id": "TVJadran.hr",
+          "name_ckb": "TV Jadran",
+          "name_kmr": "TV Jadran",
+          "name_en": "TV Jadran",
+          "dialect": "multi",
+          "category": "news",
+          "country": "HR",
+          "primary_hls": "https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/UWMHnOG.png"
+        },
+        {
+          "id": "NovosadskaTV.rs",
+          "name_ckb": "Novosadska TV",
+          "name_kmr": "Novosadska TV",
+          "name_en": "Novosadska TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "RS",
+          "primary_hls": "https://live.novosadska.tv/hls/mystream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/s0SCAeV.png"
+        },
+        {
+          "id": "MTR.sk",
+          "name_ckb": "MTR",
+          "name_kmr": "MTR",
+          "name_en": "MTR",
+          "dialect": "multi",
+          "category": "general",
+          "country": "SK",
+          "primary_hls": "https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://www.mtr.sk/img/logo-mtr-0.png"
+        },
+        {
+          "id": "TV1.bg",
+          "name_ckb": "TV 1",
+          "name_kmr": "TV 1",
+          "name_en": "TV 1",
+          "dialect": "multi",
+          "category": "general",
+          "country": "BG",
+          "primary_hls": "https://tv1.cloudcdn.bg/temp/livestream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/YLDp5u3.png"
+        },
+        {
+          "id": "LRTRadijas.lt",
+          "name_ckb": "LRT Radijas",
+          "name_kmr": "LRT Radijas",
+          "name_en": "LRT Radijas",
+          "dialect": "multi",
+          "category": "news",
+          "country": "LT",
+          "primary_hls": "https://stream-live.lrt.lt/radijas/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/gYoaqju.png"
+        },
+        {
+          "id": "Antena3Suceava.ro",
+          "name_ckb": "Antena 3 Suceava",
+          "name_kmr": "Antena 3 Suceava",
+          "name_en": "Antena 3 Suceava",
+          "dialect": "multi",
+          "category": "news",
+          "country": "RO",
+          "primary_hls": "https://livestream.a3sv.ro/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/6/65/Antena_3_Suceava_slogan.svg/revision/latest/scale-to-width-down/1000?cb=20240522203102"
+        },
+        {
+          "id": "AstraTV.gr",
+          "name_ckb": "Astra TV",
+          "name_kmr": "Astra TV",
+          "name_en": "Astra TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "GR",
+          "primary_hls": "https://server.gointernet.gr/live/livestream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/oYRPfZm.png"
+        },
+        {
+          "id": "16tvBudapest.hu",
+          "name_ckb": "16tv Budapest",
+          "name_kmr": "16tv Budapest",
+          "name_en": "16tv Budapest",
+          "dialect": "multi",
+          "category": "general",
+          "country": "HU",
+          "primary_hls": "https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/04fCzHl.png"
+        },
+        {
+          "id": "JC1.cz",
+          "name_ckb": "JC1",
+          "name_kmr": "JC1",
+          "name_en": "JC1",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CZ",
+          "primary_hls": "https://stream.jc1.cz/hls/jc1.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/AM8YtcV.png"
+        },
+        {
+          "id": "DiadoraTV.hr",
+          "name_ckb": "Diadora TV",
+          "name_kmr": "Diadora TV",
+          "name_en": "Diadora TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "HR",
+          "primary_hls": "https://diadoratv.stream/live/diadora/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/qZzsASl.png"
+        },
+        {
+          "id": "PannonTV.rs",
+          "name_ckb": "Pannon TV",
+          "name_kmr": "Pannon TV",
+          "name_en": "Pannon TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "RS",
+          "primary_hls": "https://stream.nmih.hu:4102/live.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/xQa2idL.png"
+        },
+        {
+          "id": "TVPanorama.sk",
+          "name_ckb": "TV Panorama",
+          "name_kmr": "TV Panorama",
+          "name_en": "TV Panorama",
+          "dialect": "multi",
+          "category": "general",
+          "country": "SK",
+          "primary_hls": "https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/0YtCG4Y.png"
+        },
+        {
+          "id": "Live7TV.bg",
+          "name_ckb": "Live 7 TV",
+          "name_kmr": "Live 7 TV",
+          "name_en": "Live 7 TV",
+          "dialect": "multi",
+          "category": "culture",
+          "country": "BG",
+          "primary_hls": "https://cdn-eu-west-prod-ingest-infra-dacast-com.akamaized.net/df7ffb5d-c132-47c2-9bf4-3adaa96fdf5a/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/1VIWMNy.png"
+        },
+        {
+          "id": "DelfiTV.lt",
+          "name_ckb": "Delfi TV",
+          "name_kmr": "Delfi TV",
+          "name_en": "Delfi TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "LT",
+          "primary_hls": "https://s1.dcdn.lt/live/televizija/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/IFoHP5M.png"
+        }
+      ]
+    },
+    {
+      "id": "east_asia_fta",
+      "name_ckb": "ڕۆژهەڵاتی ئاسیا (ژاپۆن، کۆریا، تایوان، هۆنگ کۆنگ)",
+      "name_kmr": "Asyaya Rojhilat (JP, KR, TW, HK, MN)",
+      "name_en": "East Asia Pack (Japan, Korea, Taiwan, Hong Kong)",
+      "description_ckb": "NHK، ئاریرانگ و کەناڵە خۆڕاییەکانی ژاپۆن و کۆریای باشوور و تایوان",
+      "description_kmr": "NHK, Arirang û qenalên Japonya, Koreya Başûr û Taywanê",
+      "description_en": "Japanese, South Korean, Taiwanese, Hong Kong & Mongolian FTA",
+      "channels": [
+        {
+          "id": "NHKWorldPremium.jp",
+          "name_ckb": "NHK World Premium",
+          "name_kmr": "NHK World Premium",
+          "name_en": "NHK World Premium",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "JP",
+          "primary_hls": "https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/4ESi2La.png"
+        },
+        {
+          "id": "ArirangTV.kr",
+          "name_ckb": "Arirang TV",
+          "name_kmr": "Arirang TV",
+          "name_en": "Arirang TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "KR",
+          "primary_hls": "https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Asu5pE9.png"
+        },
+        {
+          "id": "TaiwanIndigenousTV.tw",
+          "name_ckb": "Taiwan Indigenous TV",
+          "name_kmr": "Taiwan Indigenous TV",
+          "name_en": "Taiwan Indigenous TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TW",
+          "primary_hls": "https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/QqIdVqz.png"
+        },
+        {
+          "id": "NewsWorld.hk",
+          "name_ckb": "NewsWorld",
+          "name_kmr": "NewsWorld",
+          "name_en": "NewsWorld",
+          "dialect": "multi",
+          "category": "news",
+          "country": "HK",
+          "primary_hls": "https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://images-3.rakuten.tv/storage/global-live-channel/translation/artwork/e58c409f-711e-4690-98de-e92a88440011-width200-quality90.jpeg"
+        },
+        {
+          "id": "MNB.mn",
+          "name_ckb": "MNB",
+          "name_kmr": "MNB",
+          "name_en": "MNB",
+          "dialect": "multi",
+          "category": "general",
+          "country": "MN",
+          "primary_hls": "https://live.mnb.mn/hls/mnb.stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://www.mongolsat.mn/assets/img/channel/2.png"
+        },
+        {
+          "id": "Weathernews.jp",
+          "name_ckb": "Weathernews",
+          "name_kmr": "Weathernews",
+          "name_en": "Weathernews",
+          "dialect": "multi",
+          "category": "general",
+          "country": "JP",
+          "primary_hls": "https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/A8uRSTS.png"
+        },
+        {
+          "id": "KTV.kr",
+          "name_ckb": "KTV",
+          "name_kmr": "KTV",
+          "name_en": "KTV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "KR",
+          "primary_hls": "https://hlive.ktv.go.kr/live/klive_h.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.ibb.co/WkrLDJW/Screenshot-20230714-135036-removebg-preview.png"
+        },
+        {
+          "id": "PetClubTV.hk",
+          "name_ckb": "Pet Club TV",
+          "name_kmr": "Pet Club TV",
+          "name_en": "Pet Club TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "HK",
+          "primary_hls": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-petclub-samsungnz/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ykPNNwQ.png"
+        },
+        {
+          "id": "MNBWorld.mn",
+          "name_ckb": "MNB World",
+          "name_kmr": "MNB World",
+          "name_en": "MNB World",
+          "dialect": "multi",
+          "category": "general",
+          "country": "MN",
+          "primary_hls": "https://live.mnb.mn/hls/mnb_world.stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/PHlj84Q.png"
+        },
+        {
+          "id": "HLAJDTV.kr",
+          "name_ckb": "HLAJ-DTV",
+          "name_kmr": "HLAJ-DTV",
+          "name_en": "HLAJ-DTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KR",
+          "primary_hls": "https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/JM4rxGU.png"
+        },
+        {
+          "id": "Good2.tw",
+          "name_ckb": "Good 2",
+          "name_kmr": "Good 2",
+          "name_en": "Good 2",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TW",
+          "primary_hls": "https://live.streamingfast.net/osmflivech2.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/YxFRoft.png"
+        },
+        {
+          "id": "MNBSport.mn",
+          "name_ckb": "MNB Sport",
+          "name_kmr": "MNB Sport",
+          "name_en": "MNB Sport",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "MN",
+          "primary_hls": "https://live.mnb.mn/hls/mnb_sport.stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/z854PC3.png"
+        },
+        {
+          "id": "HLAODTV.kr",
+          "name_ckb": "HLAO-DTV",
+          "name_kmr": "HLAO-DTV",
+          "name_en": "HLAO-DTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KR",
+          "primary_hls": "https://mbccbp.coreit.co.kr/cj_live/myStream.sdp/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/uR0gScb.png"
+        },
+        {
+          "id": "GoodTV.tw",
+          "name_ckb": "Good TV",
+          "name_kmr": "Good TV",
+          "name_en": "Good TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TW",
+          "primary_hls": "https://live.streamingfast.net/osmflivech1.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/k28Kc3o.png"
+        },
+        {
+          "id": "MNBMongoliinMedee.mn",
+          "name_ckb": "MNB Mongoliin Medee",
+          "name_kmr": "MNB Mongoliin Medee",
+          "name_en": "MNB Mongoliin Medee",
+          "dialect": "multi",
+          "category": "general",
+          "country": "MN",
+          "primary_hls": "https://live.mnb.mn/hls/mn2.stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/KUvJzUD.png"
+        },
+        {
+          "id": "HLATDTV.kr",
+          "name_ckb": "HLAT-DTV",
+          "name_kmr": "HLAT-DTV",
+          "name_en": "HLAT-DTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KR",
+          "primary_hls": "https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/3VSuYsn.png"
+        },
+        {
+          "id": "WXTV.tw",
+          "name_ckb": "WXTV",
+          "name_kmr": "WXTV",
+          "name_en": "WXTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TW",
+          "primary_hls": "https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/s8tiTeb.png"
+        },
+        {
+          "id": "HLCGDTV.kr",
+          "name_ckb": "HLCG-DTV",
+          "name_kmr": "HLCG-DTV",
+          "name_en": "HLCG-DTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KR",
+          "primary_hls": "https://media.g1tv.co.kr/live/_definst_/tv.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ABdmZMc.png"
+        },
+        {
+          "id": "HLCQDTV.kr",
+          "name_ckb": "HLCQ-DTV",
+          "name_kmr": "HLCQ-DTV",
+          "name_en": "HLCQ-DTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KR",
+          "primary_hls": "https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/HCbvAiM.png"
+        }
+      ]
+    },
+    {
+      "id": "south_asia_fta",
+      "name_ckb": "باشووری ئاسیا (هیندستان، پاکستان، بەنگلادیش، نیپاڵ)",
+      "name_kmr": "Asyaya Başûr (IN, PK, BD, LK, NP)",
+      "name_en": "South Asia Pack (India, Pakistan, Bangladesh, Nepal)",
+      "description_ckb": "کەناڵە هەواڵی و گشتییەکانی هیندستان، پاکستان، بەنگلادیش و سریلانکا",
+      "description_kmr": "Qenalên Hindistan, Pakistan, Bengladeş, Srî Lanka û Nepalê",
+      "description_en": "Indian, Pakistani, Bangladeshi, Sri Lankan & Nepali FTA",
+      "channels": [
+        {
+          "id": "ABPAnanda.in",
+          "name_ckb": "ABP Ananda",
+          "name_kmr": "ABP Ananda",
+          "name_en": "ABP Ananda",
+          "dialect": "multi",
+          "category": "news",
+          "country": "IN",
+          "primary_hls": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://dtil.tmsimg.com/assets/s142518_ld_h15_aa.png?lock=720x540"
+        },
+        {
+          "id": "24NewsHD.pk",
+          "name_ckb": "24 News HD",
+          "name_kmr": "24 News HD",
+          "name_en": "24 News HD",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PK",
+          "primary_hls": "https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/IH6AaWm.jpeg"
+        },
+        {
+          "id": "GaziTV.bd",
+          "name_ckb": "Gazi TV",
+          "name_kmr": "Gazi TV",
+          "name_en": "Gazi TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "BD",
+          "primary_hls": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/2Lzhiq6.png"
+        },
+        {
+          "id": "TalentTV.lk",
+          "name_ckb": "Talent TV",
+          "name_kmr": "Talent TV",
+          "name_en": "Talent TV",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "LK",
+          "primary_hls": "https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://talenttv.lk/logo-footer.png"
+        },
+        {
+          "id": "TVTodayJanakpur.np",
+          "name_ckb": "TV Today Janakpur",
+          "name_kmr": "TV Today Janakpur",
+          "name_en": "TV Today Janakpur",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "NP",
+          "primary_hls": "https://tvtoday.rpmc.com.np/hls/bipashatech/1_2/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.ibb.co/Gf9VH1VN/TV-Today-Janakpur.png"
+        },
+        {
+          "id": "ABPAsmita.in",
+          "name_ckb": "ABP Asmita",
+          "name_kmr": "ABP Asmita",
+          "name_en": "ABP Asmita",
+          "dialect": "multi",
+          "category": "news",
+          "country": "IN",
+          "primary_hls": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/asmita-livetv/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://dtil.tmsimg.com/assets/s142519_ld_h15_aa.png?lock=720x540"
+        },
+        {
+          "id": "365News.pk",
+          "name_ckb": "365 News",
+          "name_kmr": "365 News",
+          "name_en": "365 News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PK",
+          "primary_hls": "https://cdn4.mjunoon.tv:8087/streamtest/140M/chunks.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/8I6PWof.png"
+        },
+        {
+          "id": "MyTV.bd",
+          "name_ckb": "My TV",
+          "name_kmr": "My TV",
+          "name_en": "My TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "BD",
+          "primary_hls": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/475qK5T.png"
+        },
+        {
+          "id": "HiruTV.lk",
+          "name_ckb": "Hiru TV",
+          "name_kmr": "Hiru TV",
+          "name_en": "Hiru TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "LK",
+          "primary_hls": "https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/M66UqPB.png"
+        },
+        {
+          "id": "CapitalTVHD.np",
+          "name_ckb": "Capital TV HD",
+          "name_kmr": "Capital TV HD",
+          "name_en": "Capital TV HD",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NP",
+          "primary_hls": "https://streaming.tvnepal.com:19360/capitaltv/720p.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/EICHpGd.png"
+        },
+        {
+          "id": "ABPGanga.in",
+          "name_ckb": "ABP Ganga",
+          "name_kmr": "ABP Ganga",
+          "name_en": "ABP Ganga",
+          "dialect": "multi",
+          "category": "news",
+          "country": "IN",
+          "primary_hls": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/ABP_Ganga.png"
+        },
+        {
+          "id": "CapitalTV.pk",
+          "name_ckb": "Capital TV",
+          "name_kmr": "Capital TV",
+          "name_en": "Capital TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PK",
+          "primary_hls": "https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/UxAE5O4.png"
+        },
+        {
+          "id": "RajdhaniTV.bd",
+          "name_ckb": "Rajdhani TV",
+          "name_kmr": "Rajdhani TV",
+          "name_en": "Rajdhani TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "BD",
+          "primary_hls": "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/MBm2gPz.jpeg"
+        },
+        {
+          "id": "KantipurTV.np",
+          "name_ckb": "Kantipur TV",
+          "name_kmr": "Kantipur TV",
+          "name_en": "Kantipur TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NP",
+          "primary_hls": "https://ktvhdsg.ekantipur.com:8443/high_quality_85840165/hd/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/HEVo2Gc.png"
+        },
+        {
+          "id": "ABPMajha.in",
+          "name_ckb": "ABP Majha",
+          "name_kmr": "ABP Majha",
+          "name_en": "ABP Majha",
+          "dialect": "multi",
+          "category": "news",
+          "country": "IN",
+          "primary_hls": "https://cdn.pishow.tv/ott/live/471/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://dtil.tmsimg.com/assets/s142521_ld_h15_aa.png?lock=720x540"
+        },
+        {
+          "id": "DunyaNews.pk",
+          "name_ckb": "Dunya News",
+          "name_kmr": "Dunya News",
+          "name_en": "Dunya News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PK",
+          "primary_hls": "https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/1PbtW0y.png"
+        },
+        {
+          "id": "AnandaTV.bd",
+          "name_ckb": "Ananda TV",
+          "name_kmr": "Ananda TV",
+          "name_en": "Ananda TV",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "BD",
+          "primary_hls": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/jkbo7Qe.png"
+        },
+        {
+          "id": "RayTVHD.np",
+          "name_ckb": "Ray TV HD",
+          "name_kmr": "Ray TV HD",
+          "name_en": "Ray TV HD",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "NP",
+          "primary_hls": "https://streaming.tvnepal.com:19360/raynewsdaily/480p.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.ibb.co/HpXHd5bQ/Ray-TV-HD.png"
+        },
+        {
+          "id": "ABPNews.in",
+          "name_ckb": "ABP News",
+          "name_kmr": "ABP News",
+          "name_en": "ABP News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "IN",
+          "primary_hls": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540"
+        }
+      ]
+    },
+    {
+      "id": "southeast_asia_fta",
+      "name_ckb": "باشووری ڕۆژهەڵاتی ئاسیا (SG, TH, ID, VN, PH, MY)",
+      "name_kmr": "Başûrrojhilatê Asyayê (SG, TH, ID, VN, PH, MY)",
+      "name_en": "Southeast Asia Pack (SG, TH, ID, VN, PH, MY)",
+      "description_ckb": "CNA سەنگاپوور، کەناڵە هەواڵی و منداڵانەکانی ئاسیای باشووری ڕۆژهەڵات",
+      "description_kmr": "CNA Sîngapûr û qenalên Tayland, Endonezya, Vîetnam, Fîlîpîn û Malezya",
+      "description_en": "Singapore CNA, Thai, Indonesian, Vietnamese, Philippine & Malaysian FTA",
+      "channels": [
+        {
+          "id": "CNAInternational.sg",
+          "name_ckb": "CNA International",
+          "name_kmr": "CNA International",
+          "name_en": "CNA International",
+          "dialect": "multi",
+          "category": "news",
+          "country": "SG",
+          "primary_hls": "https://mumt05.tangotv.in/87NeALx2CNA/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/xWglicB.png"
+        },
+        {
+          "id": "13SiamThai.th",
+          "name_ckb": "13 Siam Thai",
+          "name_kmr": "13 Siam Thai",
+          "name_en": "13 Siam Thai",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TH",
+          "primary_hls": "https://live.x2.co.th/live/13livetv-th.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/FvEp1S2.png"
+        },
+        {
+          "id": "BTV.id",
+          "name_ckb": "BTV",
+          "name_kmr": "BTV",
+          "name_en": "BTV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "ID",
+          "primary_hls": "https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/BTV_%28Indonesia%29_logo_%282025%29.svg/960px-BTV_%28Indonesia%29_logo_%282025%29.svg.png"
+        },
+        {
+          "id": "DongNaiTV1.vn",
+          "name_ckb": "Dong Nai TV 1",
+          "name_kmr": "Dong Nai TV 1",
+          "name_en": "Dong Nai TV 1",
+          "dialect": "multi",
+          "category": "news",
+          "country": "VN",
+          "primary_hls": "https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/oQyioVa.png"
+        },
+        {
+          "id": "AbanteNewsTV.ph",
+          "name_ckb": "Abante News TV",
+          "name_kmr": "Abante News TV",
+          "name_en": "Abante News TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PH",
+          "primary_hls": "https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/1h0XQlb.png"
+        },
+        {
+          "id": "MaahTV.my",
+          "name_ckb": "Maah TV",
+          "name_kmr": "Maah TV",
+          "name_en": "Maah TV",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "MY",
+          "primary_hls": "https://hls.maahtv.live/hls/stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/FkyueH6.png"
+        },
+        {
+          "id": "EACNewsTV.kh",
+          "name_ckb": "EAC News TV",
+          "name_kmr": "EAC News TV",
+          "name_en": "EAC News TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "KH",
+          "primary_hls": "https://live.eac-news.com/LiveApp/streams/eacnews.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/EuYhS9Z.png"
+        },
+        {
+          "id": "CNAOriginals.sg",
+          "name_ckb": "CNA Originals",
+          "name_kmr": "CNA Originals",
+          "name_en": "CNA Originals",
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "SG",
+          "primary_hls": "https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/hlFQTrB.png"
+        },
+        {
+          "id": "NationTV.th",
+          "name_ckb": "Nation TV",
+          "name_kmr": "Nation TV",
+          "name_en": "Nation TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TH",
+          "primary_hls": "https://live-us1.thaimomo.com/live-as/chNation-3/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/h3TY38F.png"
+        },
+        {
+          "id": "JambiTV.id",
+          "name_ckb": "Jambi TV",
+          "name_kmr": "Jambi TV",
+          "name_en": "Jambi TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "ID",
+          "primary_hls": "https://jambitv.globaldigitalcore.com/hls/sah5tu7Eiveepohyieyie3OoteL2anga.m3u8",
+          "backup_hls": [],
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/1/15/Jambi_TV.png"
+        },
+        {
+          "id": "AnGiangTV1.vn",
+          "name_ckb": "An Giang TV 1",
+          "name_kmr": "An Giang TV 1",
+          "name_en": "An Giang TV 1",
+          "dialect": "multi",
+          "category": "general",
+          "country": "VN",
+          "primary_hls": "https://luuchieu.truyenhinhso.vn/media/live/EC0F7C1B237EB60327827853/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/mgp6RAU.png"
+        },
+        {
+          "id": "BilyonaryoNewsChannel.ph",
+          "name_ckb": "Bilyonaryo News Channel",
+          "name_kmr": "Bilyonaryo News Channel",
+          "name_en": "Bilyonaryo News Channel",
+          "dialect": "multi",
+          "category": "news",
+          "country": "PH",
+          "primary_hls": "https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/iTH9Z0j.png"
+        },
+        {
+          "id": "UpinIpinChannel.my",
+          "name_ckb": "Upin & Ipin Channel",
+          "name_kmr": "Upin & Ipin Channel",
+          "name_en": "Upin & Ipin Channel",
+          "dialect": "multi",
+          "category": "kids",
+          "country": "MY",
+          "primary_hls": "https://ta-sg1.vidinfra.com/ta-sg1/68569c4d-0568-4933-83b2-f3b3bc32fe45/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://videocdn.bamboo-cloud.com/p/11261/sp/1126100/thumbnail/entry_id/0_bfi3ryy4/version/100002/width/800"
+        },
+        {
+          "id": "BayonTV.kh",
+          "name_ckb": "Bayon TV",
+          "name_kmr": "Bayon TV",
+          "name_en": "Bayon TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KH",
+          "primary_hls": "https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Gry2KEN.jpg"
+        },
+        {
+          "id": "KCM.sg",
+          "name_ckb": "KCM",
+          "name_kmr": "KCM",
+          "name_en": "KCM",
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SG",
+          "primary_hls": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://img1.wsimg.com/isteam/ip/31e9f2fb-aa91-4437-b7ce-f34ad0f7e457/blob-c09ea31.png"
+        },
+        {
+          "id": "TopNews.th",
+          "name_ckb": "Top News",
+          "name_kmr": "Top News",
+          "name_en": "Top News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TH",
+          "primary_hls": "https://live.topnews.co.th/hls/topnews_a_720.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/tRFnV9M.png"
+        },
+        {
+          "id": "JogjaTV.id",
+          "name_ckb": "Jogja TV",
+          "name_kmr": "Jogja TV",
+          "name_en": "Jogja TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "ID",
+          "primary_hls": "https://stream.jogjatv.co.id/jtvlive/stream/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/4/40/Jogjatvnew.png"
+        },
+        {
+          "id": "DaNangTV1.vn",
+          "name_ckb": "Da Nang TV 1",
+          "name_kmr": "Da Nang TV 1",
+          "name_en": "Da Nang TV 1",
+          "dialect": "multi",
+          "category": "general",
+          "country": "VN",
+          "primary_hls": "https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/EOMuO1z.png"
+        },
+        {
+          "id": "CLTV36.ph",
+          "name_ckb": "CLTV 36",
+          "name_kmr": "CLTV 36",
+          "name_en": "CLTV 36",
+          "dialect": "multi",
+          "category": "general",
+          "country": "PH",
+          "primary_hls": "https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/2fGhl7q.png"
+        },
+        {
+          "id": "MSJTV.kh",
+          "name_ckb": "MSJ TV",
+          "name_kmr": "MSJ TV",
+          "name_en": "MSJ TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "KH",
+          "primary_hls": "https://live.msjtv.com/live/streams/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/TilslGU.png"
+        }
+      ]
+    },
+    {
+      "id": "africa_fta",
+      "name_ckb": "ئەفریقا (باشووری ئەفریقا، مەغریب، جەزائیر، نێجیریا، غانا)",
+      "name_kmr": "Afrîka (ZA, MA, DZ, TN, NG, GH, CM, UG)",
+      "name_en": "Africa Pack (South Africa, Maghreb, Nigeria, Ghana)",
+      "description_ckb": "SABC News، Medi1TV، AL24 و کەناڵە خۆڕاییەکانی کیشوەری ئەفریقا",
+      "description_kmr": "SABC News, Medi1TV, AL24 û qenalên belaş ên Afrîkayê",
+      "description_en": "South African, North African/Maghreb, West & East African FTA",
+      "channels": [
+        {
+          "id": "LN24SA.za",
+          "name_ckb": "LN24SA",
+          "name_kmr": "LN24SA",
+          "name_en": "LN24SA",
+          "dialect": "multi",
+          "category": "news",
+          "country": "ZA",
+          "primary_hls": "https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Hg5YTwu.png"
+        },
+        {
+          "id": "GalaxyTV.ng",
+          "name_ckb": "Galaxy TV",
+          "name_kmr": "Galaxy TV",
+          "name_en": "Galaxy TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "NG",
+          "primary_hls": "https://www.galaxytvonline.com/hls/flip/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/BV0JuyX.png"
+        },
+        {
+          "id": "LixdofTV.gh",
+          "name_ckb": "Lixdof TV",
+          "name_kmr": "Lixdof TV",
+          "name_en": "Lixdof TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "GH",
+          "primary_hls": "https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Lixdof%20TV.jpeg"
+        },
+        {
+          "id": "Medi1TVAfrique.ma",
+          "name_ckb": "Medi1TV Afrique",
+          "name_kmr": "Medi1TV Afrique",
+          "name_en": "Medi1TV Afrique",
+          "dialect": "multi",
+          "category": "news",
+          "country": "MA",
+          "primary_hls": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/a20DHnj.png"
+        },
+        {
+          "id": "AL24News.dz",
+          "name_ckb": "AL24 News",
+          "name_kmr": "AL24 News",
+          "name_en": "AL24 News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "DZ",
+          "primary_hls": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/vyVEXYL.png"
+        },
+        {
+          "id": "ElyssaTV.tn",
+          "name_ckb": "Elyssa TV",
+          "name_kmr": "Elyssa TV",
+          "name_en": "Elyssa TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "TN",
+          "primary_hls": "https://tv.elyssatv.com/live/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://tv.elyssatv.com/logo.png"
+        },
+        {
+          "id": "NTV.ci",
+          "name_ckb": "NTV",
+          "name_kmr": "NTV",
+          "name_en": "NTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "CI",
+          "primary_hls": "https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/qqLXdHz.png"
+        },
+        {
+          "id": "KBSTV.ug",
+          "name_ckb": "KBS TV",
+          "name_kmr": "KBS TV",
+          "name_en": "KBS TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "UG",
+          "primary_hls": "https://kbstv.co.ug/live/abr/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/yOBbuCg.png"
+        },
+        {
+          "id": "BalafonTV.cm",
+          "name_ckb": "Balafon TV",
+          "name_kmr": "Balafon TV",
+          "name_en": "Balafon TV",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CM",
+          "primary_hls": "https://broadcasting-channels.com:9044/hls/test.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/EqOzhYw.png"
+        },
+        {
+          "id": "SABCLehae.za",
+          "name_ckb": "SABC Lehae",
+          "name_kmr": "SABC Lehae",
+          "name_en": "SABC Lehae",
+          "dialect": "multi",
+          "category": "news",
+          "country": "ZA",
+          "primary_hls": "https://sabctretalh.cdn.mangomolo.com/lehae/smil:lehae.stream.smil/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/YhdnZHH.png"
+        },
+        {
+          "id": "LN247.ng",
+          "name_ckb": "LN247",
+          "name_kmr": "LN247",
+          "name_en": "LN247",
+          "dialect": "multi",
+          "category": "news",
+          "country": "NG",
+          "primary_hls": "https://vcpout-lw-wdc-01-sp.ceflixcdn.com/ln247/stream6/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/s6PUehQ.jpg"
+        },
+        {
+          "id": "TV3.gh",
+          "name_ckb": "TV3",
+          "name_kmr": "TV3",
+          "name_en": "TV3",
+          "dialect": "multi",
+          "category": "general",
+          "country": "GH",
+          "primary_hls": "https://cdn.adesaplus.com/TV3/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/8t967Hq.png"
+        },
+        {
+          "id": "Medi1TVArabic.ma",
+          "name_ckb": "Medi1TV Arabic",
+          "name_kmr": "Medi1TV Arabic",
+          "name_en": "Medi1TV Arabic",
+          "dialect": "multi",
+          "category": "news",
+          "country": "MA",
+          "primary_hls": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/3YsZPY6.jpeg"
+        },
+        {
+          "id": "TV2.dz",
+          "name_ckb": "TV2",
+          "name_kmr": "TV2",
+          "name_en": "TV2",
+          "dialect": "multi",
+          "category": "general",
+          "country": "DZ",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/canal_algerie/live.livx/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/VEb631f.png"
+        },
+        {
+          "id": "ElWatania1.tn",
+          "name_ckb": "El Watania 1",
+          "name_kmr": "El Watania 1",
+          "name_en": "El Watania 1",
+          "dialect": "multi",
+          "category": "general",
+          "country": "TN",
+          "primary_hls": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/gNr2V14.png"
+        },
+        {
+          "id": "7Info.ci",
+          "name_ckb": "7 Info",
+          "name_kmr": "7 Info",
+          "name_en": "7 Info",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CI",
+          "primary_hls": "https://video1.getstreamhosting.com:1936/8042/8042/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/jcl1nNR.png"
+        },
+        {
+          "id": "CRTVNews.cm",
+          "name_ckb": "CRTV News",
+          "name_kmr": "CRTV News",
+          "name_en": "CRTV News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "CM",
+          "primary_hls": "https://live1.acangroup.org:1929/publiclive/crtv_news/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/5CshVf9.png"
+        },
+        {
+          "id": "SABCNews.za",
+          "name_ckb": "SABC News",
+          "name_kmr": "SABC News",
+          "name_en": "SABC News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "ZA",
+          "primary_hls": "https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/liLta8j.png"
+        },
+        {
+          "id": "NewsCentral.ng",
+          "name_ckb": "News Central",
+          "name_kmr": "News Central",
+          "name_en": "News Central",
+          "dialect": "multi",
+          "category": "news",
+          "country": "NG",
+          "primary_hls": "https://wf.newscentral.ng:8443/hls/stream.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/qvCgI8N.png"
+        },
+        {
+          "id": "Medi1TVMaghreb.ma",
+          "name_ckb": "Medi1TV Maghreb",
+          "name_kmr": "Medi1TV Maghreb",
+          "name_en": "Medi1TV Maghreb",
+          "dialect": "multi",
+          "category": "news",
+          "country": "MA",
+          "primary_hls": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/F5OFQsp.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "oceania_fta",
+      "name_ckb": "ئۆقیانووسیا (ئوسترالیا و نیوزیلاند)",
+      "name_kmr": "Okyanûsya (Awistralya & Zelandaya Nû)",
+      "name_en": "Oceania Pack (Australia & New Zealand)",
+      "description_ckb": "ABC ئوسترالیا، Sky News، Fox Sports News و کەناڵەکانی نیوزیلاند",
+      "description_kmr": "ABC Awistralya, Sky News, Fox Sports News û qenalên Zelandaya Nû",
+      "description_en": "Australian ABC, Sky News, Fox Sports News & New Zealand FTA",
+      "channels": [
+        {
+          "id": "FoxSportsNews.au",
+          "name_ckb": "Fox Sports News",
+          "name_kmr": "Fox Sports News",
+          "name_en": "Fox Sports News",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/FhMQrJk.png"
+        },
+        {
+          "id": "JuiceTV.nz",
+          "name_ckb": "Juice TV",
+          "name_kmr": "Juice TV",
+          "name_en": "Juice TV",
+          "dialect": "multi",
+          "category": "music",
+          "country": "NZ",
+          "primary_hls": "https://ptvlive.kordia.net.nz/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/WaaaW0w.png"
+        },
+        {
+          "id": "News24.au",
+          "name_ckb": "News24",
+          "name_kmr": "News24",
+          "name_en": "News24",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+          "backup_hls": [],
+          "logo": "https://cf-images.ap-southeast-2.prod.boltdns.net/v1/static/5647924203001/8e3eba6d-3ed7-4687-8793-ce06bebb0f37/4f567b79-c56c-426c-91c3-0b277e41879e/1920x1080/match/image.jpg"
+        },
+        {
+          "id": "HGTV.nz",
+          "name_ckb": "HGTV",
+          "name_kmr": "HGTV",
+          "name_en": "HGTV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NZ",
+          "primary_hls": "https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HGTV_US_Logo_2015.svg/960px-HGTV_US_Logo_2015.svg.png"
+        },
+        {
+          "id": "News24World.au",
+          "name_ckb": "News24 World",
+          "name_kmr": "News24 World",
+          "name_en": "News24 World",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/mzc1nJS.png"
+        },
+        {
+          "id": "TeReo.nz",
+          "name_ckb": "Te Reo",
+          "name_kmr": "Te Reo",
+          "name_en": "Te Reo",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NZ",
+          "primary_hls": "https://i.mjh.nz/.r/te-reo.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/3CNvYUN.png"
+        },
+        {
+          "id": "SkyNewsExtra1.au",
+          "name_ckb": "Sky News Extra 1",
+          "name_kmr": "Sky News Extra 1",
+          "name_en": "Sky News Extra 1",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ZsPb8nL.png"
+        },
+        {
+          "id": "WairarapaTV.nz",
+          "name_ckb": "Wairarapa TV",
+          "name_kmr": "Wairarapa TV",
+          "name_en": "Wairarapa TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NZ",
+          "primary_hls": "https://stream.wairarapatv.co.nz/Broadband_High/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/xm4KBwE.png"
+        },
+        {
+          "id": "SkyNewsExtra2.au",
+          "name_ckb": "Sky News Extra 2",
+          "name_kmr": "Sky News Extra 2",
+          "name_en": "Sky News Extra 2",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live.akamaized.net/hls/live/2002690/skynewsau-extra2/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ZsPb8nL.png"
+        },
+        {
+          "id": "WhakaataMaori.nz",
+          "name_ckb": "Whakaata Maori",
+          "name_kmr": "Whakaata Maori",
+          "name_en": "Whakaata Maori",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NZ",
+          "primary_hls": "https://i.mjh.nz/.r/maori-tv.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/oT3PrHZ.png"
+        },
+        {
+          "id": "SkyNewsExtra3.au",
+          "name_ckb": "Sky News Extra 3",
+          "name_kmr": "Sky News Extra 3",
+          "name_en": "Sky News Extra 3",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://skynewsau-live.akamaized.net/hls/live/2002691/skynewsau-extra3/master.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/ZsPb8nL.png"
+        },
+        {
+          "id": "Firstlight.nz",
+          "name_ckb": "Firstlight",
+          "name_kmr": "Firstlight",
+          "name_en": "Firstlight",
+          "dialect": "multi",
+          "category": "general",
+          "country": "NZ",
+          "primary_hls": "https://uni01rtmp.tulix.tv/firstlight/firstlight.smil/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/gtDROeT.png"
+        },
+        {
+          "id": "tickerNews.au",
+          "name_ckb": "ticker News",
+          "name_kmr": "ticker News",
+          "name_en": "ticker News",
+          "dialect": "multi",
+          "category": "news",
+          "country": "AU",
+          "primary_hls": "https://live-hls-7agy.livepush.io/live_abr_cdn/nsitWAl1pTZtwca/emnmZbKZcO8RfwJR/index.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/z7M0QxV.png"
+        },
+        {
+          "id": "ABCTV.au",
+          "name_ckb": "ABC TV",
+          "name_kmr": "ABC TV",
+          "name_en": "ABC TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "AU",
+          "primary_hls": "https://c.mjh.nz/abc-act.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/DPVQSjM.png"
+        },
+        {
+          "id": "JonmoBhumiTV.au",
+          "name_ckb": "JonmoBhumi TV",
+          "name_kmr": "JonmoBhumi TV",
+          "name_en": "JonmoBhumi TV",
+          "dialect": "multi",
+          "category": "general",
+          "country": "AU",
+          "primary_hls": "https://jtvs.ncare.live/Gznr84Woj7UEye3OPVeWq2ForboWAgdV/jonmobhumitv.stream/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/2snahLk.png"
+        },
+        {
+          "id": "ABCEntertains.au",
+          "name_ckb": "ABC Entertains",
+          "name_kmr": "ABC Entertains",
+          "name_en": "ABC Entertains",
+          "dialect": "multi",
+          "category": "education",
+          "country": "AU",
+          "primary_hls": "https://c.mjh.nz/abc-me.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/ABC_Entertains_logo.svg/960px-ABC_Entertains_logo.svg.png"
+        },
+        {
+          "id": "ABCKids.au",
+          "name_ckb": "ABC Kids",
+          "name_kmr": "ABC Kids",
+          "name_en": "ABC Kids",
+          "dialect": "multi",
+          "category": "kids",
+          "country": "AU",
+          "primary_hls": "https://c.mjh.nz/abc-kids.m3u8",
+          "backup_hls": [],
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/29/ABC_Kids_%282020%29.svg/revision/latest/scale-to-width-down/512"
+        },
+        {
+          "id": "ABCTVPlus.au",
+          "name_ckb": "ABC TV Plus",
+          "name_kmr": "ABC TV Plus",
+          "name_en": "ABC TV Plus",
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "AU",
+          "primary_hls": "https://c.mjh.nz/abc-tv-plus.m3u8",
+          "backup_hls": [],
+          "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0f/ABC_TV_Plus_logo_2021.svg/500px-ABC_TV_Plus_logo_2021.svg.png"
+        },
+        {
+          "id": "CricketGold.au",
+          "name_ckb": "Cricket Gold",
+          "name_kmr": "Cricket Gold",
+          "name_en": "Cricket Gold",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "AU",
+          "primary_hls": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8",
+          "backup_hls": [],
+          "logo": "https://resources.cricket-australia.pulselive.com/cricket-australia/photo/2025/07/25/836eddae-4329-4542-ad17-dcd37e9d951a/Cricket-Gold-1920x1080_noBG.png"
+        },
+        {
+          "id": "SkyRacing1.au",
+          "name_ckb": "Sky Racing 1",
+          "name_kmr": "Sky Racing 1",
+          "name_en": "Sky Racing 1",
+          "dialect": "multi",
+          "category": "sports",
+          "country": "AU",
+          "primary_hls": "https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8",
+          "backup_hls": [],
+          "logo": "https://i.imgur.com/Hf0EiaW.png"
         }
       ]
     }

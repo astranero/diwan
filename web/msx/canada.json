@@ -1,0 +1,153 @@
+{
+  "type": "pages",
+  "headline": "Canada · کەنەدا",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "CBC News Network",
+      "playerLabel": "CBC News Network",
+      "label": "NEWS · MULTI",
+      "action": "video:https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8",
+      "image": "https://i.imgur.com/SjTdhvJ.png"
+    },
+    {
+      "title": "CityNews Calgary",
+      "playerLabel": "CityNews Calgary",
+      "label": "NEWS · MULTI",
+      "action": "video:https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8",
+      "image": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+    },
+    {
+      "title": "CityNews Edmonton",
+      "playerLabel": "CityNews Edmonton",
+      "label": "NEWS · MULTI",
+      "action": "video:https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/Video-2Mbps.m3u8",
+      "image": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+    },
+    {
+      "title": "CityNews Toronto",
+      "playerLabel": "CityNews Toronto",
+      "label": "NEWS · MULTI",
+      "action": "video:https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8",
+      "image": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+    },
+    {
+      "title": "CityNews Vancouver",
+      "playerLabel": "CityNews Vancouver",
+      "label": "NEWS · MULTI",
+      "action": "video:https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8",
+      "image": "https://m.media-amazon.com/images/I/51Icdznow+L.png"
+    },
+    {
+      "title": "Az Star TV",
+      "playerLabel": "Az Star TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://live.livestreamtv.ca/azstar/ngrp:azstar/playlist.m3u8",
+      "image": "https://i.imgur.com/di3XX5L.png"
+    },
+    {
+      "title": "Deshi TV",
+      "playerLabel": "Deshi TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
+      "image": "https://i.imgur.com/PzqzgMm.png"
+    },
+    {
+      "title": "Ici Radio-Canada Tele",
+      "playerLabel": "Ici Radio-Canada Tele",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ICI_Acadie_logo_2018.svg/960px-ICI_Acadie_logo_2018.svg.png"
+    },
+    {
+      "title": "Prime Asia TV",
+      "playerLabel": "Prime Asia TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://stream.ottlive.co.in/primeasia/index.m3u8",
+      "image": "https://jiotvimages.cdn.jio.com/dare_images/images/Prime_Asia_HD.png"
+    },
+    {
+      "title": "Apna Punjab TV",
+      "playerLabel": "Apna Punjab TV",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://plus.gigabitcdn.net/live-stream/apna-punjab-H3sE/playlist.m3u8",
+      "image": "https://i.imgur.com/IM4D8Wz.png"
+    },
+    {
+      "title": "EET TV",
+      "playerLabel": "EET TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://eu.streamjo.com/eetlive/eettv.m3u8",
+      "image": "https://i.imgur.com/rntSEDZ.png"
+    },
+    {
+      "title": "Fight Network",
+      "playerLabel": "Fight Network",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8",
+      "image": "https://i.imgur.com/vlKPZHR.png"
+    },
+    {
+      "title": "Game+",
+      "playerLabel": "Game+",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8",
+      "image": "https://i.imgur.com/Lj69WbR.png"
+    },
+    {
+      "title": "Hamdard TV",
+      "playerLabel": "Hamdard TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tv.hamdardtv.com/hamdard/index.m3u8",
+      "image": "https://i.ibb.co/JcD2xck/logo-hamda.png"
+    },
+    {
+      "title": "Hyder TV",
+      "playerLabel": "Hyder TV",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://cdn.live247stream.com/hyder/tv/playlist.m3u8",
+      "image": "https://i.imgur.com/reHjjRZ.png"
+    },
+    {
+      "title": "Knowledge Network",
+      "playerLabel": "Knowledge Network",
+      "label": "EDUCATION · MULTI",
+      "action": "video:https://d1wal6k3d7ssin.cloudfront.net/out/v1/ea91db0906c847a4931b46a9ec36e77b/index.m3u8",
+      "image": "https://i.imgur.com/VfofmZZ.png"
+    },
+    {
+      "title": "Love Pets",
+      "playerLabel": "Love Pets",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://amg01576-blueskyeenterta-lovepetsemea-samsungse-ctamh.amagi.tv/playlist/amg01576-blueskyeenterta-lovepetsemea-samsungse/playlist.m3u8",
+      "image": "https://lovepetstv.com/wp-content/uploads/2022/12/LovePets_Logo_SecondaryColor.png"
+    },
+    {
+      "title": "MHZ",
+      "playerLabel": "MHZ",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://mhz-samsung-linear-ca.samsung.wurl.tv/playlist.m3u8",
+      "image": "https://i.imgur.com/a5fw83n.jpg"
+    },
+    {
+      "title": "Movie Music by Stingray",
+      "playerLabel": "Movie Music by Stingray",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2CSpCdAxnLpqebMLZh6h7vMPk6LYpdqkVHA&s"
+    },
+    {
+      "title": "NatureTime",
+      "playerLabel": "NatureTime",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8",
+      "image": "https://i.imgur.com/72JmyjM.png"
+    }
+  ]
+}

@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/kurdish.m3u dist/kurdish-youtube.m3u dist/kurdish-plus-free-packs.m3u dist/catalog.json dist/starter-packs.json dist/epg.xml dist/epg.xml.gz web/data/ web/msx/
+          git add dist/kurdish.m3u dist/kurdish-youtube.m3u dist/kurdish-plus-free-packs.m3u dist/catalog.json dist/starter-packs.json dist/world-index.json dist/epg.xml dist/epg.xml.gz web/data/ web/msx/
           if git diff --cached --quiet; then
             echo "No catalog or EPG changes detected."
             exit 0

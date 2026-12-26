@@ -1,0 +1,153 @@
+{
+  "type": "pages",
+  "headline": "Africa · ئەفریقا",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "LN24SA",
+      "playerLabel": "LN24SA",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8",
+      "image": "https://i.imgur.com/Hg5YTwu.png"
+    },
+    {
+      "title": "Galaxy TV",
+      "playerLabel": "Galaxy TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://www.galaxytvonline.com/hls/flip/master.m3u8",
+      "image": "https://i.imgur.com/BV0JuyX.png"
+    },
+    {
+      "title": "Lixdof TV",
+      "playerLabel": "Lixdof TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8",
+      "image": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Lixdof%20TV.jpeg"
+    },
+    {
+      "title": "Medi1TV Afrique",
+      "playerLabel": "Medi1TV Afrique",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8",
+      "image": "https://i.imgur.com/a20DHnj.png"
+    },
+    {
+      "title": "AL24 News",
+      "playerLabel": "AL24 News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+      "image": "https://i.imgur.com/vyVEXYL.png"
+    },
+    {
+      "title": "Elyssa TV",
+      "playerLabel": "Elyssa TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tv.elyssatv.com/live/master.m3u8",
+      "image": "https://tv.elyssatv.com/logo.png"
+    },
+    {
+      "title": "NTV",
+      "playerLabel": "NTV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8",
+      "image": "https://i.imgur.com/qqLXdHz.png"
+    },
+    {
+      "title": "KBS TV",
+      "playerLabel": "KBS TV",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://kbstv.co.ug/live/abr/master.m3u8",
+      "image": "https://i.imgur.com/yOBbuCg.png"
+    },
+    {
+      "title": "Balafon TV",
+      "playerLabel": "Balafon TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://broadcasting-channels.com:9044/hls/test.m3u8",
+      "image": "https://i.imgur.com/EqOzhYw.png"
+    },
+    {
+      "title": "SABC Lehae",
+      "playerLabel": "SABC Lehae",
+      "label": "NEWS · MULTI",
+      "action": "video:https://sabctretalh.cdn.mangomolo.com/lehae/smil:lehae.stream.smil/master.m3u8",
+      "image": "https://i.imgur.com/YhdnZHH.png"
+    },
+    {
+      "title": "LN247",
+      "playerLabel": "LN247",
+      "label": "NEWS · MULTI",
+      "action": "video:https://vcpout-lw-wdc-01-sp.ceflixcdn.com/ln247/stream6/playlist.m3u8",
+      "image": "https://i.imgur.com/s6PUehQ.jpg"
+    },
+    {
+      "title": "TV3",
+      "playerLabel": "TV3",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://cdn.adesaplus.com/TV3/index.m3u8",
+      "image": "https://i.imgur.com/8t967Hq.png"
+    },
+    {
+      "title": "Medi1TV Arabic",
+      "playerLabel": "Medi1TV Arabic",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8",
+      "image": "https://i.imgur.com/3YsZPY6.jpeg"
+    },
+    {
+      "title": "TV2",
+      "playerLabel": "TV2",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/canal_algerie/live.livx/playlist.m3u8",
+      "image": "https://i.imgur.com/VEb631f.png"
+    },
+    {
+      "title": "El Watania 1",
+      "playerLabel": "El Watania 1",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8",
+      "image": "https://i.imgur.com/gNr2V14.png"
+    },
+    {
+      "title": "7 Info",
+      "playerLabel": "7 Info",
+      "label": "NEWS · MULTI",
+      "action": "video:https://video1.getstreamhosting.com:1936/8042/8042/playlist.m3u8",
+      "image": "https://i.imgur.com/jcl1nNR.png"
+    },
+    {
+      "title": "CRTV News",
+      "playerLabel": "CRTV News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live1.acangroup.org:1929/publiclive/crtv_news/playlist.m3u8",
+      "image": "https://i.imgur.com/5CshVf9.png"
+    },
+    {
+      "title": "SABC News",
+      "playerLabel": "SABC News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8",
+      "image": "https://i.imgur.com/liLta8j.png"
+    },
+    {
+      "title": "News Central",
+      "playerLabel": "News Central",
+      "label": "NEWS · MULTI",
+      "action": "video:https://wf.newscentral.ng:8443/hls/stream.m3u8",
+      "image": "https://i.imgur.com/qvCgI8N.png"
+    },
+    {
+      "title": "Medi1TV Maghreb",
+      "playerLabel": "Medi1TV Maghreb",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8",
+      "image": "https://i.imgur.com/F5OFQsp.jpeg"
+    }
+  ]
+}

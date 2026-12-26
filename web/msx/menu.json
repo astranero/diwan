@@ -23,7 +23,7 @@
     },
     {
       "icon": "public",
-      "label": "Europe / EU · ئەورووپا (28)",
+      "label": "Europe / EU · ئەورووپا (27)",
       "data": "https://{SERVER}/msx/eu.json"
     },
     {
@@ -35,6 +35,11 @@
       "icon": "live-tv",
       "label": "British / UK · بەریتانیا (17)",
       "data": "https://{SERVER}/msx/british.json"
+    },
+    {
+      "icon": "explore",
+      "label": "World Regions · هەرێمەکان (8)",
+      "data": "https://{SERVER}/msx/world-regions.json"
     },
     {
       "icon": "tv",

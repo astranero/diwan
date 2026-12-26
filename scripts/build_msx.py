@@ -54,9 +54,21 @@ MENU_TABS = (
     ("eu.json", "public", "Europe / EU · ئەورووپا"),
     ("usa.json", "tv", "USA · ئەمریکا"),
     ("british.json", "live-tv", "British / UK · بەریتانیا"),
+    ("world-regions.json", "explore", "World Regions · هەرێمەکان"),
     ("turkish.json", "tv", "Turkish · تورکی"),
     ("world.json", "language", "World & Kids · جیهانی"),
     ("extras.json", "star", "Regional & Extras · ناوچەیی"),
+)
+
+WORLD_REGION_TABS = (
+    ("canada.json", "canada_fta", "Canada · کەنەدا", "public"),
+    ("latam.json", "latam_fta", "Latin America · ئەمریکای لاتین", "public"),
+    ("eastern-eu.json", "eastern_eu_fta", "Eastern Europe · ئەورووپای ڕۆژهەڵات", "public"),
+    ("east-asia.json", "east_asia_fta", "East Asia · ڕۆژهەڵاتی ئاسیا", "public"),
+    ("south-asia.json", "south_asia_fta", "South Asia · باشووری ئاسیا", "public"),
+    ("southeast-asia.json", "southeast_asia_fta", "SE Asia · باشووری ڕۆژهەڵاتی ئاسیا", "public"),
+    ("africa.json", "africa_fta", "Africa · ئەفریقا", "public"),
+    ("oceania.json", "oceania_fta", "Oceania · ئۆقیانووسیا", "public"),
 )
 
 
@@ -117,25 +129,60 @@ def _select_top_family_channels(
     return (selected + extras)[:12]
 
 
-def build_msx_documents(
-    catalog: dict[str, Any],
-    starter_packs: dict[str, Any] | None,
-    *,
-    base_url: str = "https://{SERVER}/msx",
-) -> dict[str, dict[str, Any]]:
-    """Generate the complete dictionary of filename -> MSX JSON payload."""
-    prefix = base_url.rstrip("/")
-    core_channels = list(catalog.get("channels") or [])
-    packs = _pack_channels_by_id(starter_packs)
+def _build_world_regions_hub(
+    packs: dict[str, list[dict[str, Any]]],
+    prefix: str,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any] | None]:
+    """Build per-region MSX content pages and a hub grid page linking to them."""
+    sub_pages: dict[str, dict[str, Any]] = {}
+    hub_items: list[dict[str, Any]] = []
+    for fname, pack_id, label, icon in WORLD_REGION_TABS:
+        page = _build_content_page(label, packs.get(pack_id, []))
+        if not page["items"]:
+            continue
+        sub_pages[fname] = page
+        hub_items.append({
+            "title": label,
+            "label": f"{len(page['items'])} LIVE",
+            "icon": f"msx-white-soft:{icon}",
+            "action": f"content:{prefix}/{fname}",
+        })
+    if not hub_items:
+        return {}, None
+    hub_doc = {
+        "type": "pages",
+        "headline": "Diwan · World Regions · هەرێمەکانی جیهان",
+        "pages": [{"items": hub_items}],
+        "template": {
+            "type": "separate",
+            "layout": "0,0,4,2",
+            "color": "msx-glass",
+            "icon": "msx-white-soft:public",
+        },
+    }
+    return sub_pages, hub_doc
 
+
+CORE_MSX_TABS = frozenset({"top.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json"})
+
+
+def _msx_doc_item_count(doc: dict[str, Any]) -> int:
+    """Return total tile count for either a flat items page or nested pages doc."""
+    if "items" in doc:
+        return len(doc["items"])
+    return sum(len(p.get("items") or []) for p in doc.get("pages") or [])
+
+
+def _build_primary_pages(
+    core_channels: list[dict[str, Any]],
+    packs: dict[str, list[dict[str, Any]]],
+) -> dict[str, dict[str, Any]]:
+    """Build primary regional and household MSX content pages."""
     kurdish_channels = [ch for ch in core_channels if ch.get("source") != "extra"]
     extra_core = [ch for ch in core_channels if ch.get("source") == "extra"]
     arabic_channels = packs.get("arabic_mbc_iraq", [])
-    regional_and_extras = packs.get("kurdistan_regional", []) + extra_core
-    top_family = _select_top_family_channels(kurdish_channels, arabic_channels)
-
     pages = {
-        "top.json": _build_content_page("Diwan · Top & Family · سەرەکی", top_family),
+        "top.json": _build_content_page("Diwan · Top & Family · سەرەکی", _select_top_family_channels(kurdish_channels, arabic_channels)),
         "kurdish.json": _build_content_page("Diwan · Kurdish · دیوان", kurdish_channels),
         "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", arabic_channels),
         "nordic.json": _build_content_page("Nordic FTA (FI / DK / SE / IS / NO)", packs.get("nordic_fta", [])),
@@ -144,38 +191,35 @@ def build_msx_documents(
         "british.json": _build_content_page("British / UK (BBC, News & Sports)", packs.get("uk_british_fta", [])),
         "turkish.json": _build_content_page("Turkish FTA", packs.get("turkish_fta", [])),
         "world.json": _build_content_page("World News, Kids & Docs", packs.get("world_news_kids_docs", [])),
-        "extras.json": _build_content_page("Kurdistan Regional & Extras", regional_and_extras),
+        "extras.json": _build_content_page("Kurdistan Regional & Extras", packs.get("kurdistan_regional", []) + extra_core),
     }
+    return {f: doc for f, doc in pages.items() if f in CORE_MSX_TABS or len(doc["items"]) > 0}
 
-    active_pages = {
-        fname: doc
-        for fname, doc in pages.items()
-        if fname in ("top.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json")
-        or len(doc["items"]) > 0
-    }
+
+def build_msx_documents(
+    catalog: dict[str, Any],
+    starter_packs: dict[str, Any] | None,
+    *,
+    base_url: str = "https://{SERVER}/msx",
+) -> dict[str, dict[str, Any]]:
+    """Generate the complete dictionary of filename -> MSX JSON payload."""
+    prefix = base_url.rstrip("/")
+    packs = _pack_channels_by_id(starter_packs)
+    active_pages = _build_primary_pages(list(catalog.get("channels") or []), packs)
+    world_sub_pages, world_hub = _build_world_regions_hub(packs, prefix)
+    if world_hub is not None:
+        active_pages["world-regions.json"] = world_hub
 
     menu_entries = [
-        {
-            "icon": icon,
-            "label": f"{label} ({len(active_pages[fname]['items'])})",
-            "data": f"{prefix}/{fname}",
-        }
+        {"icon": icon, "label": f"{label} ({_msx_doc_item_count(active_pages[fname])})", "data": f"{prefix}/{fname}"}
         for fname, icon, label in MENU_TABS
         if fname in active_pages
     ]
-
     return {
-        "start.json": {
-            "name": "Diwan — دیوان",
-            "version": "2.0.0",
-            "parameter": f"menu:{prefix}/menu.json",
-            "welcome": "none",
-        },
-        "menu.json": {
-            "headline": "Diwan · دیوان",
-            "menu": menu_entries,
-        },
+        "start.json": {"name": "Diwan — دیوان", "version": "2.0.0", "parameter": f"menu:{prefix}/menu.json", "welcome": "none"},
+        "menu.json": {"headline": "Diwan · دیوان", "menu": menu_entries},
         **active_pages,
+        **world_sub_pages,
     }
 
 
