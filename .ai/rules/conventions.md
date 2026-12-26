@@ -1,23 +1,17 @@
-# Coding Conventions (TypeScript)
+# Coding Conventions (Diwan — Vanilla ES Modules + Stdlib Python)
 
-## Naming
-`camelCase` for functions/variables. `PascalCase` for types/components/classes. `kebab-case` for filenames. `UPPER_SNAKE_CASE` for constants.
+## Naming & Module Isolation
+- JS: `camelCase` functions/variables, `UPPER_SNAKE_CASE` constants, `kebab-case` filenames.
+- Because `scripts/build_tizen.py` bundles `web/*.js` into a single IIFE for Samsung Tizen 5.0 (Chromium 63), every module must use unique top-level symbol prefixes (e.g. `worldDir*`, `userPrefs*`, `cinemaStage*`).
+- Python: `snake_case` functions/variables, stdlib only (`PYTHONDONTWRITEBYTECODE=1`), zero external runtime dependencies.
 
-## File structure
-- One primary export per file (TS) / one public item per module (Rust/Python/Go)
-- Co-locate types with usage (not separate `types/` dir)
-- Max 500 lines per file; prefer <200 for RAG chunking
-- Group imports: stdlib -> 3rd party -> internal -> relative
+## Size, Security & Tizen 5.0 Compatibility
+- Keep every source file `<= 600` lines, functions `<= 60` lines, Cyclomatic Complexity `<= 12`, Cognitive Complexity `<= 15`.
+- Never use `innerHTML` with dynamic data — build DOM nodes with `document.createElement` and `textContent`.
+- Avoid ES2019+ runtime APIs (`Object.fromEntries`, `.flat()`, `.replaceAll()`, `Promise.allSettled`, `structuredClone`) and unguarded CSS flexbox `gap` / `clamp()` in `web/`.
+- Register every new `web/*.js` module in both `scripts/build_tizen.py` (`ORDERED_WEB_MODULES`) and `web/sw.js` (`SHELL_ASSETS`).
 
-## Error handling
-- Use typed/custom errors, not bare strings or generic Error
-- Document thrown errors in docstrings
-- Prefer early return over nested ifs
-
-## Testing
-- Test files mirror source: tests/src/feature/test_file.ts -> src/feature/file.ts
-- Minimize mocks — prefer real integrations where feasible
-
-## Git
-- Conventional commits: feat:, fix:, chore:, docs:, refactor:
-- One logical change per commit
+## Testing & Git
+- Mirror features with behavioral tests in `tests/test_*.mjs` and `tests/test_*.py`.
+- Run `./scripts/verify.sh` and `repo-guard check . --no-sca` before every handoff.
+- Use small, conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).

@@ -11,7 +11,7 @@ const LOGIN_COPY = {
     showPass: "Show password", hidePass: "Hide password",
     error: "Incorrect passphrase. Please try again.",
     persist: "Stays signed in on this TV across stops & restarts until browser memory is cleared.",
-    disclaimer: "Non-commercial private household viewer · No video is hosted or restreamed; all channels link directly to broadcasters' official public streams.",
+    disclaimer: "Non-commercial personal viewer · No video is hosted or restreamed; channels link directly to publicly accessible HLS, FAST, and YouTube Live streams.",
   },
   ckb: {
     lang: "ckb", dir: "rtl", title: "دیوان — چوونەژوورەوە", badge: "پەخشی ڕاستەوخۆ · کوردی و عەرەبی",
@@ -20,7 +20,7 @@ const LOGIN_COPY = {
     showPass: "پیشاندانی وشەی نهێنی", hidePass: "شاردنەوەی وشەی نهێنی",
     error: "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
     persist: "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
-    disclaimer: "تەنها بۆ بەکارهێنانی تایبەتی و نابازرگانیی خێزان · هیچ ڤیدیۆیەک هەڵناگیرێت و دووبارە پەخش ناکرێتەوە؛ هەموو کەناڵەکان ڕاستەوخۆ لە سەرچاوە فەرمییەکانی خۆیانەوە کاردەکەن.",
+    disclaimer: "تەنها بۆ بەکارهێنانی کەسی و نابازرگانی · هیچ ڤیدیۆیەک هەڵناگیرێت و دووبارە پەخش ناکرێتەوە؛ کەناڵەکان ڕاستەوخۆ بەستراون بە سەرچاوە گشتییە بەردەستەکانی HLS و FAST و YouTube.",
   },
   kmr: {
     lang: "kmr", dir: "ltr", title: "Dîwan — Têketina Malbatî", badge: "WEŞANA ZINDÎ · KURDÎ Û EREBÎ",
@@ -29,7 +29,7 @@ const LOGIN_COPY = {
     showPass: "Şîfreyê nîşan bide", hidePass: "Şîfreyê veşêre",
     error: "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
     persist: "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
-    disclaimer: "Tenê ji bo bikaranîna taybet û ne-bazirganî ya malbatê · Tu vîdyo nayê mêvandarkirin an ji nû ve weşandin; hemû qenal rasterast ji weşanên fermî tên lîstin.",
+    disclaimer: "Tenê ji bo bikaranîna kesane û ne-bazirganî · Tu vîdyo nayê mêvandarkirin an ji nû ve weşandin; qenal rasterast bi weşanên giştî yên HLS, FAST û YouTube ve girêdayî ne.",
   },
 };
 

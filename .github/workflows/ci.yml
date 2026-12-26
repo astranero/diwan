@@ -31,7 +31,7 @@ jobs:
           node-version: "22"
 
       - name: Run Node.js test suite
-        run: node --test tests/test_*.mjs
+        run: node --test tests/test_*.mjs tests/test_i18n.test.js
 
       - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v

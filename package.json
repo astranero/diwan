@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Zero-billing household Kurdish Live TV platform (Dual-Script PWA + Dispatcharr/Jellyfin stack).",
+  "description": "Diwan — Zero-billing open-source Live TV PWA (Sorani RTL / Kurmanji LTR / English, Smart TV & MSX).",
   "scripts": {
-    "test": "node --test tests/test_normalize.mjs tests/test_middleware_and_epg.mjs tests/test_i18n.test.js tests/test_player_and_sw.mjs tests/test_custom_channels.mjs tests/test_channel_selector.mjs tests/test_tv_remote.mjs tests/test_user_prefs.mjs tests/test_epg_guide.mjs tests/test_cinema_hud.mjs tests/test_cinema_v2.mjs",
+    "test": "node --test tests/test_*.mjs tests/test_i18n.test.js",
     "verify": "./scripts/verify.sh"
   }
 }

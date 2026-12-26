@@ -439,7 +439,7 @@ def parse_tizen_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_WGT)
     parser.add_argument("--work-dir", type=Path, default=DEFAULT_WORK_DIR)
     parser.add_argument("--hls-js", type=Path, default=None, help="Optional local hls.min.js path")
-    parser.add_argument("--remote-origin", type=str, default="", help="Optional HTTPS origin for automatic TV dataset sync (e.g. https://kurdish-tv.pages.dev)")
+    parser.add_argument("--remote-origin", type=str, default="", help="Optional HTTPS origin for automatic TV dataset sync (e.g. https://example.pages.dev)")
     parser.add_argument("--sync-token", type=str, default="", help="Optional TV_SYNC_TOKEN for --remote-origin")
     parser.add_argument("--verify", action="store_true", help="Verify built .wgt structure, JS, CSS, and data")
     return parser.parse_args(argv)

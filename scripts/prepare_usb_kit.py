@@ -3,7 +3,7 @@
 
 SAFETY GUARANTEE:
 - NEVER formats, erases, or modifies any pre-existing files or folders on the
-  target USB volume (e.g. /Volumes/BACKUPS with existing personal backups).
+  target USB volume (e.g. /Volumes/MY_USB with existing personal backups).
 - Exclusively writes inside `<usb-mount>/KurdishTV-Parents-Kit/`.
 - Verifies before and after that every sibling entry on `<usb-mount>` is untouched.
 """
@@ -27,7 +27,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from build_tizen import DEFAULT_OUT_WGT, build_tizen_widget, verify_tizen_widget  # noqa: E402
 
 KIT_FOLDER_NAME = "KurdishTV-Parents-Kit"
-DEFAULT_USB_MOUNT = Path("/Volumes/BACKUPS")
+DEFAULT_USB_MOUNT = Path("/Volumes/MY_USB")
 
 
 def _count_live_channels(dist_dir: Path) -> tuple[int, int]:

@@ -23,10 +23,10 @@ import vidaa_lan  # noqa: E402
 SAMPLE_DIAL_XML = """<?xml version="1.0" encoding="utf-8"?>
 <root xmlns="urn:schemas-upnp-org:device-1-0">
   <device>
-    <friendlyName>Olohuone</friendlyName>
+    <friendlyName>Living Room TV</friendlyName>
     <manufacturer>Hisense</manufacturer>
-    <modelName>65A5FE</modelName>
-    <modelNumber>65A5FE</modelNumber>
+    <modelName>VIDAA-TEST-TV</modelName>
+    <modelNumber>VIDAA-TEST-TV</modelNumber>
   </device>
 </root>
 """
@@ -93,9 +93,9 @@ class TestVidaaSsdpDiscovery(unittest.TestCase):
 
     def test_dial_xml_parser_extracts_device_fields_and_blocks_entities(self) -> None:
         parsed = vidaa_lan.parse_dial_device_xml(SAMPLE_DIAL_XML)
-        self.assertEqual(parsed["friendlyName"], "Olohuone")
+        self.assertEqual(parsed["friendlyName"], "Living Room TV")
         self.assertEqual(parsed["manufacturer"], "Hisense")
-        self.assertEqual(parsed["modelName"], "65A5FE")
+        self.assertEqual(parsed["modelName"], "VIDAA-TEST-TV")
 
         xxe = '<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY x "boom">]><root><friendlyName>&x;</friendlyName></root>'
         self.assertEqual(vidaa_lan.parse_dial_device_xml(xxe), {})
@@ -141,7 +141,7 @@ class TestVidaaSsdpDiscovery(unittest.TestCase):
         self.assertEqual(len(fake_sock.sent), 2)
         self.assertEqual(len(devices), 2)
         self.assertNotIn("http://192.168.1.162:38400/dd.xml", fetched_urls)
-        self.assertEqual(devices[0].friendly_name, "Olohuone")
+        self.assertEqual(devices[0].friendly_name, "Living Room TV")
         self.assertTrue(devices[0].is_hisense_vidaa)
         self.assertEqual(devices[1].friendly_name, "Speaker")
         self.assertFalse(devices[1].is_hisense_vidaa)
@@ -151,7 +151,7 @@ class TestVidaaSsdpDiscovery(unittest.TestCase):
         self.assertIn("http://192.168.1.105:8080/data/kurdish.m3u", banner)
         self.assertIn("Safari AirPlay 2", banner)
         self.assertIn("macOS Firewall Note", banner)
-        self.assertIn("Olohuone", banner)
+        self.assertIn("Living Room TV", banner)
 
     def test_fetch_dial_blocks_redirect_to_localhost_or_forbidden_ports(self) -> None:
         from http.server import BaseHTTPRequestHandler, HTTPServer

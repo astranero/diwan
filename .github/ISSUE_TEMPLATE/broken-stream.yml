@@ -1,0 +1,26 @@
+name: Broken Stream Report
+description: Report a dead, buffering, geo-blocked, or audio-less channel
+title: "[Broken Stream]: "
+labels: ["broken-stream", "catalog"]
+body:
+  - type: input
+    id: channel
+    attributes:
+      label: Channel Name & Pack
+      placeholder: e.g. Zagros 24 (Core Kurdish) or Yle TV1 (Nordic)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & Browser / TV Platform
+      placeholder: e.g. Hisense VIDAA, Samsung Tizen MSX, Safari iOS, Chrome macOS
+    validations:
+      required: true
+  - type: textarea
+    id: error_log
+    attributes:
+      label: Error Code or Diagnostics Log (optional)
+      placeholder: Paste the compact error code or Settings -> Diagnostics JSON snippet here.
+    validations:
+      required: false

@@ -293,7 +293,7 @@ describe("Cloudflare Pages Signed HttpOnly Cookie Middleware", () => {
     assert.ok(html.includes('href="/_auth/login?lang=kmr'));
     assert.ok(html.includes("Incorrect passphrase"));
     assert.ok(html.includes("Stays signed in on this TV across stops"));
-    assert.ok(html.includes("Non-commercial private household viewer"));
+    assert.ok(html.includes("Non-commercial personal viewer"));
     assert.ok(!/<script\b/i.test(html), "Login HTML must have zero scripts");
     assert.ok(!/\bstyle\s*=/i.test(html), "Login HTML must have zero inline style= attributes");
 

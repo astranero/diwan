@@ -130,7 +130,7 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
                 out_wgt,
                 work_dir=root / "work",
                 hls_js_override=fake_hls,
-                remote_origin="https://kurdish-tv.pages.dev",
+                remote_origin="https://example.pages.dev",
                 sync_token="demo-token",
             )
             summary = build_tizen.verify_tizen_widget(out_wgt)
@@ -138,7 +138,7 @@ class TestTizenTransformAndWgtBundle(unittest.TestCase):
             self.assertGreaterEqual(summary["starter_pack_channels"], 40)
             with zipfile.ZipFile(out_wgt, "r") as zf:
                 inline_js = zf.read("inline-data.js").decode("utf-8")
-                self.assertIn('"remoteOrigin": "https://kurdish-tv.pages.dev"', inline_js)
+                self.assertIn('"remoteOrigin": "https://example.pages.dev"', inline_js)
                 self.assertIn('"remoteSyncToken": "demo-token"', inline_js)
 
     def test_check_forbidden_js_rejects_chromium63_runtime_apis(self) -> None:
@@ -259,7 +259,7 @@ class TestNonDestructiveUsbParentsKit(unittest.TestCase):
     def test_prepare_usb_kit_preserves_existing_backups_and_writes_all_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            fake_usb = root / "BACKUPS"
+            fake_usb = root / "MY_USB"
             fake_usb.mkdir()
             existing_file = fake_usb / "important_thesis_backup.pdf"
             existing_file.write_bytes(b"%PDF-1.7 personal backup content")

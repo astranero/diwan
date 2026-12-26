@@ -76,7 +76,7 @@ __all__ = [
 
 
 def fetch_iptv_org_data(timeout: float = 15.0, fetcher: Fetcher = http_fetch) -> dict[str, list[dict[str, Any]]]:
-    """Download channels, feeds, streams, and logos JSON from iptv-org."""
+    """Download channels, feeds, streams, logos, and optional DMCA/NSFW blocklist from iptv-org."""
     datasets: dict[str, list[dict[str, Any]]] = {}
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     for name in ("channels", "feeds", "streams", "logos"):
@@ -85,7 +85,23 @@ def fetch_iptv_org_data(timeout: float = 15.0, fetcher: Fetcher = http_fetch) ->
         if resp.status != 200:
             raise RuntimeError(f"iptv-org {name}.json returned HTTP {resp.status}")
         datasets[name] = json.loads(resp.body.decode("utf-8"))
+    bl_resp = fetcher(f"{IPTV_ORG_BASE}/blocklist.json", headers, timeout, MAX_IPTV_DATASET_BYTES)
+    datasets["blocklist"] = json.loads(bl_resp.body.decode("utf-8")) if bl_resp.status == 200 else []
     return datasets
+
+
+def _apply_iptv_blocklist(blocklist: Blocklist, iptv_data: dict[str, list[dict[str, Any]]] | None) -> Blocklist:
+    """Extend local blocklist with iptv-org DMCA/NSFW blocklist and is_nsfw channels."""
+    if not iptv_data:
+        return blocklist
+    for entry in iptv_data.get("blocklist", []):
+        cid = str(entry.get("channel") or "").strip().lower()
+        if cid:
+            blocklist.channel_ids.add(cid)
+    for ch in iptv_data.get("channels", []):
+        if ch.get("is_nsfw") and ch.get("id"):
+            blocklist.channel_ids.add(str(ch["id"]).strip().lower())
+    return blocklist
 
 
 def _index_logos(logos: list[dict[str, Any]]) -> dict[str, str]:
@@ -412,7 +428,7 @@ def build_catalog(
     fetcher: Fetcher = http_fetch,
 ) -> dict[str, Any]:
     """Merge, probe, and assemble the zero-dead-entry Kurdish TV catalog."""
-    blocklist = load_blocklist(overrides)
+    blocklist = _apply_iptv_blocklist(load_blocklist(overrides), iptv_data)
     candidates = merge_channel_candidates(overrides, iptv_data)
     extra_cfg = overrides.get("_extra_cfg")
     extra_m3u = overrides.get("_extra_m3u") or []
@@ -538,7 +554,7 @@ def main(argv: list[str] | None = None) -> int:
 
     starter_packs: dict[str, Any] | None = None
     if packs_cfg is not None:
-        blocklist = load_blocklist(overrides)
+        blocklist = _apply_iptv_blocklist(load_blocklist(overrides), iptv_data)
         logos = _index_logos((iptv_data or {}).get("logos", []))
         starter_packs = build_starter_packs(
             packs_cfg,

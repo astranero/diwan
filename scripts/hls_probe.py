@@ -9,6 +9,7 @@ Origin and Tizen file:// Origin: null CORS headers.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import re
 import ssl
@@ -43,7 +44,7 @@ from hls_parse import (  # noqa: E402
 )
 from http_transport import Fetcher, HttpResponse, USER_AGENT, http_fetch  # noqa: E402
 
-DEFAULT_ORIGIN = "https://kurdish-tv.pages.dev"
+DEFAULT_ORIGIN = os.environ.get("PROBE_ORIGIN", "https://example.pages.dev")
 MAX_PLAYLIST_BYTES = 2 * 1024 * 1024
 MAX_SEGMENT_BYTES = 2048
 HTML_PREFIXES = (b"<!doctype", b"<html", b"<?xml")

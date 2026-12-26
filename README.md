@@ -14,9 +14,9 @@
 ---
 
 > [!IMPORTANT]
-> **Non-Commercial & Personal Use Disclaimer**
+> **Non-Commercial & Legal Disclaimer**
 >
-> **Diwan** is strictly a **free, ad-free, non-commercial personal and family viewer**. It does **not** host, store, transcode, or restream any video content — every channel connects directly to the broadcaster's own publicly available official HLS or YouTube Live stream. All trademarks, channel logos, and broadcast rights remain the sole property of their respective owners. Keep your repository **private**, do not monetize or distribute publicly, and never commit secrets (`ACCESS_PASSPHRASE`, `SESSION_SIGNING_SECRET`, `TV_SYNC_TOKEN`, or Samsung `.p12` certificates).
+> **Diwan** is a **free, ad-free, non-commercial open-source viewer** for personal and household use. It does **not** host, store, transcode, or restream any video content — every channel links directly to publicly accessible HLS, syndicated FAST, or YouTube Live streams aggregated from broadcasters and open directories (such as `iptv-org`). All trademarks, logos, and broadcast rights remain the sole property of their respective owners. Rights holders can request immediate removal via the [Stream Removal Issue Template](.github/ISSUE_TEMPLATE/stream-removal.yml). Never commit deployment secrets (`ACCESS_PASSPHRASE`, `SESSION_SIGNING_SECRET`, `TV_SYNC_TOKEN`, or Samsung `.p12` certificates), and keep your own live Cloudflare Pages deployment protected with `ACCESS_PASSPHRASE`.
 
 ---
 
@@ -62,7 +62,7 @@ To test the family login gate locally, pass `--passphrase <your-passphrase>` (or
 
 Deploy your own always-on HTTPS instance (`https://<your-name>.pages.dev`) with automatic deploys on every push to `main`:
 
-1. **Create a Private GitHub Repository:** Fork or push this project to your own GitHub account and keep the repository **Private** (*GitHub → Settings → Danger Zone → Change visibility → Private*).
+1. **Fork or Clone the Repository:** Fork this repository to your GitHub account (or create a private mirror if you prefer custom channel lists to stay private). Keep personal deployment secrets exclusively in Cloudflare Pages **Production** environment variables — never in Git.
 2. **Open Cloudflare Pages (Avoid the Workers Trap):**
    - Sign in to [dash.cloudflare.com](https://dash.cloudflare.com/) (free tier — no credit card required).
    - Go to **Compute (Workers) → Workers & Pages** → click **Create**.
@@ -153,7 +153,7 @@ On the same Wi-Fi (Docker Desktop running):
 Creates `<usb-mount>/KurdishTV-Parents-Kit/` without formatting or touching existing files:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/prepare_usb_kit.py --usb-mount /Volumes/BACKUPS
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/prepare_usb_kit.py --usb-mount /Volumes/MY_USB
 ```
 
 </details>
@@ -161,7 +161,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/prepare_usb_kit.py --usb-mount /Volume
 <details>
 <summary><strong>Hisense VIDAA OS 9.0 Same-Wi-Fi Helper &amp; Tips</strong></summary>
 
-Hisense VIDAA OS 9.0 (e.g. `65A5FE`, build `P0930`) runs **Odin 111 / Chromium 111** with full HLS/MSE and **AirPlay 2**.
+Hisense VIDAA OS 9.0 TVs run **Odin 111 / Chromium 111** with full HLS/MSE and **AirPlay 2**.
 
 - **Standalone Daily Use (No Laptop Needed):** Open your Cloudflare Pages URL once in the VIDAA Browser (use the free **VIDAA** mobile app to paste the URL effortlessly) and pin it via **Add to Home Screen Shortcuts**.
 - **Instant AirPlay 2:** Open Diwan in **Safari** on Mac, iPhone, or iPad and tap the **AirPlay** icon.

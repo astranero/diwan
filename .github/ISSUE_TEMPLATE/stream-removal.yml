@@ -1,0 +1,30 @@
+name: Stream Removal / Takedown Request
+description: Request removal of a channel link, logo reference, or playlist entry (broadcasters & rights holders)
+title: "[Removal]: "
+labels: ["takedown", "catalog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Diwan does not host, store, or retransmit video streams. If you are a broadcaster or rights holder and would like a publicly linked stream or metadata entry removed from this repository, please fill out the fields below for prompt removal.
+  - type: input
+    id: channel_name
+    attributes:
+      label: Channel Name / ID
+      placeholder: e.g. ExampleTV.xx
+    validations:
+      required: true
+  - type: input
+    id: stream_url
+    attributes:
+      label: Affected URL(s) or Config File
+      placeholder: e.g. config/starter_packs.json or https://...
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Rights Holder / Reason for Removal
+      placeholder: Briefly identify the rights holder or reason for removal.
+    validations:
+      required: true
