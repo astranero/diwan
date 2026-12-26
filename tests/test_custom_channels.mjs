@@ -287,15 +287,15 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
 
       // Switch to URL tab -> check localized Sorani placeholder & localized category option ("هەواڵ")
       const tabs = rootEl.querySelectorAll('[role="tab"]');
-      assert.equal(tabs.length, 4);
-      tabs[1].dispatch("click");
+      assert.equal(tabs.length, 5);
+      tabs[2].dispatch("click");
       const sel = rootEl.querySelector(".filter-select");
       assert.ok(sel.children.some((o) => o.textContent === "هەواڵ"), "Category options must be localized in Sorani");
       const nameInput = rootEl.querySelector(".search-input");
       assert.ok(nameInput.placeholder.includes("ناوی کەناڵ"));
 
       // Switch to M3U tab -> check semantic <progress class="m3u-progress">
-      rootEl.querySelectorAll('[role="tab"]')[2].dispatch("click");
+      rootEl.querySelectorAll('[role="tab"]')[3].dispatch("click");
       const prog = rootEl.querySelector(".m3u-progress");
       assert.ok(prog && prog.tagName === "PROGRESS");
 

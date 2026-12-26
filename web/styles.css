@@ -3212,6 +3212,79 @@ html[dir="rtl"] .ktv-pack-meta {
   margin-left: 0.85rem;
 }
 
+.ktv-world-scopes {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ktv-world-scopes > * {
+  margin-right: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+html[dir="rtl"] .ktv-world-scopes > * {
+  margin-right: 0;
+  margin-left: 0.4rem;
+}
+
+.ktv-world-list {
+  display: grid;
+  grid-gap: 0.45rem;
+  max-height: 21rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.ktv-world-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.58rem 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-elevated);
+}
+
+.ktv-world-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin-right: 0.6rem;
+}
+
+html[dir="rtl"] .ktv-world-info {
+  margin-right: 0;
+  margin-left: 0.6rem;
+}
+
+.ktv-world-code {
+  display: inline-block;
+  min-width: 2.3rem;
+  text-align: center;
+  padding: 0.16rem 0.38rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: rgba(245, 184, 24, 0.12);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-right: 0.55rem;
+  flex-shrink: 0;
+}
+
+html[dir="rtl"] .ktv-world-code {
+  margin-right: 0;
+  margin-left: 0.55rem;
+}
+
+.ktv-world-name {
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* CSS Toggle Switch on Starter Pack Cards */
 .ktv-switch {
   -webkit-appearance: none;

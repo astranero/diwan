@@ -18,6 +18,7 @@ import {
 import {
   modalA11yBindTablist, modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus,
 } from "./modal-a11y.js";
+import { worldDirRenderTab } from "./world-directory.js";
 
 const KEYS = {
   packs: "kurdish_tv_enabled_packs",
@@ -467,6 +468,7 @@ function renderSyncTab(body, ctx) {
 
 const TAB_RENDERERS = {
   packs: renderPacksTab,
+  world: worldDirRenderTab,
   url: renderAddUrlTab,
   m3u: renderImportM3uTab,
   sync: renderSyncTab,
@@ -476,6 +478,7 @@ function renderModalTabs(ctx, lang) {
   const tabs = el("div", "ktv-tabs");
   const tabDefs = [
     ["packs", t(lang, "tabPacks")],
+    ["world", t(lang, "tabWorldLists")],
     ["url", t(lang, "tabAddUrl")],
     ["m3u", t(lang, "tabImportM3u")],
     ["sync", t(lang, "tabSync")],

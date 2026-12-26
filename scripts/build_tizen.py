@@ -60,6 +60,7 @@ ORDERED_WEB_MODULES = (
     "cinema-hud.js",
     "quick-tune.js",
     "stream-probe.js",
+    "world-directory.js",
     "custom-channels.js",
     "tv-remote.js",
     "app.js",
