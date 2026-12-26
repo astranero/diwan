@@ -64,6 +64,7 @@ const findChannelById = (id) => filterPanelFindChannelById(id, state.channels, s
 
 let quickTune = null;
 let tvRemote = null;
+let diagPanelRef = null;
 
 function selectAndReveal(ch) {
   if (state.viewMode !== "watch") { setViewMode("watch"); }
@@ -139,6 +140,9 @@ const cinemaHud = cinemaHudCreateController({
   onExitFullscreen: () => tvRemote?.exitFullscreen(),
   onSelectChannel: (ch) => selectChannel(ch, "auto", true),
   onSelectQuality: (idx) => player.setQualityLevel(idx), onAirPlay: () => player.showAirPlayPicker(),
+  getSettingsSummary: () => ({ channelCount: state.channels.length, packCount: state.enabledPacks.size }),
+  onSettingsOpen: () => diagPanelRef?.refreshHealth?.(),
+  onOpenWorldLists: () => channelManager.open("world"),
   onSleepExpire: () => {
     if (tvRemote?.isFullscreen()) { tvRemote.exitFullscreen(); }
     state.activeMode = "none"; player.stop(true);
@@ -213,7 +217,7 @@ const filterPanel = filterPanelCreateController({
   onSelectDialect: (val) => { state.dialect = val; if (dom.dialectSelect) { dom.dialectSelect.value = val; } renderChannelGrid(); },
   onToggleWebOnly: () => dom.webOnlyToggle?.click(), onToggleFavorites: () => toggleFavoritesFilter(),
   onResetFilters: () => resetAllFilters(),
-  onCustomizeHome: () => { filterPanel.close(); cinemaHud.openSettings(); dom.settingsHomeRegions?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }); },
+  onCustomizeHome: () => { filterPanel.close(); cinemaHud.openSettings("channels"); },
   onExploreWorld: () => { filterPanel.close(); channelManager.open("world"); },
 });
 
@@ -346,7 +350,7 @@ function rebuildVisibleCatalog() {
   state.channels = mergeAllChannels(state.coreChannels, state.starterPacks, state.enabledPacks, state.customChannels, state.syncedChannels, state.mainRegion).filter(isPlayableChannel);
   syncPackBadges(); syncMainRegionSelect();
   renderFilterControls(dom.dialectSelect, dom.categorySelect, state.channels, state);
-  renderChannelGrid();
+  renderChannelGrid(); cinemaHud.syncAll();
   if (state.activeMode === "none") { cinemaStage.renderHero(); }
 }
 
@@ -359,6 +363,7 @@ function applyLanguageDirection(lang) {
   syncFavToggleButton(); userPrefsSaveLang(state.lang); syncMainRegionSelect();
   renderFilterControls(dom.dialectSelect, dom.categorySelect, state.channels, state);
   renderActiveHeader(); renderChannelGrid(); cinemaHud.syncAll(); cinemaStage.refreshLocale();
+  diagPanelRef?.render?.();
   if (channelManager.isOpen()) { channelManager.refresh(); }
   if (epgGuide.isOpen()) { epgGuide.refresh(); }
   if (state.viewMode === "wall") { channelWall.render(); }
@@ -417,26 +422,19 @@ function closeTopOverlay() {
   if (cinemaHud.isQualityOpen()) { cinemaHud.closeQualityMenu(); return true; }
   return false;
 }
-
-function toggleGuideShortcut() {
-  if (tvRemote?.isFullscreen()) { cinemaHud.toggleGuideDrawer(); } else { epgGuide.toggle(); }
-}
-
+function toggleGuideShortcut() { return tvRemote?.isFullscreen() ? cinemaHud.toggleGuideDrawer() : epgGuide.toggle(); }
 function toggleInfoShortcut() {
   if (tvRemote?.isFullscreen()) { cinemaHud.toggleHud(); return; }
   if (state.activeChannel) { cinemaStage.revealSignal(); tvRemoteShowOsd(tvRemoteFormatOsd(getFilteredChannels(), state.activeChannel, state.lang)); }
 }
-
 function toggleMuteShortcut() {
   const muted = state.viewMode === "quad" ? multiview.toggleMute() : player.toggleMute();
   tvRemoteShowOsd(t(state.lang, muted ? "muteBtn" : "unmuteShort"));
 }
-
 function handleFullscreenChange(active) {
   if (active) { cinemaHud.showHud(); cinemaStage.syncControls(); return; }
   cinemaHud.hideHud(); cinemaHud.closeGuideDrawer(); cinemaHud.syncAll(); cinemaStage.syncControls();
 }
-
 function clearPendingQuickTune() { quickTune?.clearBuffer(); tvRemoteHideOsd(); }
 
 function bindFilterEvents() {
@@ -578,10 +576,10 @@ function mountDiagnosticsSupport() {
 
 async function init() {
   if (dom.modeQuadBtn && !multiviewIsSupported()) { dom.modeQuadBtn.hidden = true; }
-  const diagPanel = mountDiagnosticsSupport();
+  diagPanelRef = mountDiagnosticsSupport();
   bindFilterEvents(); bindPlayerEvents(); bindRemoteControllers();
   applyTvMode(state.tvMode, false); applyAutoPlayTv(state.autoPlayTv, false); applyLanguageDirection(state.lang);
-  diagPanel.render(); registerGlobalAppBridge();
+  diagPanelRef.render(); registerGlobalAppBridge();
   Object.assign(state, await userPrefsLoadInitialDatasets({ remoteSyncUrl: state.remoteSyncUrl, parseXmltv: epgGuideParseXmltv, fetchRemote: fetchRemoteSyncChannels }));
   if (dom.settingsAuthSection) { dom.settingsAuthSection.hidden = !state.authActive; }
   rebuildVisibleCatalog();

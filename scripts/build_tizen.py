@@ -58,6 +58,7 @@ ORDERED_WEB_MODULES = (
     "ambient-glow.js",
     "cinema-controls.js",
     "cinema-stage.js",
+    "settings-view.js",
     "cinema-hud.js",
     "quick-tune.js",
     "stream-probe.js",

@@ -492,4 +492,101 @@ describe("Cinema Stage, Broadcast HUD, Quick-Tune 0/L/M/G, TV Detection & Tizen 
     docEvts.keydown({ keyCode: 427, preventDefault() {} });
     assert.equal(zapped, 1);
   });
+
+  it("drives the 4-Tab Settings Studio with direct tab opening, segmented sleep timer, backdrop, and trilingual kbd shortcuts", async () => {
+    const mkRichNode = (tag, id = "") => {
+      const n = makeNode(tag);
+      n.id = id;
+      n.querySelectorAll = (sel) => {
+        const out = [];
+        const walk = (root) => {
+          for (const c of root.children) {
+            const hit = (
+              (sel === '[role="tab"][data-settings-tab]' && c.getAttribute("role") === "tab" && c.dataset.settingsTab)
+              || (sel === '[role="tab"]' && c.getAttribute("role") === "tab")
+              || (sel === "[data-settings-panel]" && c.dataset.settingsPanel)
+              || (sel === "[data-sleep-step]" && c.dataset.sleepStep !== undefined)
+              || (sel === "[data-sv-key]" && c.dataset.svKey)
+              || (sel === ".settings-toggle-row" && c.classList.contains("settings-toggle-row"))
+              || (sel === "#settings-tabs" && c.id === "settings-tabs")
+              || (sel === "#settings-kbd-grid" && c.id === "settings-kbd-grid")
+              || (sel === "#settings-world-browse-btn" && c.id === "settings-world-browse-btn")
+              || (sel === '[data-sv-stat="catalog"]' && c.dataset.svStat === "catalog")
+              || (sel === "button" && c.tagName === "BUTTON")
+              || (sel.startsWith(".") && c.classList.contains(sel.slice(1)))
+            );
+            if (hit) { out.push(c); }
+            walk(c);
+          }
+        };
+        walk(n);
+        return out;
+      };
+      n.querySelector = (sel) => n.querySelectorAll(sel)[0] || null;
+      return n;
+    };
+
+    const popover = mkRichNode("aside", "settings-popover");
+    popover.hidden = true;
+    const backdrop = mkRichNode("div", "settings-backdrop");
+    backdrop.hidden = true;
+    const tablist = mkRichNode("div", "settings-tabs");
+    const panels = {};
+    for (const id of ["general", "channels", "diagnostics", "about"]) {
+      const tab = mkRichNode("button");
+      tab.setAttribute("role", "tab");
+      tab.dataset.settingsTab = id;
+      tab.dataset.svKey = `tab${id[0].toUpperCase()}${id.slice(1)}`;
+      tablist.appendChild(tab);
+      const panel = mkRichNode("div");
+      panel.dataset.settingsPanel = id;
+      panels[id] = panel;
+      popover.appendChild(panel);
+    }
+    const statNode = mkRichNode("span");
+    statNode.dataset.svStat = "catalog";
+    const kbdGrid = mkRichNode("div", "settings-kbd-grid");
+    const sleep60 = mkRichNode("button");
+    sleep60.dataset.sleepStep = "60";
+    const worldBtn = mkRichNode("button", "settings-world-browse-btn");
+    popover.append(tablist, statNode, kbdGrid, sleep60, worldBtn);
+
+    let lang = "en";
+    let openedTabs = [];
+    let worldOpens = 0;
+    const hud = cinemaHudCreateController({
+      els: { settingsPopover: popover, settingsBackdrop: backdrop, settingsBtn: mkRichNode("button"), sleepBtn: mkRichNode("button") },
+      getLang: () => lang,
+      getSettingsSummary: () => ({ channelCount: 120, packCount: 3 }),
+      onSettingsOpen: (tabId) => openedTabs.push(tabId),
+      onOpenWorldLists: () => { worldOpens += 1; },
+    });
+
+    hud.openSettings("channels");
+    assert.equal(hud.isSettingsOpen(), true);
+    assert.equal(backdrop.hidden, false);
+    assert.equal(panels.channels.hidden, false);
+    assert.equal(panels.general.hidden, true);
+    assert.deepEqual(openedTabs, ["channels"]);
+    assert.ok(statNode.textContent.includes("120"));
+    assert.ok(kbdGrid.children.length >= 8, "Shortcuts grid must populate kbd rows");
+
+    // Segmented sleep preset sets 60 min cleanly
+    sleep60.dispatch("click", { stopPropagation() {} });
+    assert.equal(hud.getSleepRemaining(), 60);
+    assert.equal(sleep60.classList.contains("active"), true);
+    hud.setSleep(0);
+    assert.equal(hud.getSleepRemaining(), 0);
+
+    // Language switch updates studio labels & shortcuts in Sorani (ckb)
+    lang = "ckb";
+    hud.syncAll();
+    assert.ok(statNode.textContent.includes("کەناڵی ڕاستەوخۆ"));
+
+    // Clicking Browse 249 Countries closes Settings and invokes onOpenWorldLists
+    worldBtn.dispatch("click", { stopPropagation() {} });
+    assert.equal(hud.isSettingsOpen(), false);
+    assert.equal(backdrop.hidden, true);
+    assert.equal(worldOpens, 1);
+  });
 });

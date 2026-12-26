@@ -13,6 +13,7 @@ import { cinemaStageFormatSignal } from "./cinema-stage.js";
 import { USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsLoadFlag } from "./user-prefs.js";
 import { modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus } from "./modal-a11y.js";
 import { ktvIconSetButton } from "./icons.js";
+import { settingsViewCreateController } from "./settings-view.js";
 
 const CINEMA_HUD_SLEEP_STEPS = [0, 30, 60, 90];
 
@@ -226,17 +227,17 @@ function cinemaHudTogglePip(videoEl) {
   }
 }
 
-function cinemaHudCycleSleep(hudState, els, opts) {
+function cinemaHudSetSleep(hudState, els, opts, nextStep, settingsView) {
   if (hudState.sleepInterval) {
     clearInterval(hudState.sleepInterval);
     hudState.sleepInterval = null;
   }
-  const curIdx = CINEMA_HUD_SLEEP_STEPS.indexOf(hudState.sleepStep);
-  const nextStep = CINEMA_HUD_SLEEP_STEPS[(curIdx + 1) % CINEMA_HUD_SLEEP_STEPS.length];
-  hudState.sleepStep = nextStep;
-  hudState.sleepRemaining = nextStep;
+  const cleanStep = CINEMA_HUD_SLEEP_STEPS.includes(Number(nextStep)) ? Number(nextStep) : 0;
+  hudState.sleepStep = cleanStep;
+  hudState.sleepRemaining = cleanStep;
   cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, opts.getLang());
-  if (nextStep <= 0) { return 0; }
+  settingsView?.sync?.(opts.getLang(), hudState.sleepStep, opts.getSettingsSummary?.());
+  if (cleanStep <= 0) { return 0; }
   hudState.sleepInterval = setInterval(() => {
     hudState.sleepRemaining -= 1;
     cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, opts.getLang());
@@ -244,10 +245,17 @@ function cinemaHudCycleSleep(hudState, els, opts) {
       clearInterval(hudState.sleepInterval);
       hudState.sleepInterval = null;
       hudState.sleepStep = 0;
+      settingsView?.sync?.(opts.getLang(), 0, opts.getSettingsSummary?.());
       opts.onSleepExpire?.();
     }
   }, opts.sleepTickMs || 60000);
-  return nextStep;
+  return cleanStep;
+}
+
+function cinemaHudCycleSleep(hudState, els, opts, settingsView) {
+  const curIdx = CINEMA_HUD_SLEEP_STEPS.indexOf(hudState.sleepStep);
+  const nextStep = CINEMA_HUD_SLEEP_STEPS[(curIdx + 1) % CINEMA_HUD_SLEEP_STEPS.length];
+  return cinemaHudSetSleep(hudState, els, opts, nextStep, settingsView);
 }
 
 function cinemaHudMakeDialogKeyHandler(isOpenFn, dialogEl, closeFn) {
@@ -283,9 +291,10 @@ function cinemaHudCreateGuideSub(els, opts, hudState, focusMgr) {
   return { open, close };
 }
 
-function cinemaHudToggleSettingsPopover(els, hudState, open, onKeydown, focusMgr) {
+function cinemaHudToggleSettingsPopover(els, hudState, open, onKeydown, focusMgr, settingsView) {
   hudState.settingsOpen = open;
   if (els.settingsPopover) { els.settingsPopover.hidden = !open; }
+  settingsView?.setBackdrop?.(open);
   els.settingsBtn?.setAttribute?.("aria-expanded", String(open));
   if (open) {
     focusMgr.capture();
@@ -298,15 +307,19 @@ function cinemaHudToggleSettingsPopover(els, hudState, open, onKeydown, focusMgr
   return true;
 }
 
-function cinemaHudCreateSettingsSub(els, hudState) {
+function cinemaHudCreateSettingsSub(els, hudState, opts, settingsView) {
   const focusMgr = modalA11yCreateFocusManager();
-  const close = () => (hudState.settingsOpen ? cinemaHudToggleSettingsPopover(els, hudState, false, onKeydown, focusMgr) : false);
+  const close = () => (hudState.settingsOpen ? cinemaHudToggleSettingsPopover(els, hudState, false, onKeydown, focusMgr, settingsView) : false);
   const onKeydown = cinemaHudMakeDialogKeyHandler(() => hudState.settingsOpen, els.settingsPopover, close);
-  const open = () => {
-    if (els.settingsPopover && !hudState.settingsOpen) {
+  const open = (tabId) => {
+    if (!els.settingsPopover) { return; }
+    if (tabId) { settingsView?.setTab?.(tabId); }
+    settingsView?.sync?.(opts.getLang(), hudState.sleepStep, opts.getSettingsSummary?.());
+    if (!hudState.settingsOpen) {
       cinemaHudCloseQuality(els, hudState);
-      cinemaHudToggleSettingsPopover(els, hudState, true, onKeydown, focusMgr);
+      cinemaHudToggleSettingsPopover(els, hudState, true, onKeydown, focusMgr, settingsView);
     }
+    opts.onSettingsOpen?.(settingsView?.getTab?.() || "general");
   };
   const toggle = () => (hudState.settingsOpen ? close() : open());
   els.settingsBtn?.addEventListener("click", (evt) => { evt?.stopPropagation?.(); toggle(); });
@@ -330,7 +343,7 @@ function cinemaHudToggleQuality(els, hudState, settings) {
   return hudState.qualityOpen;
 }
 
-function cinemaHudBindControls(els, hudState, opts, settings) {
+function cinemaHudBindControls(els, hudState, opts, settings, settingsView) {
   els.qualityBtn?.addEventListener("click", () => cinemaHudToggleQuality(els, hudState, settings));
   if (typeof document !== "undefined" && document.addEventListener) {
     document.addEventListener("click", (evt) => {
@@ -344,7 +357,7 @@ function cinemaHudBindControls(els, hudState, opts, settings) {
   }
   els.airplayBtn?.addEventListener("click", () => opts.onAirPlay?.());
   els.pipBtn?.addEventListener("click", () => cinemaHudTogglePip(opts.getVideoEl?.()));
-  els.sleepBtn?.addEventListener("click", () => cinemaHudCycleSleep(hudState, els, opts));
+  els.sleepBtn?.addEventListener("click", () => cinemaHudCycleSleep(hudState, els, opts, settingsView));
   els.theaterBtn?.addEventListener("click", () => cinemaHudApplyTheater(els, hudState, !hudState.theaterMode, true));
 }
 
@@ -372,15 +385,16 @@ function cinemaHudDisplayBar(els, hudState, opts, guide) {
   hudState.hudTimer = setTimeout(() => cinemaHudHideBar(els, hudState), opts.hudHideMs || 4500);
 }
 
-function cinemaHudSyncState(els, hudState, opts, guide) {
+function cinemaHudSyncState(els, hudState, opts, guide, settingsView) {
   const lang = opts.getLang();
   cinemaHudRenderQualityMenu(els, hudState, opts.getQualityLevels?.() || [], lang, (idx) => {
     opts.onSelectQuality?.(idx);
     cinemaHudCloseQuality(els, hudState);
-    cinemaHudSyncState(els, hudState, opts, guide);
+    cinemaHudSyncState(els, hudState, opts, guide, settingsView);
   });
   cinemaHudSyncDockCapabilities(els, opts.getVideoEl?.(), opts.isHlsPlaying?.());
   cinemaHudSyncSleepBtn(els.sleepBtn, hudState.sleepRemaining, lang);
+  settingsView?.sync?.(lang, hudState.sleepStep, opts.getSettingsSummary?.());
   const inFs = Boolean(opts.isFullscreen?.());
   if (els.hudBar && !inFs) {
     els.hudBar.hidden = true;
@@ -403,16 +417,25 @@ export function cinemaHudCreateController(opts) {
     theaterMode: Boolean(userPrefsLoadFlag(USER_PREF_KEYS.theaterMode)),
   };
   const guide = cinemaHudCreateGuideSub(els, opts, hudState, focusMgr);
-  const settings = cinemaHudCreateSettingsSub(els, hudState);
+  let settings = null;
+  const settingsView = settingsViewCreateController({
+    popoverEl: els.settingsPopover,
+    backdropEl: els.settingsBackdrop,
+    onRequestClose: () => settings?.close?.(),
+    onTabChange: (tabId) => { if (hudState.settingsOpen) { opts.onSettingsOpen?.(tabId); } },
+    onSetSleep: (mins) => cinemaHudSetSleep(hudState, els, opts, mins, settingsView),
+    onOpenWorldLists: () => { settings?.close?.(); opts.onOpenWorldLists?.(); },
+  });
+  settings = cinemaHudCreateSettingsSub(els, hudState, opts, settingsView);
   const showHud = () => cinemaHudDisplayBar(els, hudState, opts, guide);
   const hideHud = () => cinemaHudHideBar(els, hudState);
 
-  cinemaHudBindControls(els, hudState, opts, settings);
+  cinemaHudBindControls(els, hudState, opts, settings, settingsView);
   cinemaHudApplyTheater(els, hudState, hudState.theaterMode, false);
 
   return {
     showHud, hideHud,
-    syncAll: () => cinemaHudSyncState(els, hudState, opts, guide),
+    syncAll: () => cinemaHudSyncState(els, hudState, opts, guide, settingsView),
     toggleQualityMenu: () => cinemaHudToggleQuality(els, hudState, settings),
     closeQualityMenu: () => cinemaHudCloseQuality(els, hudState),
     openGuideDrawer: guide.open, closeGuideDrawer: guide.close,
@@ -425,6 +448,7 @@ export function cinemaHudCreateController(opts) {
     isQualityOpen: () => hudState.qualityOpen,
     getSleepRemaining: () => hudState.sleepRemaining,
     isTheaterMode: () => hudState.theaterMode,
-    cycleSleep: () => cinemaHudCycleSleep(hudState, els, opts),
+    setSleep: (mins) => cinemaHudSetSleep(hudState, els, opts, mins, settingsView),
+    cycleSleep: () => cinemaHudCycleSleep(hudState, els, opts, settingsView),
   };
 }

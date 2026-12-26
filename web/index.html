@@ -157,92 +157,178 @@
 
   <div id="cinema-hud-bar" class="cinema-hud-bar" hidden></div>
 
+  <div id="settings-backdrop" class="settings-backdrop" hidden></div>
   <aside id="settings-popover" class="settings-popover" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
     <div class="settings-head">
-      <h2 id="settings-title">ڕێکخستنەکان و ئامرازەکان</h2>
+      <div class="settings-head-copy">
+        <span class="settings-head-eyebrow" data-sv-key="subtitle">ڕێکخستنەکانی دیوان</span>
+        <h2 id="settings-title">ڕێکخستنەکان و ئامرازەکان</h2>
+      </div>
       <button type="button" id="settings-close-btn" class="icon-pill-btn compact-icon-btn" aria-label="Close"></button>
     </div>
+
+    <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="Settings sections">
+      <button type="button" class="settings-tab-btn active" role="tab" aria-selected="true" data-settings-tab="general" data-sv-key="tabGeneral">گشتی</button>
+      <button type="button" class="settings-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-settings-tab="channels" data-sv-key="tabChannels">کەناڵ و پەڕە</button>
+      <button type="button" class="settings-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-settings-tab="diagnostics" data-sv-key="tabDiagnostics">پشکنین و تۆمار</button>
+      <button type="button" class="settings-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-settings-tab="about" data-sv-key="tabAbout">هەناردە و دەربارە</button>
+    </div>
+
     <div class="settings-body">
-      <section class="settings-section">
-        <h3 id="settings-playback-title" class="settings-section-title">پەخش و دۆخ</h3>
-        <div class="settings-btn-row">
-          <button type="button" id="sleep-btn" class="action-btn" aria-pressed="false"></button>
-          <button type="button" id="tv-mode-btn" class="pill-btn compact-pill" aria-pressed="false">TV</button>
-          <button type="button" id="autoplay-tv-btn" class="pill-btn compact-pill" aria-pressed="false">Auto-play on TV</button>
-          <span class="add-channels-wrap">
-            <button type="button" id="add-channels-btn" class="pill-btn add-channels-btn">زیادکردنی کەناڵ</button>
-            <span id="packs-count-badge" class="packs-badge" dir="ltr" aria-hidden="true">+26</span>
-          </span>
-        </div>
-      </section>
+      <div class="settings-panel" role="tabpanel" data-settings-panel="general">
+        <section class="settings-card">
+          <h3 class="settings-section-title" data-sv-key="langHeading">زمانی ڕووکار</h3>
+          <div class="settings-lang-grid" role="group" aria-label="Language switch">
+            <button type="button" class="settings-lang-card active" data-lang-btn="ckb" aria-pressed="true"><strong>سۆرانی</strong><span>RTL</span></button>
+            <button type="button" class="settings-lang-card" data-lang-btn="kmr" aria-pressed="false"><strong>Kurmancî</strong><span>LTR</span></button>
+            <button type="button" class="settings-lang-card" data-lang-btn="en" aria-pressed="false"><strong>English</strong><span>LTR</span></button>
+          </div>
+        </section>
 
-      <section class="settings-section">
-        <h3 id="settings-filters-title" class="settings-section-title">پاڵێوەر و کەناڵ</h3>
-        <div class="main-region-row">
-          <label id="settings-main-region-label" class="main-region-label" for="main-region-select">پاکێجی سەرەکی (#01)</label>
-          <select id="main-region-select" class="filter-select" aria-label="Main pack"></select>
-        </div>
-        <div class="home-regions-box">
-          <span id="settings-home-regions-label" class="main-region-label">Show in "All" View</span>
-          <div id="settings-home-regions" class="home-regions-container"></div>
-        </div>
-        <div id="quick-switcher" class="quick-switcher-settings" role="group" aria-label="گۆڕینی کەناڵ">
-          <select id="channel-picker" class="channel-picker" aria-label="گۆڕینی کەناڵ"></select>
-        </div>
-        <div class="filter-row">
-          <select id="dialect-filter" class="filter-select" aria-label="Dialect filter"></select>
-          <select id="category-filter" class="filter-select" aria-label="Category filter"></select>
-        </div>
-        <div class="settings-btn-row">
-          <button type="button" id="pin-favorites-btn" class="pill-btn compact-pill" aria-pressed="true">Pin Favorites</button>
-          <button type="button" id="web-only-toggle" class="pill-btn compact-pill" aria-pressed="false">Web</button>
-        </div>
-        <div id="recent-strip" class="recent-strip" hidden></div>
-      </section>
+        <section class="settings-card">
+          <h3 id="settings-playback-title" class="settings-section-title" data-sv-key="switchesHeading">پەخش و دۆخ</h3>
+          <div class="settings-toggle-list">
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-copy">
+                <strong class="settings-toggle-title" data-sv-key="tvModeTitle">10-Foot TV Mode</strong>
+                <p class="settings-toggle-desc" data-sv-key="tvModeDesc"></p>
+              </div>
+              <button type="button" id="tv-mode-btn" class="settings-switch-btn" aria-pressed="false">TV</button>
+            </div>
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-copy">
+                <strong class="settings-toggle-title" data-sv-key="autoPlayTitle">Auto-Play on TV Startup</strong>
+                <p class="settings-toggle-desc" data-sv-key="autoPlayDesc"></p>
+              </div>
+              <button type="button" id="autoplay-tv-btn" class="settings-switch-btn" aria-pressed="false">Auto-play on TV</button>
+            </div>
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-copy">
+                <strong class="settings-toggle-title" data-sv-key="pinFavsTitle">Pin Favorites to Top</strong>
+                <p class="settings-toggle-desc" data-sv-key="pinFavsDesc"></p>
+              </div>
+              <button type="button" id="pin-favorites-btn" class="settings-switch-btn" aria-pressed="true">Pin Favorites</button>
+            </div>
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-copy">
+                <strong class="settings-toggle-title" data-sv-key="webOnlyTitle">Web-Playable Streams Only</strong>
+                <p class="settings-toggle-desc" data-sv-key="webOnlyDesc"></p>
+              </div>
+              <button type="button" id="web-only-toggle" class="settings-switch-btn" aria-pressed="false">Web</button>
+            </div>
+          </div>
+        </section>
 
-      <section class="settings-section">
-        <h3 id="settings-exports-title" class="settings-section-title">هەناردەکردنی M3U / XMLTV</h3>
-        <div class="footer-links">
-          <a id="footer-m3u" href="./data/kurdish.m3u" download>M3U8</a>
-          <a id="footer-all-m3u" href="./data/kurdish-plus-free-packs.m3u" download>All Packs M3U8</a>
-          <a id="footer-epg" href="./data/epg.xml" download>XMLTV</a>
-        </div>
-        <p id="footer-note" class="settings-note">Non-commercial personal viewing · Direct public HLS, FAST &amp; YouTube Live links</p>
-      </section>
+        <section class="settings-card">
+          <div class="settings-card-head">
+            <div>
+              <h3 class="settings-section-title" data-sv-key="sleepHeading">Sleep Timer</h3>
+              <p class="settings-hint" data-sv-key="sleepDesc"></p>
+            </div>
+            <button type="button" id="sleep-btn" class="action-btn settings-sleep-pill" aria-pressed="false"></button>
+          </div>
+          <div class="settings-seg-group" role="group" aria-label="Sleep timer presets">
+            <button type="button" class="settings-seg-btn active" data-sleep-step="0" aria-pressed="true">Off</button>
+            <button type="button" class="settings-seg-btn" data-sleep-step="30" aria-pressed="false">30m</button>
+            <button type="button" class="settings-seg-btn" data-sleep-step="60" aria-pressed="false">60m</button>
+            <button type="button" class="settings-seg-btn" data-sleep-step="90" aria-pressed="false">90m</button>
+          </div>
+        </section>
 
-      <section class="settings-section">
-        <h3 id="settings-shortcuts-title" class="settings-section-title">کورتکراوەکان</h3>
-        <p id="keyboard-hint" class="settings-hint"></p>
-      </section>
+        <section class="settings-card">
+          <h3 class="settings-section-title" data-sv-key="recentHeading">Quick Switch &amp; Recent</h3>
+          <div id="quick-switcher" class="quick-switcher-settings" role="group" aria-label="گۆڕینی کەناڵ">
+            <select id="channel-picker" class="channel-picker" aria-label="گۆڕینی کەناڵ"></select>
+          </div>
+          <div id="recent-strip" class="recent-strip" hidden></div>
+        </section>
+      </div>
 
-      <section id="settings-diag-section" class="settings-section">
-        <div class="diag-head-row">
-          <h3 id="settings-diag-title" class="settings-section-title">Diagnostics &amp; Error Log</h3>
-          <span id="settings-diag-count" class="diag-count-pill" dir="ltr">0</span>
-        </div>
-        <div id="diag-health-strip" class="diag-health-strip"></div>
-        <div class="settings-btn-row">
-          <button type="button" id="diag-copy-btn" class="action-btn">Copy Log</button>
-          <button type="button" id="diag-download-btn" class="action-btn">Download JSON</button>
-          <button type="button" id="diag-clear-btn" class="action-btn">Clear</button>
-        </div>
-        <p id="diag-status" class="settings-hint" role="status" aria-live="polite"></p>
-        <div id="diag-filter-bar" class="diag-filter-bar"></div>
-        <div id="diag-log-list" class="diag-log-list"></div>
-      </section>
+      <div class="settings-panel" role="tabpanel" data-settings-panel="channels" hidden>
+        <section class="settings-card settings-world-hero">
+          <div class="settings-world-hero-copy">
+            <h3 class="settings-world-hero-title" data-sv-key="worldHeroTitle">Add Channels &amp; 249 World Lists</h3>
+            <p class="settings-hint" data-sv-key="worldHeroDesc"></p>
+            <span class="settings-world-stat" data-sv-stat="catalog"></span>
+          </div>
+          <div class="settings-world-hero-actions">
+            <span class="add-channels-wrap">
+              <button type="button" id="add-channels-btn" class="pill-btn add-channels-btn">زیادکردنی کەناڵ</button>
+              <span id="packs-count-badge" class="packs-badge" dir="ltr" aria-hidden="true">+26</span>
+            </span>
+            <button type="button" id="settings-world-browse-btn" class="action-btn" data-sv-key="worldBrowseBtn">Browse 249 Countries</button>
+          </div>
+        </section>
 
-      <section class="settings-section">
-        <h3 id="settings-disclaimer-title" class="settings-section-title">ئاگاداریی نابازرگانی</h3>
-        <p id="settings-disclaimer-text" class="settings-note">دیوان پڕۆژەیەکی تایبەتی، خۆڕایی و نابازرگانییە بۆ سەیرکردنی خێزانی (بێ ڕیکلام و بێ بەشداریکردنی پارە). هیچ ڤیدیۆیەک هەڵناگرێت و دووبارە پەخشی ناکاتەوە؛ هەموو کەناڵەکان ڕاستەوخۆ لە پەخشی فەرمیی کەناڵەکانەوە کاردەکەن و هەموو مافەکان هی خاوەن کەناڵەکانن.</p>
-      </section>
+        <section class="settings-card">
+          <h3 id="settings-filters-title" class="settings-section-title">پاڵێوەر و کەناڵ</h3>
+          <div class="main-region-row">
+            <label id="settings-main-region-label" class="main-region-label" for="main-region-select">پاکێجی سەرەکی (#01)</label>
+            <select id="main-region-select" class="filter-select" aria-label="Main pack"></select>
+            <p class="settings-hint" data-sv-key="mainRegionHint"></p>
+          </div>
+        </section>
 
-      <section id="settings-auth-section" class="settings-section" hidden>
-        <h3 id="settings-session-title" class="settings-section-title">دانیشتنی ئەم ئامێرە</h3>
-        <p id="settings-session-note" class="settings-note">ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا چوونەدەرەوە بکەیت یان بیرگەی وێبگەڕ بسڕیتەوە.</p>
-        <form method="POST" action="/_auth/logout" class="settings-logout-form">
-          <button type="submit" id="sign-out-btn" class="action-btn sign-out-btn">چوونەدەرەوە</button>
-        </form>
-      </section>
+        <section class="settings-card">
+          <div class="home-regions-box">
+            <span id="settings-home-regions-label" class="main-region-label">Show in "All" View</span>
+            <div id="settings-home-regions" class="home-regions-container"></div>
+          </div>
+          <div class="filter-row" hidden>
+            <select id="dialect-filter" class="filter-select" aria-label="Dialect filter"></select>
+            <select id="category-filter" class="filter-select" aria-label="Category filter"></select>
+          </div>
+        </section>
+      </div>
+
+      <div class="settings-panel" role="tabpanel" data-settings-panel="diagnostics" hidden>
+        <section id="settings-diag-section" class="settings-card">
+          <div class="diag-head-row">
+            <h3 id="settings-diag-title" class="settings-section-title">Diagnostics &amp; Error Log</h3>
+            <span id="settings-diag-count" class="diag-count-pill" dir="ltr">0</span>
+          </div>
+          <div id="diag-health-strip" class="diag-health-strip"></div>
+          <div class="settings-btn-row">
+            <button type="button" id="diag-copy-btn" class="action-btn">Copy Log</button>
+            <button type="button" id="diag-download-btn" class="action-btn">Download JSON</button>
+            <button type="button" id="diag-clear-btn" class="action-btn">Clear</button>
+          </div>
+          <p id="diag-status" class="settings-hint" role="status" aria-live="polite"></p>
+          <div id="diag-filter-bar" class="diag-filter-bar"></div>
+          <div id="diag-log-list" class="diag-log-list"></div>
+        </section>
+      </div>
+
+      <div class="settings-panel" role="tabpanel" data-settings-panel="about" hidden>
+        <section class="settings-card">
+          <h3 id="settings-exports-title" class="settings-section-title">هەناردەکردنی M3U / XMLTV</h3>
+          <div class="footer-links settings-export-grid">
+            <a id="footer-m3u" href="./data/kurdish.m3u" download>M3U8</a>
+            <a id="footer-all-m3u" href="./data/kurdish-plus-free-packs.m3u" download>All Packs M3U8</a>
+            <a id="footer-epg" href="./data/epg.xml" download>XMLTV</a>
+          </div>
+          <p id="footer-note" class="settings-note">Non-commercial personal viewing · Direct public HLS, FAST &amp; YouTube Live links</p>
+        </section>
+
+        <section class="settings-card">
+          <h3 id="settings-shortcuts-title" class="settings-section-title">کورتکراوەکان</h3>
+          <div id="settings-kbd-grid" class="settings-kbd-grid"></div>
+          <p id="keyboard-hint" class="sr-only"></p>
+        </section>
+
+        <section class="settings-card">
+          <h3 id="settings-disclaimer-title" class="settings-section-title">ئاگاداریی نابازرگانی</h3>
+          <p id="settings-disclaimer-text" class="settings-note">دیوان پڕۆژەیەکی تایبەتی، خۆڕایی و نابازرگانییە بۆ سەیرکردنی خێزانی (بێ ڕیکلام و بێ بەشداریکردنی پارە). هیچ ڤیدیۆیەک هەڵناگرێت و دووبارە پەخشی ناکاتەوە؛ هەموو کەناڵەکان ڕاستەوخۆ لە پەخشی فەرمیی کەناڵەکانەوە کاردەکەن و هەموو مافەکان هی خاوەن کەناڵەکانن.</p>
+        </section>
+
+        <section id="settings-auth-section" class="settings-card" hidden>
+          <h3 id="settings-session-title" class="settings-section-title">دانیشتنی ئەم ئامێرە</h3>
+          <p id="settings-session-note" class="settings-note">ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا چوونەدەرەوە بکەیت یان بیرگەی وێبگەڕ بسڕیتەوە.</p>
+          <form method="POST" action="/_auth/logout" class="settings-logout-form">
+            <button type="submit" id="sign-out-btn" class="action-btn sign-out-btn">چوونەدەرەوە</button>
+          </form>
+        </section>
+      </div>
     </div>
   </aside>
 
