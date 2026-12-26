@@ -7,7 +7,7 @@
 import { SUPPORTED_LANGS } from "./i18n.js";
 import {
   CHANNEL_REGION_ORDER, getDynamicGroupLabel, isDynamicWorldGroupId,
-  isNonKurdishRegion, normalizeMainRegion, packIdForRegion, regionForPackId,
+  isNonKurdishRegion, normalizeHomeRegions, normalizeMainRegion, packIdForRegion, regionForPackId,
 } from "./regions.js";
 
 export const USER_PREF_KEYS = {
@@ -25,6 +25,7 @@ export const USER_PREF_KEYS = {
   pinFavorites: "kurdish_tv_pin_favorites",
   favPresetV1: "kurdish_tv_fav_preset_v1",
   mainRegion: "kurdish_tv_main_region",
+  homeRegions: "kurdish_tv_home_regions",
 };
 
 export const USER_PREFS_DEFAULT_FAVORITES = [
@@ -80,6 +81,18 @@ export function userPrefsSaveMainRegion(region) {
   const clean = normalizeMainRegion(region);
   userPrefsWrite(USER_PREF_KEYS.mainRegion, clean);
   return clean;
+}
+
+export function userPrefsLoadHomeRegions() {
+  const raw = userPrefsRead(USER_PREF_KEYS.homeRegions);
+  if (!raw) { return new Set(normalizeHomeRegions(null)); }
+  try { return new Set(normalizeHomeRegions(JSON.parse(raw))); } catch { return new Set(normalizeHomeRegions(null)); }
+}
+
+export function userPrefsSaveHomeRegions(regions) {
+  const clean = normalizeHomeRegions(regions);
+  userPrefsWrite(USER_PREF_KEYS.homeRegions, JSON.stringify(clean));
+  return new Set(clean);
 }
 
 export function userPrefsPackIdForRegion(region) {
@@ -462,6 +475,8 @@ const USER_PREFS_DOM_ID_MAP = {
   appTitle: "app-title", appSubtitle: "app-subtitle", tvModeBtn: "tv-mode-btn", addChannelsBtn: "add-channels-btn",
   packsCountBadge: "packs-count-badge", searchInput: "search-input", dialectSelect: "dialect-filter", categorySelect: "category-filter",
   favToggle: "favorites-toggle", webOnlyToggle: "web-only-toggle", categoryChips: "category-chips", recentStrip: "recent-strip",
+  filtersOpenBtn: "filters-open-btn", filtersActiveBadge: "filters-active-badge", filterPopover: "filter-popover",
+  settingsHomeRegions: "settings-home-regions", settingsHomeRegionsLabel: "settings-home-regions-label",
   channelListHeading: "channel-list-heading", quickSwitcher: "quick-switcher", prevChannelBtn: "prev-channel-btn", lastChannelBtn: "last-channel-btn",
   channelPicker: "channel-picker", nextChannelBtn: "next-channel-btn", channelCount: "channel-count", grid: "channel-grid",
   playerStage: "player-stage", video: "hls-video", ytHost: "youtube-host", unmuteBtn: "unmute-btn",

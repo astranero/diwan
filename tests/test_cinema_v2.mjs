@@ -552,7 +552,44 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     assert.equal(createdHls[0].recovered, 1);
     assert.equal(createdHls[0].startedLoad, 1);
 
+    // Clicking tile speaker button on focused tile mutes ALL 4 tiles, clicking again unmutes
+    const badge0 = cells[0].querySelector(".multiview-audio-badge");
+    const badge2 = cells[2].querySelector(".multiview-audio-badge");
+    const topMuteBtn = rootEl.querySelector(".multiview-mute-btn");
+    assert.equal(badge0.tagName, "BUTTON", "Tile audio badge must be an interactive <button>");
+    assert.equal(badge0.title, "Mute", "Audible tile speaker tooltip must say Mute");
+    assert.equal(badge2.title, "Unmute", "Muted tile speaker tooltip must say Unmute");
+    assert.ok(topMuteBtn, "Multi-View bar must expose a dedicated Mute button");
+
+    let stopped = 0;
+    badge0.dispatch("click", { stopPropagation() { stopped += 1; } });
+    assert.equal(stopped, 1, "Tile speaker click must stop propagation so tile click does not re-unmute");
+    assert.equal(quad.isMuted(), true);
+    assert.ok(cells.every((c) => c.querySelector(".multiview-video").muted === true), "Muting must mute all 4 videos");
+    assert.equal(cells[0].classList.contains("is-muted"), true);
+    assert.equal(badge0.title, "Unmute");
+    assert.equal(topMuteBtn.classList.contains("active"), true);
+
+    // Clicking tile speaker button on focused muted tile unmutes it cleanly
+    badge0.dispatch("click", { stopPropagation() {} });
+    assert.equal(quad.isMuted(), false);
+    assert.equal(cells[0].querySelector(".multiview-video").muted, false);
+    assert.equal(topMuteBtn.classList.contains("active"), false);
+
+    // Top-bar Mute button and keyboard toggleMute() mute/unmute cleanly; clicking another tile's badge focuses & unmutes
+    topMuteBtn.dispatch("click");
+    assert.equal(quad.isMuted(), true);
+    badge2.dispatch("click", { stopPropagation() {} });
+    assert.equal(quad.isMuted(), false);
+    assert.equal(quad.getAudioIndex(), 2);
+    assert.equal(cells[2].querySelector(".multiview-video").muted, false);
+    assert.equal(quad.toggleMute(), true);
+    assert.equal(cells[2].querySelector(".multiview-video").muted, true);
+    assert.equal(quad.toggleMute(), false);
+
     // Clicking quadrant 2 switches sole audio focus; arrows move focus across 2x2 quadrants
+    cells[0].dispatch("click");
+    assert.equal(quad.getAudioIndex(), 0);
     cells[2].dispatch("click");
     assert.equal(quad.getAudioIndex(), 2);
     assert.equal(cells[0].querySelector(".multiview-video").muted, true);

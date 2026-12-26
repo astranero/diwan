@@ -454,13 +454,6 @@ export function renderFilterControls(dialectSelect, categorySelect, channels, ct
   return { dialect: ctx.dialect, category: validCategory };
 }
 
-function channelMatchesCategoryFilter(ch, category) {
-  if (isRegionOrGroupId(category)) {
-    return classifyChannelRegion(ch) === category;
-  }
-  return ch.category === category;
-}
-
 function pinFavoriteChannels(filtered, favorites, mainRegion = "kurdish") {
   const main = normalizeMainRegion(mainRegion);
   if (main === "kurdish") {
@@ -486,15 +479,44 @@ function pinFavoriteChannels(filtered, favorites, mainRegion = "kurdish") {
   return [...mainFavs, ...mainRest, ...otherFavs, ...otherRest];
 }
 
+function resolveRegionFilter(opts) {
+  if (opts.region && opts.region !== "all") { return opts.region; }
+  const cat = opts.category || "all";
+  return cat !== "all" && isRegionOrGroupId(cat) ? cat : "all";
+}
+
+function resolveTopicFilter(opts) {
+  if (opts.topic && opts.topic !== "all") { return opts.topic; }
+  const cat = opts.category || "all";
+  return cat !== "all" && !isRegionOrGroupId(cat) ? cat : "all";
+}
+
+function matchesHomeRegionsFeed(ch, opts) {
+  if (opts.favoritesOnly || !opts.homeRegions || String(opts.query || "").trim()) { return true; }
+  const home = opts.homeRegions instanceof Set ? opts.homeRegions : new Set(opts.homeRegions);
+  return home.size === 0 || home.has(classifyChannelRegion(ch));
+}
+
+function channelMatchesRegionAndTopic(ch, opts) {
+  const regionFilter = resolveRegionFilter(opts);
+  const topicFilter = resolveTopicFilter(opts);
+  if (regionFilter !== "all") {
+    if (classifyChannelRegion(ch) !== regionFilter) { return false; }
+  } else if (!matchesHomeRegionsFeed(ch, opts)) {
+    return false;
+  }
+  return topicFilter === "all" || ch.category === topicFilter;
+}
+
 function channelMatchesFilters(ch, opts) {
   if (opts.favoritesOnly && !opts.favorites.has(ch.id)) { return false; }
   if (opts.browserReadyOnly && !opts.canPlayHls(ch)) { return false; }
   if (opts.dialect !== "all" && ch.dialect !== opts.dialect) { return false; }
-  if (opts.category !== "all" && !channelMatchesCategoryFilter(ch, opts.category)) { return false; }
+  if (!channelMatchesRegionAndTopic(ch, opts)) { return false; }
   return matchesChannelQuery(ch, opts.query);
 }
 
-/** Filter channels by favorites, browser HLS capability, dialect, category, and search query. */
+/** Filter channels by favorites, browser HLS capability, dialect, region, topic, and search query. */
 export function filterChannelList(channels, opts) {
   const filtered = channels.filter((ch) => channelMatchesFilters(ch, opts));
   return opts.pinFavorites && opts.favorites?.size

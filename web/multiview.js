@@ -216,22 +216,31 @@ function multiviewAttachStream(slot, channel) {
   multiviewAttachUrlQueue(slot, channel, urls);
 }
 
+function multiviewSyncTileAudio(slot, isFocused, isAudible, isMuted, lang) {
+  if (slot.video) {
+    slot.video.muted = !isAudible;
+    if (isAudible && slot.video.paused) { multiviewSafePlay(slot.video); }
+  }
+  slot.cell?.classList?.toggle("is-audio-focus", isFocused);
+  slot.cell?.classList?.toggle("is-muted", isFocused && isMuted);
+  slot.cell?.setAttribute?.("aria-pressed", String(isAudible));
+  if (!slot.audioBadge) { return; }
+  const label = t(lang, isAudible ? "muteBtn" : "unmuteShort");
+  slot.audioBadge.classList?.toggle("is-muted", !isAudible);
+  slot.audioBadge.setAttribute?.("aria-pressed", String(!isAudible));
+  ktvIconSetButton(slot.audioBadge, isAudible ? "volumeOn" : "volumeMute", "", { iconOnly: true, title: label, ariaLabel: label });
+}
+
 function multiviewSyncAudioState(state, lang) {
   state.slots.forEach((slot, idx) => {
     const isFocused = idx === state.audioIndex;
-    if (slot.video) {
-      slot.video.muted = !isFocused;
-      if (isFocused && slot.video.paused) { multiviewSafePlay(slot.video); }
-    }
-    slot.cell?.classList?.toggle("is-audio-focus", isFocused);
-    slot.cell?.setAttribute?.("aria-pressed", String(isFocused));
-    if (slot.audioBadge) {
-      const label = t(lang, isFocused ? "unmuteShort" : "muteBtn");
-      ktvIconSetButton(slot.audioBadge, isFocused ? "volumeOn" : "volumeMute", "", {
-        iconOnly: true, title: label, ariaLabel: label,
-      });
-    }
+    multiviewSyncTileAudio(slot, isFocused, isFocused && !state.muted, Boolean(state.muted), lang);
   });
+  if (!state.muteBtn) { return; }
+  const label = t(lang, state.muted ? "unmuteShort" : "muteBtn");
+  state.muteBtn.classList?.toggle("active", Boolean(state.muted));
+  state.muteBtn.setAttribute?.("aria-pressed", String(Boolean(state.muted)));
+  ktvIconSetButton(state.muteBtn, state.muted ? "volumeMute" : "volumeOn", label, { title: label, ariaLabel: label });
 }
 
 function multiviewRenderPickerList(listEl, playable, query, lang, onChoose) {
@@ -319,7 +328,7 @@ function multiviewHandleCellArrows(evt, idx, slots) {
 }
 
 function multiviewBuildCell(ch, idx, ctx) {
-  const { lang, getSlots, onFocusAudio, onSwapClick, onExpandClick } = ctx;
+  const { lang, getSlots, onFocusAudio, onToggleTileMute, onSwapClick, onExpandClick } = ctx;
   const primary = normalizeSoraniDisplay(channelDisplayName(ch, lang));
   const cell = document.createElement("div");
   cell.className = "multiview-cell";
@@ -339,8 +348,10 @@ function multiviewBuildCell(ch, idx, ctx) {
   const labelWrap = document.createElement("div");
   labelWrap.className = "multiview-label";
   const crestEl = createChannelCrest(ch, primary, "scrim-crest");
-  const audioBadge = document.createElement("span");
+  const audioBadge = document.createElement("button");
+  audioBadge.type = "button";
   audioBadge.className = "multiview-audio-badge";
+  audioBadge.addEventListener("click", (evt) => { evt?.stopPropagation?.(); onToggleTileMute(idx); });
   const nameEl = document.createElement("bdi");
   nameEl.className = "multiview-ch-name";
   nameEl.textContent = primary;
@@ -391,6 +402,12 @@ function multiviewBuildBar(lang, handlers) {
 
   const actions = document.createElement("div");
   actions.className = "multiview-bar-actions";
+  const muteBtn = document.createElement("button");
+  muteBtn.type = "button";
+  muteBtn.className = "action-btn multiview-mute-btn";
+  ktvIconSetButton(muteBtn, "volumeOn", t(lang, "muteBtn"), { title: t(lang, "muteBtn"), ariaLabel: t(lang, "muteBtn") });
+  muteBtn.addEventListener("click", () => handlers.onToggleMute?.());
+
   const topBtn = document.createElement("button");
   topBtn.type = "button";
   topBtn.className = "action-btn multiview-top-btn";
@@ -403,9 +420,9 @@ function multiviewBuildBar(lang, handlers) {
   ktvIconSetButton(shuffleBtn, "shuffle", t(lang, "quadShuffleBtn"), { title: t(lang, "quadShuffleBtn"), ariaLabel: t(lang, "quadShuffleBtn") });
   shuffleBtn.addEventListener("click", () => handlers.onShuffle?.());
 
-  actions.append(topBtn, shuffleBtn);
+  actions.append(muteBtn, topBtn, shuffleBtn);
   bar.append(hint, actions);
-  return bar;
+  return { bar, muteBtn };
 }
 
 function multiviewMountGrid(rootEl, state, opts, handlers) {
@@ -414,7 +431,8 @@ function multiviewMountGrid(rootEl, state, opts, handlers) {
   const pinned = state.manualPin ? state.slotIds : [];
   const resolved = multiviewResolveSlots(channels, pinned, multiviewCollectPrefs(opts));
   state.slotIds = resolved.map((c) => c.id);
-  const bar = multiviewBuildBar(lang, handlers);
+  const { bar, muteBtn } = multiviewBuildBar(lang, handlers);
+  state.muteBtn = muteBtn;
 
   const grid = document.createElement("div");
   grid.className = "multiview-grid";
@@ -445,6 +463,7 @@ function multiviewUnmountState(rootEl, state) {
   multiviewClosePickerState(state);
   for (const slot of state.slots) { multiviewDestroySlotMedia(slot); }
   state.slots = [];
+  state.muteBtn = null;
   state.mounted = false;
   rootEl?.replaceChildren?.();
 }
@@ -504,7 +523,23 @@ function multiviewShuffleSlotsState(state, opts) {
 function multiviewSetAudioFocusState(state, idx, opts) {
   if (idx < 0 || idx >= state.slots.length) { return; }
   state.audioIndex = idx;
+  state.muted = false;
   multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
+}
+
+function multiviewToggleMuteState(state, opts) {
+  state.muted = !state.muted;
+  multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
+  return state.muted;
+}
+
+function multiviewToggleTileMuteState(state, idx, opts) {
+  if (idx < 0 || idx >= state.slots.length) { return false; }
+  if (idx === state.audioIndex) { return multiviewToggleMuteState(state, opts); }
+  state.audioIndex = idx;
+  state.muted = false;
+  multiviewSyncAudioState(state, opts.getLang ? opts.getLang() : "ckb");
+  return false;
 }
 
 function multiviewExpandSlotState(rootEl, state, idx, opts) {
@@ -521,7 +556,8 @@ export function multiviewCreateController(opts = {}) {
   const rootEl = opts.rootEl || null;
   const savedPins = userPrefsLoadMultiviewSlots();
   const state = {
-    mounted: false, audioIndex: 0, manualPin: savedPins.length > 0, slotIds: savedPins, slots: [], pickerEl: null,
+    mounted: false, audioIndex: 0, muted: false, manualPin: savedPins.length > 0,
+    slotIds: savedPins, slots: [], pickerEl: null, muteBtn: null,
   };
   const closePicker = () => multiviewClosePickerState(state);
   const unmount = () => multiviewUnmountState(rootEl, state);
@@ -529,25 +565,24 @@ export function multiviewCreateController(opts = {}) {
   const loadTop4 = () => multiviewLoadTop4State(state, opts);
   const shuffleSlots = () => multiviewShuffleSlotsState(state, opts);
   const setAudioFocus = (idx) => multiviewSetAudioFocusState(state, idx, opts);
+  const toggleMute = () => multiviewToggleMuteState(state, opts);
+  const toggleTileMute = (idx) => multiviewToggleTileMuteState(state, idx, opts);
   const mount = () => {
     if (!rootEl || !multiviewIsSupported()) { return false; }
     unmount();
     state.mounted = true;
     multiviewMountGrid(rootEl, state, opts, {
-      onFocusAudio: setAudioFocus,
-      onLoadTop4: loadTop4,
-      onShuffle: shuffleSlots,
+      onFocusAudio: setAudioFocus, onToggleMute: toggleMute, onToggleTileMute: toggleTileMute,
+      onLoadTop4: loadTop4, onShuffle: shuffleSlots,
       onSwapClick: (idx) => multiviewBuildPicker(rootEl, state, idx, opts, swapSlot),
       onExpandClick: (idx) => multiviewExpandSlotState(rootEl, state, idx, opts),
     });
     return true;
   };
   return {
-    mount, unmount, setAudioFocus, swapSlot, loadTop4, shuffleSlots, closePicker,
-    isMounted: () => state.mounted,
-    isPickerOpen: () => Boolean(state.pickerEl),
-    getAudioIndex: () => state.audioIndex,
-    getSlotIds: () => [...state.slotIds],
-    refreshLocale: () => { if (state.mounted) { mount(); } },
+    mount, unmount, setAudioFocus, toggleMute, swapSlot, loadTop4, shuffleSlots, closePicker,
+    isMounted: () => state.mounted, isPickerOpen: () => Boolean(state.pickerEl),
+    isMuted: () => Boolean(state.muted), getAudioIndex: () => state.audioIndex,
+    getSlotIds: () => [...state.slotIds], refreshLocale: () => { if (state.mounted) { mount(); } },
   };
 }

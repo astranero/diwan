@@ -5,9 +5,11 @@ import {
   userPrefsGetTopViewedIds,
   userPrefsLoadFavorites,
   userPrefsLoadFlag,
+  userPrefsLoadHomeRegions,
   userPrefsLoadInitialDatasets,
   userPrefsLoadLang,
   userPrefsLoadLastChannel,
+  userPrefsLoadMainRegion,
   userPrefsLoadPreviousChannel,
   userPrefsLoadRecent,
   userPrefsLoadViewCounts,
@@ -17,6 +19,7 @@ import {
   userPrefsRefreshDatasets,
   userPrefsSaveFavorites,
   userPrefsSaveFlag,
+  userPrefsSaveHomeRegions,
   userPrefsSaveLang,
 } from "../web/user-prefs.js";
 import {
@@ -24,6 +27,11 @@ import {
   discoveryRenderRecentStrip,
   discoverySyncLastButton,
 } from "../web/discovery-bar.js";
+import {
+  filterPanelCollectPool,
+  filterPanelCreateController,
+  filterPanelRenderHomeRegionsSettings,
+} from "../web/filter-panel.js";
 import {
   filterChannelList,
   renderChannelList,
@@ -423,46 +431,94 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
     }
   });
 
-  it("expands and collapses sidebar filter chips via sibling More/Less button and translates vertical wheel to horizontal scroll", () => {
-    const wrapEl = createEl("div");
-    const chipsEl = createEl("div");
-    const expandBtn = createEl("button");
-    expandBtn.className = "chips-expand-btn";
-    chipsEl.parentElement = { querySelector: (sel) => (sel === ".chips-expand-btn" ? expandBtn : null) };
-    chipsEl.scrollWidth = 640;
-    chipsEl.clientWidth = 300;
-    chipsEl.scrollLeft = 0;
-    wrapEl.append(chipsEl, expandBtn);
+  it("defaults All feed to Kurdish + Arabic + Nordic, hides others until filtered, and drives structured Filter Panel & Settings Home Regions", () => {
+    // 1. Default Home Regions persistence + backup round-trip
+    assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "arabic", "nordic"]);
+    const savedHome = userPrefsSaveHomeRegions(["kurdish", "nordic", "usa"]);
+    assert.deepEqual([...savedHome], ["kurdish", "nordic", "usa"]);
+    assert.deepEqual([...userPrefsLoadHomeRegions()], ["kurdish", "nordic", "usa"]);
+    const backup = parseCustomBackup(exportCustomBackup({
+      enabledPacks: ["arabic_mbc_iraq", "nordic_fta"], customChannels: [], remoteSyncUrl: "",
+      homeRegions: ["kurdish", "arabic", "nordic", "eu"],
+    }));
+    assert.deepEqual(backup.homeRegions, ["kurdish", "arabic", "nordic", "eu"]);
 
-    const channels = [
-      { id: "RudawTV.iq", category: "news" },
-      { id: "AlJazeeraArabic.qa", category: "news", pack_id: "arabic_mbc_iraq" },
-      { id: "MBC3.ae", category: "kids", pack_id: "arabic_mbc_iraq" },
-      { id: "wl:countries:in::DDNews.in", category: "general", pack_id: "wl:countries:in", group_label: "India" },
+    // 2. "All" shows ONLY configured Home regions (Kurdish, Arabic, Nordic); USA & India stay out of "All"
+    const catalog = [
+      { id: "RudawTV.iq", name_en: "Rudaw TV", category: "news", dialect: "multi", browser_ok: true },
+      { id: "AlJazeeraArabic.qa", name_en: "Al Jazeera Arabic", category: "news", dialect: "multi", pack_id: "arabic_mbc_iraq", browser_ok: true },
+      { id: "YleTV1.fi", name_en: "Yle TV1", category: "general", dialect: "multi", pack_id: "nordic_fta", browser_ok: true },
+      { id: "wl:countries:in::DDNews.in", name_en: "DD News", category: "news", dialect: "multi", pack_id: "wl:countries:in", group_label: "India", browser_ok: true },
     ];
-    discoveryRenderCategoryChips(chipsEl, channels, {
-      lang: "en", category: "all", mainRegion: "kurdish", favoritesOnly: false, favoritesCount: 0,
-      onSelectCategory: () => {}, onToggleFavorites: () => {},
+    const starterPacks = [
+      { id: "usa_fta", channels: [{ id: "CNN.us", name_en: "CNN", category: "news", dialect: "multi", pack_id: "usa_fta", browser_ok: true }] },
+    ];
+    const home = new Set(["kurdish", "arabic", "nordic"]);
+    const baseOpts = { favorites: new Set(), favoritesOnly: false, browserReadyOnly: false, dialect: "all", category: "all", query: "", homeRegions: home, canPlayHls: () => true };
+
+    assert.deepEqual(filterChannelList(catalog, { ...baseOpts, region: "all", topic: "all" }).map((c) => c.id), ["RudawTV.iq", "AlJazeeraArabic.qa", "YleTV1.fi"]);
+    // Filtering by an Other Region (USA Starter Pack not in All) loads on demand without polluting All
+    const usaPool = filterPanelCollectPool(catalog, starterPacks, "usa", () => true);
+    assert.deepEqual(filterChannelList(usaPool, { ...baseOpts, region: "usa", topic: "all" }).map((c) => c.id), ["CNN.us"]);
+    // Filtering by imported India shows ONLY India
+    assert.deepEqual(filterChannelList(catalog, { ...baseOpts, region: "wl:countries:in", topic: "all" }).map((c) => c.id), ["wl:countries:in::DDNews.in"]);
+    // Combining Region + Topic (Arabic + News) works cleanly
+    assert.deepEqual(filterChannelList(catalog, { ...baseOpts, region: "arabic", topic: "news" }).map((c) => c.id), ["AlJazeeraArabic.qa"]);
+
+    // 3. Sidebar Home quick strip shows only All + Home regions + removable active filter pill + Filters badge count
+    const chipsEl = createEl("div");
+    const filterBtn = createEl("button");
+    const filterBadge = createEl("span");
+    discoveryRenderCategoryChips(chipsEl, catalog, {
+      lang: "en", region: "usa", topic: "news", dialect: "all", browserReadyOnly: false,
+      homeRegions: home, starterPacks, mainRegion: "kurdish", favoritesOnly: false, favoritesCount: 0,
+      filterBtn, filterBadge, onSelectRegion: () => {}, onSelectTopic: () => {},
     });
-    assert.equal(expandBtn.hidden, false);
-    assert.equal(expandBtn.textContent, "More ▾");
-    assert.equal(expandBtn.getAttribute("aria-expanded"), "false");
+    assert.deepEqual(chipsEl.children.map((b) => b.textContent), ["All", "Kurdish", "Arabic", "Nordic", "USA ×", "News ×"]);
+    assert.equal(filterBadge.hidden, false);
+    assert.equal(filterBadge.textContent, "2");
 
-    // Vertical mouse-wheel scrolls horizontally when collapsed
-    let prevented = false;
-    chipsEl.dispatch("wheel", { deltaY: 60, deltaX: 0, preventDefault: () => { prevented = true; } });
-    assert.equal(prevented, true);
-    assert.equal(chipsEl.scrollLeft, 60);
+    // 4. Floating Filter Panel separates Home vs Other Regions, triggers onSelectRegion, and stops propagation
+    const docListeners = new Map();
+    globalThis.document.addEventListener = (t, fn) => { if (!docListeners.has(t)) { docListeners.set(t, new Set()); } docListeners.get(t).add(fn); };
+    globalThis.document.removeEventListener = (t, fn) => { docListeners.get(t)?.delete(fn); };
+    const popoverEl = createEl("aside");
+    popoverEl.hidden = true;
+    const pickedRegions = [];
+    const panel = filterPanelCreateController({
+      popoverEl, triggerEl: filterBtn, getLang: () => "en", getChannels: () => catalog,
+      getStarterPacks: () => starterPacks, getHomeRegions: () => home, getMainRegion: () => "kurdish",
+      getFilteredCount: () => 3, isPlayable: () => true,
+      getFilterState: () => ({ region: "all", topic: "all", dialect: "all", favoritesOnly: false, browserReadyOnly: false, favoritesCount: 0 }),
+      onSelectRegion: (rid) => pickedRegions.push(rid),
+    });
+    panel.open();
+    assert.equal(panel.isOpen(), true);
+    assert.equal(popoverEl.hidden, false);
+    const regionButtons = popoverEl.querySelectorAll("button").filter((b) => b.dataset?.filterRegion);
+    assert.ok(regionButtons.some((b) => b.dataset.filterRegion === "usa"), "Filter Panel must expose USA under Other Regions");
+    assert.ok(regionButtons.some((b) => b.dataset.filterRegion === "wl:countries:in"), "Filter Panel must expose imported India");
+    let stopped = 0;
+    regionButtons.find((b) => b.dataset.filterRegion === "usa").dispatch("click", { stopPropagation() { stopped += 1; } });
+    assert.equal(stopped, 1);
+    assert.deepEqual(pickedRegions, ["usa"]);
+    panel.close();
+    assert.equal(panel.isOpen(), false);
 
-    // Click More -> expands chips into wrapped panel and flips label to Less ▴
-    expandBtn.dispatch("click");
-    assert.equal(chipsEl.classList.contains("is-expanded"), true);
-    assert.equal(expandBtn.textContent, "Less ▴");
-    assert.equal(expandBtn.getAttribute("aria-expanded"), "true");
-
-    // Click Less -> collapses back
-    expandBtn.dispatch("click");
-    assert.equal(chipsEl.classList.contains("is-expanded"), false);
-    assert.equal(expandBtn.textContent, "More ▾");
+    // 5. Settings "Show in All" grid checks Home regions, toggles cleanly, and locks last remaining region
+    const settingsBox = createEl("div");
+    const toggled = [];
+    filterPanelRenderHomeRegionsSettings(settingsBox, {
+      lang: "en", homeRegions: new Set(["kurdish"]), mainRegion: "kurdish",
+      channels: catalog, starterPacks, isPlayable: () => true,
+      onToggleHomeRegion: (rid, en) => toggled.push([rid, en]),
+    });
+    const checkboxes = settingsBox.children[1].children.filter((b) => b.dataset?.homeRegion);
+    const kurdishBox = checkboxes.find((b) => b.dataset.homeRegion === "kurdish");
+    const usaBox = checkboxes.find((b) => b.dataset.homeRegion === "usa");
+    assert.equal(kurdishBox.disabled, true, "Cannot uncheck the last remaining Home region");
+    assert.equal(usaBox.getAttribute("aria-checked"), "false");
+    usaBox.dispatch("click", { stopPropagation() {} });
+    assert.deepEqual(toggled, [["usa", true]]);
   });
 });

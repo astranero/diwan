@@ -24,6 +24,7 @@ import { worldDirRenderTab, worldDirUpgradeLegacyChannel } from "./world-directo
 const KEYS = {
   packs: "kurdish_tv_enabled_packs",
   packsDefaultV1: "kurdish_tv_arabic_default_v1",
+  packsDefaultV2: "kurdish_tv_nordic_default_v2",
   custom: "kurdish_tv_custom_channels",
   syncUrl: "kurdish_tv_remote_sync_url",
 };
@@ -40,36 +41,33 @@ export function safeSetStorage(key, value) {
   try { localStorage.setItem(key, value); } catch { /* ignore private storage */ }
 }
 
-export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq"];
+export const DEFAULT_ENABLED_PACKS = ["arabic_mbc_iraq", "nordic_fta"];
+
+function markPackMigrationsDone() {
+  safeSetStorage(KEYS.packsDefaultV1, "1");
+  safeSetStorage(KEYS.packsDefaultV2, "1");
+}
 
 export function loadEnabledPacks() {
   const raw = safeGetStorage(KEYS.packs);
-  const migrated = safeGetStorage(KEYS.packsDefaultV1) === "1";
-  if (raw === null) {
-    safeSetStorage(KEYS.packsDefaultV1, "1");
-    return new Set(DEFAULT_ENABLED_PACKS);
-  }
+  const migratedV1 = safeGetStorage(KEYS.packsDefaultV1) === "1";
+  const migratedV2 = safeGetStorage(KEYS.packsDefaultV2) === "1";
+  if (raw === null) { markPackMigrationsDone(); return new Set(DEFAULT_ENABLED_PACKS); }
   try {
     const parsed = JSON.parse(raw);
-    const out = Array.isArray(parsed)
-      ? new Set(parsed.filter((x) => typeof x === "string"))
-      : new Set(DEFAULT_ENABLED_PACKS);
-    if (!migrated) {
-      for (const id of DEFAULT_ENABLED_PACKS) {
-        out.add(id);
-      }
-      safeSetStorage(KEYS.packsDefaultV1, "1");
+    const out = Array.isArray(parsed) ? new Set(parsed.filter((x) => typeof x === "string")) : new Set(DEFAULT_ENABLED_PACKS);
+    if (!migratedV1 || !migratedV2) {
+      if (!migratedV1) { out.add("arabic_mbc_iraq"); }
+      if (!migratedV2) { out.add("nordic_fta"); }
+      markPackMigrationsDone();
       safeSetStorage(KEYS.packs, JSON.stringify([...out]));
     }
     return out;
-  } catch {
-    safeSetStorage(KEYS.packsDefaultV1, "1");
-    return new Set(DEFAULT_ENABLED_PACKS);
-  }
+  } catch { markPackMigrationsDone(); return new Set(DEFAULT_ENABLED_PACKS); }
 }
 
 export function saveEnabledPacks(packSet) {
-  safeSetStorage(KEYS.packsDefaultV1, "1");
+  markPackMigrationsDone();
   safeSetStorage(KEYS.packs, JSON.stringify([...packSet]));
 }
 
@@ -581,9 +579,10 @@ export function mountChannelManager(opts) {
     },
   };
   return {
-    open() {
+    open(tabId = "") {
       const wasOpen = modalState.isOpen;
       if (!wasOpen) { focusMgr.capture(); }
+      if (tabId && TAB_RENDERERS[tabId]) { modalState.activeTab = tabId; }
       modalState.isOpen = true;
       modalState.statusText = "";
       if (!wasOpen) { document.addEventListener("keydown", onKeydown); }

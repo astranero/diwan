@@ -160,6 +160,12 @@ const KTV_ICON_SHAPES = {
     ["polyline", { points: "23 6 13.5 15.5 8.5 10.5 1 18" }],
     ["polyline", { points: "17 6 23 6 23 12" }],
   ],
+  filter: [
+    ["polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" }],
+  ],
+  check: [
+    ["polyline", { points: "20 6 9 17 4 12" }],
+  ],
 };
 
 /** Return all supported custom SVG icon names. */

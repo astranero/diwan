@@ -310,7 +310,7 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
     }
   });
 
-  it("enables arabic_mbc_iraq by default, respects explicit opt-out, orders Kurdish first, and searches Aljazeera/al-arabia/hadass", () => {
+  it("enables arabic_mbc_iraq and nordic_fta by default, respects explicit opt-out, orders Kurdish first, and searches Aljazeera/al-arabia/hadass", () => {
     const store = new Map();
     const prevStorage = globalThis.localStorage;
     globalThis.localStorage = {
@@ -319,17 +319,21 @@ describe("In-app + Add Channels CORS-safe 3-hop probe, M3U live-only import & XS
     };
 
     try {
-      // Fresh user with no saved preference gets arabic_mbc_iraq enabled by default
+      // Fresh user with no saved preference gets arabic_mbc_iraq + nordic_fta enabled by default
       const defaults = loadEnabledPacks();
       assert.deepEqual([...defaults], DEFAULT_ENABLED_PACKS);
       assert.equal(defaults.has("arabic_mbc_iraq"), true);
+      assert.equal(defaults.has("nordic_fta"), true);
 
-      // Corrupted storage falls back to default pack; returning pre-v1 empty storage auto-enables Arabic once
+      // Corrupted storage falls back to default packs; returning pre-v2 storage auto-enables Nordic once
       store.set("kurdish_tv_enabled_packs", "{bad-json");
       assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true);
+      assert.equal(loadEnabledPacks().has("nordic_fta"), true);
       store.clear();
       store.set("kurdish_tv_enabled_packs", "[]");
-      assert.equal(loadEnabledPacks().has("arabic_mbc_iraq"), true, "Pre-migration empty storage should enable Arabic pack once");
+      const migrated = loadEnabledPacks();
+      assert.equal(migrated.has("arabic_mbc_iraq"), true, "Pre-migration empty storage should enable Arabic pack once");
+      assert.equal(migrated.has("nordic_fta"), true, "Pre-v2 storage should enable Nordic pack once");
       // Explicit opt-out after migration is respected permanently
       saveEnabledPacks(new Set());
       assert.deepEqual([...loadEnabledPacks()], []);

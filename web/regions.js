@@ -121,6 +121,7 @@ export const REGION_REGISTRY = [
 
 export const CHANNEL_REGION_ORDER = REGION_REGISTRY.map((entry) => entry.id);
 export const CHANNEL_REGION_SET = new Set(CHANNEL_REGION_ORDER);
+export const DEFAULT_HOME_REGIONS = ["kurdish", "arabic", "nordic"];
 export const REGION_PACK_MAP = {};
 export const REGION_FLAGSHIP_IDS = {};
 const REGION_BY_ID = {};
@@ -308,4 +309,58 @@ export function prioritizeChannelsByMainRegion(channels, mainRegion = "kurdish")
 /** Return curated flagship channel IDs for `mainRegion`. */
 export function getRegionFlagshipIds(mainRegion = "kurdish") {
   return REGION_FLAGSHIP_IDS[normalizeMainRegion(mainRegion)] || REGION_FLAGSHIP_IDS.kurdish;
+}
+
+/** Validate and normalize a list/Set of region IDs included in the default "All" feed. */
+export function normalizeHomeRegions(regions) {
+  const input = regions instanceof Set ? [...regions] : (Array.isArray(regions) ? regions : null);
+  if (!input) { return [...DEFAULT_HOME_REGIONS]; }
+  const out = [];
+  const seen = new Set();
+  for (const raw of input) {
+    const clean = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+    if (clean && isRegionOrGroupId(clean) && !seen.has(clean)) {
+      seen.add(clean);
+      out.push(clean);
+    }
+  }
+  return out.length ? out : [...DEFAULT_HOME_REGIONS];
+}
+
+/** Return all browsable region IDs (loaded channels + available starter packs + dynamic groups). */
+export function listAllAvailableRegionIds(channels, starterPacks = [], mainRegion = "kurdish") {
+  const present = new Set();
+  for (const ch of channels || []) {
+    present.add(classifyChannelRegion(ch));
+  }
+  for (const pack of starterPacks || []) {
+    const rid = Array.isArray(pack?.channels) && pack.channels.length ? regionForPackId(pack.id) : null;
+    if (rid) { present.add(rid); }
+  }
+  const canonical = CHANNEL_REGION_ORDER.filter((r) => present.has(r));
+  const dynamic = [...present]
+    .filter((r) => isDynamicWorldGroupId(r))
+    .sort((a, b) => getDynamicGroupLabel(a).localeCompare(getDynamicGroupLabel(b)));
+  const tail = present.has("custom") ? ["custom"] : [];
+  return orderRegionsWithMain([...canonical, ...dynamic, ...tail], mainRegion);
+}
+
+function findStarterPackChannels(starterPacks, region, isPlayable) {
+  const packId = packIdForRegion(region);
+  const pack = packId ? (starterPacks || []).find((p) => p?.id === packId) : null;
+  if (!pack || !Array.isArray(pack.channels)) { return []; }
+  return typeof isPlayable === "function" ? pack.channels.filter(isPlayable) : pack.channels;
+}
+
+/** Return channels available for a specific region filter, loading un-enabled Starter Packs on demand. */
+export function collectChannelsForRegionFilter(channels, starterPacks, regionFilter, isPlayable = null) {
+  const list = Array.isArray(channels) ? channels : [];
+  const clean = typeof regionFilter === "string" ? regionFilter.trim().toLowerCase() : "all";
+  if (!CHANNEL_REGION_SET.has(clean) || list.some((ch) => classifyChannelRegion(ch) === clean)) {
+    return list;
+  }
+  const extra = findStarterPackChannels(starterPacks, clean, isPlayable);
+  if (!extra.length) { return list; }
+  const seen = new Set(list.map((c) => c.id));
+  return [...list, ...extra.filter((c) => c?.id && !seen.has(c.id))];
 }

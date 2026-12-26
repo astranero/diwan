@@ -506,10 +506,10 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
     }
   });
 
-  it("includes all Cinema modules, self-hosted hls.min.js & fonts in Service Worker shell cache v20, keeps #fullscreen-btn accessible, and sizes Multi-View picker rows", () => {
+  it("includes all Cinema modules, self-hosted hls.min.js & fonts in Service Worker shell cache v21, keeps #fullscreen-btn accessible, and sizes Multi-View picker rows", () => {
     const swPath = path.resolve(import.meta.dirname, "../web/sw.js");
     const swText = fs.readFileSync(swPath, "utf-8");
-    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v20"'));
+    assert.ok(swText.includes('SHELL_CACHE = "kurdish-tv-shell-v21"'));
     for (const asset of [
       "./vendor/hls.min.js",
       "./regions.js",
@@ -526,6 +526,7 @@ describe("Smart TV & VIDAA OS 9.0 remote control & fullscreen controller", () =>
       "./user-prefs.js",
       "./modal-a11y.js",
       "./discovery-bar.js",
+      "./filter-panel.js",
       "./epg-guide.js",
       "./cinema-stage.js",
       "./cinema-hud.js",

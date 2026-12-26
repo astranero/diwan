@@ -53,6 +53,7 @@ ORDERED_WEB_MODULES = (
     "channel-wall.js",
     "multiview.js",
     "discovery-bar.js",
+    "filter-panel.js",
     "epg-guide.js",
     "ambient-glow.js",
     "cinema-controls.js",

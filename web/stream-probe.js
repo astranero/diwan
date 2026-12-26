@@ -5,7 +5,7 @@
  * `Range` headers that trigger CORS preflight failures on live CDNs).
  */
 
-import { isValidRegionId } from "./regions.js";
+import { isValidRegionId, normalizeHomeRegions } from "./regions.js";
 
 const BLOCKED_HOST_SUFFIXES = [".ir", "telewebion.ir", "ava002.xyz", "andam.uk", "antik.sk"];
 const BLOCKED_URL_TOKENS = ["ncdn.telewebion.ir", "irib", "ava002.xyz", "andam.uk", "antik.sk"];
@@ -488,6 +488,7 @@ export function exportCustomBackup(data) {
       autoplay_tv: parseBoolOrNull(data.autoPlayTv),
       pin_favorites: parseBoolOrNull(data.pinFavorites),
       main_region: asStringOrEmpty(data.mainRegion),
+      home_regions: Array.isArray(data.homeRegions) ? normalizeHomeRegions(data.homeRegions) : null,
       multiview_slots: asArrayOrEmpty(data.multiviewSlots),
       view_counts: data.viewCounts && typeof data.viewCounts === "object" ? data.viewCounts : {},
     },
@@ -533,10 +534,12 @@ function parseBackupPrefs(parsed) {
   const viewCounts = parsed.view_counts && typeof parsed.view_counts === "object" && !Array.isArray(parsed.view_counts)
     ? parsed.view_counts
     : null;
+  const homeRegions = Array.isArray(parsed.home_regions) ? normalizeHomeRegions(parsed.home_regions) : null;
   return {
     favorites: parseStringArray(parsed.favorites),
     lang,
     mainRegion,
+    homeRegions,
     tvMode: parseBoolOrNull(parsed.tv_mode),
     autoPlayTv: parseBoolOrNull(parsed.autoplay_tv),
     pinFavorites: parseBoolOrNull(parsed.pin_favorites),

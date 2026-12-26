@@ -140,8 +140,11 @@
           <button type="button" id="wall-shortcut-btn" class="icon-pill-btn compact-icon-btn" aria-label="Browse Wall"></button>
         </div>
         <div class="category-chips-wrap">
-          <div id="category-chips" class="category-chips" role="group" aria-label="Category quick filters"></div>
-          <button type="button" id="category-chips-expand" class="chips-expand-btn" aria-expanded="false" aria-controls="category-chips" hidden>More ▾</button>
+          <div id="category-chips" class="category-chips" role="group" aria-label="Home region filters"></div>
+          <span class="filters-trigger-wrap">
+            <button type="button" id="filters-open-btn" class="filters-open-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="filter-popover">Filters</button>
+            <span id="filters-active-badge" class="filters-active-badge" dir="ltr" hidden>0</span>
+          </span>
         </div>
       </div>
 
@@ -178,6 +181,10 @@
         <div class="main-region-row">
           <label id="settings-main-region-label" class="main-region-label" for="main-region-select">پاکێجی سەرەکی (#01)</label>
           <select id="main-region-select" class="filter-select" aria-label="Main pack"></select>
+        </div>
+        <div class="home-regions-box">
+          <span id="settings-home-regions-label" class="main-region-label">Show in "All" View</span>
+          <div id="settings-home-regions" class="home-regions-container"></div>
         </div>
         <div id="quick-switcher" class="quick-switcher-settings" role="group" aria-label="گۆڕینی کەناڵ">
           <select id="channel-picker" class="channel-picker" aria-label="گۆڕینی کەناڵ"></select>
@@ -237,6 +244,7 @@
     </div>
   </aside>
 
+  <aside id="filter-popover" class="filter-popover" role="dialog" aria-modal="true" aria-label="Filter Channels" hidden></aside>
   <aside id="cinema-guide-drawer" class="cinema-guide-drawer" role="dialog" aria-modal="true" hidden></aside>
   <aside id="epg-drawer" class="epg-drawer" role="dialog" aria-modal="true" hidden></aside>
   <div id="channel-modal-root"></div>
