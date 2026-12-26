@@ -1,11 +1,11 @@
 <div align="center">
   <img src="web/icons/icon.svg" width="84" height="84" alt="Diwan — Live TV" />
   <h1>Diwan · دیوان · Dîwan</h1>
-  <p><strong>Zero-billing open-source Live TV for Kurdish, Arabic &amp; Global Free-to-Air Channels</strong></p>
+  <p><strong>Zero-billing open-source Live TV for Kurdish, Arabic, Persian, Turkish, Nordic &amp; Global Free-to-Air Channels</strong></p>
   <p>
     <code>$0/month</code> ·
-    <code>358 Live Verified Channels</code> ·
-    <code>16 Regional Packs + 179-Country World Lists</code> ·
+    <code>412 Live Verified Channels</code> ·
+    <code>17 Regional Packs + 249-Country World Lists</code> ·
     <code>Per-Device Main Pack Switcher</code> ·
     <code>Sorani RTL · Kurmanji LTR · English</code>
   </p>
@@ -20,13 +20,52 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/watch-desktop.png" alt="Diwan Watch Mode — Cinema Stage with live HD broadcast, quick-filter sidebar, and bilingual EPG" width="100%" />
+  <br />
+  <sub><strong>Cinema Watch Stage</strong> — Live HD broadcast with Broadcast HUD, quick-filter sidebar (<code>All · Kurdish · Arabic · Iranian · Turkish · Nordic</code>), and live EPG progress bars.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/browse-wall.png" alt="Diwan Browse Wall — Visual channel grid grouped by region" width="100%" /><br />
+      <sub><strong>Browse Wall</strong> — Visual channel grid grouped by Favorites, Recently Watched, and Region.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/multiview-quad.png" alt="Diwan 2x2 Multi-View Quad — Four live streams with solo audio focus, Top 4, and Shuffle 4" width="100%" /><br />
+      <sub><strong>2×2 Multi-View Quad</strong> — Four live streams with click-to-focus audio, Top 4, Shuffle 4, and per-tile swap.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings-studio.png" alt="Diwan 4-Tab Settings Studio — Main Pack switcher and Show in All regional feed toggles" width="100%" /><br />
+      <sub><strong>4-Tab Settings Studio</strong> — Per-device Main Pack (<code>#01</code>) switcher and customizable <em>Show in "All"</em> regional toggles.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/world-lists.png" alt="Diwan World Lists — 249-country on-demand live stream directory with background probing" width="100%" /><br />
+      <sub><strong>On-Demand World Lists (249 Countries)</strong> — Background live probing across 249 countries, 42 regions, 29 categories &amp; 150 languages.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/login-sorani-rtl.png" alt="Diwan Trilingual Family Login Gate in Sorani RTL" width="76%" /><br />
+      <sub><strong>Trilingual Family Login (Sorani RTL · Kurmanji LTR · English)</strong> — Zero-JS Cinema obsidian glass gate with sliding 400-day persistent Smart TV sessions.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Highlights
 
 | Capability | What's Built In |
 | :--- | :--- |
-| **Zero-Dead-Entry Global Lineup** | **37 live Kurdish channels** + **321 live Starter Pack channels** across **16 regional packs** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 19ch, **Europe / EU** 27ch, **USA** 24ch, **British / UK** 17ch, **Canada** 20ch, **Latin America** 20ch, **Eastern Europe & Balkans** 20ch, **East Asia** 19ch, **South Asia** 19ch, **Southeast Asia** 20ch, **Africa** 20ch, **Oceania** 20ch, **Turkish** 6ch, **World** 13ch, **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop probing with `iptv-org` DMCA/NSFW blocklist filtering and a minimum-channel safety floor. |
-| **On-Demand World Lists (179+ Countries)** | Inside **`+ Add Channels → World Lists`**, browse & search **179 countries**, **42 regions**, **29 safe categories**, and **80 languages** directly from `iptv-org` on demand. Automatically skips `#EXTVLCOPT:` header-locked and blocklisted URLs and probes live from your own IP (unlocking local geo-fenced broadcasters with zero `.wgt` or `localStorage` bloat). |
-| **Per-Device "Main" Pack Switcher** | Each TV, phone, or browser independently chooses which of the **16 regional packs** is **Main (`#01..#N`)** — default **Kurdish** for parents' TVs, or 1-click switch to **Arabic**, **Nordic**, **EU**, **USA**, **British**, **Canada**, **Latin America**, **Eastern Europe**, **East/South/SE Asia**, **Africa**, **Oceania**, **Turkish**, or **World** inside **Settings (`⚙`)** or **`+ Add Channels → Starter Packs`**. |
+| **Zero-Dead-Entry Global Lineup** | **37 live Kurdish channels** + **375 unique live Starter Pack channels** across **17 regional packs**. Default **All** feed includes **175 channels** (**Kurdish** 37ch, **Arabic & MBC** 53ch, **Iranian / Persian** 33ch independent diaspora, **Turkish** 33ch, and **Nordic** 19ch), with opt-in **Europe / EU** 26ch, **USA** 24ch, **British / UK** 17ch, **Canada** 20ch, **Latin America** 19ch, **Eastern Europe & Balkans** 20ch, **East Asia** 18ch, **South Asia** 18ch, **Southeast Asia** 20ch, **Africa** 20ch, **Oceania** 20ch, **World** 13ch, and **Kurdistan Regional** 3ch. Daily GitHub Actions 3-hop probing with `iptv-org` DMCA/NSFW/IRIB blocklist filtering and a minimum-channel safety floor. |
+| **On-Demand World Lists (249 Countries)** | Inside **`+ Add Channels → World Lists`**, browse & search **249 countries**, **42 regions**, **29 safe categories**, and **150 languages** (`8,079+` indexed streams from `iptv-org`) on demand. Probes live in the background from your own IP, automatically skips `#EXTVLCOPT:` header-locked and blocklisted URLs, and packages each country into its own isolated group with zero `.wgt` or `localStorage` bloat. |
+| **Per-Device "Main" Pack & "All" Feed** | Each TV, phone, or browser independently chooses which of the **17 regional packs** is **Main (`#01..#N`)** and which regions appear inside **All** inside the **4-Tab Settings Studio (`⚙ → Channels & Feed`)** — default **Kurdish** `#01` with **Kurdish, Arabic, Iranian, Turkish & Nordic** in **All**, or 1-click customize for any household. |
 | **Dual-Script Kurdish & English UI** | Instant switching between **Sorani (`ckb`, RTL)**, **Kurmanji (`kmr`, LTR)**, and **English (`en`, LTR)** with self-hosted Kurdish WOFF2 fonts and Sorani/Kurmanji/Arabic fuzzy search normalization. |
 | **Cinema Stage & 2×2 Multi-View** | Fullscreen Broadcast HUD, **Watch** / **Browse Wall** / **2×2 Multi-View** (Most-Viewed **Top 4** smart default + 1-click **Shuffle 4** + **Swap channel**), **Pin Favorites Top**, 16-channel bilingual EPG timeline, Sleep Timer, and AirPlay/Chromecast/Media Session support. |
 | **Set-and-Forget TV Resilience** | Self-hosted SHA-384 `hls.min.js` (zero CDN SPOF), 6-hour silent background catalog/EPG refresh, offline cache fallback, Wi-Fi drop exponential-backoff auto-reconnect, automatic failover to live-verified 24/7 YouTube backups, and TV screensaver prevention. |
@@ -90,7 +129,7 @@ Deploy your own always-on HTTPS instance (`https://<your-name>.pages.dev`) with 
 | `RICKROLL_URL` | Optional | Override the YouTube watch URL (`https://www.youtube.com/watch?v=...` or `https://youtu.be/...`) used by the bot & honeypot traps. |
 
 5. **Retry Deployment Once:** After adding or editing environment variables, open **Deployments** → click **`⋯`** on the latest deployment → **Retry deployment** so Cloudflare Pages activates the new variables on `functions/_middleware.js`.
-6. **Automatic Daily Stream Refreshes:** GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 10-tab MSX portal daily at `04:00 UTC`; Cloudflare Pages redeploys every commit to `main` automatically.
+6. **Automatic Daily Stream Refreshes:** GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 12-tab MSX portal daily at `04:00 UTC`; Cloudflare Pages redeploys every commit to `main` automatically.
 
 ---
 
@@ -110,7 +149,7 @@ Deploy your own always-on HTTPS instance (`https://<your-name>.pages.dev`) with 
 
 ## Updating Streams, EPG & TV Packages
 
-GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 10-tab Media Station X portal daily at `04:00 UTC` (with a safety floor `--min-core 20 --min-arabic 15` so transient network blips can never wipe the channel list).
+GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 12-tab Media Station X portal daily at `04:00 UTC` (with a safety floor `--min-core 20 --min-arabic 15` so transient network blips can never wipe the channel list).
 
 To run the pipeline manually:
 
@@ -131,7 +170,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_msx.py --out-dir web/msx
 1. Install the free **Media Station X** app from the Samsung TV App Store.
 2. Go to **Settings → Start Parameter → Setup** and enter:
    `https://<your-site>.pages.dev/msx/start.json?token=<TV_SYNC_TOKEN>` *(omit `?token=...` if auth is off)*.
-3. Opens straight to remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Nordic**, **Europe / EU**, **USA**, **British / UK**, **World Regions** (hub linking Canada, Latin America, Eastern Europe, East/South/SE Asia, Africa & Oceania), **Turkish**, **World & Kids**, and **Regional & Extras**.
+3. Opens straight to remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Iranian / Persian**, **Turkish**, **Nordic**, **Europe / EU**, **USA**, **British / UK**, **World Regions** (hub linking Canada, Latin America, Eastern Europe, East/South/SE Asia, Africa & Oceania), **World & Kids**, and **Regional & Extras**.
 
 ### Option B — Standalone Samsung Tizen 5.0+ `.wgt` (Hardware `webapis.avplay`)
 Build & verify in `/tmp` (never inside Google Drive), optionally baking in auto-sync to your Cloudflare Pages URL:
@@ -207,7 +246,8 @@ docker compose up -d
 ├── scripts/              # Stdlib Python catalog/EPG/MSX/Tizen/USB builders & VIDAA LAN helper
 ├── config/               # Curated Kurdish overrides, Starter Packs, extra sources & bilingual EPG schedules
 ├── dist/                 # Verified catalog.json, starter-packs.json, M3U8 playlists & XMLTV EPG
-├── tests/                # 170+ automated Node.js & Python tests
+├── docs/screenshots/     # README visual gallery (outside web/ so zero Pages or .wgt bloat)
+├── tests/                # 187 automated Node.js & Python tests
 └── .github/workflows/    # Daily 04:00 UTC catalog refresh + push/PR CI verification
 ```
 
