@@ -3317,6 +3317,57 @@ html[dir="rtl"] .ktv-world-group-actions > * {
   margin-right: 0.45rem;
 }
 
+.ktv-world-bg-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 95;
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-gap: 0.45rem;
+}
+
+html[dir="rtl"] .ktv-world-bg-toast {
+  right: auto;
+  left: 1rem;
+}
+
+.ktv-world-bg-toast[hidden] {
+  display: none;
+}
+
+.ktv-world-bg-toast[data-kind="ok"] {
+  border-color: var(--hls-green);
+}
+
+.ktv-world-bg-toast[data-kind="error"] {
+  border-color: var(--yt-red);
+}
+
+.ktv-world-bg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ktv-world-bg-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-right: 0.6rem;
+}
+
+html[dir="rtl"] .ktv-world-bg-text {
+  margin-right: 0;
+  margin-left: 0.6rem;
+}
+
 /* CSS Toggle Switch on Starter Pack Cards */
 .ktv-switch {
   -webkit-appearance: none;

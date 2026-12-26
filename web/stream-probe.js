@@ -448,7 +448,9 @@ export async function probeM3uBatch(candidates, options = {}) {
       const cand = candidates[idx];
       const res = await probeHlsInBrowser(cand.hls_url, options);
       if (res.ok) {
-        live.push({ ...cand, hls_url: res.finalUrl || cand.hls_url, variant_count: res.variantCount });
+        const liveItem = { ...cand, hls_url: res.finalUrl || cand.hls_url, variant_count: res.variantCount };
+        live.push(liveItem);
+        options.onLiveFound?.(liveItem);
       } else {
         dead.push({ channel: cand, status: res.status });
       }

@@ -11,11 +11,14 @@ import { mergeAllChannels } from "../web/custom-channels.js";
 import {
   worldDirBuildPlaylistUrl,
   worldDirFilterItems,
+  worldDirGetActiveJobs,
   worldDirGroupId,
   worldDirImportList,
   worldDirLoadIndex,
   worldDirResetCache,
   worldDirSanitizeIndex,
+  worldDirStartBackgroundJob,
+  worldDirStopJob,
   worldDirSummarizeImportedGroups,
 } from "../web/world-directory.js";
 
@@ -96,6 +99,50 @@ describe("On-Demand World Lists Directory, Full Probing & Per-Country Group Isol
     });
     assert.equal(partial.cancelled, true);
     assert.equal(partial.live.length, 5);
+  });
+
+  it("runs probes in the background after modal closes, streams live batches immediately, and prevents duplicate jobs", async () => {
+    worldDirResetCache();
+    const lines = ["#EXTM3U"];
+    for (let i = 1; i <= 15; i += 1) {
+      lines.push(`#EXTINF:-1 tvg-id="Bg${i}.in",BG India ${i}`, `https://bg${i}.example.in/live.m3u8`);
+    }
+    const m3u = lines.join("\n");
+    const batches = [];
+    const saved = [];
+    const ctx = {
+      state: { isOpen: false, activeTab: "world" },
+      opts: {
+        getLang: () => "en",
+        getCustomChannels: () => saved,
+        onAddCustomChannels: (chunk) => { batches.push(chunk.length); saved.push(...chunk); },
+      },
+      setStatus: () => {},
+      render: () => {},
+    };
+    const fakeProbeFetch = async (url) => ({
+      ok: true, status: 200, url,
+      headers: new Headers({ "content-type": url.endsWith(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp2t" }),
+      text: async () => "#EXTM3U\n#EXTINF:4,\nseg.ts\n",
+      arrayBuffer: async () => new Uint8Array([0x47, 0x40, 0x11]).buffer,
+    });
+    const job1 = worldDirStartBackgroundJob({ id: "in", code: "IN", name: "India" }, "countries", ctx, {
+      concurrency: 2,
+      fetchFn: async (url) => (url.endsWith("/countries/in.m3u")
+        ? { ok: true, status: 200, text: async () => m3u }
+        : fakeProbeFetch(url)),
+      probeBatch: (cands, o) => probeM3uBatch(cands, { ...o, fetchFn: fakeProbeFetch }),
+    });
+    const job2 = worldDirStartBackgroundJob({ id: "in", code: "IN", name: "India" }, "countries", ctx);
+    assert.equal(job1, job2, "Clicking the same country while running must reuse active background job");
+    assert.equal(worldDirGetActiveJobs().length, 1);
+
+    await job1.promise;
+    assert.equal(worldDirGetActiveJobs().length, 0, "Completed job must clear from active registry");
+    assert.equal(saved.length, 15, "All 15 channels must save even with modal closed");
+    assert.ok(batches.length >= 2, `Expected incremental batches while probing, got ${batches.length}`);
+    assert.equal(batches[0], 1, "First live channel must flush immediately so chip appears right away");
+    assert.equal(worldDirStopJob("wl:countries:in"), false);
   });
 
   it("packages India and other countries/regions into isolated groups that NEVER contaminate Kurdish or collide with built-in packs", () => {
