@@ -1685,6 +1685,26 @@ html[dir="rtl"] .filter-pop-reset {
   grid-gap: 0.45rem;
 }
 
+.filter-pop-search-wrap {
+  display: block;
+}
+
+.filter-pop-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0.4rem 0.7rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.filter-pop-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(245, 184, 24, 0.22);
+}
+
 .filter-home-all-btn {
   display: flex;
   align-items: center;
@@ -3761,6 +3781,44 @@ html[dir="rtl"] .ktv-main-btn {
 html[dir="rtl"] .ktv-pack-meta {
   margin-right: 0;
   margin-left: 0.85rem;
+}
+
+.ktv-form .search-input,
+.ktv-modal .search-input {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.48rem 0.78rem;
+  height: 38px;
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ktv-form .search-input:focus,
+.ktv-modal .search-input:focus {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px rgba(245, 184, 24, 0.22);
+}
+
+.ktv-world-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.ktv-world-sort-btn {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0.2rem 0.56rem;
+  font-size: 0.74rem;
+  margin-bottom: 0.35rem;
+}
+
+.ktv-world-zero {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .ktv-world-scopes {

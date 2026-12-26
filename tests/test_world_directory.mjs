@@ -225,10 +225,50 @@ describe("On-Demand World Lists Directory, Full Probing & Per-Country Group Isol
 
     const builtPath = path.resolve(import.meta.dirname, "../web/data/world-index.json");
     const built = JSON.parse(fs.readFileSync(builtPath, "utf-8"));
-    assert.ok(built.countries.length >= 150, `Expected >=150 countries, got ${built.countries.length}`);
+    assert.ok(built.countries.length >= 240, `Expected >=240 countries (all non-blocked), got ${built.countries.length}`);
+    assert.ok(built.countries.some((c) => c.id === "ee" && c.name === "Estonia"), "world-index.json must include Estonia (ee)");
+    assert.ok(built.countries.some((c) => c.id === "pk" && c.name === "Pakistan"), "world-index.json must include Pakistan (pk)");
     assert.ok(built.regions.length >= 30);
     assert.ok(built.categories.length >= 20);
     assert.ok(!built.countries.some((c) => c.id === "ir"), "world-index.json must exclude IR");
     assert.ok(!built.categories.some((c) => c.id === "xxx"), "world-index.json must exclude xxx");
+  });
+
+  it("supports >=250 items without 180 truncation, A-Z sorting, fallback cache retry, and no-referrer probing", async () => {
+    const synthetic = {
+      countries: Array.from({ length: 250 }, (_, i) => ({
+        id: `c${String(i).padStart(3, "0")}`,
+        code: `C${i}`,
+        name: i === 249 ? "Zimbabwe" : i === 248 ? "Estonia" : `Country ${String(250 - i).padStart(3, "0")}`,
+        count: i === 248 ? 0 : 250 - i,
+      })),
+    };
+    const allItems = worldDirFilterItems(synthetic, "countries", "");
+    assert.equal(allItems.length, 250, "Default limit must accommodate all 249+ countries without 180-item truncation");
+
+    const alphaItems = worldDirFilterItems(synthetic, "countries", "", 300, "alpha");
+    assert.equal(alphaItems[alphaItems.length - 1].name, "Zimbabwe");
+    assert.ok(alphaItems.some((c) => c.name === "Estonia" && c.count === 0));
+
+    // Fallback load must NOT permanently stick if ./data/world-index.json succeeds on retry
+    worldDirResetCache();
+    let failLocal = true;
+    const fetcher = async (url) => {
+      if (url.includes("world-index.json")) {
+        if (failLocal) { return { ok: false, status: 503 }; }
+        return { ok: true, status: 200, json: async () => ({ countries: [{ id: "ee", code: "EE", name: "Estonia", count: 18 }] }) };
+      }
+      return { ok: true, status: 200, json: async () => [{ code: "EE", name: "Estonia" }] };
+    };
+    const first = await worldDirLoadIndex(fetcher);
+    assert.equal(first.countries[0].count, 0);
+    failLocal = false;
+    const retried = await worldDirLoadIndex(fetcher);
+    assert.equal(retried.countries[0].count, 18, "Fallback index must not permanently shadow a recovered local world-index.json");
+    worldDirResetCache();
+
+    // stream-probe.js must strip Referer on probe requests so Referer-sensitive CDNs are not falsely dropped
+    const probeSrc = fs.readFileSync(path.resolve(import.meta.dirname, "../web/stream-probe.js"), "utf-8");
+    assert.ok(probeSrc.includes('referrerPolicy: "no-referrer"'), "stream-probe.js must pass referrerPolicy: 'no-referrer'");
   });
 });

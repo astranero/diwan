@@ -32,7 +32,7 @@ IPV4_HOST_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 BLOCKED_COUNTRIES = frozenset({"IR"})
 BLOCKED_CATEGORIES = frozenset({"xxx"})
 BLOCKED_REGIONS = frozenset({"INT"})
-MAX_LANGUAGES = 80
+MAX_LANGUAGES = 150
 
 
 def fetch_world_meta(timeout: float = 15.0, fetcher: Fetcher = http_fetch) -> dict[str, list[dict[str, Any]]]:
@@ -133,18 +133,21 @@ def _rank_named_entries(
     counts: dict[str, int],
     *,
     key_field: str,
-    upper_lookup: bool = False,
     include_code: bool = False,
+    include_zero: bool = False,
+    blocked: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
-    """Filter metadata rows to non-zero counts and sort descending by count."""
+    """Filter metadata rows (optionally retaining 0-count entries) and sort descending by count."""
     out: list[dict[str, Any]] = []
     for row in rows:
         raw = str(row.get(key_field) or "").strip()
-        lookup = raw.upper() if upper_lookup else raw.lower()
+        lookup = raw.upper() if include_code else raw.lower()
         name = str(row.get("name") or "").strip()
-        if not lookup or not name or lookup not in counts:
+        if not lookup or not name or lookup in blocked:
             continue
-        item: dict[str, Any] = {"id": raw.lower(), "name": name, "count": counts[lookup]}
+        if not include_zero and lookup not in counts:
+            continue
+        item: dict[str, Any] = {"id": raw.lower(), "name": name, "count": counts.get(lookup, 0)}
         if include_code:
             item["code"] = raw.upper()
         out.append(item)
@@ -161,9 +164,16 @@ def build_world_index(
     cc_counts, cat_counts = _count_countries_and_categories(eligible)
     lang_counts = _count_languages(eligible, iptv_data.get("feeds", []))
 
-    countries = _rank_named_entries(world_meta.get("countries", []), cc_counts, key_field="code", upper_lookup=True, include_code=True)
+    countries = _rank_named_entries(
+        world_meta.get("countries", []),
+        cc_counts,
+        key_field="code",
+        include_code=True,
+        include_zero=True,
+        blocked=BLOCKED_COUNTRIES,
+    )
     regions = _build_region_entries(world_meta.get("regions", []), cc_counts)
-    categories = _rank_named_entries(world_meta.get("categories", []), cat_counts, key_field="id")
+    categories = _rank_named_entries(world_meta.get("categories", []), cat_counts, key_field="id", blocked=BLOCKED_CATEGORIES)
     languages = _rank_named_entries(world_meta.get("languages", []), lang_counts, key_field="code")[:MAX_LANGUAGES]
 
     return {

@@ -226,13 +226,18 @@ class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
         self.assertEqual([e["id"] for e in bc.parse_m3u_entries(m3u_locked, bl)], ["Clean.jp"])
 
         world_meta = {
-            "countries": [{"code": "JP", "name": "Japan"}, {"code": "IR", "name": "Iran"}],
+            "countries": [
+                {"code": "JP", "name": "Japan"},
+                {"code": "EE", "name": "Estonia"},
+                {"code": "IR", "name": "Iran"},
+            ],
             "regions": [{"code": "EAS", "name": "East Asia", "countries": ["JP"]}],
             "categories": [{"id": "news", "name": "News"}, {"id": "xxx", "name": "Adult"}],
             "languages": [{"code": "jpn", "name": "Japanese"}],
         }
         idx = bwi.build_world_index(iptv_sample, world_meta, bl)
-        self.assertEqual([c["id"] for c in idx["countries"]], ["jp"])
+        self.assertEqual([c["id"] for c in idx["countries"]], ["jp", "ee"])
+        self.assertEqual(idx["countries"][1]["count"], 0)
         self.assertEqual([c["id"] for c in idx["categories"]], ["news"])
         self.assertEqual([r["id"] for r in idx["regions"]], ["eas"])
         self.assertEqual([l["id"] for l in idx["languages"]], ["jpn"])

@@ -5,6 +5,7 @@ import {
   normalizeForSearch,
   toCompactSearchKey,
   matchesChannelQuery,
+  resolveCountrySearchName,
 } from "../web/normalize.js";
 
 describe("Dual-script Kurdish Sorani / Kurmanji normalization (24 cases)", () => {
@@ -201,5 +202,18 @@ describe("Dual-script normalization regressions (decomposed NFD Latin & Arabic p
     assert.equal(matchesChannelQuery(arabicNewsCh, "arabic"), true);
     assert.equal(matchesChannelQuery(arabicNewsCh, "عەرەبی"), true);
     assert.equal(matchesChannelQuery(arabicNewsCh, "عربي"), true);
+  });
+
+  it("resolves ISO-2 country codes to full country names in sidebar/wall channel search", () => {
+    assert.equal(resolveCountrySearchName("EE"), "Estonia");
+    assert.equal(resolveCountrySearchName("pk"), "Pakistan");
+    assert.equal(resolveCountrySearchName("FI"), "Finland");
+    assert.equal(resolveCountrySearchName("invalid"), "");
+
+    const estonianCh = { id: "ETV.ee", name_en: "ETV", country: "EE", category: "general" };
+    const pakistaniCh = { id: "GeoNews.pk", name_en: "Geo News", country: "PK", category: "news" };
+    assert.equal(matchesChannelQuery(estonianCh, "Estonia"), true);
+    assert.equal(matchesChannelQuery(pakistaniCh, "Pakistan"), true);
+    assert.equal(matchesChannelQuery(estonianCh, "Pakistan"), false);
   });
 });

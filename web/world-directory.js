@@ -12,6 +12,7 @@
 import {
   getDynamicGroupLabel, isDynamicWorldGroupId, normalizeMainRegion, registerDynamicGroupLabel,
 } from "./regions.js";
+import { errLogRecord } from "./error-log.js";
 import { isAllowedCustomUrl, parseM3uPlaylist, probeM3uBatch } from "./stream-probe.js";
 
 export const WORLD_DIR_SCOPES = ["countries", "regions", "categories", "languages"];
@@ -27,7 +28,9 @@ const WORLD_DIR_BLOCKED_CATEGORIES = new Set(["xxx"]);
 const WORLD_DIR_COPY = {
   en: {
     countries: "Countries", regions: "Regions", categories: "Categories", languages: "Languages",
-    searchPlaceholder: "Search 179 countries, regions, categories, languages...",
+    searchPlaceholder: "Search 249 countries (Estonia, Pakistan...), regions, languages...",
+    sortAlpha: "A–Z", sortPopular: "Most Channels", zeroHttps: "0 pre-indexed HTTPS",
+    inAllBadge: "✓ In All", addToAllBtn: "+ In All",
     hint: "Runs in the background — close this window anytime to keep watching TV while live channels stream into their own group.",
     importedHeading: "Imported World Groups", mainBadge: "★ Main", setMainBtn: "Set as Main", removeBtn: "Remove",
     importBtn: "Probe All", stopBtn: "Stop & Keep", stopShort: "Stop", loadingIndex: "Loading world directory...",
@@ -42,7 +45,9 @@ const WORLD_DIR_COPY = {
   },
   kmr: {
     countries: "Welat", regions: "Herêm", categories: "Kategorî", languages: "Ziman",
-    searchPlaceholder: "Li 179 welat, herêm, kategorî û zimanan bigere...",
+    searchPlaceholder: "Li 249 welat (Estonia, Pakistan...), herêm û zimanan bigere...",
+    sortAlpha: "A–Z", sortPopular: "Herî Zêde", zeroHttps: "0 HTTPS",
+    inAllBadge: "✓ Di Hemû de", addToAllBtn: "+ Di Hemû de",
     hint: "Di paşperdeyê de dixebite — tu dikarî vê paceyê bigirî û li TV temaşe bikî dema qenalên zindî li koma xwe zêde dibin.",
     importedHeading: "Komên Cîhanî yên Têxistî", mainBadge: "★ Sereke", setMainBtn: "Bike Sereke", removeBtn: "Jê bibe",
     importBtn: "Hemû Biceribîne", stopBtn: "Rawestîne & Tomar Bike", stopShort: "Rawestîne", loadingIndex: "Lîsteya cîhanî tê barkirin...",
@@ -57,7 +62,9 @@ const WORLD_DIR_COPY = {
   },
   ckb: {
     countries: "وڵاتەکان", regions: "هەرێمەکان", categories: "پۆلەکان", languages: "زمانەکان",
-    searchPlaceholder: "گەڕان لە ١٧٩ وڵات، هەرێم، پۆل و زماندا...",
+    searchPlaceholder: "گەڕان لە ٢٤٩ وڵات (Estonia، Pakistan...)، هەرێم و زماندا...",
+    sortAlpha: "A–Z", sortPopular: "زۆرترین", zeroHttps: "0 HTTPS",
+    inAllBadge: "✓ لە هەموو", addToAllBtn: "+ بۆ هەموو",
     hint: "لە باکگراونددا کاردەکات — دەتوانیت ئەم پەنجەرەیە دابخەیت و بەردەوام بیت لە سەیرکردنی تیڤی کاتێک کەناڵە زیندووەکان دەخرێنە گرووپی خۆیان.",
     importedHeading: "گرووپە هاوردەکراوەکان", mainBadge: "★ سەرەکی", setMainBtn: "بیکە بە سەرەکی", removeBtn: "سڕینەوە",
     importBtn: "پشکنینی هەمووی", stopBtn: "وەستان و پاشەکەوت", stopShort: "وەستان", loadingIndex: "بارکردنی پێڕستی جیهان...",
@@ -73,6 +80,7 @@ const WORLD_DIR_COPY = {
 };
 
 let worldDirCachedIndex = null;
+let worldDirCachedFromFallback = false;
 const worldDirActiveJobs = new Map();
 let worldDirToastTimer = null;
 let worldDirActiveCtx = null;
@@ -120,26 +128,31 @@ export function worldDirSanitizeIndex(raw) {
   };
 }
 
-/** Filter world directory items for `scope` by free-text `query`. */
-export function worldDirFilterItems(index, scope, query = "", limit = 180) {
+function worldDirItemMatches(item, q) {
+  const hay = `${item.name || ""} ${item.id || ""} ${item.code || ""}`.toLowerCase();
+  return hay.includes(q);
+}
+
+/** Filter and sort world directory items for `scope` by free-text `query` (un-capped for all 249 countries). */
+export function worldDirFilterItems(index, scope, query = "", limit = 300, sortBy = "count") {
   const safeScope = WORLD_DIR_SCOPES.includes(scope) ? scope : "countries";
   const items = Array.isArray(index?.[safeScope]) ? index[safeScope] : [];
   const q = String(query || "").trim().toLowerCase();
-  if (!q) { return items.slice(0, limit); }
-  return items.filter((item) => (
-    String(item.name || "").toLowerCase().includes(q)
-    || String(item.id || "").toLowerCase().includes(q)
-    || String(item.code || "").toLowerCase().includes(q)
-  )).slice(0, limit);
+  const matched = q ? items.filter((item) => worldDirItemMatches(item, q)) : [...items];
+  if (sortBy === "alpha") {
+    matched.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+  }
+  return matched.slice(0, limit);
 }
 
 /** Load compact world-index.json (with live iptv-org countries fallback). */
 export async function worldDirLoadIndex(fetchFn = globalThis.fetch) {
-  if (worldDirCachedIndex) { return worldDirCachedIndex; }
+  if (worldDirCachedIndex && !worldDirCachedFromFallback) { return worldDirCachedIndex; }
   try {
     const resp = await fetchFn("./data/world-index.json", { cache: "no-cache" });
     if (resp && resp.ok) {
       worldDirCachedIndex = worldDirSanitizeIndex(await resp.json());
+      worldDirCachedFromFallback = false;
       return worldDirCachedIndex;
     }
   } catch { /* fallback below */ }
@@ -150,12 +163,14 @@ export async function worldDirLoadIndex(fetchFn = globalThis.fetch) {
     .filter((c) => c && c.code && c.name)
     .map((c) => ({ id: String(c.code).toLowerCase(), code: String(c.code).toUpperCase(), name: String(c.name), count: 0 }));
   worldDirCachedIndex = worldDirSanitizeIndex({ base_m3u: WORLD_DIR_DEFAULT_BASE, countries });
+  worldDirCachedFromFallback = true;
   return worldDirCachedIndex;
 }
 
 /** Reset cached index & active background jobs (used in unit tests). */
 export function worldDirResetCache() {
   worldDirCachedIndex = null;
+  worldDirCachedFromFallback = false;
   worldDirActiveJobs.clear();
   worldDirActiveCtx = null;
   if (worldDirToastTimer) { clearTimeout(worldDirToastTimer); worldDirToastTimer = null; }
@@ -364,6 +379,10 @@ function worldDirFinishBackgroundJob(groupId, entry, ctx, res, streamedAny) {
   const key = empty ? "noStreams" : (res.cancelled ? "stopped" : "imported");
   const kind = !empty && res.live.length ? "ok" : "error";
   const finalMsg = worldDirMsg(curLang, key, { name: entry.name, live: res.live.length, dead: res.dead.length });
+  errLogRecord("world_probe_complete", finalMsg, {
+    level: res.live.length ? "info" : "warn", channelId: groupId, channelName: entry.name,
+    liveCount: res.live.length, deadCount: res.dead.length, skipBeacon: true,
+  });
   worldDirNotifyFinished(groupId, curLang, finalMsg, kind);
   return res;
 }
@@ -376,6 +395,9 @@ export function worldDirStartBackgroundJob(entry, scope, ctx, opts = {}) {
   const lang = ctx.opts.getLang();
   const job = { groupId, scope, entryId: entry.id, name: entry.name, done: 0, total: 0, live: 0, dead: 0, cancelled: false };
   worldDirActiveJobs.set(groupId, job);
+  errLogRecord("world_probe_start", `Probing ${entry.name} (${scope})`, {
+    level: "info", channelId: groupId, channelName: entry.name, skipBeacon: true,
+  });
   worldDirSyncModalLiveUi(job, lang, worldDirMsg(lang, "startedBg", { name: entry.name }), "info");
   worldDirRenderBgToast(lang);
 
@@ -404,85 +426,98 @@ export function worldDirStartBackgroundJob(entry, scope, ctx, opts = {}) {
   return job;
 }
 
-function worldDirBuildScopeBar(dirState, index, lang, onScopeChange) {
-  const bar = worldDirNode("div", { cls: "ktv-world-scopes" });
+function worldDirBuildScopeBar(dirState, index, lang, onScopeChange, onSortChange) {
+  const bar = worldDirNode("div", { cls: "ktv-world-toolbar" });
+  const scopes = worldDirNode("div", { cls: "ktv-world-scopes" });
   for (const scope of WORLD_DIR_SCOPES) {
     const count = Array.isArray(index?.[scope]) ? index[scope].length : 0;
     const text = count > 0 ? `${worldDirMsg(lang, scope)} (${count})` : worldDirMsg(lang, scope);
-    const cls = dirState.scope === scope ? "pill-btn compact-pill active" : "pill-btn compact-pill";
-    const btn = worldDirNode("button", { cls, text, type: "button" });
+    const btn = worldDirNode("button", { cls: dirState.scope === scope ? "pill-btn compact-pill active" : "pill-btn compact-pill", text, type: "button" });
     btn.dataset.worldScope = scope;
     btn.addEventListener("click", () => onScopeChange(scope));
-    bar.appendChild(btn);
+    scopes.appendChild(btn);
   }
+  const nextSort = dirState.sortBy === "alpha" ? "count" : "alpha";
+  const sortBtn = worldDirNode("button", { cls: "action-btn ktv-world-sort-btn", text: worldDirMsg(lang, dirState.sortBy === "alpha" ? "sortAlpha" : "sortPopular"), type: "button" });
+  sortBtn.dataset.worldSort = dirState.sortBy;
+  sortBtn.addEventListener("click", () => onSortChange(nextSort));
+  bar.append(scopes, sortBtn);
   return bar;
+}
+
+function worldDirBuildImportedRow(grp, activeMain, homeSet, lang, ctx) {
+  const isMain = grp.id === activeMain;
+  const inAll = Boolean(homeSet?.has?.(grp.id));
+  const row = worldDirNode("div", { cls: isMain ? "ktv-world-row is-main-pack" : "ktv-world-row" });
+  row.appendChild(worldDirNode("strong", { cls: "ktv-world-name", text: `${grp.name} (${grp.count})` }));
+  const actions = worldDirNode("div", { cls: "ktv-world-group-actions" });
+  if (typeof ctx.opts.onToggleHomeRegion === "function") {
+    const homeBtn = worldDirNode("button", { cls: inAll ? "ktv-main-btn is-main" : "ktv-main-btn", text: worldDirMsg(lang, inAll ? "inAllBadge" : "addToAllBtn"), type: "button" });
+    homeBtn.addEventListener("click", () => { ctx.opts.onToggleHomeRegion(grp.id, !inAll); ctx.render("world"); });
+    actions.appendChild(homeBtn);
+  }
+  if (typeof ctx.opts.onSetMainRegion === "function") {
+    const mainBtn = worldDirNode("button", { cls: isMain ? "ktv-main-btn is-main" : "ktv-main-btn", text: worldDirMsg(lang, isMain ? "mainBadge" : "setMainBtn"), type: "button" });
+    mainBtn.addEventListener("click", () => { ctx.opts.onSetMainRegion(grp.id); ctx.render("world"); });
+    actions.appendChild(mainBtn);
+  }
+  const delBtn = worldDirNode("button", { cls: "action-btn", text: worldDirMsg(lang, "removeBtn"), type: "button" });
+  delBtn.addEventListener("click", () => {
+    worldDirStopJob(grp.id); ctx.opts.onRemoveCustomGroup?.(grp.id);
+    ctx.setStatus(worldDirMsg(lang, "removedGroup", { name: grp.name }), "ok"); ctx.render("world");
+  });
+  actions.appendChild(delBtn);
+  row.appendChild(actions);
+  return row;
 }
 
 function worldDirBuildImportedSection(lang, ctx) {
   const groups = worldDirSummarizeImportedGroups(ctx.opts.getCustomChannels());
   if (!groups.length) { return null; }
   const activeMain = normalizeMainRegion(ctx.opts.getMainRegion ? ctx.opts.getMainRegion() : "kurdish");
+  const homeSet = ctx.opts.getHomeRegions ? ctx.opts.getHomeRegions() : null;
   const wrap = worldDirNode("div", { cls: "ktv-world-imported" });
   wrap.appendChild(worldDirNode("div", { cls: "ktv-world-imported-title", text: worldDirMsg(lang, "importedHeading") }));
-  for (const grp of groups) {
-    const isMain = grp.id === activeMain;
-    const row = worldDirNode("div", { cls: isMain ? "ktv-world-row is-main-pack" : "ktv-world-row" });
-    row.appendChild(worldDirNode("strong", { cls: "ktv-world-name", text: `${grp.name} (${grp.count})` }));
-    const actions = worldDirNode("div", { cls: "ktv-world-group-actions" });
-    if (typeof ctx.opts.onSetMainRegion === "function") {
-      const mainBtn = worldDirNode("button", {
-        cls: isMain ? "ktv-main-btn is-main" : "ktv-main-btn",
-        text: worldDirMsg(lang, isMain ? "mainBadge" : "setMainBtn"),
-        type: "button",
-      });
-      mainBtn.addEventListener("click", () => { ctx.opts.onSetMainRegion(grp.id); ctx.render("world"); });
-      actions.appendChild(mainBtn);
-    }
-    const delBtn = worldDirNode("button", { cls: "action-btn", text: worldDirMsg(lang, "removeBtn"), type: "button" });
-    delBtn.addEventListener("click", () => {
-      worldDirStopJob(grp.id);
-      ctx.opts.onRemoveCustomGroup?.(grp.id);
-      ctx.setStatus(worldDirMsg(lang, "removedGroup", { name: grp.name }), "ok");
-      ctx.render("world");
-    });
-    actions.appendChild(delBtn);
-    row.appendChild(actions);
-    wrap.appendChild(row);
-  }
+  for (const grp of groups) { wrap.appendChild(worldDirBuildImportedRow(grp, activeMain, homeSet, lang, ctx)); }
   return wrap;
+}
+
+function worldDirBuildEntryRow(entry, dirState, lang, ctx) {
+  const gid = worldDirGroupId(dirState.scope, entry.id);
+  const activeJob = worldDirActiveJobs.get(gid);
+  const row = worldDirNode("div", { cls: "ktv-world-row" });
+  const info = worldDirNode("div", { cls: "ktv-world-info" });
+  const badge = worldDirNode("span", { cls: "ktv-world-code", text: entry.code || String(entry.id || "").toUpperCase().slice(0, 4) });
+  badge.setAttribute("dir", "ltr");
+  const hasHttps = entry.count > 0;
+  const label = hasHttps ? `${entry.name} (${entry.count})` : `${entry.name} · ${worldDirMsg(lang, "zeroHttps")}`;
+  info.append(badge, worldDirNode("strong", { cls: hasHttps ? "ktv-world-name" : "ktv-world-name ktv-world-zero", text: label }));
+
+  const stopLabel = activeJob && activeJob.total > 0
+    ? `${worldDirMsg(lang, "stopBtn")} (${activeJob.done}/${activeJob.total})`
+    : worldDirMsg(lang, "stopBtn");
+  const btn = worldDirNode("button", { cls: "action-btn", text: activeJob ? stopLabel : worldDirMsg(lang, "importBtn"), type: "button" });
+  btn.dataset.worldEntry = entry.id;
+  btn.dataset.worldGroup = gid;
+  btn.disabled = Boolean(activeJob?.cancelled);
+  btn.addEventListener("click", () => {
+    if (worldDirActiveJobs.has(gid)) { worldDirStopJob(gid); btn.disabled = true; worldDirRenderBgToast(lang); return; }
+    worldDirStartBackgroundJob(entry, dirState.scope, ctx, { baseM3u: dirState.index?.base_m3u });
+  });
+  row.append(info, btn);
+  return row;
 }
 
 function worldDirRenderRows(listEl, dirState, ctx) {
   const lang = ctx.opts.getLang();
-  const rows = worldDirFilterItems(dirState.index, dirState.scope, dirState.query);
+  const rows = worldDirFilterItems(dirState.index, dirState.scope, dirState.query, 300, dirState.sortBy);
   listEl.replaceChildren();
   if (!rows.length) {
     listEl.appendChild(worldDirNode("p", { cls: "ktv-muted", text: worldDirMsg(lang, "emptyMatches") }));
     return;
   }
   const frag = document.createDocumentFragment();
-  for (const entry of rows) {
-    const gid = worldDirGroupId(dirState.scope, entry.id);
-    const activeJob = worldDirActiveJobs.get(gid);
-    const row = worldDirNode("div", { cls: "ktv-world-row" });
-    const info = worldDirNode("div", { cls: "ktv-world-info" });
-    const badge = worldDirNode("span", { cls: "ktv-world-code", text: entry.code || String(entry.id || "").toUpperCase().slice(0, 4) });
-    badge.setAttribute("dir", "ltr");
-    info.append(badge, worldDirNode("strong", { cls: "ktv-world-name", text: entry.count > 0 ? `${entry.name} (${entry.count})` : entry.name }));
-    const btnText = activeJob
-      ? (activeJob.total > 0 ? `${worldDirMsg(lang, "stopBtn")} (${activeJob.done}/${activeJob.total})` : worldDirMsg(lang, "stopBtn"))
-      : worldDirMsg(lang, "importBtn");
-    const btn = worldDirNode("button", { cls: "action-btn", text: btnText, type: "button" });
-    btn.dataset.worldEntry = entry.id;
-    btn.dataset.worldGroup = gid;
-    btn.disabled = Boolean(activeJob?.cancelled);
-    btn.addEventListener("click", () => {
-      if (worldDirActiveJobs.has(gid)) { worldDirStopJob(gid); btn.disabled = true; worldDirRenderBgToast(lang); return; }
-      worldDirStartBackgroundJob(entry, dirState.scope, ctx, { baseM3u: dirState.index?.base_m3u });
-    });
-    row.append(info, btn);
-    frag.appendChild(row);
-  }
+  for (const entry of rows) { frag.appendChild(worldDirBuildEntryRow(entry, dirState, lang, ctx)); }
   listEl.appendChild(frag);
 }
 
@@ -491,7 +526,7 @@ export function worldDirRenderTab(body, ctx) {
   worldDirActiveCtx = ctx;
   const lang = ctx.opts.getLang();
   if (!ctx.state.worldDir) {
-    ctx.state.worldDir = { scope: "countries", query: "", index: worldDirCachedIndex, loading: false };
+    ctx.state.worldDir = { scope: "countries", sortBy: "alpha", query: "", index: worldDirCachedIndex, loading: false };
   }
   const dirState = ctx.state.worldDir;
   const wrap = worldDirNode("div", { cls: "ktv-form" });
@@ -500,7 +535,7 @@ export function worldDirRenderTab(body, ctx) {
   const importedBox = worldDirBuildImportedSection(lang, ctx);
   if (importedBox) { wrap.appendChild(importedBox); }
 
-  const searchIn = worldDirNode("input", { cls: "search-input", type: "search" });
+  const searchIn = worldDirNode("input", { cls: "search-input ktv-modal-input", type: "search" });
   searchIn.value = dirState.query;
   searchIn.placeholder = worldDirMsg(lang, "searchPlaceholder");
 
@@ -514,21 +549,21 @@ export function worldDirRenderTab(body, ctx) {
   const listEl = worldDirNode("div", { cls: "ktv-world-list" });
   const redraw = () => worldDirRenderRows(listEl, dirState, ctx);
   const scopeBar = worldDirBuildScopeBar(dirState, dirState.index, lang, (nextScope) => {
-    dirState.scope = nextScope;
-    ctx.render("world");
+    dirState.scope = nextScope; ctx.render("world");
+  }, (nextSort) => {
+    dirState.sortBy = nextSort; ctx.render("world");
   });
   searchIn.addEventListener("input", () => { dirState.query = searchIn.value; redraw(); });
 
   wrap.append(scopeBar, searchIn, progressBar, listEl);
   body.appendChild(wrap);
 
-  if (dirState.index) { redraw(); return; }
+  if (dirState.index && !worldDirCachedFromFallback) { redraw(); return; }
   listEl.appendChild(worldDirNode("p", { cls: "ktv-muted", text: worldDirMsg(lang, "loadingIndex") }));
   if (dirState.loading) { return; }
   dirState.loading = true;
   worldDirLoadIndex().then((idx) => {
-    dirState.index = idx;
-    dirState.loading = false;
+    dirState.index = idx; dirState.loading = false;
     if (ctx.state.isOpen && ctx.state.activeTab === "world") { ctx.render("world"); }
   }).catch(() => {
     dirState.loading = false;

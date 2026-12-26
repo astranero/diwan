@@ -161,7 +161,7 @@ const multiview = multiviewCreateController({
 
 const channelManager = mountChannelManager({
   rootEl: dom.modalRoot, triggerEl: dom.addChannelsBtn, getLang: () => state.lang,
-  getMainRegion: () => state.mainRegion, getCoreCount: () => state.coreChannels.length,
+  getMainRegion: () => state.mainRegion, getHomeRegions: () => state.homeRegions, getCoreCount: () => state.coreChannels.length,
   getStarterPacks: () => state.starterPacks, getEnabledPacks: () => state.enabledPacks,
   getCustomChannels: () => state.customChannels, getRemoteSyncUrl: () => state.remoteSyncUrl,
   getBackupPrefs: () => ({
@@ -171,6 +171,7 @@ const channelManager = mountChannelManager({
     multiviewSlots: userPrefsLoadMultiviewSlots(), viewCounts: state.viewCounts,
   }),
   onSetMainRegion: (region) => setMainRegion(region, true),
+  onToggleHomeRegion: (rid, en) => { filterPanelApplyHomeToggle(state, rid, en, saveEnabledPacks); rebuildVisibleCatalog(); },
   onTogglePack: (id, en) => {
     if (en) { state.enabledPacks.add(id); } else { state.enabledPacks.delete(id); }
     const rid = userPrefsRegionForPackId(id);

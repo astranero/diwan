@@ -100,6 +100,40 @@ export function toCompactSearchKey(input) {
 }
 
 const SEARCH_INDEX_CACHE = new WeakMap();
+const COUNTRY_NAME_CACHE = new Map();
+const COUNTRY_FALLBACK_NAMES = {
+  AE: "United Arab Emirates", AR: "Argentina", AT: "Austria", AU: "Australia", BD: "Bangladesh",
+  BE: "Belgium", BG: "Bulgaria", BR: "Brazil", CA: "Canada", CH: "Switzerland", CL: "Chile",
+  CN: "China", CO: "Colombia", CZ: "Czechia", DE: "Germany", DK: "Denmark", DZ: "Algeria",
+  EE: "Estonia", EG: "Egypt", ES: "Spain", FI: "Finland", FR: "France", GB: "United Kingdom",
+  GH: "Ghana", GR: "Greece", HK: "Hong Kong", HR: "Croatia", HU: "Hungary", ID: "Indonesia",
+  IE: "Ireland", IN: "India", IQ: "Iraq", IS: "Iceland", IT: "Italy", JO: "Jordan", JP: "Japan",
+  KE: "Kenya", KR: "South Korea", KW: "Kuwait", LB: "Lebanon", LK: "Sri Lanka", LT: "Lithuania",
+  LV: "Latvia", MA: "Morocco", MX: "Mexico", MY: "Malaysia", NG: "Nigeria", NL: "Netherlands",
+  NO: "Norway", NP: "Nepal", NZ: "New Zealand", OM: "Oman", PE: "Peru", PH: "Philippines",
+  PK: "Pakistan", PL: "Poland", PT: "Portugal", QA: "Qatar", RO: "Romania", RS: "Serbia",
+  SA: "Saudi Arabia", SE: "Sweden", SG: "Singapore", SI: "Slovenia", SK: "Slovakia", SY: "Syria",
+  TH: "Thailand", TN: "Tunisia", TR: "Turkey", TW: "Taiwan", UA: "Ukraine", US: "United States",
+  VN: "Vietnam", ZA: "South Africa",
+};
+let COUNTRY_DISPLAY_NAMES = null;
+
+/** Resolve a 2-letter ISO country code to its searchable English country name (Tizen-safe). */
+export function resolveCountrySearchName(isoCode) {
+  const code = typeof isoCode === "string" ? isoCode.trim().toUpperCase() : "";
+  if (!/^[A-Z]{2}$/.test(code)) { return ""; }
+  if (COUNTRY_NAME_CACHE.has(code)) { return COUNTRY_NAME_CACHE.get(code); }
+  let name = COUNTRY_FALLBACK_NAMES[code] || "";
+  if (!name && typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+    try {
+      COUNTRY_DISPLAY_NAMES = COUNTRY_DISPLAY_NAMES || new Intl.DisplayNames(["en"], { type: "region" });
+      const resolved = COUNTRY_DISPLAY_NAMES.of(code);
+      if (resolved && resolved !== code) { name = resolved; }
+    } catch { /* ignore unsupported locale */ }
+  }
+  COUNTRY_NAME_CACHE.set(code, name);
+  return name;
+}
 
 /**
  * Build searchable fields for a catalog channel object (WeakMap-memoized).
@@ -125,6 +159,7 @@ export function buildChannelSearchIndex(channel) {
     channel?.dialect,
     channel?.group_label,
     channel?.country,
+    resolveCountrySearchName(channel?.country),
     channel?.youtube?.handle,
     ...regionTokens,
     ...aliasList,

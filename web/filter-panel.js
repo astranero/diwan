@@ -6,9 +6,10 @@
  */
 
 import { categoryLabel, t } from "./i18n.js";
+import { normalizeForSearch } from "./normalize.js";
 import {
   CHANNEL_REGION_ORDER, DEFAULT_HOME_REGIONS, classifyChannelRegion,
-  collectChannelsForRegionFilter, isNonKurdishRegion, isRegionOrGroupId,
+  collectChannelsForRegionFilter, isDynamicWorldGroupId, isNonKurdishRegion, isRegionOrGroupId,
   listAllAvailableRegionIds, normalizeHomeRegions, normalizeMainRegion,
   packIdForRegion, regionForPackId,
 } from "./regions.js";
@@ -217,6 +218,7 @@ function filterPanelBuildRegionCard(rid, ctx) {
     nameWrap.appendChild(dot);
   }
   const label = rid === ctx.mainRegion ? `★ ${categoryLabel(ctx.lang, rid)}` : categoryLabel(ctx.lang, rid);
+  btn.dataset.regionSearch = normalizeForSearch(`${rid} ${categoryLabel(ctx.lang, rid)}`);
   nameWrap.appendChild(filterPanelNode("bdi", "", label));
   const cnt = filterPanelNode("span", "filter-card-count", String(ctx.counts.get(rid) || 0));
   cnt.setAttribute("dir", "ltr");
@@ -228,6 +230,7 @@ function filterPanelBuildRegionCard(rid, ctx) {
 function filterPanelBuildRegionSection(title, regions, ctx) {
   if (!regions.length) { return null; }
   const sec = filterPanelNode("section", "filter-sec");
+  sec.dataset.filterRegionSec = "1";
   sec.appendChild(filterPanelNode("h3", "filter-sec-title", title));
   const grid = filterPanelNode("div", ctx.isHome ? "filter-region-grid" : "filter-region-grid is-other-grid");
   for (const rid of regions) { grid.appendChild(filterPanelBuildRegionCard(rid, ctx)); }
@@ -280,32 +283,81 @@ function filterPanelAppendOptional(parent, node) {
   if (node) { parent.appendChild(node); }
 }
 
-function filterPanelBuildBody(lang, st, opts) {
+const FILTER_PANEL_IMPORTED_LABELS = {
+  en: "Imported Countries & Lists",
+  kmr: "Welat & Lîsteyên Têxistî",
+  ckb: "وڵات و لیستە هاوردەکراوەکان",
+};
+
+const FILTER_PANEL_SEARCH_PLACEHOLDER = {
+  en: "Filter regions & countries (e.g. Estonia, Pakistan, USA)…",
+  kmr: "Herêm û welatan fîltre bike (mînak: Estonia, Pakistan)…",
+  ckb: "فلتەری هەرێم و وڵاتان (نموونە: Estonia, Pakistan)…",
+};
+
+function filterPanelApplyRegionSearch(bodyEl, rawQuery) {
+  const q = normalizeForSearch(rawQuery || "");
+  const secs = bodyEl?.querySelectorAll ? bodyEl.querySelectorAll('[data-filter-region-sec="1"]') : [];
+  for (const sec of secs) {
+    let visible = 0;
+    const cards = sec.querySelectorAll ? sec.querySelectorAll("[data-region-search]") : [];
+    for (const card of cards) {
+      const hit = !q || String(card.dataset.regionSearch || "").includes(q);
+      card.hidden = !hit;
+      if (hit) { visible += 1; }
+    }
+    sec.hidden = visible === 0;
+  }
+}
+
+function filterPanelBuildQuickSearch(lang, bodyEl, ctrl) {
+  const wrap = filterPanelNode("div", "filter-pop-search-wrap");
+  const input = filterPanelNode("input", "search-input filter-pop-search-input");
+  input.type = "search";
+  input.autocomplete = "off";
+  input.value = ctrl.regionQuery || "";
+  input.placeholder = FILTER_PANEL_SEARCH_PLACEHOLDER[lang] || FILTER_PANEL_SEARCH_PLACEHOLDER.en;
+  input.setAttribute("aria-label", input.placeholder);
+  input.addEventListener("input", () => {
+    ctrl.regionQuery = input.value;
+    filterPanelApplyRegionSearch(bodyEl, ctrl.regionQuery);
+  });
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function filterPanelBuildBody(lang, st, opts, ctrl) {
   const channels = opts.getChannels ? opts.getChannels() : [];
   const packs = opts.getStarterPacks ? opts.getStarterPacks() : [];
   const homeSet = opts.getHomeRegions ? opts.getHomeRegions() : new Set(DEFAULT_HOME_REGIONS);
   const mainRegion = normalizeMainRegion(opts.getMainRegion ? opts.getMainRegion() : "kurdish");
   const allRegions = listAllAvailableRegionIds(channels, packs, mainRegion);
   const homeRegions = allRegions.filter((r) => homeSet.has(r));
-  const otherRegions = allRegions.filter((r) => !homeSet.has(r));
+  const importedOther = allRegions.filter((r) => !homeSet.has(r) && isDynamicWorldGroupId(r));
+  const builtinOther = allRegions.filter((r) => !homeSet.has(r) && !isDynamicWorldGroupId(r));
   const counts = filterPanelCountByRegion(channels, packs, opts.isPlayable);
 
   const body = filterPanelNode("div", "filter-pop-body");
   body.appendChild(filterPanelBuildHomeHero(lang, st, homeRegions, counts, opts));
+  if (allRegions.length > 8) {
+    body.appendChild(filterPanelBuildQuickSearch(lang, body, ctrl));
+  }
   const rCtx = { lang, activeRegion: st.region, favoritesOnly: st.favoritesOnly, mainRegion, counts, onSelectRegion: (r) => opts.onSelectRegion?.(r, true) };
   filterPanelAppendOptional(body, filterPanelBuildRegionSection(t(lang, "filtersHomeTitle"), homeRegions, { ...rCtx, isHome: true }));
-  filterPanelAppendOptional(body, filterPanelBuildRegionSection(t(lang, "filtersOtherTitle"), otherRegions, { ...rCtx, isHome: false }));
+  filterPanelAppendOptional(body, filterPanelBuildRegionSection(FILTER_PANEL_IMPORTED_LABELS[lang] || FILTER_PANEL_IMPORTED_LABELS.en, importedOther, { ...rCtx, isHome: true }));
+  filterPanelAppendOptional(body, filterPanelBuildRegionSection(t(lang, "filtersOtherTitle"), builtinOther, { ...rCtx, isHome: false }));
   filterPanelAppendOptional(body, filterPanelBuildTopicsSection(lang, filterPanelScopedChannels(opts, st.region), st.topic, (top) => opts.onSelectTopic?.(top)));
   body.appendChild(filterPanelBuildDialectSection(lang, st, opts));
+  if (ctrl.regionQuery) { filterPanelApplyRegionSearch(body, ctrl.regionQuery); }
   return body;
 }
 
-function filterPanelRenderDom(popoverEl, opts, closeFn) {
+function filterPanelRenderDom(popoverEl, opts, closeFn, ctrl) {
   const lang = opts.getLang ? opts.getLang() : "en";
   const st = opts.getFilterState();
   const filteredCount = opts.getFilteredCount ? opts.getFilteredCount() : 0;
   const head = filterPanelBuildHeader(lang, filteredCount, filterPanelHasActiveFilters(st), () => opts.onResetFilters?.(), closeFn);
-  const body = filterPanelBuildBody(lang, st, opts);
+  const body = filterPanelBuildBody(lang, st, opts, ctrl);
   const foot = filterPanelNode("div", "filter-pop-foot");
   const doneBtn = filterPanelNode("button", "pill-btn active filter-pop-done", `${t(lang, "filtersDone")} · ${filteredCount} ${t(lang, "channelsCount")}`);
   doneBtn.addEventListener("click", (evt) => { evt?.stopPropagation?.(); closeFn(); });
@@ -337,6 +389,7 @@ function filterPanelSetOpenState(ctrl, nextOpen) {
     modalA11yGetFocusable(ctrl.popoverEl)[0]?.focus?.();
     return true;
   }
+  if (!nextOpen) { ctrl.regionQuery = ""; }
   document.removeEventListener("keydown", ctrl.onKeydown);
   ctrl.focusMgr.restore(ctrl.triggerEl);
   return true;
@@ -352,9 +405,9 @@ function filterPanelHandleKey(ctrl, evt, closeFn) {
  * Create the floating structured Filter Panel controller (`#filter-popover`).
  */
 export function filterPanelCreateController(opts = {}) {
-  const ctrl = { popoverEl: opts.popoverEl || null, triggerEl: opts.triggerEl || null, opts, focusMgr: modalA11yCreateFocusManager(), isOpen: false };
+  const ctrl = { popoverEl: opts.popoverEl || null, triggerEl: opts.triggerEl || null, opts, focusMgr: modalA11yCreateFocusManager(), isOpen: false, regionQuery: "" };
   const close = () => (ctrl.isOpen ? filterPanelSetOpenState(ctrl, false) : false);
-  ctrl.render = () => { if (ctrl.isOpen && ctrl.popoverEl) { filterPanelRenderDom(ctrl.popoverEl, opts, close); } };
+  ctrl.render = () => { if (ctrl.isOpen && ctrl.popoverEl) { filterPanelRenderDom(ctrl.popoverEl, opts, close, ctrl); } };
   ctrl.onKeydown = (evt) => filterPanelHandleKey(ctrl, evt, close);
   const open = () => { if (ctrl.popoverEl && !ctrl.isOpen) { filterPanelSetOpenState(ctrl, true); } };
   const toggle = () => (ctrl.isOpen ? close() : open());
