@@ -177,7 +177,7 @@ class TestLanHoneypot(unittest.TestCase):
             self.assertEqual(r_rr.getheader("Referrer-Policy"), "strict-origin-when-cross-origin")
             self.assertNotIn("<script", rr_html)
             self.assertIn("ACCESS GRANTED", rr_html)
-            self.assertIn("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;playsinline=1&amp;rel=0", rr_html)
+            self.assertIn("https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;rel=0", rr_html)
 
             # On non-loopback raw LAN IP (where YouTube blocks iframe embeds), add 2s meta refresh fallback to YouTube
             conn.request("GET", "/_auth/rickroll?via=admin", headers={"Host": f"10.0.0.5:{port}"})

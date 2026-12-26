@@ -354,7 +354,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
     safe_via = resolve_rickroll_via(raw_via)
     copy = RICKROLL_VIA_MAP[safe_via]
     video_id = extract_youtube_video_id(youtube_url)
-    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;playsinline=1&amp;rel=0"
+    embed_src = f"https://www.youtube.com/embed/{video_id}?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist={video_id}&amp;rel=0"
     refresh_meta = f'  <meta http-equiv="refresh" content="2;url={youtube_url}">\n' if auto_redirect else ""
     html = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -379,7 +379,7 @@ def render_rickroll_html(raw_via: str | None, youtube_url: str, *, auto_redirect
         src="{embed_src}"
         title="Diwan Root Admin Vault"
         referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowfullscreen
       ></iframe>
     </div>
