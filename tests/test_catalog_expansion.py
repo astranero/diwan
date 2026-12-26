@@ -181,11 +181,61 @@ class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
         self.assertIn("France24AR.fr", built_ids)
         self.assertIn("BBCArabic.uk", built_ids)
         built_pack_ids = {p["id"]: len(p["channels"]) for p in web_packs["packs"]}
-        for regional_id in ("nordic_fta", "eu_fta", "usa_fta", "uk_british_fta"):
-            self.assertGreaterEqual(built_pack_ids.get(regional_id, 0), 10)
+        for regional_id in (
+            "nordic_fta", "eu_fta", "usa_fta", "uk_british_fta",
+            "canada_fta", "latam_fta", "eastern_eu_fta", "east_asia_fta",
+            "south_asia_fta", "southeast_asia_fta", "africa_fta", "oceania_fta",
+        ):
+            self.assertGreaterEqual(built_pack_ids.get(regional_id, 0), 15)
         for p in web_packs["packs"]:
             for ch in p["channels"]:
                 self.assertTrue(ch["native_ok"] and ch["browser_ok"])
+
+    def test_iptv_dmca_nsfw_blocklist_extvlcopt_and_world_index_builder(self) -> None:
+        import build_world_index as bwi
+
+        bl = bc.load_blocklist(self.overrides)
+        iptv_sample = {
+            "channels": [
+                {"id": "SafeJP.jp", "name": "Safe JP", "country": "JP", "categories": ["news"], "is_nsfw": False},
+                {"id": "DmcaBlocked.us", "name": "DMCA", "country": "US", "categories": ["movies"], "is_nsfw": False},
+                {"id": "AdultCh.us", "name": "Adult", "country": "US", "categories": ["xxx"], "is_nsfw": True},
+                {"id": "IranCh.ir", "name": "Iran", "country": "IR", "categories": ["news"], "is_nsfw": False},
+            ],
+            "feeds": [{"channel": "SafeJP.jp", "languages": ["jpn"]}],
+            "streams": [
+                {"channel": "SafeJP.jp", "url": "https://safe.example.jp/live.m3u8"},
+                {"channel": "DmcaBlocked.us", "url": "https://dmca.example.us/live.m3u8"},
+                {"channel": "AdultCh.us", "url": "https://adult.example.us/live.m3u8"},
+                {"channel": "IranCh.ir", "url": "https://iran.example.ir/live.m3u8"},
+            ],
+            "blocklist": [{"channel": "DmcaBlocked.us", "reason": "dmca"}],
+        }
+        bc._apply_iptv_blocklist(bl, iptv_sample)
+        self.assertTrue(bc.is_channel_blocked("DmcaBlocked.us", bl))
+        self.assertTrue(bc.is_channel_blocked("AdultCh.us", bl))
+
+        m3u_locked = (
+            "#EXTM3U\n"
+            '#EXTINF:-1 tvg-id="Locked.jp",Locked\n'
+            "#EXTVLCOPT:http-referrer=https://ref.example/\n"
+            "https://locked.example.jp/live.m3u8\n"
+            '#EXTINF:-1 tvg-id="Clean.jp",Clean\n'
+            "https://clean.example.jp/live.m3u8\n"
+        )
+        self.assertEqual([e["id"] for e in bc.parse_m3u_entries(m3u_locked, bl)], ["Clean.jp"])
+
+        world_meta = {
+            "countries": [{"code": "JP", "name": "Japan"}, {"code": "IR", "name": "Iran"}],
+            "regions": [{"code": "EAS", "name": "East Asia", "countries": ["JP"]}],
+            "categories": [{"id": "news", "name": "News"}, {"id": "xxx", "name": "Adult"}],
+            "languages": [{"code": "jpn", "name": "Japanese"}],
+        }
+        idx = bwi.build_world_index(iptv_sample, world_meta, bl)
+        self.assertEqual([c["id"] for c in idx["countries"]], ["jp"])
+        self.assertEqual([c["id"] for c in idx["categories"]], ["news"])
+        self.assertEqual([r["id"] for r in idx["regions"]], ["eas"])
+        self.assertEqual([l["id"] for l in idx["languages"]], ["jpn"])
 
 
 if __name__ == "__main__":

@@ -153,12 +153,8 @@ function worldDirDecorateImported(ch, entry, scope) {
   return { ...ch, category, country };
 }
 
-/** Fetch, filter, 3-hop probe, and cap live channels from one world directory entry. */
-export async function worldDirImportList(entry, scope, opts = {}) {
+async function worldDirFetchPlaylistText(entry, scope, opts) {
   const fetchFn = opts.fetchFn || globalThis.fetch;
-  const probeBatch = opts.probeBatch || probeM3uBatch;
-  const maxCandidates = Number(opts.maxCandidates || WORLD_DIR_MAX_CANDIDATES);
-  const maxLive = Number(opts.maxLive || WORLD_DIR_MAX_LIVE);
   const url = worldDirBuildPlaylistUrl(scope, entry?.id, opts.baseM3u || WORLD_DIR_DEFAULT_BASE);
   if (!url) {
     throw new Error("Invalid or blocked playlist target");
@@ -167,7 +163,15 @@ export async function worldDirImportList(entry, scope, opts = {}) {
   if (!resp || !resp.ok) {
     throw new Error(`HTTP ${resp?.status || 0}`);
   }
-  const parsed = parseM3uPlaylist(await resp.text());
+  return resp.text();
+}
+
+/** Fetch, filter, 3-hop probe, and cap live channels from one world directory entry. */
+export async function worldDirImportList(entry, scope, opts = {}) {
+  const probeBatch = opts.probeBatch || probeM3uBatch;
+  const maxCandidates = Number(opts.maxCandidates || WORLD_DIR_MAX_CANDIDATES);
+  const maxLive = Number(opts.maxLive || WORLD_DIR_MAX_LIVE);
+  const parsed = parseM3uPlaylist(await worldDirFetchPlaylistText(entry, scope, opts));
   const existing = opts.existingUrls instanceof Set ? opts.existingUrls : new Set();
   const fresh = parsed.filter((ch) => ch?.hls_url && !existing.has(ch.hls_url)).slice(0, maxCandidates);
   if (!fresh.length) {

@@ -1,13 +1,13 @@
 <div align="center">
   <img src="web/icons/icon.svg" width="84" height="84" alt="Diwan — Live TV" />
   <h1>Diwan · دیوان · Dîwan</h1>
-  <p><strong>Zero-billing, private family Live TV for Kurdish, Arabic, Nordic, EU, USA &amp; British channels</strong></p>
+  <p><strong>Zero-billing open-source Live TV for Kurdish, Arabic &amp; Global Free-to-Air Channels</strong></p>
   <p>
     <code>$0/month</code> ·
-    <code>201 Live Verified Channels</code> ·
+    <code>358 Live Verified Channels</code> ·
+    <code>16 Regional Packs + 179-Country World Lists</code> ·
     <code>Per-Device Main Pack Switcher</code> ·
-    <code>Sorani RTL · Kurmanji LTR · English</code> ·
-    <code>Smart TV · Mobile · Web</code>
+    <code>Sorani RTL · Kurmanji LTR · English</code>
   </p>
 </div>
 
@@ -24,8 +24,9 @@
 
 | Capability | What's Built In |
 | :--- | :--- |
-| **Zero-Dead-Entry Lineup** | **37 live Kurdish channels** (including restored **NRT HD**) + **164 live Starter Pack channels** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 19ch, **European / EU** 28ch, **USA** 24ch, **British / UK** 17ch, **Turkish** 6ch, **World** 13ch, and **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop HLS probing with automatic retries and a minimum-channel safety floor. |
-| **Per-Device "Main" Pack Switcher** | Each TV, phone, or browser independently chooses which pack is **Main (`#01..#N`)** — default **Kurdish** for parents' TVs, or 1-click switch to **Arabic**, **Nordic**, **EU**, **USA**, **British**, **Turkish**, or **World** inside **Settings (`⚙`)** or **`+ Add Channels → Starter Packs`**. Automatically enables the pack and adapts channel numbering, Cinema Hero tiles, Browse Wall order, Discovery chips, and 2×2 Multi-View defaults. |
+| **Zero-Dead-Entry Global Lineup** | **37 live Kurdish channels** + **321 live Starter Pack channels** across **16 regional packs** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 19ch, **Europe / EU** 27ch, **USA** 24ch, **British / UK** 17ch, **Canada** 20ch, **Latin America** 20ch, **Eastern Europe & Balkans** 20ch, **East Asia** 19ch, **South Asia** 19ch, **Southeast Asia** 20ch, **Africa** 20ch, **Oceania** 20ch, **Turkish** 6ch, **World** 13ch, **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop probing with `iptv-org` DMCA/NSFW blocklist filtering and a minimum-channel safety floor. |
+| **On-Demand World Lists (179+ Countries)** | Inside **`+ Add Channels → World Lists`**, browse & search **179 countries**, **42 regions**, **29 safe categories**, and **80 languages** directly from `iptv-org` on demand. Automatically skips `#EXTVLCOPT:` header-locked and blocklisted URLs and probes live from your own IP (unlocking local geo-fenced broadcasters with zero `.wgt` or `localStorage` bloat). |
+| **Per-Device "Main" Pack Switcher** | Each TV, phone, or browser independently chooses which of the **16 regional packs** is **Main (`#01..#N`)** — default **Kurdish** for parents' TVs, or 1-click switch to **Arabic**, **Nordic**, **EU**, **USA**, **British**, **Canada**, **Latin America**, **Eastern Europe**, **East/South/SE Asia**, **Africa**, **Oceania**, **Turkish**, or **World** inside **Settings (`⚙`)** or **`+ Add Channels → Starter Packs`**. |
 | **Dual-Script Kurdish & English UI** | Instant switching between **Sorani (`ckb`, RTL)**, **Kurmanji (`kmr`, LTR)**, and **English (`en`, LTR)** with self-hosted Kurdish WOFF2 fonts and Sorani/Kurmanji/Arabic fuzzy search normalization. |
 | **Cinema Stage & 2×2 Multi-View** | Fullscreen Broadcast HUD, **Watch** / **Browse Wall** / **2×2 Multi-View** (Most-Viewed **Top 4** smart default + 1-click **Shuffle 4** + **Swap channel**), **Pin Favorites Top**, 16-channel bilingual EPG timeline, Sleep Timer, and AirPlay/Chromecast/Media Session support. |
 | **Set-and-Forget TV Resilience** | Self-hosted SHA-384 `hls.min.js` (zero CDN SPOF), 6-hour silent background catalog/EPG refresh, offline cache fallback, Wi-Fi drop exponential-backoff auto-reconnect, automatic failover to live-verified 24/7 YouTube backups, and TV screensaver prevention. |
@@ -128,7 +129,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_msx.py --out-dir web/msx
 1. Install the free **Media Station X** app from the Samsung TV App Store.
 2. Go to **Settings → Start Parameter → Setup** and enter:
    `https://<your-site>.pages.dev/msx/start.json?token=<TV_SYNC_TOKEN>` *(omit `?token=...` if auth is off)*.
-3. Opens straight to 10 remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Nordic**, **Europe / EU**, **USA**, **British / UK**, **Turkish**, **World & Kids**, and **Regional & Extras**.
+3. Opens straight to remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Nordic**, **Europe / EU**, **USA**, **British / UK**, **World Regions** (hub linking Canada, Latin America, Eastern Europe, East/South/SE Asia, Africa & Oceania), **Turkish**, **World & Kids**, and **Regional & Extras**.
 
 ### Option B — Standalone Samsung Tizen 5.0+ `.wgt` (Hardware `webapis.avplay`)
 Build & verify in `/tmp` (never inside Google Drive), optionally baking in auto-sync to your Cloudflare Pages URL:
@@ -204,7 +205,7 @@ docker compose up -d
 ├── scripts/              # Stdlib Python catalog/EPG/MSX/Tizen/USB builders & VIDAA LAN helper
 ├── config/               # Curated Kurdish overrides, Starter Packs, extra sources & bilingual EPG schedules
 ├── dist/                 # Verified catalog.json, starter-packs.json, M3U8 playlists & XMLTV EPG
-├── tests/                # 158 automated Node.js & Python tests
+├── tests/                # 170+ automated Node.js & Python tests
 └── .github/workflows/    # Daily 04:00 UTC catalog refresh + push/PR CI verification
 ```
 
@@ -212,10 +213,14 @@ docker compose up -d
 
 ---
 
-## Verification
+## Verification & Open-Source Governance
 
-Run the complete verification gate (158 Node.js + Python tests, MSX build, Tizen 5.0+ `.wgt` + Chromium 63 CSS & runtime API validator, Docker Compose check, sync-bloat hygiene, and `repo-guard`):
+Run the complete verification gate (Node.js + Python tests, MSX build, Tizen 5.0+ `.wgt` + Chromium 63 CSS & runtime API validator, Docker Compose check, sync-bloat hygiene, and `repo-guard`):
 
 ```bash
 ./scripts/verify.sh
 ```
+
+- **License:** [MIT License](LICENSE)
+- **Third-Party Attributions:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (`hls.js` Apache-2.0, `Vazirmatn` & `Noto Sans Arabic` SIL OFL-1.1, `iptv-org` Unlicense/CC0)
+- **Security Policy:** [SECURITY.md](SECURITY.md) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)

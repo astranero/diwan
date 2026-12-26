@@ -384,14 +384,38 @@ describe("Cloudflare Pages Signed HttpOnly Cookie Middleware", () => {
     const jsonNext = (payload) => async () =>
       new Response(JSON.stringify(payload), { status: 200, headers: { "Content-Type": "application/json" } });
 
-    // Custom base URL in menu.json rewrites cleanly without double-prefixing.
+    // Custom base URL in menu.json rewrites cleanly across all regional slugs without double-prefixing.
     const menuCustom = await onRequest({
       request: new Request(`https://kurd.example.pages.dev/msx/menu.json?token=${TV_TOKEN}`),
       env,
-      next: jsonNext({ menu: [{ label: "Kurdish", data: "https://other.example/msx/kurdish.json" }] }),
+      next: jsonNext({
+        menu: [
+          { label: "Kurdish", data: "https://other.example/msx/kurdish.json" },
+          { label: "Nordic", data: "https://{SERVER}/msx/nordic.json" },
+          { label: "EU", data: "https://{SERVER}/msx/eu.json" },
+          { label: "World Regions", data: "https://{SERVER}/msx/world-regions.json" },
+        ],
+      }),
     });
     const menuJson = await menuCustom.json();
     assert.equal(menuJson.menu[0].data, `https://kurd.example.pages.dev/msx/kurdish.json?token=${TV_TOKEN}`);
+    assert.equal(menuJson.menu[1].data, `https://kurd.example.pages.dev/msx/nordic.json?token=${TV_TOKEN}`);
+    assert.equal(menuJson.menu[2].data, `https://kurd.example.pages.dev/msx/eu.json?token=${TV_TOKEN}`);
+    assert.equal(menuJson.menu[3].data, `https://kurd.example.pages.dev/msx/world-regions.json?token=${TV_TOKEN}`);
+
+    // World Regions hub rewrites content: actions with active origin + TV_SYNC_TOKEN.
+    const regionsHub = await onRequest({
+      request: new Request(`https://kurd.example.pages.dev/msx/world-regions.json?token=${TV_TOKEN}`),
+      env,
+      next: jsonNext({
+        pages: [{ items: [{ title: "Canada", action: "content:https://{SERVER}/msx/canada.json" }] }],
+      }),
+    });
+    const regionsHubJson = await regionsHub.json();
+    assert.equal(
+      regionsHubJson.pages[0].items[0].action,
+      `content:https://kurd.example.pages.dev/msx/canada.json?token=${TV_TOKEN}`
+    );
 
     // Content pages (e.g. world.json) are never rewritten, preserving item stream URLs verbatim.
     const worldPage = await onRequest({
