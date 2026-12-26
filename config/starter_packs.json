@@ -1494,6 +1494,42 @@
           "logo": "https://i.imgur.com/k8a7KNn.png",
           "primary_hls": "https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8",
           "backup_hls": []
+        },
+        {
+          "id": "TVSydPlus.dk",
+          "name_ckb": "تی ڤی ساید+ (دانیمارک)",
+          "name_kmr": "TV Syd+ (Denmark)",
+          "name_en": "TV Syd+",
+          "aliases": ["TV SYD", "Denmark"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DK",
+          "primary_hls": "https://cdn.jwplayer.com/live/broadcast/bcZFHqNK.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TV2Bornholm.dk",
+          "name_ckb": "تی ڤی ٢ بۆرنهۆڵم (دانیمارک)",
+          "name_kmr": "TV 2/Bornholm (Denmark)",
+          "name_en": "TV 2/Bornholm",
+          "aliases": ["TV2 Bornholm"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DK",
+          "primary_hls": "https://livecdn.euw1-0005.jwplive.com/live/sites/J42OBHtp/media/vvNWt4O9/live.isml/.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Sundskanalen.se",
+          "name_ckb": "سوندسکاناڵێن (سوید)",
+          "name_kmr": "Sundskanalen (Sweden)",
+          "name_en": "Sundskanalen",
+          "aliases": ["Sweden"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "SE",
+          "primary_hls": "https://stream.sundskanalen.se/live/view/index.m3u8",
+          "backup_hls": []
         }
       ]
     },
@@ -1803,6 +1839,78 @@
           "backup_hls": [
             "https://acb6ca89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0l0YWxpYW5vX0hMUw/playlist.m3u8"
           ]
+        },
+        {
+          "id": "NDRInternational.de",
+          "name_ckb": "ئێن دی ئاڕ نێودەوڵەتی (ئەڵمانیا)",
+          "name_kmr": "NDR International (DE)",
+          "name_en": "NDR International",
+          "aliases": ["NDR", "ARD NDR", "Germany"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DE",
+          "primary_hls": "https://ndrint.akamaized.net/hls/live/2020766/ndr_int/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "DeluxeMusic.de",
+          "name_ckb": "دیلۆکس میوزیک (ئەڵمانیا)",
+          "name_kmr": "DELUXE MUSIC (DE)",
+          "name_en": "DELUXE MUSIC",
+          "aliases": ["Deluxe Music"],
+          "dialect": "multi",
+          "category": "music",
+          "country": "DE",
+          "primary_hls": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RTVELa1.es",
+          "name_ckb": "ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)",
+          "name_kmr": "RTVE La 1 (ES)",
+          "name_en": "RTVE La 1",
+          "aliases": ["La 1", "TVE La 1", "Spain"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "ES",
+          "primary_hls": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Canal324.es",
+          "name_ckb": "کەناڵ ٣/٢٤ (ئیسپانیا)",
+          "name_kmr": "3/24 News (ES)",
+          "name_en": "3/24 News",
+          "aliases": ["3Cat 324", "Catalonia News"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "ES",
+          "primary_hls": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ETB1.es",
+          "name_ckb": "ئی تی بی ١ (ئیسپانیا)",
+          "name_kmr": "ETB 1 (ES)",
+          "name_en": "ETB 1",
+          "aliases": ["EITB 1"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "ES",
+          "primary_hls": "https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ETB2.es",
+          "name_ckb": "ئی تی بی ٢ (ئیسپانیا)",
+          "name_kmr": "ETB 2 (ES)",
+          "name_en": "ETB 2",
+          "aliases": ["EITB 2"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "ES",
+          "primary_hls": "https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8",
+          "backup_hls": []
         }
       ]
     },
@@ -2128,6 +2236,43 @@
           "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
           "primary_hls": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
           "backup_hls": []
+        },
+        {
+          "id": "WeatherNation.us",
+          "name_ckb": "وێزەر نەیشن",
+          "name_kmr": "WeatherNation",
+          "name_en": "WeatherNation",
+          "aliases": ["US Weather"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "primary_hls": "https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "DryBarComedy.us",
+          "name_ckb": "درای بار کۆمیدی",
+          "name_kmr": "Drybar Comedy",
+          "name_en": "Drybar Comedy",
+          "aliases": ["Dry Bar Comedy", "Standup"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "US",
+          "logo": "https://i.imgur.com/EldlmTp.png",
+          "primary_hls": "https://drybar-drybarcomedy-1-us.samsung.wurl.tv/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "NewsmaxTV.us",
+          "name_ckb": "نیوزماکس تیڤی",
+          "name_kmr": "Newsmax TV",
+          "name_en": "Newsmax TV",
+          "aliases": ["Newsmax"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "primary_hls": "https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8",
+          "backup_hls": []
         }
       ]
     },
@@ -2360,6 +2505,18 @@
           "backup_hls": [
             "https://lightning-now90s-rakuten.amagi.tv/playlist.m3u8"
           ]
+        },
+        {
+          "id": "Pop.uk",
+          "name_ckb": "پۆپ (منداڵان)",
+          "name_kmr": "Pop Kids (UK)",
+          "name_en": "Pop Kids",
+          "aliases": ["Pop UK", "Kids UK"],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "GB",
+          "primary_hls": "https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8",
+          "backup_hls": []
         }
       ]
     }

@@ -120,6 +120,13 @@
       "label": "MUSIC · MULTI",
       "action": "video:https://lightning-now90s-samsungse.amagi.tv/playlist.m3u8",
       "image": "https://i.imgur.com/GuM4GnX.png"
+    },
+    {
+      "title": "Pop Kids (UK) · پۆپ (منداڵان)",
+      "playerLabel": "Pop Kids (UK)",
+      "label": "KIDS · MULTI",
+      "action": "video:https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8",
+      "image": "https://i.imgur.com/fGUlCY3.png"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T08:19:10Z",
+  "generated_at": "2026-12-26T08:46:04Z",
   "stats": {
     "total_channels": 37,
     "hls_native_ok": 37,
@@ -163,6 +163,7 @@
       "logo": "https://github.com/user-attachments/assets/a9259f18-b9f2-4aa0-86f0-8fba1f343e69",
       "hls_url": "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
       "backup_hls": [
+        "https://familyhls.avatv.live/hls/stream.m3u8",
         "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV-avc1_2500000=10002,mp4a_128000=20000.m3u8"
       ],
       "browser_ok": true,

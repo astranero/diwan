@@ -162,6 +162,45 @@
       "label": "NEWS · MULTI",
       "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8",
       "image": "https://i.imgur.com/8t9mdg9.png"
+    },
+    {
+      "title": "NDR International (DE) · ئێن دی ئاڕ نێودەوڵەتی (ئەڵمانیا)",
+      "playerLabel": "NDR International (DE)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://ndrint.akamaized.net/hls/live/2020766/ndr_int/index.m3u8"
+    },
+    {
+      "title": "DELUXE MUSIC (DE) · دیلۆکس میوزیک (ئەڵمانیا)",
+      "playerLabel": "DELUXE MUSIC (DE)",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
+      "image": "https://i.imgur.com/HimuPPb.png"
+    },
+    {
+      "title": "RTVE La 1 (ES) · ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)",
+      "playerLabel": "RTVE La 1 (ES)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8"
+    },
+    {
+      "title": "3/24 News (ES) · کەناڵ ٣/٢٤ (ئیسپانیا)",
+      "playerLabel": "3/24 News (ES)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8"
+    },
+    {
+      "title": "ETB 1 (ES) · ئی تی بی ١ (ئیسپانیا)",
+      "playerLabel": "ETB 1 (ES)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/ETB1_2022_logo.svg/960px-ETB1_2022_logo.svg.png"
+    },
+    {
+      "title": "ETB 2 (ES) · ئی تی بی ٢ (ئیسپانیا)",
+      "playerLabel": "ETB 2 (ES)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/ETB2_2022_logo.svg/960px-ETB2_2022_logo.svg.png"
     }
   ]
 }

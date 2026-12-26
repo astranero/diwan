@@ -4,7 +4,7 @@
   <p><strong>Zero-billing, private family Live TV for Kurdish, Arabic, Nordic, EU, USA &amp; British channels</strong></p>
   <p>
     <code>$0/month</code> ·
-    <code>189 Live Verified Channels</code> ·
+    <code>201 Live Verified Channels</code> ·
     <code>Per-Device Main Pack Switcher</code> ·
     <code>Sorani RTL · Kurmanji LTR · English</code> ·
     <code>Smart TV · Mobile · Web</code>
@@ -24,7 +24,7 @@
 
 | Capability | What's Built In |
 | :--- | :--- |
-| **Zero-Dead-Entry Lineup** | **37 live Kurdish channels** (including restored **NRT HD**) + **152 live Starter Pack channels** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 16ch, **European / EU** 22ch, **USA** 21ch, **British / UK** 16ch, **Turkish** 7ch, **World** 13ch, and **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop HLS probing with automatic retries and a minimum-channel safety floor. |
+| **Zero-Dead-Entry Lineup** | **37 live Kurdish channels** (including restored **NRT HD**) + **164 live Starter Pack channels** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 19ch, **European / EU** 28ch, **USA** 24ch, **British / UK** 17ch, **Turkish** 6ch, **World** 13ch, and **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop HLS probing with automatic retries and a minimum-channel safety floor. |
 | **Per-Device "Main" Pack Switcher** | Each TV, phone, or browser independently chooses which pack is **Main (`#01..#N`)** — default **Kurdish** for parents' TVs, or 1-click switch to **Arabic**, **Nordic**, **EU**, **USA**, **British**, **Turkish**, or **World** inside **Settings (`⚙`)** or **`+ Add Channels → Starter Packs`**. Automatically enables the pack and adapts channel numbering, Cinema Hero tiles, Browse Wall order, Discovery chips, and 2×2 Multi-View defaults. |
 | **Dual-Script Kurdish & English UI** | Instant switching between **Sorani (`ckb`, RTL)**, **Kurmanji (`kmr`, LTR)**, and **English (`en`, LTR)** with self-hosted Kurdish WOFF2 fonts and Sorani/Kurmanji/Arabic fuzzy search normalization. |
 | **Cinema Stage & 2×2 Multi-View** | Fullscreen Broadcast HUD, **Watch** / **Browse Wall** / **2×2 Multi-View** (Most-Viewed **Top 4** smart default + 1-click **Shuffle 4** + **Swap channel**), **Pin Favorites Top**, 16-channel bilingual EPG timeline, Sleep Timer, and AirPlay/Chromecast/Media Session support. |

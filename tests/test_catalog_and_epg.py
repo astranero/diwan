@@ -92,7 +92,10 @@ class TestCatalogBlocklistAndUpgrades(unittest.TestCase):
         self.assertEqual(by_id["RudawTV.iq"]["logo"], "https://cdn.example.org/rudaw.png")
         self.assertEqual(
             by_id["AVAMedia.iq"]["candidate_hls"],
-            ["https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8"],
+            [
+                "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
+                "https://familyhls.avatv.live/hls/stream.m3u8",
+            ],
         )
         self.assertEqual(by_id["NRTSport.iq"]["candidate_hls"], [])
 

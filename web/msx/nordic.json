@@ -120,6 +120,26 @@
       "label": "RELIGIOUS · MULTI",
       "action": "video:https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8",
       "image": "https://i.imgur.com/k8a7KNn.png"
+    },
+    {
+      "title": "TV Syd+ (Denmark) · تی ڤی ساید+ (دانیمارک)",
+      "playerLabel": "TV Syd+ (Denmark)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://cdn.jwplayer.com/live/broadcast/bcZFHqNK.m3u8"
+    },
+    {
+      "title": "TV 2/Bornholm (Denmark) · تی ڤی ٢ بۆرنهۆڵم (دانیمارک)",
+      "playerLabel": "TV 2/Bornholm (Denmark)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://livecdn.euw1-0005.jwplive.com/live/sites/J42OBHtp/media/vvNWt4O9/live.isml/.m3u8",
+      "image": "https://i.imgur.com/cEOpXU6.png"
+    },
+    {
+      "title": "Sundskanalen (Sweden) · سوندسکاناڵێن (سوید)",
+      "playerLabel": "Sundskanalen (Sweden)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://stream.sundskanalen.se/live/view/index.m3u8",
+      "image": "https://i.imgur.com/bYB2WqP.png"
     }
   ]
 }
