@@ -11,7 +11,8 @@ import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i1
 import { epgFormatNowSnippet, epgGetNowProgress } from "./epg.js";
 import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
 import {
-  CHANNEL_REGION_ORDER, classifyChannelRegion, getRegionWallTitle, normalizeMainRegion,
+  CHANNEL_REGION_ORDER, classifyChannelRegion, getDynamicGroupLabel, getRegionWallTitle,
+  isDynamicWorldGroupId, normalizeMainRegion,
 } from "./regions.js";
 import { createIconSvg } from "./icons.js";
 
@@ -53,6 +54,21 @@ function channelWallPushSpecialSections(sections, filtered, opts) {
   if (favs.length) { sections.push({ id: "favorites", titleKey: "wallSectionFavorites", channels: favs }); }
 }
 
+function channelWallDynamicBuckets(filtered) {
+  const dynamicIds = new Set();
+  let hasCustom = false;
+  for (const ch of filtered) {
+    const bucket = channelWallClassifyBucket(ch);
+    if (isDynamicWorldGroupId(bucket)) { dynamicIds.add(bucket); }
+    else if (bucket === "custom") { hasCustom = true; }
+  }
+  const list = [...dynamicIds]
+    .sort((a, b) => getDynamicGroupLabel(a).localeCompare(getDynamicGroupLabel(b)))
+    .map((id) => ({ id, region: id, titleKey: "" }));
+  if (hasCustom) { list.push({ id: "custom", region: "custom", titleKey: "" }); }
+  return list;
+}
+
 /**
  * Group visible channels into ordered visual wall sections (Recent, Favorites, and regional/topic buckets).
  */
@@ -63,14 +79,16 @@ export function channelWallGroupChannels(channels, opts = {}) {
   const sections = [];
   if (!query) { channelWallPushSpecialSections(sections, filtered, opts); }
 
+  const allBuckets = [...CHANNEL_WALL_BUCKETS, ...channelWallDynamicBuckets(filtered)];
   const main = normalizeMainRegion(opts.mainRegion);
   const orderedBuckets = [
-    ...CHANNEL_WALL_BUCKETS.filter((b) => b.region === main),
-    ...CHANNEL_WALL_BUCKETS.filter((b) => b.region !== main),
+    ...allBuckets.filter((b) => b.region === main),
+    ...allBuckets.filter((b) => b.region !== main),
   ];
   const map = new Map(orderedBuckets.map((b) => [b.id, []]));
   for (const ch of filtered) {
-    map.get(channelWallClassifyBucket(ch)).push(ch);
+    const target = map.get(channelWallClassifyBucket(ch)) || map.get("other");
+    target.push(ch);
   }
   for (const def of orderedBuckets) {
     const items = map.get(def.id);

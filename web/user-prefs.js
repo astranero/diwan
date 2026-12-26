@@ -6,7 +6,8 @@
 
 import { SUPPORTED_LANGS } from "./i18n.js";
 import {
-  CHANNEL_REGION_ORDER, isNonKurdishRegion, normalizeMainRegion, packIdForRegion, regionForPackId,
+  CHANNEL_REGION_ORDER, getDynamicGroupLabel, isDynamicWorldGroupId,
+  isNonKurdishRegion, normalizeMainRegion, packIdForRegion, regionForPackId,
 } from "./regions.js";
 
 export const USER_PREF_KEYS = {
@@ -89,13 +90,19 @@ export function userPrefsRegionForPackId(packId) {
   return regionForPackId(packId);
 }
 
-export function userPrefsPopulateMainRegionSelect(selectEl, selectedRegion, labelFn, starterPacks = []) {
+export function userPrefsPopulateMainRegionSelect(selectEl, selectedRegion, labelFn, starterPacks = [], customChannels = []) {
   if (!selectEl) { return; }
   const availablePacks = new Set((starterPacks || []).map((p) => p.id));
-  const regions = CHANNEL_REGION_ORDER.filter((r) => {
+  const builtin = CHANNEL_REGION_ORDER.filter((r) => {
     const pid = packIdForRegion(r);
     return !pid || availablePacks.size === 0 || availablePacks.has(pid);
   });
+  const dynSet = new Set();
+  for (const ch of customChannels || []) {
+    if (isDynamicWorldGroupId(ch?.pack_id)) { dynSet.add(ch.pack_id.toLowerCase()); }
+  }
+  const dynamic = [...dynSet].sort((a, b) => getDynamicGroupLabel(a).localeCompare(getDynamicGroupLabel(b)));
+  const regions = [...builtin, ...dynamic];
   const active = normalizeMainRegion(selectedRegion);
   selectEl.replaceChildren();
   for (const r of regions) {

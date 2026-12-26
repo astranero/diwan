@@ -3,22 +3,30 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import { parseM3uPlaylist } from "../web/stream-probe.js";
+import { parseM3uPlaylist, probeM3uBatch } from "../web/stream-probe.js";
+import { classifyChannelRegion, getRegionLabel, listPresentChannelRegions } from "../web/regions.js";
+import { filterChannelList } from "../web/channel-grid.js";
+import { channelWallGroupChannels } from "../web/channel-wall.js";
+import { mergeAllChannels } from "../web/custom-channels.js";
 import {
   worldDirBuildPlaylistUrl,
   worldDirFilterItems,
+  worldDirGroupId,
   worldDirImportList,
   worldDirLoadIndex,
   worldDirResetCache,
   worldDirSanitizeIndex,
+  worldDirSummarizeImportedGroups,
 } from "../web/world-directory.js";
 
-describe("On-Demand World Lists Directory & #EXTVLCOPT Filter", () => {
-  it("builds safe iptv-org URLs across all 4 scopes while rejecting blocked/traversal targets", () => {
-    assert.equal(worldDirBuildPlaylistUrl("countries", "JP"), "https://iptv-org.github.io/iptv/countries/jp.m3u");
+describe("On-Demand World Lists Directory, Full Probing & Per-Country Group Isolation", () => {
+  it("builds safe iptv-org URLs and isolated group IDs across all 4 scopes while rejecting blocked/traversal targets", () => {
+    assert.equal(worldDirBuildPlaylistUrl("countries", "IN"), "https://iptv-org.github.io/iptv/countries/in.m3u");
     assert.equal(worldDirBuildPlaylistUrl("regions", "latam"), "https://iptv-org.github.io/iptv/regions/latam.m3u");
     assert.equal(worldDirBuildPlaylistUrl("categories", "news"), "https://iptv-org.github.io/iptv/categories/news.m3u");
     assert.equal(worldDirBuildPlaylistUrl("languages", "kur"), "https://iptv-org.github.io/iptv/languages/kur.m3u");
+    assert.equal(worldDirGroupId("countries", "IN"), "wl:countries:in");
+    assert.equal(worldDirGroupId("regions", "EUR"), "wl:regions:eur");
 
     assert.equal(worldDirBuildPlaylistUrl("countries", "ir"), "");
     assert.equal(worldDirBuildPlaylistUrl("categories", "xxx"), "");
@@ -30,7 +38,7 @@ describe("On-Demand World Lists Directory & #EXTVLCOPT Filter", () => {
     const clean = worldDirSanitizeIndex({
       base_m3u: "https://iptv-org.github.io/iptv",
       countries: [
-        { id: "jp", code: "JP", name: "Japan", count: 10 },
+        { id: "in", code: "IN", name: "India", count: 748 },
         { id: "ir", code: "IR", name: "Iran", count: 99 },
         { id: "br", code: "BR", name: "Brazil", count: 170 },
       ],
@@ -42,49 +50,115 @@ describe("On-Demand World Lists Directory & #EXTVLCOPT Filter", () => {
         { id: "news", name: "News", count: 800 },
         { id: "xxx", name: "Adult", count: 12 },
       ],
-      languages: [{ id: "jpn", name: "Japanese", count: 12 }],
+      languages: [{ id: "hin", name: "Hindi", count: 220 }],
     });
-    assert.deepEqual(clean.countries.map((c) => c.id), ["jp", "br"]);
+    assert.deepEqual(clean.countries.map((c) => c.id), ["in", "br"]);
     assert.deepEqual(clean.regions.map((r) => r.id), ["latam"]);
     assert.deepEqual(clean.categories.map((c) => c.id), ["news"]);
 
-    assert.deepEqual(worldDirFilterItems(clean, "countries", "jap").map((c) => c.id), ["jp"]);
+    assert.deepEqual(worldDirFilterItems(clean, "countries", "ind").map((c) => c.id), ["in"]);
     assert.deepEqual(worldDirFilterItems(clean, "countries", "BR").map((c) => c.id), ["br"]);
-    assert.deepEqual(worldDirFilterItems(clean, "languages", "japanese").map((l) => l.id), ["jpn"]);
+    assert.deepEqual(worldDirFilterItems(clean, "languages", "hindi").map((l) => l.id), ["hin"]);
   });
 
-  it("strips #EXTVLCOPT header-locked entries, deduplicates existing URLs, and caps imported live count", async () => {
-    const sampleM3u = [
-      "#EXTM3U",
-      '#EXTINF:-1 tvg-id="Locked.jp",Locked Stream',
-      "#EXTVLCOPT:http-referrer=https://locked.example.jp/",
-      "https://locked.example.jp/live.m3u8",
-      '#EXTINF:-1 tvg-id="UaLocked.jp",UA Locked',
-      "#EXTVLCOPT:http-user-agent=CustomTV/1.0",
-      "https://ua.example.jp/live.m3u8",
-      '#EXTINF:-1 tvg-id="Existing.jp",Already Added',
-      "https://existing.example.jp/live.m3u8",
-      '#EXTINF:-1 tvg-id="Good1.jp",Good One',
-      "https://good1.example.jp/live.m3u8",
-      '#EXTINF:-1 tvg-id="Good2.jp",Good Two',
-      "https://good2.example.jp/live.m3u8",
-      '#EXTINF:-1 tvg-id="Good3.jp",Good Three',
-      "https://good3.example.jp/live.m3u8",
-    ].join("\n");
+  it("probes ALL streams in large lists (no 40-channel cap), skips #EXTVLCOPT, and supports Stop & Keep cancellation", async () => {
+    const lines = ["#EXTM3U", '#EXTINF:-1 tvg-id="Locked.in",Locked', "#EXTVLCOPT:http-referrer=https://locked.in/", "https://locked.in/live.m3u8"];
+    for (let i = 1; i <= 120; i += 1) {
+      lines.push(`#EXTINF:-1 tvg-id="Ch${i}.in" group-title="News",India Channel ${i}`);
+      lines.push(`https://stream${i}.example.in/live.m3u8`);
+    }
+    const bigM3u = lines.join("\n");
+    assert.equal(parseM3uPlaylist(bigM3u).length, 120, "Must skip #EXTVLCOPT and parse all 120 clean streams");
 
-    const parsed = parseM3uPlaylist(sampleM3u);
-    assert.deepEqual(parsed.map((c) => c.id), ["Existing.jp", "Good1.jp", "Good2.jp", "Good3.jp"]);
-
-    const imported = await worldDirImportList({ id: "jp", code: "JP", name: "Japan" }, "countries", {
-      existingUrls: new Set(["https://existing.example.jp/live.m3u8"]),
-      maxLive: 2,
-      fetchFn: async () => ({ ok: true, status: 200, text: async () => sampleM3u }),
-      probeBatch: async (cands) => ({ live: cands, dead: [] }),
+    const full = await worldDirImportList({ id: "in", code: "IN", name: "India" }, "countries", {
+      fetchFn: async () => ({ ok: true, status: 200, text: async () => bigM3u }),
+      probeBatch: async (cands) => ({ live: cands, dead: [], cancelled: false }),
     });
-    assert.equal(imported.live.length, 2, "Must enforce maxLive cap");
-    assert.equal(imported.live[0].id, "Good1.jp");
-    assert.equal(imported.live[0].country, "JP");
-    assert.equal(imported.live[1].id, "Good2.jp");
+    assert.equal(full.live.length, 120, "Must NOT cap India at 40 or 60 streams");
+    assert.equal(full.groupId, "wl:countries:in");
+    assert.equal(full.live[0].pack_id, "wl:countries:in");
+    assert.equal(full.live[0].group_label, "India");
+    assert.equal(full.live[0].id, "wl:countries:in::Ch1.in");
+
+    // Cooperative cancellation stops early and keeps live streams found so far
+    let stop = false;
+    const cands = parseM3uPlaylist(bigM3u).slice(0, 20);
+    const partial = await probeM3uBatch(cands, {
+      concurrency: 1,
+      isCancelled: () => stop,
+      onProgress: (p) => { if (p.done >= 5) { stop = true; } },
+      fetchFn: async (url) => ({
+        ok: true, status: 200, url,
+        headers: new Headers({ "content-type": url.endsWith(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp2t" }),
+        text: async () => "#EXTM3U\n#EXTINF:4,\nseg.ts\n",
+        arrayBuffer: async () => new Uint8Array([0x47, 0x40, 0x11]).buffer,
+      }),
+    });
+    assert.equal(partial.cancelled, true);
+    assert.equal(partial.live.length, 5);
+  });
+
+  it("packages India and other countries/regions into isolated groups that NEVER contaminate Kurdish or collide with built-in packs", () => {
+    const coreKurdish = [
+      { id: "RudawTV.iq", name_en: "Rudaw TV", category: "news", dialect: "ckb", hls_url: "https://rudaw.example/live.m3u8" },
+      { id: "Kurdistan24.iq", name_en: "Kurdistan 24", category: "news", dialect: "ckb", hls_url: "https://k24.example/live.m3u8" },
+    ];
+    const starterPacks = [
+      {
+        id: "south_asia_fta",
+        channels: [
+          { id: "ABPNews.in", name_en: "ABP News", category: "news", pack_id: "south_asia_fta", dialect: "multi", hls_url: "https://abp.example/live.m3u8" },
+        ],
+      },
+    ];
+    const importedCustom = [
+      { id: "wl:countries:in::ABPNews.in", name_en: "ABP News", category: "news", country: "IN", pack_id: "wl:countries:in", group_label: "India", dialect: "multi", custom: true, hls_url: "https://abp.example/live.m3u8" },
+      { id: "wl:countries:in::DDNews.in", name_en: "DD News", category: "general", country: "IN", pack_id: "wl:countries:in", group_label: "India", dialect: "multi", custom: true, hls_url: "https://ddnews.example/live.m3u8" },
+      { id: "wl:regions:eur::Arte.fr", name_en: "Arte", category: "culture", pack_id: "wl:regions:eur", group_label: "Europe", dialect: "multi", custom: true, hls_url: "https://arte.example/live.m3u8" },
+      { id: "custom.Manual.1", name_en: "Manual URL", category: "news", dialect: "multi", custom: true, hls_url: "https://manual.example/live.m3u8" },
+    ];
+
+    const merged = mergeAllChannels(coreKurdish, starterPacks, new Set(["south_asia_fta"]), importedCustom, [], "kurdish");
+    assert.equal(merged.length, 7, "Namespaced India channels must not conflict with built-in south_asia_fta or Kurdish");
+
+    // Kurdish filter contains ONLY Kurdish channels — ZERO Indian/European/Custom contamination
+    const kurdishOnly = filterChannelList(merged, {
+      favorites: new Set(), favoritesOnly: false, browserReadyOnly: false,
+      dialect: "all", category: "kurdish", query: "", pinFavorites: false, mainRegion: "kurdish", canPlayHls: () => true,
+    });
+    assert.deepEqual(kurdishOnly.map((c) => c.id), ["RudawTV.iq", "Kurdistan24.iq"]);
+
+    // India filter contains ONLY India's group channels
+    const indiaOnly = filterChannelList(merged, {
+      favorites: new Set(), favoritesOnly: false, browserReadyOnly: false,
+      dialect: "all", category: "wl:countries:in", query: "", pinFavorites: false, mainRegion: "kurdish", canPlayHls: () => true,
+    });
+    assert.deepEqual(indiaOnly.map((c) => c.id), ["wl:countries:in::ABPNews.in", "wl:countries:in::DDNews.in"]);
+    assert.equal(getRegionLabel("wl:countries:in", "en"), "India");
+    assert.equal(classifyChannelRegion(importedCustom[3]), "custom");
+
+    // Discovery regions list includes India, Europe, South Asia, Kurdish, and Custom separately
+    const regions = listPresentChannelRegions(merged, "kurdish");
+    assert.ok(regions.includes("wl:countries:in"));
+    assert.ok(regions.includes("wl:regions:eur"));
+    assert.ok(regions.includes("custom"));
+
+    // Browse Wall puts India in its own section — zero Indian channels in Kurdish News/General
+    const wallSections = channelWallGroupChannels(merged, { mainRegion: "kurdish" });
+    const kurdishNews = wallSections.find((s) => s.id === "kurdishNews");
+    const indiaSec = wallSections.find((s) => s.id === "wl:countries:in");
+    assert.deepEqual(kurdishNews.channels.map((c) => c.id), ["RudawTV.iq", "Kurdistan24.iq"]);
+    assert.deepEqual(indiaSec.channels.map((c) => c.id), ["wl:countries:in::ABPNews.in", "wl:countries:in::DDNews.in"]);
+
+    // Imported group summary lists Europe & India cleanly (excluding single manual URLs)
+    assert.deepEqual(worldDirSummarizeImportedGroups(importedCustom), [
+      { id: "wl:regions:eur", name: "Europe", count: 1 },
+      { id: "wl:countries:in", name: "India", count: 2 },
+    ]);
+
+    // India can even be promoted to ★ Main without errors
+    const indiaMain = mergeAllChannels(coreKurdish, starterPacks, new Set(["south_asia_fta"]), importedCustom, [], "wl:countries:in");
+    assert.equal(indiaMain[0].pack_id, "wl:countries:in");
   });
 
   it("loads local world-index.json with fallback to iptv-org countries API and validates built web/data/world-index.json", async () => {

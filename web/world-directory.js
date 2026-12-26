@@ -2,19 +2,23 @@
  * On-demand Global World Lists directory ("World Lists" tab in + Add Channels).
  * Browses 179 countries, 42 regions, 29 safe categories, and 80 languages from
  * compact data/world-index.json, fetches CORS-enabled iptv-org .m3u playlists on
- * demand, strips #EXTVLCOPT: header-locked & blocklisted streams, and probes live
- * from the viewer's own IP (unlocking local geo-fenced broadcasters with zero bloat).
+ * demand, probes ALL browser-playable HTTPS streams concurrently (with Stop & Keep),
+ * and packages every country/region into its own isolated group (`wl:<scope>:<slug>`)
+ * so imported channels NEVER contaminate Kurdish or conflict with built-in packs.
  *
  * Unique top-level prefix (`worldDir*` / `WORLD_DIR_*`) for single-IIFE Tizen 5.0 bundling.
  * Strictly ES2018-safe and DOM-only (zero innerHTML).
  */
 
+import {
+  getDynamicGroupLabel, isDynamicWorldGroupId, normalizeMainRegion, registerDynamicGroupLabel,
+} from "./regions.js";
 import { isAllowedCustomUrl, parseM3uPlaylist, probeM3uBatch } from "./stream-probe.js";
 
 export const WORLD_DIR_SCOPES = ["countries", "regions", "categories", "languages"];
 export const WORLD_DIR_DEFAULT_BASE = "https://iptv-org.github.io/iptv";
-export const WORLD_DIR_MAX_CANDIDATES = 60;
-export const WORLD_DIR_MAX_LIVE = 40;
+export const WORLD_DIR_PROBE_CONCURRENCY = 12;
+export const WORLD_DIR_PROBE_TIMEOUT_MS = 4500;
 
 const WORLD_DIR_SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/i;
 const WORLD_DIR_BLOCKED_COUNTRIES = new Set(["ir"]);
@@ -23,34 +27,43 @@ const WORLD_DIR_COPY = {
   en: {
     countries: "Countries", regions: "Regions", categories: "Categories", languages: "Languages",
     searchPlaceholder: "Search 179 countries, regions, categories, languages...",
-    hint: "Fetches official iptv-org playlists on demand & probes live from your own network (up to 40 live channels per click).",
-    importBtn: "Probe & Import", loadingIndex: "Loading world directory...",
+    hint: "Probes ALL clean streams in the selected list from your own network and packages them into their own isolated group.",
+    importedHeading: "Imported World Groups", mainBadge: "★ Main", setMainBtn: "Set as Main", removeBtn: "Remove",
+    importBtn: "Probe All", stopBtn: "Stop & Keep", loadingIndex: "Loading world directory...",
     indexFailed: "Could not load world directory.", emptyMatches: "No matching world lists found.",
-    fetching: "Fetching {name} playlist...", noStreams: "No browser-playable HTTPS streams found in {name}.",
+    fetching: "Fetching {name} playlist...", noStreams: "No new browser-playable HTTPS streams found in {name}.",
     probing: "Probing {name}: {done}/{total} · LIVE: {live} · dead: {dead}",
-    imported: "Imported {live} LIVE channels from {name} ({dead} offline skipped).",
+    imported: "Added {live} LIVE channels to \"{name}\" group ({dead} offline skipped).",
+    stopped: "Stopped {name}: saved {live} LIVE channels found so far ({dead} offline skipped).",
+    removedGroup: "Removed \"{name}\" group.",
     failed: "Import failed for {name}: {error}",
   },
   kmr: {
     countries: "Welat", regions: "Herêm", categories: "Kategorî", languages: "Ziman",
     searchPlaceholder: "Li 179 welat, herêm, kategorî û zimanan bigere...",
-    hint: "Lîsteyên iptv-org li gorî daxwazê tîne û ji tora te zindî diceribîne (heta 40 qenalên zindî).",
-    importBtn: "Biceribîne & Têxe", loadingIndex: "Lîsteya cîhanî tê barkirin...",
+    hint: "HEMÛ weşanên paqij ên lîsteyê ji tora te diceribîne û di koma xwe ya cuda de tomar dike.",
+    importedHeading: "Komên Cîhanî yên Têxistî", mainBadge: "★ Sereke", setMainBtn: "Bike Sereke", removeBtn: "Jê bibe",
+    importBtn: "Hemû Biceribîne", stopBtn: "Rawestîne & Tomar Bike", loadingIndex: "Lîsteya cîhanî tê barkirin...",
     indexFailed: "Lîsteya cîhanî nehat barkirin.", emptyMatches: "Tu lîste nehat dîtin.",
-    fetching: "Lîsteya {name} tê daxistin...", noStreams: "Di {name} de tu weşana HTTPS ya gerokê nehat dîtin.",
+    fetching: "Lîsteya {name} tê daxistin...", noStreams: "Di {name} de tu weşana HTTPS ya nû nehat dîtin.",
     probing: "{name} tê kontrolkirin: {done}/{total} · ZINDÎ: {live} · mirî: {dead}",
-    imported: "{live} qenalên ZINDÎ ji {name} hatin têxistin ({dead} mirî hatin derbaskirin).",
+    imported: "{live} qenalên ZINDÎ li koma \"{name}\" hatin zêdekirin ({dead} mirî derbaskirin).",
+    stopped: "{name} hat rawestandin: {live} qenalên ZINDÎ hatin tomarkirin.",
+    removedGroup: "Koma \"{name}\" hat jêbirin.",
     failed: "Têxistina {name} têk çû: {error}",
   },
   ckb: {
     countries: "وڵاتەکان", regions: "هەرێمەکان", categories: "پۆلەکان", languages: "زمانەکان",
     searchPlaceholder: "گەڕان لە ١٧٩ وڵات، هەرێم، پۆل و زماندا...",
-    hint: "لیستەکانی iptv-org بەپێی داواکاری دەهێنێت و لە هێڵی خۆتەوە پەخشە زیندووەکان دەپشکنێت (تا ٤٠ کەناڵی زیندوو).",
-    importBtn: "پشکنین و هاوردەکردن", loadingIndex: "بارکردنی پێڕستی جیهان...",
+    hint: "هەموو پەخشە گونجاوەکانی لیستەکە لە هێڵی خۆتەوە دەپشکنێت و دەیانخاتە گرووپی سەربەخۆی خۆیان.",
+    importedHeading: "گرووپە هاوردەکراوەکان", mainBadge: "★ سەرەکی", setMainBtn: "بیکە بە سەرەکی", removeBtn: "سڕینەوە",
+    importBtn: "پشکنینی هەمووی", stopBtn: "وەستان و پاشەکەوت", loadingIndex: "بارکردنی پێڕستی جیهان...",
     indexFailed: "پێڕستی جیهان بارنەکرا.", emptyMatches: "هیچ لیستێک نەدۆزرایەوە.",
-    fetching: "داگرتنی لیستی {name}...", noStreams: "هیچ پەخشێکی HTTPSی گونجاو لە {name} نەدۆزرایەوە.",
+    fetching: "داگرتنی لیستی {name}...", noStreams: "هیچ پەخشێکی HTTPSی نوێ لە {name} نەدۆزرایەوە.",
     probing: "پشکنینی {name}: {done}/{total} · زیندوو: {live} · مردوو: {dead}",
-    imported: "{live} کەناڵی زیندوو لە {name} هاوردەکرا ({dead} مردوو تێپەڕێنرا).",
+    imported: "{live} کەناڵی زیندوو خرایە گرووپی «{name}» ({dead} مردوو تێپەڕێنرا).",
+    stopped: "{name} وەستێنرا: {live} کەناڵی زیندوو پاشەکەوتکرا.",
+    removedGroup: "گرووپی «{name}» سڕایەوە.",
     failed: "هاوردەکردنی {name} سەرکەوتوو نەبوو: {error}",
   },
 };
@@ -62,6 +75,16 @@ function worldDirMsg(lang, key, vars = null) {
   const raw = table[key] || WORLD_DIR_COPY.en[key] || key;
   if (!vars) { return raw; }
   return raw.replace(/\{(\w+)\}/g, (_m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : ""));
+}
+
+/** Build the isolated group/pack ID for a world list (`wl:<scope>:<slug>`). */
+export function worldDirGroupId(scope, slug) {
+  const cleanScope = String(scope || "").trim().toLowerCase();
+  const cleanSlug = String(slug || "").trim().toLowerCase();
+  if (!WORLD_DIR_SCOPES.includes(cleanScope) || !WORLD_DIR_SLUG_RE.test(cleanSlug)) {
+    return "";
+  }
+  return `wl:${cleanScope}:${cleanSlug}`;
 }
 
 /** Build a validated CORS-enabled iptv-org .m3u URL for a world directory entry. */
@@ -99,19 +122,18 @@ export function worldDirSanitizeIndex(raw) {
 }
 
 /** Filter world directory items for `scope` by free-text `query`. */
-export function worldDirFilterItems(index, scope, query = "", limit = 120) {
+export function worldDirFilterItems(index, scope, query = "", limit = 180) {
   const safeScope = WORLD_DIR_SCOPES.includes(scope) ? scope : "countries";
   const items = Array.isArray(index?.[safeScope]) ? index[safeScope] : [];
   const q = String(query || "").trim().toLowerCase();
   if (!q) {
     return items.slice(0, limit);
   }
-  const matched = items.filter((item) => (
+  return items.filter((item) => (
     String(item.name || "").toLowerCase().includes(q)
     || String(item.id || "").toLowerCase().includes(q)
     || String(item.code || "").toLowerCase().includes(q)
-  ));
-  return matched.slice(0, limit);
+  )).slice(0, limit);
 }
 
 /** Load compact world-index.json (with live iptv-org countries fallback). */
@@ -143,14 +165,18 @@ export function worldDirResetCache() {
   worldDirCachedIndex = null;
 }
 
-function worldDirDecorateImported(ch, entry, scope) {
+function worldDirDecorateImported(ch, entry, scope, groupId) {
+  const label = String(entry?.name || entry?.id || groupId).trim();
+  registerDynamicGroupLabel(groupId, label);
+  const rawId = String(ch.id || "ch");
+  const scopedId = rawId.startsWith(`${groupId}::`) ? rawId : `${groupId}::${rawId}`;
   const category = scope === "categories"
-    ? String(entry.id || "world").toLowerCase()
-    : (ch.category || "world");
+    ? String(entry.id || "general").toLowerCase()
+    : (ch.category || "general");
   const country = scope === "countries"
     ? String(entry.code || entry.id || "").toUpperCase()
     : (ch.country || "");
-  return { ...ch, category, country };
+  return { ...ch, id: scopedId, pack_id: groupId, group_label: label, category, country };
 }
 
 async function worldDirFetchPlaylistText(entry, scope, opts) {
@@ -166,20 +192,65 @@ async function worldDirFetchPlaylistText(entry, scope, opts) {
   return resp.text();
 }
 
-/** Fetch, filter, 3-hop probe, and cap live channels from one world directory entry. */
+function worldDirSliceIfCapped(list, cap) {
+  const n = Number(cap);
+  return Number.isFinite(n) && n > 0 ? list.slice(0, n) : list;
+}
+
+/**
+ * Fetch, filter, and concurrently 3-hop probe ALL clean streams from one world directory entry,
+ * packaging results into their own isolated `wl:<scope>:<slug>` group (zero conflict with Kurdish/packs).
+ */
 export async function worldDirImportList(entry, scope, opts = {}) {
+  const groupId = worldDirGroupId(scope, entry?.id);
   const probeBatch = opts.probeBatch || probeM3uBatch;
-  const maxCandidates = Number(opts.maxCandidates || WORLD_DIR_MAX_CANDIDATES);
-  const maxLive = Number(opts.maxLive || WORLD_DIR_MAX_LIVE);
   const parsed = parseM3uPlaylist(await worldDirFetchPlaylistText(entry, scope, opts));
   const existing = opts.existingUrls instanceof Set ? opts.existingUrls : new Set();
-  const fresh = parsed.filter((ch) => ch?.hls_url && !existing.has(ch.hls_url)).slice(0, maxCandidates);
+  const deduped = parsed.filter((ch) => ch?.hls_url && !existing.has(ch.hls_url));
+  const fresh = worldDirSliceIfCapped(deduped, opts.maxCandidates);
   if (!fresh.length) {
-    return { live: [], dead: [], totalParsed: parsed.length };
+    return { live: [], dead: [], totalParsed: parsed.length, groupId, cancelled: false };
   }
-  const result = await probeBatch(fresh, { concurrency: 6, onProgress: opts.onProgress });
-  const live = (result.live || []).slice(0, maxLive).map((ch) => worldDirDecorateImported(ch, entry, scope));
-  return { live, dead: result.dead || [], totalParsed: parsed.length };
+  const result = await probeBatch(fresh, {
+    concurrency: opts.concurrency || WORLD_DIR_PROBE_CONCURRENCY,
+    timeoutMs: opts.timeoutMs || WORLD_DIR_PROBE_TIMEOUT_MS,
+    isCancelled: opts.isCancelled,
+    onProgress: opts.onProgress,
+  });
+  const capped = worldDirSliceIfCapped(result.live || [], opts.maxLive);
+  const live = capped.map((ch) => worldDirDecorateImported(ch, entry, scope, groupId));
+  return { live, dead: result.dead || [], totalParsed: parsed.length, groupId, cancelled: Boolean(result.cancelled) };
+}
+
+/** Upgrade legacy saved custom channels (that had country without pack_id) into isolated World List groups. */
+export function worldDirUpgradeLegacyChannel(ch) {
+  if (!ch || !isAllowedCustomUrl(ch.hls_url)) { return null; }
+  if (isDynamicWorldGroupId(ch.pack_id)) {
+    if (ch.group_label) { registerDynamicGroupLabel(ch.pack_id, ch.group_label); }
+    return ch;
+  }
+  if (!ch.pack_id && typeof ch.country === "string" && /^[A-Za-z]{2,3}$/.test(ch.country.trim())) {
+    const code = ch.country.trim().toUpperCase();
+    const gid = `wl:countries:${code.toLowerCase()}`;
+    const label = ch.group_label || code;
+    registerDynamicGroupLabel(gid, label);
+    return { ...ch, pack_id: gid, group_label: label };
+  }
+  return ch;
+}
+
+/** Summarize imported dynamic World List groups currently saved in custom channels. */
+export function worldDirSummarizeImportedGroups(customChannels) {
+  const map = new Map();
+  for (const ch of customChannels || []) {
+    if (!isDynamicWorldGroupId(ch?.pack_id)) { continue; }
+    const gid = ch.pack_id.trim().toLowerCase();
+    if (ch.group_label) { registerDynamicGroupLabel(gid, ch.group_label); }
+    const prev = map.get(gid) || { id: gid, name: getDynamicGroupLabel(gid), count: 0 };
+    prev.count += 1;
+    map.set(gid, prev);
+  }
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function worldDirNode(tag, opts = {}) {
@@ -204,40 +275,88 @@ function worldDirBuildScopeBar(dirState, index, lang, onScopeChange) {
   return bar;
 }
 
+function worldDirBuildImportedSection(lang, ctx) {
+  const groups = worldDirSummarizeImportedGroups(ctx.opts.getCustomChannels());
+  if (!groups.length) { return null; }
+  const activeMain = normalizeMainRegion(ctx.opts.getMainRegion ? ctx.opts.getMainRegion() : "kurdish");
+  const wrap = worldDirNode("div", { cls: "ktv-world-imported" });
+  wrap.appendChild(worldDirNode("div", { cls: "ktv-world-imported-title", text: worldDirMsg(lang, "importedHeading") }));
+  for (const grp of groups) {
+    const isMain = grp.id === activeMain;
+    const row = worldDirNode("div", { cls: isMain ? "ktv-world-row is-main-pack" : "ktv-world-row" });
+    row.appendChild(worldDirNode("strong", { cls: "ktv-world-name", text: `${grp.name} (${grp.count})` }));
+    const actions = worldDirNode("div", { cls: "ktv-world-group-actions" });
+    if (typeof ctx.opts.onSetMainRegion === "function") {
+      const mainBtn = worldDirNode("button", {
+        cls: isMain ? "ktv-main-btn is-main" : "ktv-main-btn",
+        text: worldDirMsg(lang, isMain ? "mainBadge" : "setMainBtn"),
+        type: "button",
+      });
+      mainBtn.addEventListener("click", () => { ctx.opts.onSetMainRegion(grp.id); ctx.render("world"); });
+      actions.appendChild(mainBtn);
+    }
+    const delBtn = worldDirNode("button", { cls: "action-btn", text: worldDirMsg(lang, "removeBtn"), type: "button" });
+    delBtn.addEventListener("click", () => {
+      ctx.opts.onRemoveCustomGroup?.(grp.id);
+      ctx.setStatus(worldDirMsg(lang, "removedGroup", { name: grp.name }), "ok");
+      ctx.render("world");
+    });
+    actions.appendChild(delBtn);
+    row.appendChild(actions);
+    wrap.appendChild(row);
+  }
+  return wrap;
+}
+
+function worldDirFinalizeImportResult(res, entry, lang, progressBar, ctx) {
+  if (!res.totalParsed || (!res.live.length && !res.dead.length)) {
+    progressBar.hidden = true;
+    ctx.setStatus(worldDirMsg(lang, "noStreams", { name: entry.name }), "error");
+    return;
+  }
+  if (res.live.length) { ctx.opts.onAddCustomChannels(res.live); }
+  progressBar.value = 100;
+  const msgKey = res.cancelled ? "stopped" : "imported";
+  const kind = res.live.length ? "ok" : "error";
+  ctx.setStatus(worldDirMsg(lang, msgKey, { name: entry.name, live: res.live.length, dead: res.dead.length }), kind);
+  ctx.render("world");
+}
+
 async function worldDirHandleImportClick(entry, dirState, progressBar, btn, ctx) {
+  if (dirState.activeJob && dirState.activeJob.entryId === entry.id) {
+    dirState.activeJob.cancelled = true;
+    btn.disabled = true;
+    return;
+  }
   const lang = ctx.opts.getLang();
-  btn.disabled = true;
+  const groupId = worldDirGroupId(dirState.scope, entry.id);
+  const job = { entryId: entry.id, cancelled: false };
+  dirState.activeJob = job;
+  btn.textContent = worldDirMsg(lang, "stopBtn");
   progressBar.value = 0;
   progressBar.hidden = false;
   ctx.setStatus(worldDirMsg(lang, "fetching", { name: entry.name }), "info");
   try {
-    const existingUrls = new Set((ctx.opts.getCustomChannels() || []).map((c) => c.hls_url));
+    const existingUrls = new Set(
+      (ctx.opts.getCustomChannels() || []).filter((c) => c.pack_id === groupId).map((c) => c.hls_url)
+    );
     const res = await worldDirImportList(entry, dirState.scope, {
       baseM3u: dirState.index?.base_m3u,
       existingUrls,
+      isCancelled: () => job.cancelled,
       onProgress: (p) => {
         progressBar.value = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
         ctx.setStatus(worldDirMsg(lang, "probing", { ...p, name: entry.name }), "info");
       },
     });
-    if (!res.totalParsed || (!res.live.length && !res.dead.length)) {
-      progressBar.hidden = true;
-      ctx.setStatus(worldDirMsg(lang, "noStreams", { name: entry.name }), "error");
-      return;
-    }
-    if (res.live.length) {
-      ctx.opts.onAddCustomChannels(res.live);
-    }
-    progressBar.value = 100;
-    ctx.setStatus(
-      worldDirMsg(lang, "imported", { name: entry.name, live: res.live.length, dead: res.dead.length }),
-      res.live.length ? "ok" : "error"
-    );
+    worldDirFinalizeImportResult(res, entry, lang, progressBar, ctx);
   } catch (err) {
     progressBar.hidden = true;
     ctx.setStatus(worldDirMsg(lang, "failed", { name: entry.name, error: err?.message || "unknown" }), "error");
   } finally {
+    if (dirState.activeJob === job) { dirState.activeJob = null; }
     btn.disabled = false;
+    btn.textContent = worldDirMsg(lang, "importBtn");
   }
 }
 
@@ -271,11 +390,14 @@ function worldDirRenderRows(listEl, dirState, progressBar, ctx) {
 export function worldDirRenderTab(body, ctx) {
   const lang = ctx.opts.getLang();
   if (!ctx.state.worldDir) {
-    ctx.state.worldDir = { scope: "countries", query: "", index: worldDirCachedIndex, loading: false };
+    ctx.state.worldDir = { scope: "countries", query: "", index: worldDirCachedIndex, loading: false, activeJob: null };
   }
   const dirState = ctx.state.worldDir;
   const wrap = worldDirNode("div", { cls: "ktv-form" });
   wrap.appendChild(worldDirNode("p", { cls: "ktv-muted", text: worldDirMsg(lang, "hint") }));
+
+  const importedBox = worldDirBuildImportedSection(lang, ctx);
+  if (importedBox) { wrap.appendChild(importedBox); }
 
   const searchIn = worldDirNode("input", { cls: "search-input", type: "search" });
   searchIn.value = dirState.query;

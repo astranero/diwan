@@ -381,19 +381,31 @@ export function parseM3uPlaylist(m3uText) {
  * @param {{ id?: string, name: string, url: string, category?: string, dialect?: string, logo?: string }} input
  * @returns {Record<string, any>}
  */
+function attachCustomGroupMeta(out, input) {
+  if (typeof input.pack_id === "string" && input.pack_id.trim()) {
+    out.pack_id = input.pack_id.trim().toLowerCase();
+  }
+  if (typeof input.group_label === "string" && input.group_label.trim()) {
+    out.group_label = input.group_label.trim().slice(0, 64);
+  }
+  return out;
+}
+
 export function normalizeCustomChannel(input) {
   const cleanName = String(input.name || "Custom Channel").trim().slice(0, 80) || "Custom Channel";
   const slug = cleanName.replace(/[^A-Za-z0-9]+/g, "").slice(0, 28) || "Custom";
   const safeId = String(input.id || "").trim() || `custom.${slug}.${Math.abs(hashText(input.url)).toString(36)}`;
-  return {
+  const country = typeof input.country === "string" ? input.country.trim().toUpperCase().slice(0, 4) : "";
+  const logo = typeof input.logo === "string" && input.logo.startsWith("https://") ? input.logo : "";
+  return attachCustomGroupMeta({
     id: safeId,
     name_ckb: cleanName,
     name_kmr: cleanName,
     name_en: cleanName,
     dialect: String(input.dialect || "multi"),
     category: String(input.category || "general").toLowerCase(),
-    country: "",
-    logo: typeof input.logo === "string" && input.logo.startsWith("https://") ? input.logo : "",
+    country,
+    logo,
     hls_url: String(input.url).trim(),
     backup_hls: [],
     browser_ok: true,
@@ -403,7 +415,7 @@ export function normalizeCustomChannel(input) {
     probe_status: "ok",
     youtube: null,
     custom: true,
-  };
+  }, input);
 }
 
 function hashText(text) {
@@ -422,7 +434,7 @@ function hashText(text) {
  * @returns {Promise<{ live: Array<Record<string, any>>, dead: Array<{ channel: Record<string, any>, status: string }> }>}
  */
 export async function probeM3uBatch(candidates, options = {}) {
-  const concurrency = Math.max(1, Math.min(options.concurrency || 6, 12));
+  const concurrency = Math.max(1, Math.min(options.concurrency || 6, 16));
   const live = [];
   const dead = [];
   let cursor = 0;
@@ -430,6 +442,7 @@ export async function probeM3uBatch(candidates, options = {}) {
 
   async function worker() {
     while (cursor < candidates.length) {
+      if (options.isCancelled?.()) { break; }
       const idx = cursor;
       cursor += 1;
       const cand = candidates[idx];
@@ -446,7 +459,7 @@ export async function probeM3uBatch(candidates, options = {}) {
 
   const workers = Array.from({ length: Math.min(concurrency, candidates.length) }, () => worker());
   await Promise.all(workers);
-  return { live, dead };
+  return { live, dead, cancelled: Boolean(options.isCancelled?.()) };
 }
 
 function asArrayOrEmpty(val) {
@@ -495,6 +508,9 @@ function normalizeBackupChannel(ch) {
     category: ch.category,
     dialect: ch.dialect,
     logo: ch.logo,
+    country: ch.country,
+    pack_id: ch.pack_id,
+    group_label: ch.group_label,
   });
 }
 

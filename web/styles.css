@@ -3285,6 +3285,38 @@ html[dir="rtl"] .ktv-world-code {
   text-overflow: ellipsis;
 }
 
+.ktv-world-imported {
+  display: grid;
+  grid-gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 184, 24, 0.35);
+  background: rgba(245, 184, 24, 0.06);
+}
+
+.ktv-world-imported-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ktv-world-group-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ktv-world-group-actions > * {
+  margin-left: 0.45rem;
+}
+
+html[dir="rtl"] .ktv-world-group-actions > * {
+  margin-left: 0;
+  margin-right: 0.45rem;
+}
+
 /* CSS Toggle Switch on Starter Pack Cards */
 .ktv-switch {
   -webkit-appearance: none;

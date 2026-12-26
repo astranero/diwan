@@ -9,7 +9,8 @@
 
 import { categoryLabel, t, tFormat } from "./i18n.js";
 import {
-  normalizeMainRegion, packIdForRegion, prioritizeChannelsByMainRegion, regionForPackId,
+  isDynamicWorldGroupId, normalizeMainRegion, packIdForRegion,
+  prioritizeChannelsByMainRegion, regionForPackId,
 } from "./regions.js";
 import {
   exportCustomBackup, isAllowedCustomUrl, normalizeCustomChannel,
@@ -18,7 +19,7 @@ import {
 import {
   modalA11yBindTablist, modalA11yCreateFocusManager, modalA11yGetFocusable, modalA11yTrapFocus,
 } from "./modal-a11y.js";
-import { worldDirRenderTab } from "./world-directory.js";
+import { worldDirRenderTab, worldDirUpgradeLegacyChannel } from "./world-directory.js";
 
 const KEYS = {
   packs: "kurdish_tv_enabled_packs",
@@ -75,11 +76,18 @@ export function saveEnabledPacks(packSet) {
 export function loadCustomChannels() {
   try {
     const parsed = JSON.parse(safeGetStorage(KEYS.custom) || "[]");
-    return Array.isArray(parsed) ? parsed.filter((c) => c && isAllowedCustomUrl(c.hls_url)) : [];
+    return Array.isArray(parsed) ? parsed.map(worldDirUpgradeLegacyChannel).filter(Boolean) : [];
   } catch { return []; }
 }
 
-export function saveCustomChannels(channels) { safeSetStorage(KEYS.custom, JSON.stringify(channels)); }
+export function saveCustomChannels(channels) {
+  const payload = JSON.stringify(channels);
+  try { localStorage.setItem(KEYS.custom, payload); }
+  catch {
+    try { localStorage.removeItem("kurdish_tv_dataset_cache"); localStorage.setItem(KEYS.custom, payload); }
+    catch { /* ignore private or full storage */ }
+  }
+}
 
 export function loadRemoteSyncUrl() {
   const url = safeGetStorage(KEYS.syncUrl) || "";
@@ -252,7 +260,7 @@ function renderPacksTab(body, ctx) {
 
 function renderSavedCustomList(body, ctx) {
   const lang = ctx.opts.getLang();
-  const saved = ctx.opts.getCustomChannels();
+  const saved = (ctx.opts.getCustomChannels() || []).filter((ch) => !isDynamicWorldGroupId(ch?.pack_id));
   if (!saved.length) {
     return;
   }

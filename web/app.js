@@ -176,6 +176,11 @@ const channelManager = mountChannelManager({
     state.customChannels = [...map.values()]; saveCustomChannels(state.customChannels); rebuildVisibleCatalog();
   },
   onRemoveCustom: (id) => { state.customChannels = state.customChannels.filter((c) => c.id !== id); saveCustomChannels(state.customChannels); rebuildVisibleCatalog(); },
+  onRemoveCustomGroup: (gid) => {
+    state.customChannels = state.customChannels.filter((c) => c.pack_id !== gid);
+    if (state.mainRegion === gid) { state.mainRegion = userPrefsSaveMainRegion("kurdish"); }
+    saveCustomChannels(state.customChannels); rebuildVisibleCatalog();
+  },
   onSaveRemoteSync: async (url) => {
     state.remoteSyncUrl = url; saveRemoteSyncUrl(url);
     state.syncedChannels = url ? await fetchRemoteSyncChannels(url) : []; rebuildVisibleCatalog(); return state.syncedChannels.length;
@@ -231,7 +236,7 @@ function selectCategoryFilter(cat, clearFavs = false) {
 }
 
 function syncMainRegionSelect() {
-  userPrefsPopulateMainRegionSelect(dom.mainRegionSelect, state.mainRegion, (r) => categoryLabel(state.lang, r), state.starterPacks);
+  userPrefsPopulateMainRegionSelect(dom.mainRegionSelect, state.mainRegion, (r) => categoryLabel(state.lang, r), state.starterPacks, state.customChannels);
 }
 
 function setMainRegion(region, persist = true) {

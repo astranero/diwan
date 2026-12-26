@@ -123,6 +123,8 @@ export function buildChannelSearchIndex(channel) {
     channel?.id,
     channel?.category,
     channel?.dialect,
+    channel?.group_label,
+    channel?.country,
     channel?.youtube?.handle,
     ...regionTokens,
     ...aliasList,

@@ -125,6 +125,10 @@ export const REGION_PACK_MAP = {};
 export const REGION_FLAGSHIP_IDS = {};
 const REGION_BY_ID = {};
 const PACK_REGION_LOOKUP = { kurdistan_regional: "kurdish" };
+const DYNAMIC_GROUP_RE = /^wl:(countries|regions|categories|languages):[a-z0-9][a-z0-9_-]{0,39}$/i;
+const DYNAMIC_GROUP_LABELS = new Map();
+const CUSTOM_GROUP_LABELS = { en: "Custom", kmr: "Taybet", ckb: "تایبەت" };
+const CUSTOM_WALL_TITLES = { en: "Custom Channels", kmr: "Qenalên Taybet", ckb: "کەناڵە تایبەتەکان" };
 
 for (const entry of REGION_REGISTRY) {
   REGION_BY_ID[entry.id] = entry;
@@ -135,23 +139,64 @@ for (const entry of REGION_REGISTRY) {
   }
 }
 
-/** Return true if `region` is a registered region ID. */
+/** Return true if `id` is a dynamic on-demand World List group (`wl:<scope>:<slug>`). */
+export function isDynamicWorldGroupId(id) {
+  return typeof id === "string" && DYNAMIC_GROUP_RE.test(id.trim());
+}
+
+/** Register a human-readable display label for a dynamic World List group ID. */
+export function registerDynamicGroupLabel(id, label) {
+  if (!isDynamicWorldGroupId(id)) { return; }
+  const cleanLabel = String(label || "").trim();
+  if (cleanLabel) {
+    DYNAMIC_GROUP_LABELS.set(id.trim().toLowerCase(), cleanLabel);
+  }
+}
+
+/** Resolve the display label for a dynamic World List group ID. */
+export function getDynamicGroupLabel(id) {
+  const clean = typeof id === "string" ? id.trim().toLowerCase() : "";
+  if (DYNAMIC_GROUP_LABELS.has(clean)) {
+    return DYNAMIC_GROUP_LABELS.get(clean);
+  }
+  const parts = clean.split(":");
+  const slug = parts[2] || clean;
+  return slug.length <= 3 ? slug.toUpperCase() : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/[-_]+/g, " ");
+}
+
+/** Return true if `id` is a built-in region, dynamic World List group, or custom group. */
+export function isRegionOrGroupId(id) {
+  const clean = typeof id === "string" ? id.trim().toLowerCase() : "";
+  return CHANNEL_REGION_SET.has(clean) || isDynamicWorldGroupId(clean) || clean === "custom";
+}
+
+/** Return true if `region` is a registered region or dynamic World List group ID. */
 export function isValidRegionId(region) {
   const clean = typeof region === "string" ? region.trim().toLowerCase() : "";
-  return CHANNEL_REGION_SET.has(clean);
+  return CHANNEL_REGION_SET.has(clean) || isDynamicWorldGroupId(clean);
 }
 
 /** Return true if `region` is a non-Kurdish regional category (used to reset Kurdish dialect filter). */
 export function isNonKurdishRegion(region) {
   const clean = typeof region === "string" ? region.trim().toLowerCase() : "";
-  return clean !== "kurdish" && CHANNEL_REGION_SET.has(clean);
+  return clean !== "kurdish" && isRegionOrGroupId(clean);
 }
 
 function readRegionLocalizedField(region, field, lang = "en") {
-  const rec = REGION_BY_ID[String(region || "").trim().toLowerCase()];
-  if (!rec) { return ""; }
-  const map = rec[field] || {};
-  return map[lang] || map.en || rec.id;
+  const clean = String(region || "").trim().toLowerCase();
+  const rec = REGION_BY_ID[clean];
+  if (rec) {
+    const map = rec[field] || {};
+    return map[lang] || map.en || rec.id;
+  }
+  if (clean === "custom") {
+    const fallback = field === "wallTitles" ? CUSTOM_WALL_TITLES : CUSTOM_GROUP_LABELS;
+    return fallback[lang] || fallback.en;
+  }
+  if (isDynamicWorldGroupId(clean)) {
+    return getDynamicGroupLabel(clean);
+  }
+  return "";
 }
 
 /** Return localized short region label (`en`, `kmr`, `ckb`). */
@@ -170,13 +215,13 @@ export function getRegionSearchTokens(region) {
   return rec ? rec.searchTokens : [];
 }
 
-/** Normalize an arbitrary region string to a supported Main region ID. */
+/** Normalize an arbitrary region string to a supported Main region or dynamic group ID. */
 export function normalizeMainRegion(region) {
   const clean = typeof region === "string" ? region.trim().toLowerCase() : "";
-  return CHANNEL_REGION_SET.has(clean) ? clean : "kurdish";
+  return isValidRegionId(clean) ? clean : "kurdish";
 }
 
-/** Return the optional Starter Pack ID backing `region`, or `null` for core Kurdish. */
+/** Return the optional Starter Pack ID backing `region`, or `null` for core Kurdish / dynamic groups. */
 export function packIdForRegion(region) {
   return REGION_PACK_MAP[normalizeMainRegion(region)] || null;
 }
@@ -184,6 +229,9 @@ export function packIdForRegion(region) {
 /** Map a Starter Pack ID back to its regional bucket ID. */
 export function regionForPackId(packId) {
   const clean = typeof packId === "string" ? packId.trim().toLowerCase() : "";
+  if (isDynamicWorldGroupId(clean)) {
+    return clean;
+  }
   if (PACK_REGION_LOOKUP[clean]) {
     return PACK_REGION_LOOKUP[clean];
   }
@@ -196,15 +244,23 @@ export function regionForPackId(packId) {
   return null;
 }
 
-/** Classify a channel into its primary regional group. */
+/** Classify a channel into its primary regional group (never leaking imported/custom channels into Kurdish). */
 export function classifyChannelRegion(ch) {
-  const byPack = regionForPackId(ch?.pack_id);
+  const rawPack = typeof ch?.pack_id === "string" ? ch.pack_id.trim().toLowerCase() : "";
+  if (isDynamicWorldGroupId(rawPack)) {
+    if (ch.group_label) { registerDynamicGroupLabel(rawPack, ch.group_label); }
+    return rawPack;
+  }
+  const byPack = regionForPackId(rawPack);
   if (byPack) {
     return byPack;
   }
   const cat = String(ch?.category || "").toLowerCase();
   if (CHANNEL_REGION_SET.has(cat)) {
     return cat;
+  }
+  if (ch?.custom) {
+    return "custom";
   }
   return "kurdish";
 }
@@ -219,14 +275,18 @@ export function orderRegionsWithMain(regions, mainRegion = "kurdish") {
   return [main, ...list.filter((r) => r !== main)];
 }
 
-/** Return ordered regional groups present in `channels`, hoisted by `mainRegion`. */
+/** Return ordered built-in + dynamic imported regional groups present in `channels`, hoisted by `mainRegion`. */
 export function listPresentChannelRegions(channels, mainRegion = "kurdish") {
   const present = new Set();
   for (const ch of channels || []) {
     present.add(classifyChannelRegion(ch));
   }
   const canonical = CHANNEL_REGION_ORDER.filter((region) => present.has(region));
-  return orderRegionsWithMain(canonical, mainRegion);
+  const dynamic = [...present]
+    .filter((r) => isDynamicWorldGroupId(r))
+    .sort((a, b) => getDynamicGroupLabel(a).localeCompare(getDynamicGroupLabel(b)));
+  const tail = present.has("custom") ? ["custom"] : [];
+  return orderRegionsWithMain([...canonical, ...dynamic, ...tail], mainRegion);
 }
 
 /** Stably move channels belonging to `mainRegion` to the front of `channels`. */

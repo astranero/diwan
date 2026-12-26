@@ -6,7 +6,7 @@
 import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 import {
-  CHANNEL_REGION_SET, classifyChannelRegion, listPresentChannelRegions, normalizeMainRegion,
+  CHANNEL_REGION_SET, classifyChannelRegion, isRegionOrGroupId, listPresentChannelRegions, normalizeMainRegion,
 } from "./regions.js";
 
 /** Format 0-based channel index as 1-based zero-padded TV channel number ("01"). */
@@ -455,7 +455,7 @@ export function renderFilterControls(dialectSelect, categorySelect, channels, ct
 }
 
 function channelMatchesCategoryFilter(ch, category) {
-  if (CHANNEL_REGION_SET.has(category)) {
+  if (isRegionOrGroupId(category)) {
     return classifyChannelRegion(ch) === category;
   }
   return ch.category === category;
