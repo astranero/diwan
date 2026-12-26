@@ -1367,10 +1367,11 @@
           "category": "general",
           "country": "FI",
           "logo": "https://i.imgur.com/6yXZwUL.png",
-          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+          "primary_hls": "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8",
           "backup_hls": [
-            "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8"
-          ]
+            "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8"
+          ],
+          "preserve_geo_primary": true
         },
         {
           "id": "YleTV2.fi",
@@ -1386,10 +1387,11 @@
           "category": "general",
           "country": "FI",
           "logo": "https://i.imgur.com/4xkc6PL.png",
-          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+          "primary_hls": "https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8",
           "backup_hls": [
-            "https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8"
-          ]
+            "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8"
+          ],
+          "preserve_geo_primary": true
         },
         {
           "id": "YleTeemaFem.fi",
@@ -1405,10 +1407,11 @@
           "category": "culture",
           "country": "FI",
           "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png",
-          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+          "primary_hls": "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8",
           "backup_hls": [
-            "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8"
-          ]
+            "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8"
+          ],
+          "preserve_geo_primary": true
         },
         {
           "id": "DRTV.dk",

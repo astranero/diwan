@@ -237,6 +237,37 @@ class TestCatalogExpansionAndZeroDeadEntries(unittest.TestCase):
         self.assertEqual([r["id"] for r in idx["regions"]], ["eas"])
         self.assertEqual([l["id"] for l in idx["languages"]], ["jpn"])
 
+    def test_preserve_geo_primary_keeps_domestic_finland_yle_primary_on_us_403_with_world_backup(self) -> None:
+        fin_url = "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8"
+        world_url = "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8"
+        packs_cfg = {
+            "packs": [{
+                "id": "nordic_fta",
+                "name_en": "Nordic",
+                "channels": [{
+                    "id": "YleTV1.fi", "name_ckb": "Yle TV1", "name_kmr": "Yle TV1", "name_en": "Yle TV1",
+                    "primary_hls": fin_url, "backup_hls": [world_url], "preserve_geo_primary": True,
+                }],
+            }]
+        }
+
+        def fake_us_runner_fetch(url: str, headers: dict[str, str], timeout: float, max_bytes: int) -> bc.HttpResponse:
+            if "yletv1fin" in url:
+                return bc.HttpResponse(403, {}, b"Geo-blocked outside Finland", url)
+            hdrs = {"access-control-allow-origin": "*"}
+            if url.endswith(".m3u8"):
+                return bc.HttpResponse(200, hdrs, b"#EXTM3U\n#EXTINF:4,\nseg.ts\n", url)
+            return bc.HttpResponse(206, hdrs, b"\x47\x40\x11", url)
+
+        built = bc.build_starter_packs(
+            packs_cfg, self.blocklist, {},
+            lambda batch: bc._evaluate_all(batch, self.blocklist, skip_probe=False, timeout=2.0, max_workers=1, fetcher=fake_us_runner_fetch),
+        )
+        ch = built["packs"][0]["channels"][0]
+        self.assertEqual(ch["hls_url"], fin_url, "Domestic Finland stream must remain primary even when US CI sees 403")
+        self.assertEqual(ch["backup_hls"], [world_url], "World stream must remain backup_hls for viewers abroad")
+        self.assertTrue(ch["native_ok"] and ch["browser_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,21 +13,21 @@
       "title": "Yle TV1 · یوولێ تیڤی ١ (فینلاند)",
       "playerLabel": "Yle TV1",
       "label": "GENERAL · MULTI",
-      "action": "video:https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+      "action": "video:https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8",
       "image": "https://i.imgur.com/6yXZwUL.png"
     },
     {
       "title": "Yle TV2 · یوولێ تیڤی ٢ (فینلاند)",
       "playerLabel": "Yle TV2",
       "label": "GENERAL · MULTI",
-      "action": "video:https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+      "action": "video:https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8",
       "image": "https://i.imgur.com/4xkc6PL.png"
     },
     {
       "title": "Yle Teema & Fem · یوولێ تێما و فێم",
       "playerLabel": "Yle Teema & Fem",
       "label": "CULTURE · MULTI",
-      "action": "video:https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+      "action": "video:https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png"
     },
     {

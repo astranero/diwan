@@ -218,10 +218,15 @@ def merge_channel_candidates(
 
 def _select_probed_winner(
     probed: list[tuple[str, ProbeResult]],
+    *,
+    preserve_geo_primary: bool = False,
 ) -> tuple[str, list[str], ProbeResult]:
     """Pick best browser_ok URL (with browser-safe backups), else best native_ok."""
     browser_hits = [pair for pair in probed if pair[1].browser_ok]
     if browser_hits:
+        first_url, first_res = probed[0]
+        if preserve_geo_primary and not first_res.browser_ok and "403" in str(first_res.status):
+            return first_url, [url for url, _ in browser_hits], browser_hits[0][1]
         return browser_hits[0][0], [url for url, _ in browser_hits[1:]], browser_hits[0][1]
     native_hits = [pair for pair in probed if pair[1].native_ok]
     if native_hits:
@@ -235,6 +240,7 @@ def _probe_candidates(
     opts: ProbeOptions,
     skip_probe: bool,
     fetcher: Fetcher,
+    preserve_geo_primary: bool = False,
 ) -> tuple[str | None, list[str], ProbeResult]:
     """Prefer browser_ok candidates over native-only ones and keep backup_hls browser-safe."""
     if not candidates:
@@ -246,7 +252,7 @@ def _probe_candidates(
         return chosen, backups, ProbeResult(chosen, True, ok_web, ok_web, "unprobed", tizen_cors_ok=ok_web)
 
     probed = [(url, probe_hls_stream(url, blocklist, options=opts, fetcher=fetcher)) for url in candidates]
-    return _select_probed_winner(probed)
+    return _select_probed_winner(probed, preserve_geo_primary=preserve_geo_primary)
 
 
 def _evaluate_youtube(
@@ -286,7 +292,8 @@ def _evaluate_channel(
         retries=1 if (not skip_probe and fetcher is http_fetch) else 0,
     )
     chosen_hls, backup_hls, probe = _probe_candidates(
-        channel.get("candidate_hls", []), blocklist, opts, skip_probe, fetcher
+        channel.get("candidate_hls", []), blocklist, opts, skip_probe, fetcher,
+        preserve_geo_primary=bool(channel.get("preserve_geo_primary", False)),
     )
     youtube = _evaluate_youtube(channel.get("youtube"), skip_probe=skip_probe, timeout=timeout, fetcher=fetcher)
     raw_aliases = channel.get("aliases")

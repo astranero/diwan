@@ -226,11 +226,11 @@ https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3
 #EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-name="CGTN Documentary | سی جی تی ئێن دۆکیومێنتاری" tvg-logo="https://i.imgur.com/JHv0WxM.png" tvg-language="multi" tvg-country="CN" group-title="Free Pack - World News, Kids & Docs",CGTN Documentary | سی جی تی ئێن دۆکیومێنتاری
 https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8
 #EXTINF:-1 tvg-id="YleTV1.fi" tvg-name="Yle TV1 | یوولێ تیڤی ١ (فینلاند)" tvg-logo="https://i.imgur.com/6yXZwUL.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle TV1 | یوولێ تیڤی ١ (فینلاند)
-https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8
+https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8
 #EXTINF:-1 tvg-id="YleTV2.fi" tvg-name="Yle TV2 | یوولێ تیڤی ٢ (فینلاند)" tvg-logo="https://i.imgur.com/4xkc6PL.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle TV2 | یوولێ تیڤی ٢ (فینلاند)
-https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8
+https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8
 #EXTINF:-1 tvg-id="YleTeemaFem.fi" tvg-name="Yle Teema & Fem | یوولێ تێما و فێم" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle Teema & Fem | یوولێ تێما و فێم
-https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8
+https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8
 #EXTINF:-1 tvg-id="DRTV.dk" tvg-name="DRTV (Denmark) | دی ئاڕ تیڤی (دانیمارک)" tvg-logo="https://i.ibb.co/c6n2vbW/512px-DR-TV-logo-svg.png" tvg-language="multi" tvg-country="DK" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",DRTV (Denmark) | دی ئاڕ تیڤی (دانیمارک)
 https://drlivedrtvahls.akamaized.net/hls/live/2113613/drlivedrtva/master.m3u8
 #EXTINF:-1 tvg-id="ExpressenTV.se" tvg-name="Expressen TV (Sweden) | ئێکسپرێسێن تیڤی (سوید)" tvg-logo="https://i.imgur.com/ai0BIci.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Expressen TV (Sweden) | ئێکسپرێسێن تیڤی (سوید)
