@@ -74,6 +74,11 @@ function createEl(tag) {
       add: (c) => classes.add(c),
       remove: (c) => classes.delete(c),
       contains: (c) => classes.has(c),
+      toggle: (c, force) => {
+        const next = force === undefined ? !classes.has(c) : Boolean(force);
+        if (next) { classes.add(c); } else { classes.delete(c); }
+        return next;
+      },
     },
     setAttribute(k, v) { attrs.set(k, String(v)); },
     getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
@@ -416,5 +421,48 @@ describe("user-prefs persistence, discovery-bar & modal-a11y", () => {
       globalThis.fetch = prevFetch;
       if (prevInline === undefined) { delete globalThis.__KTV_INLINE_DATA__; } else { globalThis.__KTV_INLINE_DATA__ = prevInline; }
     }
+  });
+
+  it("expands and collapses sidebar filter chips via sibling More/Less button and translates vertical wheel to horizontal scroll", () => {
+    const wrapEl = createEl("div");
+    const chipsEl = createEl("div");
+    const expandBtn = createEl("button");
+    expandBtn.className = "chips-expand-btn";
+    chipsEl.parentElement = { querySelector: (sel) => (sel === ".chips-expand-btn" ? expandBtn : null) };
+    chipsEl.scrollWidth = 640;
+    chipsEl.clientWidth = 300;
+    chipsEl.scrollLeft = 0;
+    wrapEl.append(chipsEl, expandBtn);
+
+    const channels = [
+      { id: "RudawTV.iq", category: "news" },
+      { id: "AlJazeeraArabic.qa", category: "news", pack_id: "arabic_mbc_iraq" },
+      { id: "MBC3.ae", category: "kids", pack_id: "arabic_mbc_iraq" },
+      { id: "wl:countries:in::DDNews.in", category: "general", pack_id: "wl:countries:in", group_label: "India" },
+    ];
+    discoveryRenderCategoryChips(chipsEl, channels, {
+      lang: "en", category: "all", mainRegion: "kurdish", favoritesOnly: false, favoritesCount: 0,
+      onSelectCategory: () => {}, onToggleFavorites: () => {},
+    });
+    assert.equal(expandBtn.hidden, false);
+    assert.equal(expandBtn.textContent, "More ▾");
+    assert.equal(expandBtn.getAttribute("aria-expanded"), "false");
+
+    // Vertical mouse-wheel scrolls horizontally when collapsed
+    let prevented = false;
+    chipsEl.dispatch("wheel", { deltaY: 60, deltaX: 0, preventDefault: () => { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(chipsEl.scrollLeft, 60);
+
+    // Click More -> expands chips into wrapped panel and flips label to Less ▴
+    expandBtn.dispatch("click");
+    assert.equal(chipsEl.classList.contains("is-expanded"), true);
+    assert.equal(expandBtn.textContent, "Less ▴");
+    assert.equal(expandBtn.getAttribute("aria-expanded"), "true");
+
+    // Click Less -> collapses back
+    expandBtn.dispatch("click");
+    assert.equal(chipsEl.classList.contains("is-expanded"), false);
+    assert.equal(expandBtn.textContent, "More ▾");
   });
 });

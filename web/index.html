@@ -139,7 +139,10 @@
           <button type="button" id="favorites-toggle" class="icon-pill-btn compact-icon-btn" aria-pressed="false" aria-label="Favorites"></button>
           <button type="button" id="wall-shortcut-btn" class="icon-pill-btn compact-icon-btn" aria-label="Browse Wall"></button>
         </div>
-        <div id="category-chips" class="category-chips" role="group" aria-label="Category quick filters"></div>
+        <div class="category-chips-wrap">
+          <div id="category-chips" class="category-chips" role="group" aria-label="Category quick filters"></div>
+          <button type="button" id="category-chips-expand" class="chips-expand-btn" aria-expanded="false" aria-controls="category-chips" hidden>More ▾</button>
+        </div>
       </div>
 
       <div id="channel-grid" class="channel-list" role="listbox" aria-labelledby="channel-list-heading"></div>

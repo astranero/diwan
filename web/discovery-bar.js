@@ -60,6 +60,58 @@ function discoveryAppendRegionChips(fragment, regions, opts, lang) {
   fragment.appendChild(sep);
 }
 
+const DISCOVERY_BOUND_CONTAINERS = new WeakSet();
+const DISCOVERY_EXPAND_LABELS = {
+  en: { more: "More ▾", less: "Less ▴", ariaMore: "Show all region and category filters", ariaLess: "Collapse filters" },
+  kmr: { more: "Zêdetir ▾", less: "Kêmtir ▴", ariaMore: "Hemû parzûnên herêm û kategoriyan nîşan bide", ariaLess: "Parzûnan bicivîne" },
+  ckb: { more: "زیاتر ▾", less: "کەمتر ▴", ariaMore: "پیشاندانی هەموو پاڵێوەرەکان", ariaLess: "کۆکردنەوەی پاڵێوەرەکان" },
+};
+
+function discoveryBindExpandEvents(containerEl, btn) {
+  if (DISCOVERY_BOUND_CONTAINERS.has(containerEl)) { return; }
+  DISCOVERY_BOUND_CONTAINERS.add(containerEl);
+  btn.addEventListener("click", () => {
+    containerEl.classList?.toggle?.("is-expanded");
+    const lang = containerEl.dataset?.chipLang || "en";
+    const count = Number(containerEl.dataset?.chipCount || 0);
+    discoverySyncExpandButton(containerEl, lang, count);
+  });
+  containerEl.addEventListener?.("wheel", (evt) => {
+    if (containerEl.classList?.contains("is-expanded") || containerEl.scrollWidth <= containerEl.clientWidth) { return; }
+    if (Math.abs(evt.deltaY) > Math.abs(evt.deltaX)) {
+      evt.preventDefault?.();
+      containerEl.scrollLeft += evt.deltaY;
+    }
+  }, { passive: false });
+}
+
+function discoverySyncExpandButton(containerEl, lang, chipCount) {
+  const btn = containerEl.parentElement?.querySelector?.(".chips-expand-btn")
+    || (typeof document !== "undefined" ? document.getElementById?.("category-chips-expand") : null);
+  if (!btn) { return; }
+  const copy = DISCOVERY_EXPAND_LABELS[lang] || DISCOVERY_EXPAND_LABELS.en;
+  const expanded = Boolean(containerEl.classList?.contains("is-expanded"));
+  btn.hidden = chipCount <= 4;
+  btn.textContent = expanded ? copy.less : copy.more;
+  btn.setAttribute("aria-expanded", String(expanded));
+  btn.setAttribute("aria-label", expanded ? copy.ariaLess : copy.ariaMore);
+  btn.title = expanded ? copy.ariaLess : copy.ariaMore;
+  btn.classList?.toggle?.("active", expanded);
+  discoveryBindExpandEvents(containerEl, btn);
+}
+
+function discoveryFinalizeChipStrip(containerEl, fragment, lang, totalChips) {
+  if (containerEl.dataset) {
+    containerEl.dataset.chipLang = lang;
+    containerEl.dataset.chipCount = String(totalChips);
+  }
+  containerEl.replaceChildren(fragment);
+  discoverySyncExpandButton(containerEl, lang, totalChips);
+  if (!containerEl.classList?.contains("is-expanded")) {
+    containerEl.querySelector?.(".chip-btn.active")?.scrollIntoView?.({ inline: "nearest", block: "nearest" });
+  }
+}
+
 /**
  * Render one-tap Category Chips synchronized with `#category-filter` & `#favorites-toggle`.
  */
@@ -100,7 +152,8 @@ export function discoveryRenderCategoryChips(containerEl, channels, opts) {
       discoveryCreateChip(categoryLabel(lang, cat), active, () => opts.onSelectCategory(cat, true), "", cat)
     );
   }
-  containerEl.replaceChildren(fragment);
+  const totalChips = 2 + (showRegions ? regions.length : 0) + categories.length;
+  discoveryFinalizeChipStrip(containerEl, fragment, lang, totalChips);
 }
 
 /**
