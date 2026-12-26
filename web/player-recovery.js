@@ -45,6 +45,16 @@ export function playerRecClassifyNetworkFatal(data) {
   return "start_load";
 }
 
+/** Return true only when mediaError actually indicates a codec/demux/decode issue (never on buffer stall). */
+export function playerRecIsAudioCodecError(data, videoEl) {
+  const details = String(data?.details || "");
+  if (details === "bufferStalledError" || details === "bufferNudgeOnStall" || details === "bufferSeekOverHole") {
+    return false;
+  }
+  const vCode = Number(videoEl?.error?.code || 0);
+  return PLAYER_REC_NONFATAL_MEDIA.has(details) || vCode === 3 || vCode === 4;
+}
+
 /** Fully clear a video element's src and HTMLMediaElement.error state before re-attaching. */
 export function playerRecResetVideoElement(videoEl) {
   if (!videoEl) { return; }
@@ -197,14 +207,149 @@ export function playerRecFormatErrorCode(channel, detail) {
   return `${prefix} · ${code}`;
 }
 
-/** Build hls.js configuration with FetchLoader (referrerPolicy: no-referrer) & Akamai cache-busting. */
+function playerRecMakeLoaderStats() {
+  return {
+    aborted: false, loaded: 0, retry: 0, total: 0, chunkCount: 0, bwEstimate: 0,
+    loading: { start: 0, first: 0, end: 0 },
+    parsing: { start: 0, end: 0 },
+    buffering: { start: 0, first: 0, end: 0 },
+  };
+}
+
+function playerRecBuildFetchInit(context, signal) {
+  const headers = new globalThis.Headers(context?.headers || {});
+  if (context?.rangeEnd) {
+    headers.set("Range", `bytes=${context.rangeStart || 0}-${String(context.rangeEnd - 1)}`);
+  }
+  return { method: "GET", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", signal, headers };
+}
+
+function playerRecReadFetchPayload(resp, responseType) {
+  if (responseType === "arraybuffer") { return resp.arrayBuffer(); }
+  if (responseType === "json") { return resp.json(); }
+  return resp.text();
+}
+
+function playerRecParseContentLength(resp) {
+  const raw = resp?.headers?.get?.("Content-Length");
+  const len = raw ? parseInt(raw, 10) : 0;
+  return Number.isFinite(len) && len > 0 ? len : 0;
+}
+
+function playerRecPerfNow() {
+  return typeof globalThis.performance?.now === "function" ? globalThis.performance.now() : Date.now();
+}
+
+function playerRecSetLoaderTimeout(loader, ms, onTimeout) {
+  if (loader.requestTimeout) { clearTimeout(loader.requestTimeout); loader.requestTimeout = null; }
+  if (Number.isFinite(ms) && ms > 0) {
+    loader.requestTimeout = setTimeout(() => { loader.requestTimeout = null; onTimeout(); }, ms);
+    loader.requestTimeout?.unref?.();
+  }
+}
+
+function playerRecOnFetchHeaders(loader, resp, meta) {
+  loader.response = resp;
+  const stats = loader.stats;
+  stats.loading.first = Math.max(playerRecPerfNow(), stats.loading.start);
+  const remaining = Math.max(1000, meta.maxLoadMs - (stats.loading.first - stats.loading.start));
+  playerRecSetLoaderTimeout(loader, remaining, meta.onTimeout);
+  if (!resp.ok) {
+    const err = new Error(resp.statusText || `HTTP ${resp.status}`);
+    err.httpCode = resp.status;
+    err.resp = resp;
+    throw err;
+  }
+  stats.total = playerRecParseContentLength(resp) || stats.total;
+  return playerRecReadFetchPayload(resp, meta.context?.responseType);
+}
+
+function playerRecOnFetchBody(loader, data, meta) {
+  const resp = loader.response;
+  const stats = loader.stats;
+  if (!resp || stats.aborted) { return; }
+  playerRecSetLoaderTimeout(loader, 0, meta.onTimeout);
+  stats.loading.end = Math.max(playerRecPerfNow(), stats.loading.first);
+  const len = meta.context?.responseType === "arraybuffer" ? data?.byteLength : data?.length;
+  if (len) { stats.loaded = len; stats.total = len; }
+  const out = { url: resp.url || meta.reqUrl, data, code: resp.status };
+  meta.callbacks?.onProgress?.(stats, meta.context, data, resp);
+  meta.callbacks?.onSuccess?.(out, stats, meta.context, resp);
+}
+
+function playerRecRunFetchLoad(loader, context, config, callbacks, shouldBustFn) {
+  const stats = loader.stats;
+  stats.loading.start = playerRecPerfNow();
+  const reqUrl = playerRecApplyCacheBust(context?.url || "", shouldBustFn());
+  const policy = config?.loadPolicy || {};
+  const ttfbMs = Number(policy.maxTimeToFirstByteMs || policy.maxLoadTimeMs || 10000);
+  const maxLoadMs = Number(policy.maxLoadTimeMs || 16000);
+  const onTimeout = () => { loader._abortInternal(); callbacks?.onTimeout?.(stats, context, loader.response); };
+  const meta = { context, callbacks, reqUrl, maxLoadMs, onTimeout };
+  playerRecSetLoaderTimeout(loader, ttfbMs, onTimeout);
+
+  globalThis.fetch(reqUrl, playerRecBuildFetchInit(context, loader.controller?.signal))
+    .then((resp) => playerRecOnFetchHeaders(loader, resp, meta))
+    .then((data) => playerRecOnFetchBody(loader, data, meta))
+    .catch((err) => {
+      playerRecSetLoaderTimeout(loader, 0, onTimeout);
+      if (stats.aborted) { return; }
+      callbacks?.onError?.({ code: Number(err?.httpCode || 0), text: err?.message || "fetch error" }, context, err?.resp || null, stats);
+    });
+}
+
+/** Build an atomic Fetch loader class (referrerPolicy: no-referrer, progressive: false) compatible with hls.js. */
+export function playerRecCreateFetchLoaderClass(shouldBustFn) {
+  return class NoReferrerFetchLoader {
+    constructor() {
+      this.stats = playerRecMakeLoaderStats();
+      this.controller = typeof globalThis.AbortController === "function" ? new globalThis.AbortController() : null;
+      this.response = null;
+      this.context = null;
+      this.callbacks = null;
+      this.requestTimeout = null;
+    }
+    _abortInternal() {
+      if (this.requestTimeout) { clearTimeout(this.requestTimeout); this.requestTimeout = null; }
+      if (this.controller && !this.stats.loading.end) { this.stats.aborted = true; this.controller.abort(); }
+    }
+    abort() {
+      this._abortInternal();
+      this.callbacks?.onAbort?.(this.stats, this.context, this.response);
+    }
+    destroy() {
+      this._abortInternal();
+      this.response = null; this.context = null; this.callbacks = null; this.controller = null;
+    }
+    getCacheAge() {
+      const raw = this.response?.headers?.get?.("age");
+      return raw ? parseFloat(raw) : null;
+    }
+    getResponseHeader(name) {
+      return this.response?.headers?.get?.(name) || null;
+    }
+    load(context, config, callbacks) {
+      this.context = context;
+      this.callbacks = callbacks;
+      playerRecRunFetchLoad(this, context, config, callbacks, shouldBustFn);
+    }
+  };
+}
+
+/** Build hls.js configuration with atomic no-referrer FetchLoader & resilient live gap tolerances. */
 export function playerRecBuildHlsConfig(shouldBustFn, extraOpts = null) {
   const retryCfg = { maxNumRetry: 2, retryDelayMs: 600, maxRetryDelayMs: 2500 };
   const cfg = {
     enableWorker: true,
     lowLatencyMode: false,
+    progressive: false,
     startFragPrefetch: false,
     liveSyncDurationCount: 3,
+    liveMaxLatencyDurationCount: 10,
+    maxBufferHole: 0.5,
+    nudgeOffset: 0.2,
+    nudgeMaxRetry: 6,
+    highBufferWatchdogPeriod: 3,
     backBufferLength: 30,
     fragLoadPolicy: {
       default: { maxTimeToFirstByteMs: 8000, maxLoadTimeMs: 16000, timeoutRetry: retryCfg, errorRetry: retryCfg },
@@ -215,11 +360,7 @@ export function playerRecBuildHlsConfig(shouldBustFn, extraOpts = null) {
     },
   };
   if (playerRecSupportsNoReferrerFetch()) {
-    cfg.progressive = true;
-    cfg.fetchSetup = (context, initParams) => {
-      const reqUrl = playerRecApplyCacheBust(context?.url || "", shouldBustFn());
-      return new globalThis.Request(reqUrl, { ...(initParams || {}), referrerPolicy: "no-referrer" });
-    };
+    cfg.loader = playerRecCreateFetchLoaderClass(shouldBustFn);
   }
   return extraOpts ? { ...cfg, ...extraOpts } : cfg;
 }

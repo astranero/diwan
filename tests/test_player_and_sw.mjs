@@ -693,22 +693,54 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     player.stop();
   });
 
-  it("uses FetchLoader with referrerPolicy=no-referrer on modern browsers (guarded off on file://), fails fast on HTTP 403, and clears stuck tuning/buffering states", async () => {
-    const { playerRecBuildHlsConfig, playerRecClassifyNetworkFatal } = await import("../web/player-recovery.js");
-    // Modern browser: FetchLoader with referrerPolicy: "no-referrer"
+  it("uses atomic NoReferrerFetchLoader (progressive=false) on modern browsers (guarded off on file://), fails fast on HTTP 403, and clears stuck tuning/buffering states", async () => {
+    const { playerRecBuildHlsConfig, playerRecClassifyNetworkFatal, playerRecIsAudioCodecError } = await import("../web/player-recovery.js");
+    // Modern browser: atomic custom FetchLoader with referrerPolicy: "no-referrer" and progressive: false
     const webCfg = playerRecBuildHlsConfig(() => false);
-    assert.equal(webCfg.progressive, true);
-    assert.equal(typeof webCfg.fetchSetup, "function");
-    const req = webCfg.fetchSetup({ url: "https://shd-gcp-live.edgenextcdn.net/live/mbc/index.m3u8" }, { mode: "cors" });
-    assert.equal(req.referrerPolicy, "no-referrer");
+    assert.equal(webCfg.progressive, false, "Must disable progressive partial-chunk streaming to prevent TS buffer holes");
+    assert.equal(webCfg.maxBufferHole, 0.5);
+    assert.equal(webCfg.nudgeMaxRetry, 6);
+    assert.equal(webCfg.nudgeOffset, 0.2);
+    assert.equal(typeof webCfg.loader, "function");
 
-    // file:// (Samsung Tizen 5.0): skips FetchLoader to stay safe on XhrLoader
+    const seenInit = [];
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      seenInit.push({ url, init });
+      return {
+        ok: true, status: 200, statusText: "OK", url,
+        headers: new Headers({ "content-length": "12", age: "2" }),
+        text: async () => "#EXTM3U\n",
+        arrayBuffer: async () => new Uint8Array([0x47, 0x40]).buffer,
+      };
+    };
+    try {
+      const loader = new webCfg.loader();
+      const loaded = await new Promise((resolve, reject) => {
+        loader.load(
+          { url: "https://shd-gcp-live.edgenextcdn.net/live/mbc/index.m3u8", responseType: "text" },
+          { loadPolicy: { maxTimeToFirstByteMs: 5000, maxLoadTimeMs: 8000 } },
+          { onSuccess: (res, stats) => resolve({ res, stats }), onError: (e) => reject(e) }
+        );
+      });
+      assert.equal(seenInit[0].init.referrerPolicy, "no-referrer");
+      assert.equal(seenInit[0].init.credentials, "omit");
+      assert.equal(loaded.res.data, "#EXTM3U\n");
+      assert.equal(loader.getCacheAge(), 2);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+
+    assert.equal(playerRecIsAudioCodecError({ details: "bufferStalledError" }, {}), false);
+    assert.equal(playerRecIsAudioCodecError({ details: "bufferAppendError" }, {}), true);
+
+    // file:// (Samsung Tizen 5.0): skips custom FetchLoader to stay safe on XhrLoader
     const prevLoc = globalThis.location;
     globalThis.location = { protocol: "file:" };
     try {
       const tizenCfg = playerRecBuildHlsConfig(() => false);
-      assert.equal(tizenCfg.progressive, undefined);
-      assert.equal(tizenCfg.fetchSetup, undefined);
+      assert.equal(tizenCfg.progressive, false);
+      assert.equal(tizenCfg.loader, undefined);
     } finally {
       globalThis.location = prevLoc;
     }
