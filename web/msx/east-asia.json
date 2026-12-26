@@ -73,13 +73,6 @@
       "image": "https://i.imgur.com/PHlj84Q.png"
     },
     {
-      "title": "HLAJ-DTV",
-      "playerLabel": "HLAJ-DTV",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8",
-      "image": "https://i.imgur.com/JM4rxGU.png"
-    },
-    {
       "title": "Good 2",
       "playerLabel": "Good 2",
       "label": "GENERAL · MULTI",

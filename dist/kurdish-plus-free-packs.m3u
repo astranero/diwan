@@ -117,8 +117,6 @@ https://ghaasiflu.online/Dijlah/index.m3u8
 https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8
 #EXTINF:-1 tvg-id="AlRasheedTV.iq" tvg-name="Al Rasheed TV | ئەلڕەشید تیڤی" tvg-logo="https://i.imgur.com/ltyRjPK.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Rasheed TV | ئەلڕەشید تیڤی
 https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8
-#EXTINF:-1 tvg-id="SamarraTV.iq" tvg-name="Samarra TV | سامەڕا تیڤی" tvg-logo="https://i.imgur.com/7uQoIXi.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Samarra TV | سامەڕا تیڤی
-https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="MBC1.ae" tvg-name="MBC 1 | ئێم بی سی ١" tvg-logo="https://i.imgur.com/CiA3plN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 1 | ئێم بی سی ١
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
 #EXTINF:-1 tvg-id="MBC3.ae" tvg-name="MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)" tvg-logo="https://i.imgur.com/PVt8OPN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)
@@ -283,12 +281,12 @@ https://ert-ucdn.broadpeak-aas.com/bpk-tv/TV5/default/index.m3u8
 https://tvf-tvfm.otteravision.com/tvf/tvfm/tvfm_720.m3u8
 #EXTINF:-1 tvg-id="24h.es" tvg-name="RTVE 24h (ES) | ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)" tvg-logo="https://i.imgur.com/ZKR2jKr.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTVE 24h (ES) | ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)
 https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
-#EXTINF:-1 tvg-id="TVEInternacionalEuropeAsia.es" tvg-name="TVE Internacional (ES) | تی ڤی ئی نێودەوڵەتی (ئیسپانیا)" tvg-logo="https://i.imgur.com/ow1HArj.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",TVE Internacional (ES) | تی ڤی ئی نێودەوڵەتی (ئیسپانیا)
-https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_dvr_1080.m3u8
 #EXTINF:-1 tvg-id="Rai1.it" tvg-name="Rai 1 (IT) | ڕای ١ (ئیتاڵیا)" tvg-logo="https://i.imgur.com/CAx7yRm.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Rai 1 (IT) | ڕای ١ (ئیتاڵیا)
 https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8
 #EXTINF:-1 tvg-id="RaiNews24.it" tvg-name="Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)" tvg-logo="https://i.imgur.com/n2u57y3.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
+#EXTINF:-1 tvg-id="RTP1.pt" tvg-name="RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png" tvg-language="multi" tvg-country="PT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)
+https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ORFIII.at" tvg-name="ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/ORF_III_Logo_Monochrom.svg/960px-ORF_III_Logo_Monochrom.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)
 https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8
 #EXTINF:-1 tvg-id="ORFSportPlus.at" tvg-name="ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)
@@ -309,8 +307,6 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8
 https://ndrint.akamaized.net/hls/live/2020766/ndr_int/index.m3u8
 #EXTINF:-1 tvg-id="DeluxeMusic.de" tvg-name="DELUXE MUSIC (DE) | دیلۆکس میوزیک (ئەڵمانیا)" tvg-logo="https://i.imgur.com/HimuPPb.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",DELUXE MUSIC (DE) | دیلۆکس میوزیک (ئەڵمانیا)
 https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8
-#EXTINF:-1 tvg-id="RTVELa1.es" tvg-name="RTVE La 1 (ES) | ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)" tvg-logo="" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTVE La 1 (ES) | ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)
-https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
 #EXTINF:-1 tvg-id="Canal324.es" tvg-name="3/24 News (ES) | کەناڵ ٣/٢٤ (ئیسپانیا)" tvg-logo="" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",3/24 News (ES) | کەناڵ ٣/٢٤ (ئیسپانیا)
 https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8
 #EXTINF:-1 tvg-id="ETB1.es" tvg-name="ETB 1 (ES) | ئی تی بی ١ (ئیسپانیا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/ETB1_2022_logo.svg/960px-ETB1_2022_logo.svg.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ETB 1 (ES) | ئی تی بی ١ (ئیسپانیا)
@@ -441,8 +437,6 @@ https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.
 https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="TimesBrasil.br" tvg-name="Times Brasil | Times Brasil" tvg-logo="https://i.ibb.co/yTZgcyQ/timesbr.jpg" tvg-language="multi" tvg-country="BR" group-title="Free Pack - Latin America & Caribbean (BR, MX, AR, CL, CO, PE)",Times Brasil | Times Brasil
 https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8
-#EXTINF:-1 tvg-id="MilenioTelevision.mx" tvg-name="Milenio Television | Milenio Television" tvg-logo="https://i.imgur.com/TG1T5Oh.png" tvg-language="multi" tvg-country="MX" group-title="Free Pack - Latin America & Caribbean (BR, MX, AR, CL, CO, PE)",Milenio Television | Milenio Television
-https://mdstrm.com/live-stream-playlist/610178c7db32a4112d994650.m3u8
 #EXTINF:-1 tvg-id="247CanaldeNoticias.ar" tvg-name="24/7 Canal de Noticias | 24/7 Canal de Noticias" tvg-logo="https://i.imgur.com/4hDCB1M.png" tvg-language="multi" tvg-country="AR" group-title="Free Pack - Latin America & Caribbean (BR, MX, AR, CL, CO, PE)",24/7 Canal de Noticias | 24/7 Canal de Noticias
 https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8
 #EXTINF:-1 tvg-id="ADNTV.cl" tvg-name="ADN TV | ADN TV" tvg-logo="https://i.imgur.com/AVfTwNw.png" tvg-language="multi" tvg-country="CL" group-title="Free Pack - Latin America & Caribbean (BR, MX, AR, CL, CO, PE)",ADN TV | ADN TV
@@ -537,8 +531,6 @@ https://hlive.ktv.go.kr/live/klive_h.stream/playlist.m3u8
 https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-petclub-samsungnz/playlist.m3u8
 #EXTINF:-1 tvg-id="MNBWorld.mn" tvg-name="MNB World | MNB World" tvg-logo="https://i.imgur.com/PHlj84Q.png" tvg-language="multi" tvg-country="MN" group-title="Free Pack - East Asia Pack (Japan, Korea, Taiwan, Hong Kong)",MNB World | MNB World
 https://live.mnb.mn/hls/mnb_world.stream.m3u8
-#EXTINF:-1 tvg-id="HLAJDTV.kr" tvg-name="HLAJ-DTV | HLAJ-DTV" tvg-logo="https://i.imgur.com/JM4rxGU.png" tvg-language="multi" tvg-country="KR" group-title="Free Pack - East Asia Pack (Japan, Korea, Taiwan, Hong Kong)",HLAJ-DTV | HLAJ-DTV
-https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8
 #EXTINF:-1 tvg-id="Good2.tw" tvg-name="Good 2 | Good 2" tvg-logo="https://i.imgur.com/YxFRoft.png" tvg-language="multi" tvg-country="TW" group-title="Free Pack - East Asia Pack (Japan, Korea, Taiwan, Hong Kong)",Good 2 | Good 2
 https://live.streamingfast.net/osmflivech2.m3u8
 #EXTINF:-1 tvg-id="MNBSport.mn" tvg-name="MNB Sport | MNB Sport" tvg-logo="https://i.imgur.com/z854PC3.png" tvg-language="multi" tvg-country="MN" group-title="Free Pack - East Asia Pack (Japan, Korea, Taiwan, Hong Kong)",MNB Sport | MNB Sport
@@ -583,8 +575,6 @@ https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8
 https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8
 #EXTINF:-1 tvg-id="RajdhaniTV.bd" tvg-name="Rajdhani TV | Rajdhani TV" tvg-logo="https://i.imgur.com/MBm2gPz.jpeg" tvg-language="multi" tvg-country="BD" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Rajdhani TV | Rajdhani TV
 https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
-#EXTINF:-1 tvg-id="KantipurTV.np" tvg-name="Kantipur TV | Kantipur TV" tvg-logo="https://i.imgur.com/HEVo2Gc.png" tvg-language="multi" tvg-country="NP" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Kantipur TV | Kantipur TV
-https://ktvhdsg.ekantipur.com:8443/high_quality_85840165/hd/playlist.m3u8
 #EXTINF:-1 tvg-id="ABPMajha.in" tvg-name="ABP Majha | ABP Majha" tvg-logo="https://dtil.tmsimg.com/assets/s142521_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="IN" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",ABP Majha | ABP Majha
 https://cdn.pishow.tv/ott/live/471/master.m3u8
 #EXTINF:-1 tvg-id="DunyaNews.pk" tvg-name="Dunya News | Dunya News" tvg-logo="https://i.imgur.com/1PbtW0y.png" tvg-language="multi" tvg-country="PK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Dunya News | Dunya News

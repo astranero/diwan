@@ -80,13 +80,6 @@
       "image": "https://i.imgur.com/ZKR2jKr.png"
     },
     {
-      "title": "TVE Internacional (ES) · تی ڤی ئی نێودەوڵەتی (ئیسپانیا)",
-      "playerLabel": "TVE Internacional (ES)",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_dvr_1080.m3u8",
-      "image": "https://i.imgur.com/ow1HArj.png"
-    },
-    {
       "title": "Rai 1 (IT) · ڕای ١ (ئیتاڵیا)",
       "playerLabel": "Rai 1 (IT)",
       "label": "GENERAL · MULTI",
@@ -99,6 +92,13 @@
       "label": "NEWS · MULTI",
       "action": "video:https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8",
       "image": "https://i.imgur.com/n2u57y3.png"
+    },
+    {
+      "title": "RTP 1 (PT) · ئاڕ تی پی ١ (پۆرتوگال)",
+      "playerLabel": "RTP 1 (PT)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png"
     },
     {
       "title": "ORF III (AT) · ئۆ ئاڕ ئێف ٣ (نەمسا)",
@@ -168,12 +168,6 @@
       "label": "MUSIC · MULTI",
       "action": "video:https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
       "image": "https://i.imgur.com/HimuPPb.png"
-    },
-    {
-      "title": "RTVE La 1 (ES) · ئاڕ تی ڤی ئی لا ١ (ئیسپانیا)",
-      "playerLabel": "RTVE La 1 (ES)",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8"
     },
     {
       "title": "3/24 News (ES) · کەناڵ ٣/٢٤ (ئیسپانیا)",

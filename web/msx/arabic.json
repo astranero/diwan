@@ -143,13 +143,6 @@
       "image": "https://i.imgur.com/ltyRjPK.png"
     },
     {
-      "title": "Samarra TV · سامەڕا تیڤی",
-      "playerLabel": "Samarra TV",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
-      "image": "https://i.imgur.com/7uQoIXi.png"
-    },
-    {
       "title": "MBC 1 · ئێم بی سی ١",
       "playerLabel": "MBC 1",
       "label": "ARABIC · MULTI",

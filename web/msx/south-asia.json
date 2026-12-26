@@ -101,13 +101,6 @@
       "image": "https://i.imgur.com/MBm2gPz.jpeg"
     },
     {
-      "title": "Kantipur TV",
-      "playerLabel": "Kantipur TV",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://ktvhdsg.ekantipur.com:8443/high_quality_85840165/hd/playlist.m3u8",
-      "image": "https://i.imgur.com/HEVo2Gc.png"
-    },
-    {
       "title": "ABP Majha",
       "playerLabel": "ABP Majha",
       "label": "NEWS · MULTI",
