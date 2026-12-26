@@ -5,7 +5,9 @@
  */
 
 import { SUPPORTED_LANGS } from "./i18n.js";
-import { CHANNEL_REGION_ORDER, normalizeMainRegion, packIdForRegion, regionForPackId } from "./regions.js";
+import {
+  CHANNEL_REGION_ORDER, isNonKurdishRegion, normalizeMainRegion, packIdForRegion, regionForPackId,
+} from "./regions.js";
 
 export const USER_PREF_KEYS = {
   lang: "kurdish_tv_lang",
@@ -511,6 +513,10 @@ export async function userPrefsLoadInitialDatasets(opts) {
     out.syncedChannels = await opts.fetchRemote(opts.remoteSyncUrl).catch(() => []);
   }
   return out;
+}
+
+export function userPrefsIsNonKurdishRegion(region) {
+  return isNonKurdishRegion(region);
 }
 
 /** Silently refresh catalog, starter packs, and EPG in the background for always-on TVs. */

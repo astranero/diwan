@@ -75,8 +75,12 @@ const SAMPLE_PACKS = [
 ];
 
 describe("Regional Starter Packs & Per-Device Main Pack Switcher", () => {
-  it("classifies all 8 regions and resolves pack mappings symmetrically", () => {
-    assert.deepEqual(CHANNEL_REGION_ORDER, ["kurdish", "arabic", "nordic", "eu", "usa", "british", "turkish", "world"]);
+  it("classifies all 16 world regions and resolves pack mappings symmetrically", () => {
+    assert.deepEqual(CHANNEL_REGION_ORDER, [
+      "kurdish", "arabic", "nordic", "eu", "usa", "british",
+      "canada", "latam", "eastern_eu", "east_asia", "south_asia", "southeast_asia", "africa", "oceania",
+      "turkish", "world",
+    ]);
     assert.equal(classifyChannelRegion(SAMPLE_CORE[0]), "kurdish");
     assert.equal(classifyChannelRegion(SAMPLE_PACKS[0].channels[0]), "arabic");
     assert.equal(classifyChannelRegion(SAMPLE_PACKS[1].channels[0]), "nordic");
@@ -87,11 +91,12 @@ describe("Regional Starter Packs & Per-Device Main Pack Switcher", () => {
 
     assert.equal(packIdForRegion("kurdish"), null);
     assert.equal(packIdForRegion("nordic"), "nordic_fta");
-    assert.equal(packIdForRegion("eu"), "eu_fta");
-    assert.equal(packIdForRegion("usa"), "usa_fta");
-    assert.equal(packIdForRegion("british"), "uk_british_fta");
+    assert.equal(packIdForRegion("canada"), "canada_fta");
+    assert.equal(packIdForRegion("east_asia"), "east_asia_fta");
+    assert.equal(packIdForRegion("oceania"), "oceania_fta");
     assert.equal(regionForPackId("uk_british_fta"), "british");
-    assert.equal(regionForPackId("nordic_fta"), "nordic");
+    assert.equal(regionForPackId("latam_fta"), "latam");
+    assert.equal(regionForPackId("africa_fta"), "africa");
     assert.equal(normalizeMainRegion("invalid"), "kurdish");
     assert.deepEqual(orderRegionsWithMain(["kurdish", "arabic", "nordic"], "nordic"), ["nordic", "kurdish", "arabic"]);
   });

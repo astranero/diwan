@@ -47,9 +47,9 @@ RFC1918_NETWORKS = (
     ipaddress.IPv4Network("172.16.0.0/12"),
     ipaddress.IPv4Network("192.168.0.0/16"),
 )
-MSX_NAV_PATHS = frozenset({"/msx/start.json", "/msx/menu.json"})
+MSX_NAV_PATHS = frozenset({"/msx/start.json", "/msx/menu.json", "/msx/world-regions.json"})
 MSX_NAV_URL_RE = re.compile(
-    r"^(menu:)?https?://[^/\s]+/msx/(start|menu|top|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$",
+    r"^(menu:|content:)?https?://[^/\s]+/msx/([a-z0-9][a-z0-9_-]*)\.json(?:\?.*)?$",
     re.IGNORECASE,
 )
 SAFE_HOST_RE = re.compile(
@@ -58,16 +58,11 @@ SAFE_HOST_RE = re.compile(
 XML_ENTITY_RE = re.compile(r"<!(?:DOCTYPE|ENTITY)\b", re.IGNORECASE)
 DIAL_XML_FIELDS = ("friendlyName", "manufacturer", "modelName", "modelNumber", "modelDescription")
 CUSTOM_MIME_TYPES = {
-    ".js": "application/javascript; charset=utf-8",
-    ".mjs": "application/javascript; charset=utf-8",
-    ".css": "text/css; charset=utf-8",
-    ".json": "application/json; charset=utf-8",
-    ".webmanifest": "application/manifest+json; charset=utf-8",
-    ".m3u": "application/vnd.apple.mpegurl; charset=utf-8",
-    ".m3u8": "application/vnd.apple.mpegurl; charset=utf-8",
-    ".xml": "application/xml; charset=utf-8",
-    ".svg": "image/svg+xml",
-    ".woff2": "font/woff2",
+    ".js": "application/javascript; charset=utf-8", ".mjs": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+    ".webmanifest": "application/manifest+json; charset=utf-8", ".svg": "image/svg+xml",
+    ".m3u": "application/vnd.apple.mpegurl; charset=utf-8", ".m3u8": "application/vnd.apple.mpegurl; charset=utf-8",
+    ".xml": "application/xml; charset=utf-8", ".woff2": "font/woff2",
 }
 
 
@@ -313,8 +308,16 @@ def _rewrite_msx_url(raw_url: str, origin: str) -> str:
     return f"{prefix}{origin}/msx/{page}.json"
 
 
+def _rewrite_msx_list_field(items: list[Any], field: str, origin: str) -> list[Any]:
+    return [
+        {**item, field: _rewrite_msx_url(item[field], origin)}
+        if isinstance(item, dict) and isinstance(item.get(field), str) else item
+        for item in items
+    ]
+
+
 def rewrite_msx_navigation_json(raw_text: str, pathname: str, origin: str) -> str:
-    """Dynamically rewrite {SERVER} origins inside /msx/start.json and /msx/menu.json."""
+    """Dynamically rewrite {SERVER} origins inside MSX navigation JSON documents."""
     try:
         doc = json.loads(raw_text)
     except json.JSONDecodeError:
@@ -323,13 +326,12 @@ def rewrite_msx_navigation_json(raw_text: str, pathname: str, origin: str) -> st
         return raw_text
     if pathname == "/msx/start.json" and isinstance(doc.get("parameter"), str):
         doc["parameter"] = _rewrite_msx_url(doc["parameter"], origin)
-    if pathname == "/msx/menu.json" and isinstance(doc.get("menu"), list):
-        doc["menu"] = [
-            {**item, "data": _rewrite_msx_url(item["data"], origin)}
-            if isinstance(item, dict) and isinstance(item.get("data"), str)
-            else item
-            for item in doc["menu"]
-        ]
+    elif pathname == "/msx/menu.json" and isinstance(doc.get("menu"), list):
+        doc["menu"] = _rewrite_msx_list_field(doc["menu"], "data", origin)
+    elif pathname == "/msx/world-regions.json" and isinstance(doc.get("pages"), list):
+        for page in doc["pages"]:
+            if isinstance(page, dict) and isinstance(page.get("items"), list):
+                page["items"] = _rewrite_msx_list_field(page["items"], "action", origin)
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -522,22 +524,16 @@ def format_banner(lan_ip: str, port: int, devices: list[DiscoveredDevice], *, di
     if not discover_only:
         base = f"http://{lan_ip}:{port}"
         lines.extend([
-            "",
-            f"VIDAA TV Browser   : {base}/",
-            f"Kurdish M3U8       : {base}/data/kurdish.m3u",
+            "", f"VIDAA TV Browser   : {base}/", f"Kurdish M3U8       : {base}/data/kurdish.m3u",
             f"All Packs M3U8     : {base}/data/kurdish-plus-free-packs.m3u",
-            f"XMLTV EPG          : {base}/data/epg.xml",
-            f"MSX Start JSON     : {base}/msx/start.json",
-            f"Safari AirPlay 2   : http://127.0.0.1:{port}/",
-            "",
-            "macOS Firewall Note: If prompted for Python incoming connections, click Allow",
-            "so your Hisense TV can reach this MacBook over home Wi-Fi.",
+            f"XMLTV EPG          : {base}/data/epg.xml", f"MSX Start JSON     : {base}/msx/start.json",
+            f"Safari AirPlay 2   : http://127.0.0.1:{port}/", "",
+            "macOS Firewall Note: Allow incoming Python connections so your TV reaches this Mac over Wi-Fi.",
         ])
     return "\n".join(lines)
 
 
 def _valid_port(raw: str) -> int:
-    """Validate CLI TCP port number (0..65535)."""
     port = int(raw)
     if not (0 <= port <= 65535):
         raise argparse.ArgumentTypeError(f"port must be 0..65535, got {port}")
@@ -545,7 +541,6 @@ def _valid_port(raw: str) -> int:
 
 
 def _valid_timeout(raw: str) -> float:
-    """Validate finite CLI SSDP timeout in seconds (0.1..15.0)."""
     val = float(raw)
     if not math.isfinite(val) or not (0.1 <= val <= 15.0):
         raise argparse.ArgumentTypeError(f"timeout must be 0.1..15.0 seconds, got {raw}")

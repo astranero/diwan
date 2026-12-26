@@ -30,13 +30,14 @@ const PUBLIC_PREFIXES = ["/icons/", "/assets/fonts/"];
 const TV_DATA_PATHS = new Set([
   "/data/catalog.json",
   "/data/starter-packs.json",
+  "/data/world-index.json",
   "/data/kurdish.m3u",
   "/data/kurdish-plus-free-packs.m3u",
   "/data/epg.xml",
   "/data/epg.xml.gz",
 ]);
-const MSX_NAV_PATHS = new Set(["/msx/start.json", "/msx/menu.json"]);
-const MSX_NAV_URL_RE = /^(menu:)?https?:\/\/[^/\s]+\/msx\/(start|menu|top|kurdish|arabic|turkish|world|extras)\.json(?:\?.*)?$/i;
+const MSX_NAV_PATHS = new Set(["/msx/start.json", "/msx/menu.json", "/msx/world-regions.json"]);
+const MSX_NAV_URL_RE = /^(menu:|content:)?https?:\/\/[^/\s]+\/msx\/([a-z0-9][a-z0-9_-]*)\.json(?:\?.*)?$/i;
 
 const encoder = new TextEncoder();
 
@@ -232,6 +233,28 @@ function rewriteMsxTargetUrl(rawUrl, origin, suffix) {
   return `${match[1] || ""}${origin}/msx/${match[2]}.json${suffix}`;
 }
 
+function rewriteMsxMenuEntries(menu, origin, suffix) {
+  return menu.map((item) =>
+    item && typeof item === "object" && typeof item.data === "string"
+      ? { ...item, data: rewriteMsxTargetUrl(item.data, origin, suffix) }
+      : item
+  );
+}
+
+function rewriteMsxPageActions(pages, origin, suffix) {
+  return pages.map((page) => {
+    if (!page || typeof page !== "object" || !Array.isArray(page.items)) {
+      return page;
+    }
+    const items = page.items.map((item) =>
+      item && typeof item === "object" && typeof item.action === "string"
+        ? { ...item, action: rewriteMsxTargetUrl(item.action, origin, suffix) }
+        : item
+    );
+    return { ...page, items };
+  });
+}
+
 function rewriteMsxNavigationPayload(text, pathname, origin, queryToken) {
   let doc;
   try {
@@ -245,13 +268,10 @@ function rewriteMsxNavigationPayload(text, pathname, origin, queryToken) {
   const suffix = queryToken ? `?token=${encodeURIComponent(queryToken)}` : "";
   if (pathname === "/msx/start.json" && typeof doc.parameter === "string") {
     doc.parameter = rewriteMsxTargetUrl(doc.parameter, origin, suffix);
-  }
-  if (pathname === "/msx/menu.json" && Array.isArray(doc.menu)) {
-    doc.menu = doc.menu.map((item) =>
-      item && typeof item === "object" && typeof item.data === "string"
-        ? { ...item, data: rewriteMsxTargetUrl(item.data, origin, suffix) }
-        : item
-    );
+  } else if (pathname === "/msx/menu.json" && Array.isArray(doc.menu)) {
+    doc.menu = rewriteMsxMenuEntries(doc.menu, origin, suffix);
+  } else if (pathname === "/msx/world-regions.json" && Array.isArray(doc.pages)) {
+    doc.pages = rewriteMsxPageActions(doc.pages, origin, suffix);
   }
   return JSON.stringify(doc, null, 2);
 }

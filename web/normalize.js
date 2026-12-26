@@ -13,6 +13,8 @@
  *   plus exposes space-collapsed keys (`کەناڵ ٨` <-> `کەناڵ٨`).
  */
 
+import { classifyChannelRegion, getRegionSearchTokens } from "./regions.js";
+
 const LATIN_RUN_RE = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][\u0300-\u036fA-Za-z\u00C0-\u024F\u1E00-\u1EFF]*/g;
 const COMBINING_MARKS_RE = /[\u0300-\u036f]/g;
 const ARABIC_DIACRITICS_RE = /[\u064B-\u065F\u0670\u0640\u200C\u200D\u00AD]/g;
@@ -97,37 +99,23 @@ export function toCompactSearchKey(input) {
   return normalizeForSearch(input).replace(/\s+/g, "");
 }
 
-const REGION_SEARCH_RULES = [
-  ["arabic", ["arabic"], ["arabic", "عەرەبی", "عربي", "erebi"]],
-  ["nordic", ["nordic"], ["nordic", "نۆردیک", "nordik", "finland", "suomi", "sweden", "denmark", "iceland", "norway"]],
-  ["british", ["british", "uk_"], ["british", "uk", "britain", "england", "بەریتانیا", "britanya"]],
-  ["usa", ["usa"], ["usa", "us", "america", "american", "ئەمریکا", "dya"]],
-  ["eu", ["eu_"], ["eu", "europe", "european", "ئەورووپا", "ewropa"]],
-  ["turkish", ["turkish"], ["turkish", "تورکی", "tirki"]],
-  ["world", ["world"], ["world", "جیهانی", "cihani"]],
-];
-
-function normalizeRegionSearchTokens(channel) {
-  const cat = String(channel?.category || "").toLowerCase();
-  const pack = String(channel?.pack_id || "").toLowerCase();
-  for (const [region, packNeedles, tokens] of REGION_SEARCH_RULES) {
-    if (cat === region || packNeedles.some((needle) => pack.includes(needle))) {
-      return tokens;
-    }
-  }
-  return [];
-}
+const SEARCH_INDEX_CACHE = new WeakMap();
 
 /**
- * Build searchable fields for a catalog channel object.
+ * Build searchable fields for a catalog channel object (WeakMap-memoized).
  *
  * @param {Record<string, any>} channel
  * @returns {{ standard: string, compact: string }}
  */
 export function buildChannelSearchIndex(channel) {
+  if (channel && typeof channel === "object" && SEARCH_INDEX_CACHE.has(channel)) {
+    return SEARCH_INDEX_CACHE.get(channel);
+  }
   const aliasList = Array.isArray(channel?.aliases)
     ? channel.aliases
     : (typeof channel?.aliases === "string" ? [channel.aliases] : []);
+  const region = classifyChannelRegion(channel);
+  const regionTokens = region && region !== "kurdish" ? getRegionSearchTokens(region) : [];
   const parts = [
     channel?.name_ckb,
     channel?.name_kmr,
@@ -136,14 +124,18 @@ export function buildChannelSearchIndex(channel) {
     channel?.category,
     channel?.dialect,
     channel?.youtube?.handle,
-    ...normalizeRegionSearchTokens(channel),
+    ...regionTokens,
     ...aliasList,
   ].filter(Boolean);
   const joined = parts.join(" ");
-  return {
+  const built = {
     standard: normalizeForSearch(joined),
     compact: toCompactSearchKey(joined),
   };
+  if (channel && typeof channel === "object") {
+    SEARCH_INDEX_CACHE.set(channel, built);
+  }
+  return built;
 }
 
 /**

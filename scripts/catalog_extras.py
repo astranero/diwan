@@ -74,25 +74,34 @@ def _build_m3u_candidate(url: str, meta: dict[str, str], index: int, blocklist: 
     }
 
 
+HEADER_LOCK_OPT_RE = re.compile(r"^#EXTVLCOPT:\s*http-(?:referrer|user-agent)\s*=", re.IGNORECASE)
+
+
+def _parse_extinf_attrs(line: str) -> dict[str, str]:
+    attrs = dict(EXTINF_ATTR_RE.findall(line))
+    attrs["_display"] = line.rsplit(",", 1)[-1].strip() if "," in line else ""
+    return attrs
+
+
 def parse_m3u_entries(m3u_text: str, blocklist: Blocklist) -> list[dict[str, Any]]:
-    """Parse #EXTINF entries from an M3U/M3U8 string into candidate channel dicts."""
+    """Parse #EXTINF entries from an M3U/M3U8 string (skipping header-locked #EXTVLCOPT streams)."""
     entries: list[dict[str, Any]] = []
     pending_meta: dict[str, str] = {}
+    header_locked = False
     for raw_line in m3u_text.splitlines():
         line = raw_line.strip()
         if not line:
             continue
         if line.startswith("#EXTINF:"):
-            attrs = dict(EXTINF_ATTR_RE.findall(line))
-            attrs["_display"] = line.rsplit(",", 1)[-1].strip() if "," in line else ""
-            pending_meta = attrs
-            continue
-        if line.startswith("#"):
-            continue
-        entry = _build_m3u_candidate(line, pending_meta, len(entries) + 1, blocklist)
-        pending_meta = {}
-        if entry is not None:
-            entries.append(entry)
+            pending_meta, header_locked = _parse_extinf_attrs(line), False
+        elif HEADER_LOCK_OPT_RE.match(line):
+            header_locked = True
+        elif not line.startswith("#"):
+            if not header_locked:
+                entry = _build_m3u_candidate(line, pending_meta, len(entries) + 1, blocklist)
+                if entry is not None:
+                    entries.append(entry)
+            pending_meta, header_locked = {}, False
     return entries
 
 

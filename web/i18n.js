@@ -3,6 +3,7 @@
  */
 
 import { createIconSvg, ktvIconSetButton } from "./icons.js";
+import { getRegionLabel } from "./regions.js";
 
 export const SUPPORTED_LANGS = {
   ckb: { code: "ckb", dir: "rtl", label: "سۆرانی" },
@@ -368,8 +369,12 @@ export function tFormat(lang, key, vars = {}) {
  * Return localized category label.
  */
 export function categoryLabel(lang, category) {
-  const mapped = CATEGORY_KEY_MAP[String(category || "").toLowerCase()];
-  return mapped ? t(lang, mapped) : String(category || "");
+  const key = String(category || "").toLowerCase();
+  const mapped = CATEGORY_KEY_MAP[key];
+  if (mapped) {
+    return t(lang, mapped);
+  }
+  return getRegionLabel(key, lang) || String(category || "");
 }
 
 /**

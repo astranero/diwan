@@ -39,10 +39,10 @@ HLS_JS_SHA384 = "R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPs
 DEFAULT_WORK_DIR = Path("/tmp/kurdish-tv-tizen-build")
 DEFAULT_OUT_WGT = DEFAULT_WORK_DIR / "kurdish-tv.wgt"
 ORDERED_WEB_MODULES = (
+    "regions.js",
     "normalize.js",
     "icons.js",
     "i18n.js",
-    "regions.js",
     "error-log.js",
     "epg.js",
     "user-prefs.js",

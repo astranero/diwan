@@ -5,6 +5,8 @@
  * `Range` headers that trigger CORS preflight failures on live CDNs).
  */
 
+import { isValidRegionId } from "./regions.js";
+
 const BLOCKED_HOST_SUFFIXES = [".ir", "telewebion.ir", "ava002.xyz", "andam.uk", "antik.sk"];
 const BLOCKED_URL_TOKENS = ["ncdn.telewebion.ir", "irib", "ava002.xyz", "andam.uk", "antik.sk"];
 const BAD_SEGMENT_EXTS = [".css", ".html", ".htm", ".txt"];
@@ -330,8 +332,11 @@ function buildM3uChannel(urlLine, meta, index) {
   });
 }
 
+const HEADER_LOCK_OPT_RE = /^#EXTVLCOPT:\s*http-(?:referrer|user-agent)\s*=/i;
+
 /**
- * Parse an M3U/M3U8 playlist string into candidate custom channels (filtering blocklisted URLs).
+ * Parse an M3U/M3U8 playlist string into candidate custom channels (filtering blocklisted
+ * and header-locked #EXTVLCOPT entries that browsers cannot play via CORS).
  *
  * @param {string} m3uText
  * @returns {Array<Record<string, any>>}
@@ -342,6 +347,7 @@ export function parseM3uPlaylist(m3uText) {
   }
   const results = [];
   let pending = {};
+  let headerLocked = false;
   for (const rawLine of m3uText.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line) {
@@ -349,13 +355,19 @@ export function parseM3uPlaylist(m3uText) {
     }
     if (line.startsWith("#EXTINF:")) {
       pending = parseExtInfMeta(line);
+      headerLocked = false;
+      continue;
+    }
+    if (HEADER_LOCK_OPT_RE.test(line)) {
+      headerLocked = true;
       continue;
     }
     if (line.startsWith("#")) {
       continue;
     }
-    const built = buildM3uChannel(line, pending, results.length + 1);
+    const built = headerLocked ? null : buildM3uChannel(line, pending, results.length + 1);
     pending = {};
+    headerLocked = false;
     if (built) {
       results.push(built);
     }
@@ -497,9 +509,8 @@ function parseBoolOrNull(val) {
 
 function parseBackupPrefs(parsed) {
   const lang = typeof parsed.lang === "string" && ["ckb", "kmr", "en"].includes(parsed.lang) ? parsed.lang : "";
-  const validRegions = ["kurdish", "arabic", "nordic", "eu", "usa", "british", "turkish", "world"];
-  const mainRegion = typeof parsed.main_region === "string" && validRegions.includes(parsed.main_region)
-    ? parsed.main_region
+  const mainRegion = typeof parsed.main_region === "string" && isValidRegionId(parsed.main_region)
+    ? parsed.main_region.trim().toLowerCase()
     : "";
   const viewCounts = parsed.view_counts && typeof parsed.view_counts === "object" && !Array.isArray(parsed.view_counts)
     ? parsed.view_counts

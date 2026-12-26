@@ -10,7 +10,9 @@ import { matchesChannelQuery, normalizeSoraniDisplay } from "./normalize.js";
 import { categoryLabel, channelDisplayName, channelSecondaryName, t } from "./i18n.js";
 import { epgFormatNowSnippet, epgGetNowProgress } from "./epg.js";
 import { createChannelCrest, formatChannelNumber } from "./channel-grid.js";
-import { classifyChannelRegion, normalizeMainRegion } from "./regions.js";
+import {
+  CHANNEL_REGION_ORDER, classifyChannelRegion, getRegionWallTitle, normalizeMainRegion,
+} from "./regions.js";
 import { createIconSvg } from "./icons.js";
 
 const CHANNEL_WALL_BUCKETS = [
@@ -18,14 +20,16 @@ const CHANNEL_WALL_BUCKETS = [
   { id: "kurdishGeneral", region: "kurdish", titleKey: "wallSectionKurdishGeneral" },
   { id: "arabicNews", region: "arabic", titleKey: "wallSectionArabicNews" },
   { id: "arabic", region: "arabic", titleKey: "wallSectionArabic" },
-  { id: "nordic", region: "nordic", titleKey: "wallSectionNordic" },
-  { id: "eu", region: "eu", titleKey: "wallSectionEu" },
-  { id: "usa", region: "usa", titleKey: "wallSectionUsa" },
-  { id: "british", region: "british", titleKey: "wallSectionBritish" },
-  { id: "turkish", region: "turkish", titleKey: "wallSectionTurkish" },
-  { id: "world", region: "world", titleKey: "wallSectionWorld" },
+  ...CHANNEL_REGION_ORDER.filter((r) => r !== "kurdish" && r !== "arabic").map((r) => ({ id: r, region: r, titleKey: "" })),
   { id: "other", region: "other", titleKey: "wallSectionOther" },
 ];
+
+function channelWallSectionTitle(sec, lang) {
+  if (sec.titleKey) {
+    return t(lang, sec.titleKey);
+  }
+  return getRegionWallTitle(sec.id, lang) || sec.id;
+}
 
 const CHANNEL_WALL_KURDISH_GENERAL_CATS = new Set([
   "general", "kids", "culture", "entertainment", "music", "sports", "religious", "movies", "documentary",
@@ -217,7 +221,7 @@ function channelWallRenderSections(bodyEl, sections, indexById, ctx) {
     const h2 = document.createElement("h2");
     h2.className = "wall-section-title";
     const label = document.createElement("span");
-    label.textContent = t(ctx.lang, sec.titleKey);
+    label.textContent = channelWallSectionTitle(sec, ctx.lang);
     const count = document.createElement("span");
     count.className = "wall-section-count";
     count.textContent = String(sec.channels.length);
@@ -240,7 +244,7 @@ function channelWallRenderJumpBar(jumpBarEl, sections, bodyEl, lang) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "chip-btn";
-    btn.textContent = `${t(lang, sec.titleKey)} (${sec.channels.length})`;
+    btn.textContent = `${channelWallSectionTitle(sec, lang)} (${sec.channels.length})`;
     btn.addEventListener("click", () => {
       const target = bodyEl.querySelector?.(`[data-section-id="${sec.id}"]`);
       target?.scrollIntoView?.({ behavior: "smooth", block: "start" });

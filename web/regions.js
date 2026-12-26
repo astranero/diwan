@@ -1,53 +1,174 @@
 /**
- * Regional pack registry, channel region classification, and "Main" pack ordering.
- * Unique top-level identifiers for single-IIFE Tizen 5.0 (Chromium 63) bundling.
+ * Single declarative regional pack registry, trilingual labels, channel region
+ * classification, search tokens, and "Main" pack ordering.
+ * Zero imports — placed first in Tizen 5.0 (Chromium 63) single-IIFE bundle.
  */
 
-export const CHANNEL_REGION_ORDER = [
-  "kurdish",
-  "arabic",
-  "nordic",
-  "eu",
-  "usa",
-  "british",
-  "turkish",
-  "world",
+export const REGION_REGISTRY = [
+  {
+    id: "kurdish", packId: null,
+    labels: { en: "Kurdish", kmr: "Kurdî", ckb: "کوردی" },
+    wallTitles: { en: "Kurdish", kmr: "Kurdî", ckb: "کوردی" },
+    searchTokens: ["kurdish", "kurdi", "کوردی"],
+    flagships: ["RudawTV.iq", "Kurdistan24.iq", "Kurdsat.iq", "AVAMedia.iq", "NRTTV.iq", "KurdistanTV.iq"],
+  },
+  {
+    id: "arabic", packId: "arabic_mbc_iraq",
+    labels: { en: "Arabic", kmr: "Erebî", ckb: "عەرەبی" },
+    wallTitles: { en: "Arabic, Iraqi & MBC", kmr: "Erebî, Iraqî & MBC", ckb: "عەرەبی، عێراقی و MBC" },
+    searchTokens: ["arabic", "عەرەبی", "عربي", "erebi", "iraq", "mbc"],
+    flagships: ["AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "MBC1.ae", "BBCArabic.uk", "SkyNewsArabia.ae"],
+  },
+  {
+    id: "nordic", packId: "nordic_fta",
+    labels: { en: "Nordic", kmr: "Nordîk", ckb: "نۆردیک" },
+    wallTitles: { en: "Nordic (FI, DK, SE, IS, NO)", kmr: "Nordîk (FI, DK, SE, IS, NO)", ckb: "نۆردیک (فینلاند، دانیمارک، سوید، ئایسلەند)" },
+    searchTokens: ["nordic", "نۆردیک", "nordik", "finland", "suomi", "sweden", "denmark", "iceland", "norway"],
+    flagships: ["YleTV1.fi", "YleTV2.fi", "DRTV.dk", "RUV.is", "ExpressenTV.se", "YleTeemaFem.fi"],
+  },
+  {
+    id: "eu", packId: "eu_fta",
+    labels: { en: "Europe (EU)", kmr: "Ewropa", ckb: "ئەورووپا" },
+    wallTitles: { en: "Europe (EU)", kmr: "Ewropa (EU)", ckb: "ئەورووپا (EU)" },
+    searchTokens: ["eu", "europe", "european", "ئەورووپا", "ewropa", "germany", "france", "spain", "italy", "netherlands"],
+    flagships: ["tagesschau24.de", "ZDF.de", "BFMTV.fr", "24h.es", "Rai1.it", "RTP1.pt"],
+  },
+  {
+    id: "usa", packId: "usa_fta",
+    labels: { en: "USA", kmr: "DYA / USA", ckb: "ئەمریکا" },
+    wallTitles: { en: "USA", kmr: "DYA / USA", ckb: "ئەمریکا (USA)" },
+    searchTokens: ["usa", "us", "america", "american", "ئەمریکا", "dya"],
+    flagships: ["ABCNewsLive1.us", "CBSNews247.us", "CNNInternational.us", "BloombergTV.us", "NBCNewsNOW.us", "ReutersTV.us"],
+  },
+  {
+    id: "british", packId: "uk_british_fta",
+    labels: { en: "British (UK)", kmr: "Brîtanya", ckb: "بەریتانیا" },
+    wallTitles: { en: "British / UK", kmr: "Brîtanya / UK", ckb: "بەریتانیا (UK)" },
+    searchTokens: ["british", "uk", "britain", "england", "بەریتانیا", "britanya"],
+    flagships: ["BBCNews.uk", "BBCEarth.uk", "BBCDrama.uk", "talkSPORT.uk", "GBNews.uk", "CNBCUK.uk"],
+  },
+  {
+    id: "canada", packId: "canada_fta",
+    labels: { en: "Canada", kmr: "Kanada", ckb: "کەنەدا" },
+    wallTitles: { en: "Canada", kmr: "Kanada", ckb: "کەنەدا" },
+    searchTokens: ["canada", "canadian", "kanada", "کەنەدا", "cbc", "cpac"],
+    flagships: ["CBCNewsExplore.ca", "CBCNewsNetwork.ca", "CPAC1.ca", "GlobalNews.ca"],
+  },
+  {
+    id: "latam", packId: "latam_fta",
+    labels: { en: "Latin America", kmr: "Amerîkaya Latînî", ckb: "ئەمریکای لاتین" },
+    wallTitles: { en: "Latin America & Caribbean", kmr: "Amerîkaya Latînî & Karîb", ckb: "ئەمریکای لاتین و کاریبی" },
+    searchTokens: ["latam", "latin", "brazil", "mexico", "argentina", "chile", "colombia", "peru", "لاتین"],
+    flagships: ["TVCultura.br", "CanalOnce.mx", "TN.ar", "Chilevision.cl"],
+  },
+  {
+    id: "eastern_eu", packId: "eastern_eu_fta",
+    labels: { en: "Eastern Europe", kmr: "Ewropaya Rojhilat", ckb: "ئەورووپای ڕۆژهەڵات" },
+    wallTitles: { en: "Eastern Europe & Balkans", kmr: "Ewropaya Rojhilat & Balkan", ckb: "ئەورووپای ڕۆژهەڵات و باڵکان" },
+    searchTokens: ["eastern", "balkans", "poland", "romania", "ukraine", "greece", "hungary", "czech", "باڵکان"],
+    flagships: ["TVPWorld.pl", "ERTNews.gr", "Digi24.ro", "EspresoTV.ua"],
+  },
+  {
+    id: "east_asia", packId: "east_asia_fta",
+    labels: { en: "East Asia", kmr: "Asyaya Rojhilat", ckb: "ڕۆژهەڵاتی ئاسیا" },
+    wallTitles: { en: "East Asia (JP, KR, TW, HK)", kmr: "Asyaya Rojhilat (JP, KR, TW, HK)", ckb: "ڕۆژهەڵاتی ئاسیا (ژاپۆن، کۆریا، تایوان)" },
+    searchTokens: ["asia", "east asia", "japan", "korea", "taiwan", "hong kong", "ژاپۆن", "کۆریا"],
+    flagships: ["ArirangTV.kr", "KBSWorld.kr", "TaiwanPlus.tw", "YTN.kr"],
+  },
+  {
+    id: "south_asia", packId: "south_asia_fta",
+    labels: { en: "South Asia", kmr: "Asyaya Başûr", ckb: "باشووری ئاسیا" },
+    wallTitles: { en: "South Asia (IN, PK, BD, LK)", kmr: "Asyaya Başûr (IN, PK, BD, LK)", ckb: "باشووری ئاسیا (هیندستان، پاکستان)" },
+    searchTokens: ["south asia", "india", "pakistan", "bangladesh", "sri lanka", "هیندستان", "پاکستان"],
+    flagships: ["DDNews.in", "WION.in", "IndiaToday.in", "NDTV24x7.in"],
+  },
+  {
+    id: "southeast_asia", packId: "southeast_asia_fta",
+    labels: { en: "SE Asia", kmr: "Başûrrojhilatê Asyayê", ckb: "باشووری ڕۆژهەڵاتی ئاسیا" },
+    wallTitles: { en: "Southeast Asia (SG, TH, ID, VN, PH)", kmr: "Başûrrojhilatê Asyayê (SG, TH, ID, VN)", ckb: "باشووری ڕۆژهەڵاتی ئاسیا" },
+    searchTokens: ["southeast asia", "singapore", "thailand", "indonesia", "vietnam", "philippines", "cna"],
+    flagships: ["CNA.sg", "ThaiPBS.th", "VTV1.vn", "KompasTV.id"],
+  },
+  {
+    id: "africa", packId: "africa_fta",
+    labels: { en: "Africa", kmr: "Afrîka", ckb: "ئەفریقا" },
+    wallTitles: { en: "Africa", kmr: "Afrîka", ckb: "ئەفریقا" },
+    searchTokens: ["africa", "african", "south africa", "nigeria", "kenya", "ghana", "senegal", "ئەفریقا"],
+    flagships: ["Africanews.cg", "SABCNews.za", "ChannelsTV.ng", "KTNNews.ke"],
+  },
+  {
+    id: "oceania", packId: "oceania_fta",
+    labels: { en: "Oceania", kmr: "Okyanûsya", ckb: "ئۆقیانووسیا" },
+    wallTitles: { en: "Oceania (AU, NZ)", kmr: "Okyanûsya (AU, NZ)", ckb: "ئۆقیانووسیا (ئوسترالیا، نیوزیلاند)" },
+    searchTokens: ["oceania", "australia", "new zealand", "ئوسترالیا", "نیوزیلاند"],
+    flagships: ["ABCNews.au", "SBSWorldNews.au", "SkyNewsAustralia.au", "RNZ.nz"],
+  },
+  {
+    id: "turkish", packId: "turkish_fta",
+    labels: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
+    wallTitles: { en: "Turkish", kmr: "Tirkî", ckb: "تورکی" },
+    searchTokens: ["turkish", "تورکی", "tirki", "turkey"],
+    flagships: ["TRTHaber.tr", "TRT1.tr", "HaberturkTV.tr", "HalkTV.tr", "TRTTurk.tr", "TRTCocuk.tr"],
+  },
+  {
+    id: "world", packId: "world_news_kids_docs",
+    labels: { en: "World", kmr: "Cîhanî", ckb: "جیهانی" },
+    wallTitles: { en: "World News & Documentaries", kmr: "Nûçeyên Cîhanî & Belgefîlm", ckb: "هەواڵی جیهانی و دۆکیومێنتاری" },
+    searchTokens: ["world", "جیهانی", "cihani", "international"],
+    flagships: ["AlJazeeraEnglish.qa", "DWEnglish.de", "France24EN.fr", "EuronewsEnglish.fr", "NHKWorldJapan.jp", "TRTWorld.tr"],
+  },
 ];
 
-export const REGION_PACK_MAP = {
-  kurdish: null,
-  arabic: "arabic_mbc_iraq",
-  nordic: "nordic_fta",
-  eu: "eu_fta",
-  usa: "usa_fta",
-  british: "uk_british_fta",
-  turkish: "turkish_fta",
-  world: "world_news_kids_docs",
-};
-
-const PACK_REGION_LOOKUP = {
-  kurdistan_regional: "kurdish",
-  arabic_mbc_iraq: "arabic",
-  nordic_fta: "nordic",
-  eu_fta: "eu",
-  usa_fta: "usa",
-  uk_british_fta: "british",
-  turkish_fta: "turkish",
-  world_news_kids_docs: "world",
-};
-
-export const REGION_FLAGSHIP_IDS = {
-  kurdish: ["RudawTV.iq", "Kurdistan24.iq", "Kurdsat.iq", "AVAMedia.iq", "NRTTV.iq", "KurdistanTV.iq"],
-  arabic: ["AlJazeeraArabic.qa", "AlArabiya.ae", "AlHadath.sa", "MBC1.ae", "BBCArabic.uk", "SkyNewsArabia.ae"],
-  nordic: ["YleTV1.fi", "YleTV2.fi", "DRTV.dk", "RUV.is", "ExpressenTV.se", "YleTeemaFem.fi"],
-  eu: ["tagesschau24.de", "ZDF.de", "BFMTV.fr", "24h.es", "Rai1.it", "RTP1.pt"],
-  usa: ["ABCNewsLive1.us", "CBSNews247.us", "CNNInternational.us", "BloombergTV.us", "NBCNewsNOW.us", "ReutersTV.us"],
-  british: ["BBCNews.uk", "BBCEarth.uk", "BBCDrama.uk", "talkSPORT.uk", "GBNews.uk", "CNBCUK.uk"],
-  turkish: ["TRTHaber.tr", "TRT1.tr", "HaberturkTV.tr", "HalkTV.tr", "TRTTurk.tr", "TRTCocuk.tr"],
-  world: ["AlJazeeraEnglish.qa", "DWEnglish.de", "France24EN.fr", "EuronewsEnglish.fr", "NHKWorldJapan.jp", "TRTWorld.tr"],
-};
-
+export const CHANNEL_REGION_ORDER = REGION_REGISTRY.map((entry) => entry.id);
 export const CHANNEL_REGION_SET = new Set(CHANNEL_REGION_ORDER);
+export const REGION_PACK_MAP = {};
+export const REGION_FLAGSHIP_IDS = {};
+const REGION_BY_ID = {};
+const PACK_REGION_LOOKUP = { kurdistan_regional: "kurdish" };
+
+for (const entry of REGION_REGISTRY) {
+  REGION_BY_ID[entry.id] = entry;
+  REGION_PACK_MAP[entry.id] = entry.packId;
+  REGION_FLAGSHIP_IDS[entry.id] = entry.flagships;
+  if (entry.packId) {
+    PACK_REGION_LOOKUP[entry.packId] = entry.id;
+  }
+}
+
+/** Return true if `region` is a registered region ID. */
+export function isValidRegionId(region) {
+  const clean = typeof region === "string" ? region.trim().toLowerCase() : "";
+  return CHANNEL_REGION_SET.has(clean);
+}
+
+/** Return true if `region` is a non-Kurdish regional category (used to reset Kurdish dialect filter). */
+export function isNonKurdishRegion(region) {
+  const clean = typeof region === "string" ? region.trim().toLowerCase() : "";
+  return clean !== "kurdish" && CHANNEL_REGION_SET.has(clean);
+}
+
+function readRegionLocalizedField(region, field, lang = "en") {
+  const rec = REGION_BY_ID[String(region || "").trim().toLowerCase()];
+  if (!rec) { return ""; }
+  const map = rec[field] || {};
+  return map[lang] || map.en || rec.id;
+}
+
+/** Return localized short region label (`en`, `kmr`, `ckb`). */
+export function getRegionLabel(region, lang = "en") {
+  return readRegionLocalizedField(region, "labels", lang);
+}
+
+/** Return localized Browse Wall section heading for `region`. */
+export function getRegionWallTitle(region, lang = "en") {
+  return readRegionLocalizedField(region, "wallTitles", lang);
+}
+
+/** Return regional search aliases for fuzzy channel search. */
+export function getRegionSearchTokens(region) {
+  const rec = REGION_BY_ID[String(region || "").trim().toLowerCase()];
+  return rec ? rec.searchTokens : [];
+}
 
 /** Normalize an arbitrary region string to a supported Main region ID. */
 export function normalizeMainRegion(region) {
@@ -66,17 +187,16 @@ export function regionForPackId(packId) {
   if (PACK_REGION_LOOKUP[clean]) {
     return PACK_REGION_LOOKUP[clean];
   }
-  if (clean.includes("arabic")) { return "arabic"; }
-  if (clean.includes("nordic")) { return "nordic"; }
-  if (clean.includes("british") || clean.includes("uk_")) { return "british"; }
-  if (clean.includes("usa")) { return "usa"; }
-  if (clean.includes("eu_")) { return "eu"; }
-  if (clean.includes("turkish")) { return "turkish"; }
-  if (clean.includes("world")) { return "world"; }
+  for (const entry of REGION_REGISTRY) {
+    if (entry.id !== "kurdish" && clean.includes(entry.id)) {
+      return entry.id;
+    }
+  }
+  if (clean.includes("uk_")) { return "british"; }
   return null;
 }
 
-/** Classify a channel into its primary regional group (`kurdish`, `arabic`, `nordic`, `eu`, `usa`, `british`, `turkish`, `world`). */
+/** Classify a channel into its primary regional group. */
 export function classifyChannelRegion(ch) {
   const byPack = regionForPackId(ch?.pack_id);
   if (byPack) {

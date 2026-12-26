@@ -8,7 +8,7 @@ import { applyChromeLabels, categoryLabel, syncFavToggleChrome, t } from "./i18n
 import { errLogAttachGlobalHandlers, errLogMountSettingsPanel, errLogRecord } from "./error-log.js";
 import {
   USER_PREF_KEYS, userPrefsApplyBodyMode, userPrefsBindSignOutConfirm, userPrefsCreateBackgroundRefresher,
-  userPrefsGetTopViewedIds, userPrefsLoadFavorites, userPrefsLoadFlag, userPrefsLoadInitialDatasets,
+  userPrefsGetTopViewedIds, userPrefsIsNonKurdishRegion, userPrefsLoadFavorites, userPrefsLoadFlag, userPrefsLoadInitialDatasets,
   userPrefsLoadLang, userPrefsLoadLastChannel, userPrefsLoadMainRegion, userPrefsLoadMultiviewSlots,
   userPrefsLoadPreviousChannel, userPrefsLoadRecent, userPrefsLoadViewCounts, userPrefsPackIdForRegion,
   userPrefsPopulateMainRegionSelect, userPrefsQueryAppDom, userPrefsRecordRecent, userPrefsRecordSwitch,
@@ -222,7 +222,7 @@ function syncFavToggleButton() { syncFavToggleChrome(dom.favToggle, state.favori
 function selectCategoryFilter(cat, clearFavs = false) {
   state.category = cat;
   if (clearFavs && state.favoritesOnly) { state.favoritesOnly = false; syncFavToggleButton(); }
-  if (["arabic", "nordic", "eu", "usa", "british", "turkish", "world"].includes(cat) && state.dialect !== "all" && state.dialect !== "multi") {
+  if (userPrefsIsNonKurdishRegion(cat) && state.dialect !== "all" && state.dialect !== "multi") {
     state.dialect = "all";
     if (dom.dialectSelect) { dom.dialectSelect.value = "all"; }
   }
