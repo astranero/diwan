@@ -25,6 +25,21 @@ import time
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
+from lan_honeypot import (
+    LanBotGuard,
+    ROLE_COOKIE_NAME,
+    build_aux_cookie,
+    detect_honeypot_field,
+    detect_passphrase_exploit,
+    detect_unauth_request_trap,
+    get_handler_client_ip,
+    handle_lan_decoy_get,
+    handle_lan_decoy_post,
+    is_scanner_recon_path,
+    send_trap_redirect,
+    send_youtube_rickroll,
+)
+
 sys.dont_write_bytecode = True
 
 COOKIE_NAME = "ktv_session"
@@ -202,6 +217,25 @@ def _build_login_href(lang_code: str, has_error: bool, show_pass: bool) -> str:
     return "/_auth/login?" + "&amp;".join(parts)
 
 
+def _render_login_head(title: str) -> str:
+    """Render shared HTML <head> for the zero-JS Cinema v2 LAN login page."""
+    return (
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '  <meta name="referrer" content="strict-origin-when-cross-origin">\n'
+        '  <meta name="theme-color" content="#05070d">\n'
+        f"  <title>{title}</title>\n"
+        '  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '  <link rel="manifest" href="/manifest.webmanifest">\n'
+        '  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">\n'
+        '  <link rel="apple-touch-icon" href="/icons/icon-192.png">\n'
+        '  <link rel="stylesheet" href="/styles.css">\n'
+        "</head>"
+    )
+
+
 def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = False) -> bytes:
     """Render the clean Cinema v2 login HTML with EN / Sorani / Kurmanji & Show/Hide switcher."""
     copy = LOGIN_COPY.get(lang_code, LOGIN_COPY["en"])
@@ -216,19 +250,7 @@ def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = 
     toggle_label = copy["hide_pass"] if show_pass else copy["show_pass"]
     html = f"""<!DOCTYPE html>
 <html lang="{copy['lang']}" dir="{copy['dir']}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#05070d">
-  <title>{copy['title']}</title>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="stylesheet" href="/styles.css">
-</head>
+{_render_login_head(copy['title'])}
 <body class="login-shell">
   <main class="login-card">
     <nav class="login-lang-nav" aria-label="Language">{tabs_html}</nav>
@@ -239,20 +261,14 @@ def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = 
     <h1>{copy['heading']}</h1>
     <p class="login-subtitle">{copy['subtitle']}</p>
     {err_block}
+    <!-- TODO: retire legacy /admin console before next migration -->
     <form class="login-form" method="POST" action="/_auth/login">
       <input type="hidden" name="lang" value="{copy['lang']}">
-      <input
-        id="login-passphrase"
-        class="login-input"
-        type="{input_type}"
-        name="passphrase"
-        autocomplete="current-password"
-        enterkeyhint="go"
-        aria-label="{copy['placeholder']}"
-        placeholder="{copy['placeholder']}"
-        required
-        autofocus
-      >
+      <div class="login-hp-wrap" aria-hidden="true">
+        <label for="diwan-fax-ext">Fax Extension</label>
+        <input id="diwan-fax-ext" type="text" name="diwan_fax_ext" value="" tabindex="-1" autocomplete="off">
+      </div>
+      <input id="login-passphrase" class="login-input" type="{input_type}" name="passphrase" autocomplete="current-password" enterkeyhint="go" aria-label="{copy['placeholder']}" placeholder="{copy['placeholder']}" required autofocus>
       <a class="login-show-link" href="{toggle_href}">{toggle_label}</a>
       <button class="login-submit" type="submit">{copy['submit']}</button>
     </form>
@@ -264,13 +280,14 @@ def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = 
     return html.encode("utf-8")
 
 
-def _send_redirect(handler: Any, location: str, status: int, *, set_cookie: str | None = None) -> None:
-    """Write a no-store redirect response with an optional Set-Cookie header."""
+def _send_redirect(handler: Any, location: str, status: int, *, set_cookies: tuple[str, ...] = ()) -> None:
+    """Write a no-store redirect response with optional Set-Cookie headers."""
     handler.send_response(status)
     handler.send_header("Location", location)
     handler.send_header("Cache-Control", "no-store")
-    if set_cookie:
-        handler.send_header("Set-Cookie", set_cookie)
+    for cookie_val in set_cookies:
+        if cookie_val:
+            handler.send_header("Set-Cookie", cookie_val)
     handler.end_headers()
 
 
@@ -339,7 +356,12 @@ def _is_authenticated_request(handler: Any, passphrase: str, signing_secret: str
     return verify_session_token(token, signing_secret), token
 
 
-def _serve_login_page(handler: Any) -> None:
+def should_bypass_hidden_for_honeypot(pathname: str, passphrase: str, guard: LanBotGuard | None) -> bool:
+    """Allow recon dotfiles (/.env, /.git/config) to reach honeypot traps when auth is active."""
+    return bool(guard and guard.is_active(passphrase) and is_scanner_recon_path(pathname))
+
+
+def _serve_login_page(handler: Any, *, set_guest_role: bool = False) -> None:
     """Write the localized Cinema v2 login page with strict no-script CSP."""
     qs = parse_qs(urlsplit(handler.path).query or "", keep_blank_values=True)
     has_err = (qs.get("err") or [""])[0] == "1"
@@ -350,6 +372,8 @@ def _serve_login_page(handler: Any) -> None:
     handler.send_header("Content-Type", "text/html; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
     handler.send_header("Cache-Control", "no-store")
+    if set_guest_role:
+        handler.send_header("Set-Cookie", build_aux_cookie(ROLE_COOKIE_NAME, "guest", 86400))
     handler.send_header(
         "Content-Security-Policy",
         "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; "
@@ -360,27 +384,56 @@ def _serve_login_page(handler: Any) -> None:
         handler.wfile.write(body)
 
 
-def handle_lan_auth_get(handler: Any, pathname: str, passphrase: str, signing_secret: str) -> tuple[bool, str | None]:
-    """Enforce optional LAN login gate & /_logs/errors on GET/HEAD."""
-    if pathname == "/_logs/errors":
-        authed, _ = _is_authenticated_request(handler, passphrase, signing_secret)
-        if not authed:
-            handler.send_error(HTTPStatus.UNAUTHORIZED, "Unauthorized")
-        else:
-            _serve_local_error_log(handler)
-        return True, None
-    if not passphrase or is_public_auth_path(pathname) and pathname != "/_auth/login":
-        return False, None
-    if pathname == "/_auth/login":
-        _serve_login_page(handler)
-        return True, None
-    authed, token = _is_authenticated_request(handler, passphrase, signing_secret)
+def _handle_logs_get(handler: Any, passphrase: str, signing_secret: str) -> None:
+    authed, _ = _is_authenticated_request(handler, passphrase, signing_secret)
     if not authed:
+        handler.send_error(HTTPStatus.UNAUTHORIZED, "Unauthorized")
+    else:
+        _serve_local_error_log(handler)
+
+
+def _handle_unauth_get(handler: Any, pathname: str, query_str: str, honeypot_on: bool) -> None:
+    trap_via = detect_unauth_request_trap(handler, pathname, query_str) if honeypot_on else ""
+    if trap_via:
+        send_trap_redirect(handler, trap_via, HTTPStatus.FOUND)
+    elif pathname == "/_auth/login":
+        _serve_login_page(handler, set_guest_role=honeypot_on)
+    else:
         _send_redirect(handler, "/_auth/login", HTTPStatus.FOUND)
-        return True, None
+
+
+def _build_session_renewal_cookie(pathname: str, token: str, signing_secret: str) -> str | None:
+    if pathname not in SESSION_RENEW_PATHS:
+        return None
     renew_tok = token if token.startswith("0.") else sign_indefinite_token(signing_secret)
-    cookie = build_cookie_header(renew_tok, COOKIE_MAX_AGE_SECONDS) if pathname in SESSION_RENEW_PATHS else None
-    return False, cookie
+    return build_cookie_header(renew_tok, COOKIE_MAX_AGE_SECONDS)
+
+
+def handle_lan_auth_get(
+    handler: Any,
+    pathname: str,
+    passphrase: str,
+    signing_secret: str,
+    *,
+    guard: LanBotGuard | None = None,
+) -> tuple[bool, str | None]:
+    """Enforce optional LAN login gate, honeypot decoys, and /_logs/errors on GET/HEAD."""
+    if pathname == "/_logs/errors":
+        _handle_logs_get(handler, passphrase, signing_secret)
+        return True, None
+    if not passphrase:
+        return False, None
+    active_guard = guard if (guard and guard.is_active(passphrase)) else None
+    query_str = urlsplit(handler.path).query or ""
+    if active_guard and handle_lan_decoy_get(handler, pathname, query_str, active_guard):
+        return True, None
+    if is_public_auth_path(pathname) and pathname != "/_auth/login":
+        return False, None
+    authed, token = (False, "") if pathname == "/_auth/login" else _is_authenticated_request(handler, passphrase, signing_secret)
+    if not authed:
+        _handle_unauth_get(handler, pathname, query_str, active_guard is not None)
+        return True, None
+    return False, _build_session_renewal_cookie(pathname, token, signing_secret)
 
 
 def _handle_error_beacon_post(handler: Any, passphrase: str, signing_secret: str) -> bool:
@@ -401,26 +454,79 @@ def _handle_error_beacon_post(handler: Any, passphrase: str, signing_secret: str
     return True
 
 
-def handle_lan_auth_post(handler: Any, pathname: str, passphrase: str, signing_secret: str) -> bool:
-    """Handle POST /_logs/error, POST /_auth/login, and POST /_auth/logout."""
-    if pathname == "/_logs/error":
-        return _handle_error_beacon_post(handler, passphrase, signing_secret)
-    if pathname == "/_auth/logout":
-        target = "/_auth/login" if passphrase else "/"
-        _send_redirect(handler, target, HTTPStatus.SEE_OTHER, set_cookie=build_cookie_header("", 0))
+def _handle_failed_lan_login(
+    handler: Any, guard: LanBotGuard | None, client_ip: str, submitted: str, raw_lang: str,
+) -> None:
+    if guard is not None:
+        if detect_passphrase_exploit(submitted):
+            send_trap_redirect(handler, "sqli", HTTPStatus.SEE_OTHER)
+            return
+        if guard.record_login_failure(client_ip):
+            send_youtube_rickroll(handler, guard, HTTPStatus.SEE_OTHER)
+            return
+    err_loc = f"/_auth/login?lang={resolve_login_lang(raw_lang, None)}&err=1" if raw_lang else "/_auth/login?err=1"
+    _send_redirect(handler, err_loc, HTTPStatus.SEE_OTHER)
+
+
+def _send_lan_login_success(
+    handler: Any, signing_secret: str, guard: LanBotGuard | None, client_ip: str,
+) -> None:
+    if guard:
+        guard.clear_ip(client_ip)
+    token = sign_indefinite_token(signing_secret)
+    cookies = [build_cookie_header(token, COOKIE_MAX_AGE_SECONDS)]
+    if extract_cookie(handler.headers.get("Cookie"), ROLE_COOKIE_NAME):
+        cookies.append(build_aux_cookie(ROLE_COOKIE_NAME, "", 0))
+    _send_redirect(handler, "/", HTTPStatus.SEE_OTHER, set_cookies=tuple(cookies))
+
+
+def _handle_lan_login_post(
+    handler: Any, passphrase: str, signing_secret: str, guard: LanBotGuard | None,
+) -> bool:
+    active_guard = guard if (guard and guard.is_active(passphrase)) else None
+    client_ip = get_handler_client_ip(handler)
+    if active_guard and active_guard.is_in_cooldown(client_ip):
+        send_youtube_rickroll(handler, active_guard, HTTPStatus.SEE_OTHER)
         return True
-    if pathname != "/_auth/login" or not passphrase:
-        return False
     raw_body = _read_bounded_post_body(handler)
     if raw_body is None:
         return True
     parsed_form = parse_qs(raw_body, keep_blank_values=True)
+    if active_guard and detect_honeypot_field(parsed_form):
+        active_guard.trip_cooldown(client_ip)
+        send_youtube_rickroll(handler, active_guard, HTTPStatus.SEE_OTHER)
+        return True
     submitted = (parsed_form.get("passphrase") or [""])[0]
     raw_lang = (parsed_form.get("lang") or [""])[0]
-    if not verify_passphrase(submitted, passphrase):
-        err_loc = f"/_auth/login?lang={resolve_login_lang(raw_lang, None)}&err=1" if raw_lang else "/_auth/login?err=1"
-        _send_redirect(handler, err_loc, HTTPStatus.SEE_OTHER)
-        return True
-    token = sign_indefinite_token(signing_secret)
-    _send_redirect(handler, "/", HTTPStatus.SEE_OTHER, set_cookie=build_cookie_header(token, COOKIE_MAX_AGE_SECONDS))
+    if verify_passphrase(submitted, passphrase):
+        _send_lan_login_success(handler, signing_secret, guard, client_ip)
+    else:
+        _handle_failed_lan_login(handler, active_guard, client_ip, submitted, raw_lang)
     return True
+
+
+def handle_lan_auth_post(
+    handler: Any,
+    pathname: str,
+    passphrase: str,
+    signing_secret: str,
+    *,
+    guard: LanBotGuard | None = None,
+) -> bool:
+    """Handle POST /_logs/error, /_auth/logout, decoy /admin, and /_auth/login."""
+    if pathname == "/_logs/error":
+        return _handle_error_beacon_post(handler, passphrase, signing_secret)
+    if pathname == "/_auth/logout":
+        target = "/_auth/login" if passphrase else "/"
+        _send_redirect(handler, target, HTTPStatus.SEE_OTHER, set_cookies=(build_cookie_header("", 0),))
+        return True
+    if not passphrase:
+        return False
+    if guard and guard.is_active(passphrase) and pathname.lower() in {"/admin", "/admin/", "/admin-panel", "/admin-panel/"}:
+        raw_body = _read_bounded_post_body(handler)
+        if raw_body is None:
+            return True
+        return handle_lan_decoy_post(handler, pathname, raw_body)
+    if pathname != "/_auth/login":
+        return False
+    return _handle_lan_login_post(handler, passphrase, signing_secret, guard)

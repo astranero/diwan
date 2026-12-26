@@ -86,6 +86,8 @@ Deploy your own always-on HTTPS instance (`https://<your-name>.pages.dev`) with 
 | `TV_SYNC_TOKEN` | Optional | Random token (generate with `openssl rand -hex 16`) that unlocks `/msx/*`, `/data/*`, and `/_logs/error` with CORS `*` for Media Station X and Tizen `.wgt` auto-sync. |
 | `ERROR_WEBHOOK_URL` | Optional | `$0` push alert on fatal TV errors or **Report Broken** clicks (`https://ntfy.sh/<secret-topic>`, Discord webhook, or Telegram Bot API). |
 | `ERROR_WEBHOOK_CHAT_ID` | Telegram only | Target Telegram chat ID when `ERROR_WEBHOOK_URL` points to `https://api.telegram.org/bot.../sendMessage`. |
+| `HONEYPOT_ENABLED` | Optional | Active (`1`) by default when `ACCESS_PASSPHRASE` is set: redirects brute-force bots to YouTube Rickroll and sends decoy trap exploits (`/admin`, `ktv_role=admin`, SQLi, forged JWT, `?admin=1`, `/.env`) to `/_auth/rickroll`. Set `0` to disable. |
+| `RICKROLL_URL` | Optional | Override the YouTube watch URL (`https://www.youtube.com/watch?v=...` or `https://youtu.be/...`) used by the bot & honeypot traps. |
 
 5. **Retry Deployment Once:** After adding or editing environment variables, open **Deployments** → click **`⋯`** on the latest deployment → **Retry deployment** so Cloudflare Pages activates the new variables on `functions/_middleware.js`.
 6. **Automatic Daily Stream Refreshes:** GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 10-tab MSX portal daily at `04:00 UTC`; Cloudflare Pages redeploys every commit to `main` automatically.

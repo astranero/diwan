@@ -36,7 +36,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from http_transport import Fetcher, HttpResponse, USER_AGENT, http_fetch  # noqa: E402
-from lan_auth import handle_lan_auth_get, handle_lan_auth_post  # noqa: E402
+from lan_auth import handle_lan_auth_get, handle_lan_auth_post, should_bypass_hidden_for_honeypot  # noqa: E402
+from lan_honeypot import LanBotGuard  # noqa: E402
 
 SSDP_MULTICAST_ADDR = ("239.255.255.250", 1900)
 DIAL_SEARCH_TARGET = "urn:dial-multiscreen-org:service:dial:1"
@@ -368,6 +369,7 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
     quiet_logs: bool = False
     auth_passphrase: str = ""
     auth_signing_secret: str = ""
+    honeypot_guard: LanBotGuard | None = None
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         self._pending_renewal_cookie: str | None = None
@@ -391,7 +393,7 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Authorization, X-TV-Sync-Token")
             self.send_header("Cache-Control", "no-cache")
-        elif not pathname.startswith("/assets/fonts/") and not pathname.startswith("/_auth/"):
+        elif not pathname.startswith(("/assets/fonts/", "/_auth/", "/admin")) and pathname != "/robots.txt":
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
@@ -427,32 +429,32 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
         self.send_header("Allow", "GET, HEAD")
         self.end_headers()
 
-    def do_GET(self) -> None:  # noqa: N802
+    def _serve_get_or_head(self, head_only: bool) -> None:
         pathname = self._clean_path()
-        if _is_hidden_path(pathname):
+        if _is_hidden_path(pathname) and not should_bypass_hidden_for_honeypot(
+            pathname, self.auth_passphrase, self.honeypot_guard
+        ):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
-        handled, renewal = handle_lan_auth_get(self, pathname, self.auth_passphrase, self.auth_signing_secret)
+        handled, renewal = handle_lan_auth_get(
+            self, pathname, self.auth_passphrase, self.auth_signing_secret, guard=self.honeypot_guard,
+        )
         if handled:
             return
-        self._pending_renewal_cookie = renewal
-        if not self._serve_msx_nav(head_only=False):
-            super().do_GET()
+        if not head_only:
+            self._pending_renewal_cookie = renewal
+        if not self._serve_msx_nav(head_only=head_only):
+            (super().do_HEAD if head_only else super().do_GET)()
+
+    def do_GET(self) -> None:  # noqa: N802
+        self._serve_get_or_head(head_only=False)
 
     def do_HEAD(self) -> None:  # noqa: N802
-        pathname = self._clean_path()
-        if _is_hidden_path(pathname):
-            self.send_error(HTTPStatus.NOT_FOUND, "File not found")
-            return
-        handled, _ = handle_lan_auth_get(self, pathname, self.auth_passphrase, self.auth_signing_secret)
-        if handled:
-            return
-        if not self._serve_msx_nav(head_only=True):
-            super().do_HEAD()
+        self._serve_get_or_head(head_only=True)
 
     def do_POST(self) -> None:  # noqa: N802
         pathname = self._clean_path()
-        if handle_lan_auth_post(self, pathname, self.auth_passphrase, self.auth_signing_secret):
+        if handle_lan_auth_post(self, pathname, self.auth_passphrase, self.auth_signing_secret, guard=self.honeypot_guard):
             return
         self.send_error(HTTPStatus.METHOD_NOT_ALLOWED, "Method Not Allowed")
 
@@ -463,20 +465,18 @@ class VidaaLanHandler(SimpleHTTPRequestHandler):
 
 class ReusableLanServer(ThreadingHTTPServer):
     """ThreadingHTTPServer allowing immediate port reuse across restarts."""
-
     allow_reuse_address = True
 
 
 def make_lan_handler(
-    web_dir: Path, default_origin: str, *, quiet: bool = False, passphrase: str = "", signing_secret: str = ""
+    web_dir: Path, default_origin: str, *, quiet: bool = False, passphrase: str = "",
+    signing_secret: str = "", guard: LanBotGuard | None = None,
 ) -> type[VidaaLanHandler]:
     """Create a configured VidaaLanHandler bound to web_dir and default_origin."""
     attrs = {
-        "web_root": web_dir.resolve(),
-        "default_origin": default_origin,
-        "quiet_logs": quiet,
-        "auth_passphrase": passphrase,
-        "auth_signing_secret": signing_secret or passphrase,
+        "web_root": web_dir.resolve(), "default_origin": default_origin, "quiet_logs": quiet,
+        "auth_passphrase": passphrase, "auth_signing_secret": signing_secret or passphrase,
+        "honeypot_guard": guard if guard is not None else LanBotGuard(),
     }
     return type("ConfiguredVidaaLanHandler", (VidaaLanHandler,), attrs)
 
@@ -488,6 +488,8 @@ class LanServerOptions:
     quiet: bool = False
     passphrase: str = ""
     signing_secret: str = ""
+    honeypot_enabled: bool = True
+    rickroll_url: str = ""
 
 
 def create_lan_server(
@@ -496,9 +498,10 @@ def create_lan_server(
     """Create a ReusableLanServer serving web_dir with VIDAA LAN headers."""
     opts = options or LanServerOptions()
     resolved_ip = opts.lan_ip or detect_lan_ip()
+    guard = LanBotGuard(enabled=opts.honeypot_enabled, rickroll_url=opts.rickroll_url)
     handler_cls = make_lan_handler(
         web_dir, f"http://{resolved_ip}:{port}", quiet=opts.quiet,
-        passphrase=opts.passphrase, signing_secret=opts.signing_secret,
+        passphrase=opts.passphrase, signing_secret=opts.signing_secret, guard=guard,
     )
     server = ReusableLanServer((host, port), handler_cls)
     handler_cls.default_origin = f"http://{resolved_ip}:{int(server.server_address[1])}"
@@ -567,25 +570,23 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     lan_ip = detect_lan_ip()
     devices = [] if args.skip_discover else discover_dial_devices(timeout=args.discover_timeout, lan_ip=lan_ip)
-
     if args.discover_only:
-        if args.json:
-            print(json.dumps({"lan_ip": lan_ip, "devices": [asdict(d) for d in devices]}, ensure_ascii=False, indent=2))
-        else:
-            print(format_banner(lan_ip, args.port, devices, discover_only=True))
+        out = json.dumps({"lan_ip": lan_ip, "devices": [asdict(d) for d in devices]}, ensure_ascii=False, indent=2) if args.json else format_banner(lan_ip, args.port, devices, discover_only=True)
+        print(out)
         return 0
-
     web_dir = args.web_dir.resolve()
     if not web_dir.is_dir():
         raise FileNotFoundError(f"web directory does not exist: {web_dir}")
-
     advertised_host = lan_ip if args.host in {"0.0.0.0", "", "::"} else args.host
     passphrase = args.passphrase or os.environ.get("ACCESS_PASSPHRASE", "")
     signing_secret = os.environ.get("SESSION_SIGNING_SECRET", "") or passphrase
-    opts = LanServerOptions(lan_ip=advertised_host, passphrase=passphrase, signing_secret=signing_secret)
+    opts = LanServerOptions(
+        lan_ip=advertised_host, passphrase=passphrase, signing_secret=signing_secret,
+        honeypot_enabled=os.environ.get("HONEYPOT_ENABLED", "1").strip() != "0",
+        rickroll_url=os.environ.get("RICKROLL_URL", ""),
+    )
     server = create_lan_server(args.host, args.port, web_dir, options=opts)
-    actual_port = int(server.server_address[1])
-    print(format_banner(advertised_host, actual_port, devices, discover_only=False), flush=True)
+    print(format_banner(advertised_host, int(server.server_address[1]), devices, discover_only=False), flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
