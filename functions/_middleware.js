@@ -12,6 +12,13 @@
  */
 
 import { dispatchErrorWebhook, renderLoginHtml, resolveLoginLang } from "./auth-view.js";
+import {
+  FAIL_COOKIE_NAME, ROLE_COOKIE_NAME, base64UrlToBytes, buildAuxiliaryCookieHeader,
+  buildRickrollYouTubeRedirect, bytesToBase64Url, clearIpFailures, detectHoneypotField,
+  detectPassphraseExploit, detectUnauthRequestTrap, extractCookieValue, isBotInCooldown,
+  isHoneypotEnabled, recordLoginFailure, recordTvSyncFailure, tripBotCooldown,
+} from "./bot-guard.js";
+import { buildTrapRedirectResponse, handleDecoyEndpoint, logHoneypotHit } from "./honeypot-view.js";
 
 const COOKIE_NAME = "ktv_session";
 export const COOKIE_MAX_AGE_SECONDS = 400 * 24 * 60 * 60; // 34,560,000s (400 days — RFC 6265bis / Chromium 111 / Safari max)
@@ -62,24 +69,6 @@ export function isPublicPath(pathname) {
  */
 export function isTvSyncPath(pathname) {
   return pathname.startsWith("/msx/") || TV_DATA_PATHS.has(pathname);
-}
-
-function bytesToBase64Url(bytes) {
-  let binary = "";
-  for (const b of bytes) {
-    binary += String.fromCharCode(b);
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function base64UrlToBytes(str) {
-  const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (str.length % 4)) % 4);
-  const binary = atob(padded);
-  const out = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    out[i] = binary.charCodeAt(i);
-  }
-  return out;
 }
 
 async function importHmacKey(secret, domain) {
@@ -191,19 +180,6 @@ export async function verifySessionToken(token, secret, nowSec = Math.floor(Date
   }
   const key = await importHmacKey(secret, "kurdish-tv-session-v1");
   return crypto.subtle.verify("HMAC", key, sigBytes, encoder.encode(`${expStr}.${nonce}`));
-}
-
-function extractCookie(cookieHeader, name) {
-  if (!cookieHeader) {
-    return "";
-  }
-  for (const part of cookieHeader.split(";")) {
-    const [k, ...rest] = part.trim().split("=");
-    if (k === name) {
-      return rest.join("=");
-    }
-  }
-  return "";
 }
 
 function extractTvSyncToken(request, url) {
@@ -342,54 +318,127 @@ function handleLogoutRequest(request, isHttps, hasPassphrase) {
   });
 }
 
-async function handleLoginRequest(request, env, isHttps) {
-  if (request.method === "GET") {
-    const reqUrl = new URL(request.url);
-    const hasError = reqUrl.searchParams.get("err") === "1";
-    const showPass = reqUrl.searchParams.get("show") === "1";
-    const langCode = resolveLoginLang(reqUrl.searchParams.get("lang"), request.headers.get("Accept-Language"));
-    return new Response(renderLoginHtml(hasError, langCode, showPass), {
-      status: 200,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "no-store",
-        "Referrer-Policy": "strict-origin-when-cross-origin",
-        "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY",
-        "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
-      },
-    });
+async function handleLoginGet(request, env, isHttps) {
+  const reqUrl = new URL(request.url);
+  const honeypot = isHoneypotEnabled(env);
+  if (honeypot) {
+    const trapVia = detectUnauthRequestTrap(request, reqUrl);
+    if (trapVia) {
+      logHoneypotHit(trapVia, request, reqUrl);
+      return buildTrapRedirectResponse(trapVia, isHttps, 302);
+    }
   }
-  if (request.method !== "POST") {
-    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, POST" } });
+  const hasError = reqUrl.searchParams.get("err") === "1";
+  const showPass = reqUrl.searchParams.get("show") === "1";
+  const langCode = resolveLoginLang(reqUrl.searchParams.get("lang"), request.headers.get("Accept-Language"));
+  const headers = new Headers({
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
+  });
+  if (honeypot) {
+    headers.append("Set-Cookie", buildAuxiliaryCookieHeader(ROLE_COOKIE_NAME, "guest", 86400, isHttps, false));
   }
-  let form;
-  try {
-    form = await request.formData();
-  } catch {
-    return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
-  }
-  const submitted = String(form.get("passphrase") || "");
-  const formLang = resolveLoginLang(form.get("lang"), request.headers.get("Accept-Language"));
-  const expected = String(env.ACCESS_PASSPHRASE || "");
-  const valid = await verifyPassphraseConstantTime(submitted, expected);
-  if (!valid) {
-    const errLoc = form.get("lang") ? `/_auth/login?lang=${formLang}&err=1` : "/_auth/login?err=1";
+  return new Response(renderLoginHtml(hasError, langCode, showPass), { status: 200, headers });
+}
+
+async function handleFailedLogin(context, opts) {
+  const { request, env } = context;
+  const errLoc = opts.hasExplicitLang ? `/_auth/login?lang=${opts.formLang}&err=1` : "/_auth/login?err=1";
+  if (!isHoneypotEnabled(env)) {
     return new Response(null, { status: 303, headers: { Location: errLoc, "Cache-Control": "no-store" } });
   }
-  const signingSecret = String(env.SESSION_SIGNING_SECRET || expected);
-  const token = await signSessionToken(signingSecret);
+  const exploitVia = detectPassphraseExploit(opts.submitted);
+  if (exploitVia) {
+    logHoneypotHit(exploitVia, request, new URL(request.url));
+    return buildTrapRedirectResponse(exploitVia, opts.isHttps, 303);
+  }
+  const failRes = await recordLoginFailure(request, opts.signingSecret, opts.isHttps, context);
+  if (failRes.tripped) {
+    logHoneypotHit("bot", request, new URL(request.url));
+    return buildRickrollYouTubeRedirect(env, 303, [failRes.setFailCookie]);
+  }
   return new Response(null, {
     status: 303,
-    headers: {
-      Location: "/",
-      "Set-Cookie": buildCookieHeader(token, COOKIE_MAX_AGE_SECONDS, isHttps),
-      "Cache-Control": "no-store",
-    },
+    headers: { Location: errLoc, "Set-Cookie": failRes.setFailCookie, "Cache-Control": "no-store" },
   });
 }
 
-async function handleTvSyncRequest(request, url, env, next) {
+async function buildLoginSuccessResponse(request, signingSecret, isHttps) {
+  clearIpFailures(request);
+  const token = await signSessionToken(signingSecret);
+  const headers = new Headers({ Location: "/", "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", buildCookieHeader(token, COOKIE_MAX_AGE_SECONDS, isHttps));
+  const rawCookies = request.headers.get("Cookie") || "";
+  if (extractCookieValue(rawCookies, FAIL_COOKIE_NAME)) {
+    headers.append("Set-Cookie", buildAuxiliaryCookieHeader(FAIL_COOKIE_NAME, "", 0, isHttps, true));
+  }
+  if (extractCookieValue(rawCookies, ROLE_COOKIE_NAME)) {
+    headers.append("Set-Cookie", buildAuxiliaryCookieHeader(ROLE_COOKIE_NAME, "", 0, isHttps, false));
+  }
+  return new Response(null, { status: 303, headers });
+}
+
+async function handleLoginPost(context, isHttps) {
+  const { request, env } = context;
+  const expected = String(env.ACCESS_PASSPHRASE || "");
+  const signingSecret = String(env.SESSION_SIGNING_SECRET || expected);
+  const honeypot = isHoneypotEnabled(env);
+  if (honeypot && (await isBotInCooldown(request, signingSecret))) {
+    logHoneypotHit("bot", request, new URL(request.url));
+    return buildRickrollYouTubeRedirect(env, 303);
+  }
+  let form;
+  try { form = await request.formData(); } catch {
+    return new Response("Bad Request", { status: 400, headers: { "Cache-Control": "no-store" } });
+  }
+  if (honeypot && detectHoneypotField(form)) {
+    tripBotCooldown(request, context);
+    logHoneypotHit("bot", request, new URL(request.url));
+    return buildRickrollYouTubeRedirect(env, 303);
+  }
+  const submitted = String(form.get("passphrase") || "");
+  const formLang = resolveLoginLang(form.get("lang"), request.headers.get("Accept-Language"));
+  if (await verifyPassphraseConstantTime(submitted, expected)) {
+    return buildLoginSuccessResponse(request, signingSecret, isHttps);
+  }
+  return handleFailedLogin(context, {
+    signingSecret, isHttps, submitted, formLang, hasExplicitLang: Boolean(form.get("lang")),
+  });
+}
+
+async function handleLoginRequest(context, isHttps) {
+  const { request, env } = context;
+  if (request.method === "GET") { return handleLoginGet(request, env, isHttps); }
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, POST" } });
+  }
+  return handleLoginPost(context, isHttps);
+}
+
+async function resolveTvSyncAuthMode(request, url, env) {
+  const expectedToken = String(env?.TV_SYNC_TOKEN || "");
+  const passphrase = String(env?.ACCESS_PASSPHRASE || "");
+  const { token, fromQuery } = extractTvSyncToken(request, url);
+  if (expectedToken && (await verifyPassphraseConstantTime(token, expectedToken))) {
+    return { allowed: true, queryToken: fromQuery ? token : "", authActive: false, suppliedToken: token };
+  }
+  if (passphrase) {
+    const signingSecret = String(env.SESSION_SIGNING_SECRET || passphrase);
+    const cookieToken = extractCookieValue(request.headers.get("Cookie"), COOKIE_NAME);
+    if (await verifySessionToken(cookieToken, signingSecret)) {
+      return { allowed: true, queryToken: "", authActive: true, suppliedToken: token };
+    }
+  }
+  const openAccess = !expectedToken && !passphrase;
+  return { allowed: openAccess, queryToken: "", authActive: false, suppliedToken: token };
+}
+
+async function handleTvSyncRequest(context, url) {
+  const { request, env, next } = context;
   if (request.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
@@ -400,22 +449,13 @@ async function handleTvSyncRequest(request, url, env, next) {
       },
     });
   }
-  const expectedToken = String(env?.TV_SYNC_TOKEN || "");
-  const passphrase = String(env?.ACCESS_PASSPHRASE || "");
-  const { token, fromQuery } = extractTvSyncToken(request, url);
-
-  if (expectedToken && (await verifyPassphraseConstantTime(token, expectedToken))) {
-    return withTvCorsHeaders(await next(), url, fromQuery ? token : "", false);
+  const auth = await resolveTvSyncAuthMode(request, url, env);
+  if (auth.allowed) {
+    return withTvCorsHeaders(await next(), url, auth.queryToken, auth.authActive);
   }
-  if (passphrase) {
-    const signingSecret = String(env.SESSION_SIGNING_SECRET || passphrase);
-    const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
-    if (await verifySessionToken(cookieToken, signingSecret)) {
-      return withTvCorsHeaders(await next(), url, "", true);
-    }
-  }
-  if (!expectedToken && !passphrase) {
-    return withTvCorsHeaders(await next(), url, "", false);
+  if (isHoneypotEnabled(env) && auth.suppliedToken && recordTvSyncFailure(request, context)) {
+    logHoneypotHit("bot", request, url);
+    return buildRickrollYouTubeRedirect(env, 302);
   }
   return new Response(JSON.stringify({ error: "Unauthorized TV sync token" }), {
     status: 401,
@@ -457,7 +497,7 @@ async function isAuthorizedErrorLogRequest(request, url, env) {
   }
   const passphrase = String(env?.ACCESS_PASSPHRASE || "");
   if (!passphrase) { return true; }
-  const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
+  const cookieToken = extractCookieValue(request.headers.get("Cookie"), COOKIE_NAME);
   return verifySessionToken(cookieToken, String(env.SESSION_SIGNING_SECRET || passphrase));
 }
 
@@ -491,6 +531,26 @@ async function handleErrorLogRequest(context, url) {
   return new Response(null, { status: 204, headers: corsHeaders });
 }
 
+async function handleProtectedAppRequest(context, url, isHttps) {
+  const { request, env, next } = context;
+  const signingSecret = String(env.SESSION_SIGNING_SECRET || env.ACCESS_PASSPHRASE);
+  const cookieToken = extractCookieValue(request.headers.get("Cookie"), COOKIE_NAME);
+  if (await verifySessionToken(cookieToken, signingSecret)) {
+    const resp = await next();
+    if (request.method === "GET" && SESSION_RENEW_PATHS.has(url.pathname)) {
+      const renewalToken = cookieToken.startsWith("0.") ? cookieToken : await signSessionToken(signingSecret);
+      return withRenewedSessionCookie(resp, renewalToken, isHttps);
+    }
+    return resp;
+  }
+  const trapVia = isHoneypotEnabled(env) ? detectUnauthRequestTrap(request, url) : "";
+  if (trapVia) {
+    logHoneypotHit(trapVia, request, url);
+    return buildTrapRedirectResponse(trapVia, isHttps, 302);
+  }
+  return new Response(null, { status: 302, headers: { Location: "/_auth/login", "Cache-Control": "no-store" } });
+}
+
 /**
  * Cloudflare Pages Middleware entrypoint.
  *
@@ -500,42 +560,18 @@ async function handleErrorLogRequest(context, url) {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
-  if (url.pathname === "/_logs/error") {
-    return handleErrorLogRequest(context, url);
-  }
-  if (isTvSyncPath(url.pathname)) {
-    return handleTvSyncRequest(request, url, env, next);
-  }
+  if (url.pathname === "/_logs/error") { return handleErrorLogRequest(context, url); }
+  if (isTvSyncPath(url.pathname)) { return handleTvSyncRequest(context, url); }
 
   const passphrase = env?.ACCESS_PASSPHRASE;
   const isHttps = url.protocol === "https:";
-  if (url.pathname === "/_auth/logout") {
-    return handleLogoutRequest(request, isHttps, Boolean(passphrase));
+  if (url.pathname === "/_auth/logout") { return handleLogoutRequest(request, isHttps, Boolean(passphrase)); }
+  if (!passphrase) { return next(); }
+  if (isHoneypotEnabled(env)) {
+    const decoyResp = await handleDecoyEndpoint(request, url, env, isHttps);
+    if (decoyResp) { return decoyResp; }
   }
-  if (!passphrase) {
-    return next();
-  }
-  if (url.pathname === "/_auth/login") {
-    return handleLoginRequest(request, env, isHttps);
-  }
-  if (isPublicPath(url.pathname)) {
-    return next();
-  }
-
-  const signingSecret = String(env.SESSION_SIGNING_SECRET || passphrase);
-  const cookieToken = extractCookie(request.headers.get("Cookie"), COOKIE_NAME);
-  if (await verifySessionToken(cookieToken, signingSecret)) {
-    const resp = await next();
-    if (request.method === "GET" && SESSION_RENEW_PATHS.has(url.pathname)) {
-      const renewalToken = cookieToken.startsWith("0.")
-        ? cookieToken
-        : await signSessionToken(signingSecret);
-      return withRenewedSessionCookie(resp, renewalToken, isHttps);
-    }
-    return resp;
-  }
-  return new Response(null, {
-    status: 302,
-    headers: { Location: "/_auth/login", "Cache-Control": "no-store" },
-  });
+  if (url.pathname === "/_auth/login") { return handleLoginRequest(context, isHttps); }
+  if (isPublicPath(url.pathname)) { return next(); }
+  return handleProtectedAppRequest(context, url, isHttps);
 }

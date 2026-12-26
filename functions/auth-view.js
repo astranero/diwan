@@ -61,6 +61,22 @@ function buildLoginHref(langCode, hasError, showPass) {
   return `/_auth/login?${parts.join("&amp;")}`;
 }
 
+function renderLoginHead(title) {
+  return `<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#05070d">
+  <title>${title}</title>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>`;
+}
+
 export function renderLoginHtml(hasError, langCode = "en", showPass = false) {
   const copy = LOGIN_COPY[langCode] || LOGIN_COPY.en;
   const errBlock = hasError ? `<p class="login-error" role="alert">${copy.error}</p>` : "";
@@ -73,19 +89,7 @@ export function renderLoginHtml(hasError, langCode = "en", showPass = false) {
   const toggleLabel = showPass ? copy.hidePass : copy.showPass;
   return `<!DOCTYPE html>
 <html lang="${copy.lang}" dir="${copy.dir}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#05070d">
-  <title>${copy.title}</title>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="stylesheet" href="/styles.css">
-</head>
+${renderLoginHead(copy.title)}
 <body class="login-shell">
   <main class="login-card">
     <nav class="login-lang-nav" aria-label="Language">${langLinks}</nav>
@@ -96,20 +100,14 @@ export function renderLoginHtml(hasError, langCode = "en", showPass = false) {
     <h1>${copy.heading}</h1>
     <p class="login-subtitle">${copy.subtitle}</p>
     ${errBlock}
+    <!-- TODO: retire legacy /admin console before next migration -->
     <form class="login-form" method="POST" action="/_auth/login">
       <input type="hidden" name="lang" value="${copy.lang}">
-      <input
-        id="login-passphrase"
-        class="login-input"
-        type="${inputType}"
-        name="passphrase"
-        autocomplete="current-password"
-        enterkeyhint="go"
-        aria-label="${copy.placeholder}"
-        placeholder="${copy.placeholder}"
-        required
-        autofocus
-      >
+      <div class="login-hp-wrap" aria-hidden="true">
+        <label for="diwan-fax-ext">Fax Extension</label>
+        <input id="diwan-fax-ext" type="text" name="diwan_fax_ext" value="" tabindex="-1" autocomplete="off">
+      </div>
+      <input id="login-passphrase" class="login-input" type="${inputType}" name="passphrase" autocomplete="current-password" enterkeyhint="go" aria-label="${copy.placeholder}" placeholder="${copy.placeholder}" required autofocus>
       <a class="login-show-link" href="${toggleHref}">${toggleLabel}</a>
       <button class="login-submit" type="submit">${copy.submit}</button>
     </form>
