@@ -1,10 +1,11 @@
 <div align="center">
   <img src="web/icons/icon.svg" width="84" height="84" alt="Diwan — Live TV" />
   <h1>Diwan · دیوان · Dîwan</h1>
-  <p><strong>Zero-billing, private family Live TV for Kurdish, Arabic &amp; World channels</strong></p>
+  <p><strong>Zero-billing, private family Live TV for Kurdish, Arabic, Nordic, EU, USA &amp; British channels</strong></p>
   <p>
     <code>$0/month</code> ·
-    <code>92 Live Verified Channels</code> ·
+    <code>189 Live Verified Channels</code> ·
+    <code>Per-Device Main Pack Switcher</code> ·
     <code>Sorani RTL · Kurmanji LTR · English</code> ·
     <code>Smart TV · Mobile · Web</code>
   </p>
@@ -23,7 +24,8 @@
 
 | Capability | What's Built In |
 | :--- | :--- |
-| **Zero-Dead-Entry Lineup** | **37 live Kurdish channels** + **55 live Starter Pack channels** (Arabic news, Iraqi & official MBC enabled by default; Turkish, World & Kurdistan Regional opt-in). Daily GitHub Actions 3-hop HLS probing with automatic retries and a minimum-channel safety floor. |
+| **Zero-Dead-Entry Lineup** | **37 live Kurdish channels** (including restored **NRT HD**) + **152 live Starter Pack channels** (**Arabic & MBC** 54ch enabled by default; opt-in **Nordic** 16ch, **European / EU** 22ch, **USA** 21ch, **British / UK** 16ch, **Turkish** 7ch, **World** 13ch, and **Kurdistan Regional** 3ch). Daily GitHub Actions 3-hop HLS probing with automatic retries and a minimum-channel safety floor. |
+| **Per-Device "Main" Pack Switcher** | Each TV, phone, or browser independently chooses which pack is **Main (`#01..#N`)** — default **Kurdish** for parents' TVs, or 1-click switch to **Arabic**, **Nordic**, **EU**, **USA**, **British**, **Turkish**, or **World** inside **Settings (`⚙`)** or **`+ Add Channels → Starter Packs`**. Automatically enables the pack and adapts channel numbering, Cinema Hero tiles, Browse Wall order, Discovery chips, and 2×2 Multi-View defaults. |
 | **Dual-Script Kurdish & English UI** | Instant switching between **Sorani (`ckb`, RTL)**, **Kurmanji (`kmr`, LTR)**, and **English (`en`, LTR)** with self-hosted Kurdish WOFF2 fonts and Sorani/Kurmanji/Arabic fuzzy search normalization. |
 | **Cinema Stage & 2×2 Multi-View** | Fullscreen Broadcast HUD, **Watch** / **Browse Wall** / **2×2 Multi-View** (Most-Viewed **Top 4** smart default + 1-click **Shuffle 4** + **Swap channel**), **Pin Favorites Top**, 16-channel bilingual EPG timeline, Sleep Timer, and AirPlay/Chromecast/Media Session support. |
 | **Set-and-Forget TV Resilience** | Self-hosted SHA-384 `hls.min.js` (zero CDN SPOF), 6-hour silent background catalog/EPG refresh, offline cache fallback, Wi-Fi drop exponential-backoff auto-reconnect, automatic failover to live-verified 24/7 YouTube backups, and TV screensaver prevention. |
@@ -58,19 +60,34 @@ To test the family login gate locally, pass `--passphrase <your-passphrase>` (or
 
 ### 2. Deploy Free on Cloudflare Pages (`$0`, No Credit Card)
 
-1. Push this repository to a **private** GitHub repository.
-2. In Cloudflare Pages, connect the repository with:
-   - **Build command:** *(leave blank)*
+Deploy your own always-on HTTPS instance (`https://<your-name>.pages.dev`) with automatic deploys on every push to `main`:
+
+1. **Create a Private GitHub Repository:** Fork or push this project to your own GitHub account and keep the repository **Private** (*GitHub → Settings → Danger Zone → Change visibility → Private*).
+2. **Open Cloudflare Pages (Avoid the Workers Trap):**
+   - Sign in to [dash.cloudflare.com](https://dash.cloudflare.com/) (free tier — no credit card required).
+   - Go to **Compute (Workers) → Workers & Pages** → click **Create**.
+   - **Important:** Cloudflare's dashboard defaults to Workers templates. Scroll down on *"Make something new"* and click **"Need to use the legacy Pages workflow? → Continue to Pages"**.
+   - Click **Import an existing Git repository**, authorize GitHub, and select your repository.
+3. **Set the Build Configuration:**
+   - **Project name:** any name you like (becomes `https://<project-name>.pages.dev`)
+   - **Production branch:** `main`
+   - **Framework preset:** `None`
+   - **Build command:** *(leave completely blank)*
    - **Build output directory:** `web`
-3. Configure environment variables under **Settings → Environment variables (Production)**, then redeploy once:
+   - Click **Save and Deploy** (finishes in ~20 seconds).
+4. **Configure Environment Variables (Optional but Recommended for Private Family Login):**
+   - Open your Cloudflare Pages project → **Settings → Environment variables → Production** → add any variables you want (enable **Encrypt** for secrets):
 
 | Variable | Required? | Purpose |
 | :--- | :---: | :--- |
-| `ACCESS_PASSPHRASE` | Optional | Enables the trilingual family login page (`/_auth/login`) with persistent TV sessions. |
-| `SESSION_SIGNING_SECRET` | Optional | Dedicated 64-hex HMAC signing key (lets you change the passphrase without logging TVs out, or rotate to sign out all devices). |
-| `TV_SYNC_TOKEN` | Optional | Unlocks `/msx/*`, `/data/*`, and `/_logs/error` with CORS `*` for Media Station X and Tizen `.wgt` auto-sync. |
-| `ERROR_WEBHOOK_URL` | Optional | `$0` push alert on fatal TV errors or **Report Broken** clicks (`https://ntfy.sh/<topic>`, Discord webhook, or Telegram Bot API). |
+| `ACCESS_PASSPHRASE` | Optional | Enables the trilingual family login page (`/_auth/login`) with sliding 400-day persistent TV sessions. |
+| `SESSION_SIGNING_SECRET` | Optional | Dedicated 64-hex HMAC signing key (generate with `openssl rand -hex 32`). Lets you change the passphrase without logging TVs out, or rotate it to sign out every device. |
+| `TV_SYNC_TOKEN` | Optional | Random token (generate with `openssl rand -hex 16`) that unlocks `/msx/*`, `/data/*`, and `/_logs/error` with CORS `*` for Media Station X and Tizen `.wgt` auto-sync. |
+| `ERROR_WEBHOOK_URL` | Optional | `$0` push alert on fatal TV errors or **Report Broken** clicks (`https://ntfy.sh/<secret-topic>`, Discord webhook, or Telegram Bot API). |
 | `ERROR_WEBHOOK_CHAT_ID` | Telegram only | Target Telegram chat ID when `ERROR_WEBHOOK_URL` points to `https://api.telegram.org/bot.../sendMessage`. |
+
+5. **Retry Deployment Once:** After adding or editing environment variables, open **Deployments** → click **`⋯`** on the latest deployment → **Retry deployment** so Cloudflare Pages activates the new variables on `functions/_middleware.js`.
+6. **Automatic Daily Stream Refreshes:** GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 10-tab MSX portal daily at `04:00 UTC`; Cloudflare Pages redeploys every commit to `main` automatically.
 
 ---
 
@@ -90,7 +107,7 @@ To test the family login gate locally, pass `--passphrase <your-passphrase>` (or
 
 ## Updating Streams, EPG & TV Packages
 
-GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 6-tab Media Station X portal daily at `04:00 UTC` (with a safety floor `--min-core 20 --min-arabic 15` so transient network blips can never wipe the channel list).
+GitHub Actions automatically probes all channels, refreshes the 48-hour bilingual XMLTV EPG, and rebuilds the 10-tab Media Station X portal daily at `04:00 UTC` (with a safety floor `--min-core 20 --min-arabic 15` so transient network blips can never wipe the channel list).
 
 To run the pipeline manually:
 
@@ -111,7 +128,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_msx.py --out-dir web/msx
 1. Install the free **Media Station X** app from the Samsung TV App Store.
 2. Go to **Settings → Start Parameter → Setup** and enter:
    `https://<your-site>.pages.dev/msx/start.json?token=<TV_SYNC_TOKEN>` *(omit `?token=...` if auth is off)*.
-3. Opens straight to 6 remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Turkish**, **World & Kids**, and **Regional & Extras**.
+3. Opens straight to 10 remote-friendly tabs: **Top & Family**, **Kurdish**, **Arabic & MBC**, **Nordic**, **Europe / EU**, **USA**, **British / UK**, **Turkish**, **World & Kids**, and **Regional & Extras**.
 
 ### Option B — Standalone Samsung Tizen 5.0+ `.wgt` (Hardware `webapis.avplay`)
 Build & verify in `/tmp` (never inside Google Drive), optionally baking in auto-sync to your Cloudflare Pages URL:
