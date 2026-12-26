@@ -7,7 +7,7 @@ A **$0/month, zero-credit-card, strictly personal/household** Live TV platform d
 - **Parents' Samsung Smart TV Suite:** Multi-tab **Media Station X** (`web/msx/*.json`) zero-sideload Store portal, standalone **Samsung Tizen 5.0+ `.wgt`** app (`tizen/` + `webapis.avplay` + Docker Wi-Fi DUID installer), and non-destructive **USB Parents' Kit** builder (`scripts/prepare_usb_kit.py`).
 - **Track B — Home-Server Docker Stack (`docker-compose.yml`):** Local `Dispatcharr 0.35.1` + `Jellyfin` remux-only Live TV + DVR stack reachable anywhere over free Tailscale Personal HTTPS.
 
-> **Strictly Personal Viewing:** Keep your GitHub repository **private**. Never publish this project on public GitHub Pages, and never commit `ACCESS_PASSPHRASE`, `TV_SYNC_TOKEN`, or Samsung `.p12` certificates.
+> **Non-Commercial & Personal Use Disclaimer:** Diwan is strictly a **free, ad-free, non-commercial personal & family viewer**. It does **not** host, store, transcode, or restream any video content — every channel connects directly to the broadcaster's own publicly available official HLS or YouTube Live feed. All trademarks, logos, and broadcast copyrights remain the sole property of their respective broadcasters. Keep your GitHub repository **private**, do not monetize or distribute publicly, and never commit `ACCESS_PASSPHRASE`, `SESSION_SIGNING_SECRET`, `TV_SYNC_TOKEN`, or Samsung `.p12` certificates.
 
 ---
 

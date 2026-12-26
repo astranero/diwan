@@ -416,6 +416,7 @@ const USER_PREFS_DOM_ID_MAP = {
   settingsFiltersTitle: "settings-filters-title", settingsExportsTitle: "settings-exports-title",
   settingsShortcutsTitle: "settings-shortcuts-title", settingsAuthSection: "settings-auth-section",
   settingsSessionTitle: "settings-session-title", settingsSessionNote: "settings-session-note",
+  settingsDisclaimerTitle: "settings-disclaimer-title", settingsDisclaimerText: "settings-disclaimer-text",
   signOutBtn: "sign-out-btn", autoPlayTvBtn: "autoplay-tv-btn", pinFavoritesBtn: "pin-favorites-btn",
   settingsDiagTitle: "settings-diag-title", settingsDiagCount: "settings-diag-count",
   diagCopyBtn: "diag-copy-btn", diagDownloadBtn: "diag-download-btn",

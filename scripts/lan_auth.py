@@ -143,6 +143,7 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "hide_pass": "Hide password",
         "error": "Incorrect passphrase. Please try again.",
         "persist": "Stays signed in on this TV across stops &amp; restarts until browser memory is cleared.",
+        "disclaimer": "Non-commercial private household viewer · No video is hosted or restreamed; all channels link directly to broadcasters' official public streams.",
     },
     "ckb": {
         "lang": "ckb",
@@ -157,6 +158,7 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "hide_pass": "شاردنەوەی وشەی نهێنی",
         "error": "وشەی نهێنی هەڵەیە. تکایە دووبارە هەوڵ بدەوە.",
         "persist": "ئەم تیڤی و ئامێرە دوای کوژاندنەوە و داگیرساندنەوەش هەر لە ژوورەوە دەمێنێتەوە تا بیرگەی وێبگەڕ بسڕیتەوە.",
+        "disclaimer": "تەنها بۆ بەکارهێنانی تایبەتی و نابازرگانیی خێزان · هیچ ڤیدیۆیەک هەڵناگیرێت و دووبارە پەخش ناکرێتەوە؛ هەموو کەناڵەکان ڕاستەوخۆ لە سەرچاوە فەرمییەکانی خۆیانەوە کاردەکەن.",
     },
     "kmr": {
         "lang": "kmr",
@@ -171,6 +173,7 @@ LOGIN_COPY: dict[str, dict[str, str]] = {
         "hide_pass": "Şîfreyê veşêre",
         "error": "Şîfre çewt e. Ji kerema xwe dîsa biceribîne.",
         "persist": "Piştî têketinê, TV di rawestandin û ji nû ve vekirinê de jî têketî dimîne heta ku çerez bên paqijkirin.",
+        "disclaimer": "Tenê ji bo bikaranîna taybet û ne-bazirganî ya malbatê · Tu vîdyo nayê mêvandarkirin an ji nû ve weşandin; hemû qenal rasterast ji weşanên fermî tên lîstin.",
     },
 }
 LOGIN_LANG_TABS = (("en", "English"), ("ckb", "سۆرانی"), ("kmr", "Kurmancî"))
@@ -254,6 +257,7 @@ def render_login_html(has_error: bool, lang_code: str = "en", show_pass: bool = 
       <button class="login-submit" type="submit">{copy['submit']}</button>
     </form>
     <p class="login-persist-note">{copy['persist']}</p>
+    <p class="login-disclaimer">{copy['disclaimer']}</p>
   </main>
 </body>
 </html>"""

@@ -3905,6 +3905,16 @@ body.tv-mode .settings-note {
   text-decoration: underline;
 }
 
+.login-disclaimer {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 /* ---------- Fullscreen Mode (body.tv-fullscreen) ---------- */
 body.tv-fullscreen .topbar,
 body.tv-fullscreen .channel-panel,
