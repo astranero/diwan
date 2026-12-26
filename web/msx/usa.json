@@ -1,0 +1,159 @@
+{
+  "type": "pages",
+  "headline": "USA News, Docs, Movies & Sports",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "ABC News Live · ئەی بی سی نیوز لایڤ",
+      "playerLabel": "ABC News Live",
+      "label": "NEWS · MULTI",
+      "action": "video:https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png"
+    },
+    {
+      "title": "CBS News 24/7 · سی بی ئێس نیوز ٢٤/٧",
+      "playerLabel": "CBS News 24/7",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png"
+    },
+    {
+      "title": "NBC News NOW · ئێن بی سی نیوز ناو",
+      "playerLabel": "NBC News NOW",
+      "label": "NEWS · MULTI",
+      "action": "video:https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8",
+      "image": "https://i.imgur.com/JZt2qh5.png"
+    },
+    {
+      "title": "CNN International · سی ئێن ئێن نێودەوڵەتی",
+      "playerLabel": "CNN International",
+      "label": "NEWS · MULTI",
+      "action": "video:https://d2sybdl23b9psq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bocx3i7bjz0dg/CNNFAST_GB.m3u8",
+      "image": "https://i.imgur.com/dfxefQw.png"
+    },
+    {
+      "title": "CNN Originals · سی ئێن ئێن ئۆریجیناڵز",
+      "playerLabel": "CNN Originals",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8",
+      "image": "https://provider-static.plex.tv/epg/cms/production/f351d697-1e1f-4e7d-86c7-5995698e593f/CNN_Originals_ChannelLogo_Dark_1500x1000_2025_-_Grace_Hartwig.png"
+    },
+    {
+      "title": "Bloomberg TV · بلوومبێرگ تیڤی",
+      "playerLabel": "Bloomberg TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://bloomberg.com/media-manifest/streams/us-event.m3u8",
+      "image": "https://i.imgur.com/OuogLHx.png"
+    },
+    {
+      "title": "Bloomberg Originals · بلوومبێرگ ئۆریجیناڵز",
+      "playerLabel": "Bloomberg Originals",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8",
+      "image": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png"
+    },
+    {
+      "title": "Reuters TV · ڕۆیتەرز تیڤی",
+      "playerLabel": "Reuters TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
+      "image": "https://i.imgur.com/6eQ2nCJ.png"
+    },
+    {
+      "title": "Scripps News · سکریپس نیوز",
+      "playerLabel": "Scripps News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8",
+      "image": "https://i.imgur.com/UfN6aAi.png"
+    },
+    {
+      "title": "Yahoo! Finance · یاهوو فاینانس",
+      "playerLabel": "Yahoo! Finance",
+      "label": "NEWS · MULTI",
+      "action": "video:https://yahoo-plex.amagi.tv/playlist.m3u8",
+      "image": "https://i.imgur.com/43oHsHL.png"
+    },
+    {
+      "title": "Cheddar News · چێدەر نیوز",
+      "playerLabel": "Cheddar News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://wurlcheddar.global.transmit.live/hls/689ceac9301c34d3919676f3/v1/Cheddar/samsung_us/latest/main/hls/playlist.m3u8",
+      "image": "https://i.imgur.com/tuP9GW8.png"
+    },
+    {
+      "title": "LiveNOW from FOX · لایڤ ناو لە فۆکسەوە",
+      "playerLabel": "LiveNOW from FOX",
+      "label": "NEWS · MULTI",
+      "action": "video:https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8",
+      "image": "https://i.imgur.com/1JnyzHv.png"
+    },
+    {
+      "title": "AccuWeather NOW · ئەکیووێزەر ناو",
+      "playerLabel": "AccuWeather NOW",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+      "image": "https://i.imgur.com/M8wbVYK.png"
+    },
+    {
+      "title": "PBS Kids · پی بی ئێس منداڵان",
+      "playerLabel": "PBS Kids",
+      "label": "KIDS · MULTI",
+      "action": "video:https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e3/PBS_Kids_logo_%282022%29.svg"
+    },
+    {
+      "title": "Court TV · کۆرت تیڤی",
+      "playerLabel": "Court TV",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8",
+      "image": "https://i.imgur.com/jOKA735.png"
+    },
+    {
+      "title": "Classic Arts Showcase · کلاسیک ئارتس",
+      "playerLabel": "Classic Arts Showcase",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8",
+      "image": "https://i.imgur.com/M6FFkc3.png"
+    },
+    {
+      "title": "Comet (Sci-Fi) · کۆمێت (سای-فای)",
+      "playerLabel": "Comet (Sci-Fi)",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://fast-channels.sinclairstoryline.com/COMET/index.m3u8",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc6hGmj4N40DjDiiDJZpq30HWu-4NrgcQok8XOS6g_o1YI798ogZyxIxM9k4NvdUFU_98&usqp=CAU"
+    },
+    {
+      "title": "Charge! (Action) · چارج! (ئەکشن)",
+      "playerLabel": "Charge! (Action)",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8",
+      "image": "https://i.imgur.com/1rxmu2u.png"
+    },
+    {
+      "title": "FailArmy · فەیل ئارمی",
+      "playerLabel": "FailArmy",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://bd93cfed.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZhaWxBcm15X0hMUw/playlist.m3u8",
+      "image": "https://i.imgur.com/VIpQJxL.png"
+    },
+    {
+      "title": "The Bob Ross Channel · کەناڵی بۆب ڕۆس",
+      "playerLabel": "The Bob Ross Channel",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://wurlcineverse.global.transmit.live/hls/678863ef58870f59fceabf94/v1/cinedigm_entertainment_corp_thebobrosschannel_1/vizio_us/latest/main/hls/playlist.m3u8"
+    },
+    {
+      "title": "beIN SPORTS XTRA · بی ئین سپۆرتس ئێکسترا",
+      "playerLabel": "beIN SPORTS XTRA",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+      "image": "https://i.ibb.co/HT49GPmB/XTRA-2.png"
+    }
+  ]
+}

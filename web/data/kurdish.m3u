@@ -53,8 +53,6 @@ https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8
 https://komhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="KurdChannel.iq" tvg-name="Kurd Channel | کورد کاناڵ" tvg-logo="https://i.imgur.com/xPwzad9.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Kurd Channel | کورد کاناڵ
 https://kurdchhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="EmanTv.iq" tvg-name="Eman TV | ئیمان تیڤی" tvg-logo="https://i.imgur.com/QmgaPSi.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Religious",Eman TV | ئیمان تیڤی
-https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 tvg-id="AlIraqiaKurdish.iq" tvg-name="Al Iraqia Kurdish | العراقیة کوردی" tvg-logo="https://gateway.esite-lab.com/file-storage/api/v1/public/uploads/2025/3/8/7a8a2548d8e5850e87066d2e573796189.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - General",Al Iraqia Kurdish | العراقیة کوردی
 https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8
 #EXTINF:-1 tvg-id="AfarinTV.iq" tvg-name="Afarin TV | ئافەرین تیڤی" tvg-logo="https://i.imgur.com/6MnXD7g.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Kids",Afarin TV | ئافەرین تیڤی
@@ -73,3 +71,5 @@ https://4kuhls.persiana.live/hls/stream.m3u8
 https://stream.ilketv.com.tr/hls/ilkecanli.m3u8
 #EXTINF:-1 tvg-id="SercemTV.tr" tvg-name="Sercem TV | سەرچەم تیڤی" tvg-logo="https://sercemtv.com.tr/sercemlogo.jpg" tvg-language="multi" tvg-country="TR" group-title="Kurdish - Culture",Sercem TV | سەرچەم تیڤی
 https://canli.sercemtv.com.tr/hls/0/stream.m3u8
+#EXTINF:-1 tvg-id="NRTTV.iq" tvg-name="NRT | ئێن ئاڕ تی" tvg-logo="https://i.imgur.com/uGKGtbW.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",NRT | ئێن ئاڕ تی
+https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8

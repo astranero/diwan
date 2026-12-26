@@ -50,6 +50,10 @@ MENU_TABS = (
     ("top.json", "favorite", "Top & Family · سەرەکی"),
     ("kurdish.json", "live-tv", "Kurdish · کوردی"),
     ("arabic.json", "public", "Arabic & MBC · عەرەبی"),
+    ("nordic.json", "ac-unit", "Nordic · نۆردیک"),
+    ("eu.json", "public", "Europe / EU · ئەورووپا"),
+    ("usa.json", "tv", "USA · ئەمریکا"),
+    ("british.json", "live-tv", "British / UK · بەریتانیا"),
     ("turkish.json", "tv", "Turkish · تورکی"),
     ("world.json", "language", "World & Kids · جیهانی"),
     ("extras.json", "star", "Regional & Extras · ناوچەیی"),
@@ -134,18 +138,30 @@ def build_msx_documents(
         "top.json": _build_content_page("Diwan · Top & Family · سەرەکی", top_family),
         "kurdish.json": _build_content_page("Diwan · Kurdish · دیوان", kurdish_channels),
         "arabic.json": _build_content_page("Arabic News, Iraqi & Official MBC", arabic_channels),
+        "nordic.json": _build_content_page("Nordic FTA (FI / DK / SE / IS / NO)", packs.get("nordic_fta", [])),
+        "eu.json": _build_content_page("European / EU Public & News", packs.get("eu_fta", [])),
+        "usa.json": _build_content_page("USA News, Docs, Movies & Sports", packs.get("usa_fta", [])),
+        "british.json": _build_content_page("British / UK (BBC, News & Sports)", packs.get("uk_british_fta", [])),
         "turkish.json": _build_content_page("Turkish FTA", packs.get("turkish_fta", [])),
         "world.json": _build_content_page("World News, Kids & Docs", packs.get("world_news_kids_docs", [])),
         "extras.json": _build_content_page("Kurdistan Regional & Extras", regional_and_extras),
     }
 
+    active_pages = {
+        fname: doc
+        for fname, doc in pages.items()
+        if fname in ("top.json", "kurdish.json", "arabic.json", "turkish.json", "world.json", "extras.json")
+        or len(doc["items"]) > 0
+    }
+
     menu_entries = [
         {
             "icon": icon,
-            "label": f"{label} ({len(pages[fname]['items'])})",
+            "label": f"{label} ({len(active_pages[fname]['items'])})",
             "data": f"{prefix}/{fname}",
         }
         for fname, icon, label in MENU_TABS
+        if fname in active_pages
     ]
 
     return {
@@ -159,7 +175,7 @@ def build_msx_documents(
             "headline": "Diwan · دیوان",
             "menu": menu_entries,
         },
-        **pages,
+        **active_pages,
     }
 
 

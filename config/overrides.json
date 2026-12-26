@@ -136,7 +136,7 @@
         "channel_id": "UCl2vffa9EyOQg_9jBXklIQw",
         "alt_channel_id": "UCRSQJ8A6GEFqk_QEk9dOWTA",
         "mode": "backup",
-        "live_24x7": false,
+        "live_24x7": true,
         "embeddable": true
       },
       "dispatcharr_profile": "Streamlink",
@@ -679,18 +679,19 @@
       "dialect": "ckb",
       "category": "news",
       "country": "IQ",
-      "primary_hls": null,
+      "logo": "https://i.imgur.com/uGKGtbW.png",
+      "primary_hls": "https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8",
       "backup_hls": [],
       "youtube": {
         "handle": "@NRTHDchannel",
         "channel_id": "UCQFfYvOF9OXBKGWGp1SK4AA",
-        "mode": "primary",
+        "mode": "backup",
         "live_24x7": false,
         "embeddable": true
       },
-      "dispatcharr_profile": "YouTube Live",
+      "dispatcharr_profile": "Streamlink",
       "allowlist": true,
-      "notes": "Paused on-air renewal slate; auto-omitted until live broadcast resumes"
+      "notes": "Restored 1080p HD Akamai ABR stream with Kurdish AAC audio"
     },
     {
       "id": "NRT2.iq",

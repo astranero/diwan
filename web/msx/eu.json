@@ -1,0 +1,167 @@
+{
+  "type": "pages",
+  "headline": "European / EU Public & News",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "tagesschau24 (DE) · تاگێسشاو ٢٤ (ئەڵمانیا)",
+      "playerLabel": "tagesschau24 (DE)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tagesschau24-2012.svg/500px-Tagesschau24-2012.svg.png"
+    },
+    {
+      "title": "WDR Fernsehen (DE) · دەبلیو دی ئاڕ (ئەڵمانیا)",
+      "playerLabel": "WDR Fernsehen (DE)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://wdr-live.ard-mcdn.de/wdr/live/hls/de/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/WDR_Fernsehen_Logo_2018.svg/960px-WDR_Fernsehen_Logo_2018.svg.png"
+    },
+    {
+      "title": "ZDF (DE) · زێت دی ئێف (ئەڵمانیا)",
+      "playerLabel": "ZDF (DE)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/zdf/live.livx/playlist.m3u8",
+      "image": "https://i.imgur.com/rtLb6m9.png"
+    },
+    {
+      "title": "BFM TV (FR) · بی ئێف ئێم تیڤی (فەرەنسا)",
+      "playerLabel": "BFM TV (FR)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8",
+      "image": "https://i.imgur.com/YJCcczD.png"
+    },
+    {
+      "title": "BFM Business (FR) · بی ئێف ئێم بزنس (فەرەنسا)",
+      "playerLabel": "BFM Business (FR)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live-cdn-stream-euw1.bfmb.bct.nextradiotv.com/master.m3u8",
+      "image": "https://i.imgur.com/psqIHn4.png"
+    },
+    {
+      "title": "France 3 · فڕانس ٣",
+      "playerLabel": "France 3",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3_nice/live.livx/playlist.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/France_3_Alsace_-_Logo_2018.svg"
+    },
+    {
+      "title": "France 4 · فڕانس ٤",
+      "playerLabel": "France 4",
+      "label": "KIDS · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_4/live.livx/playlist.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/France_4_2018.svg/960px-France_4_2018.svg.png"
+    },
+    {
+      "title": "TV5Monde Europe · تی ڤی ٥ مۆند ئەورووپا",
+      "playerLabel": "TV5Monde Europe",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://ert-ucdn.broadpeak-aas.com/bpk-tv/TV5/default/index.m3u8",
+      "image": "https://i.imgur.com/rPAbMSu.png"
+    },
+    {
+      "title": "TV5Monde Info · تی ڤی ٥ مۆند ئینفۆ",
+      "playerLabel": "TV5Monde Info",
+      "label": "NEWS · MULTI",
+      "action": "video:https://tvf-tvfm.otteravision.com/tvf/tvfm/tvfm_720.m3u8",
+      "image": "https://i.imgur.com/AJx5Fy2.png"
+    },
+    {
+      "title": "RTVE 24h (ES) · ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)",
+      "playerLabel": "RTVE 24h (ES)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+      "image": "https://i.imgur.com/ZKR2jKr.png"
+    },
+    {
+      "title": "TVE Internacional (ES) · تی ڤی ئی نێودەوڵەتی (ئیسپانیا)",
+      "playerLabel": "TVE Internacional (ES)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_dvr_1080.m3u8",
+      "image": "https://i.imgur.com/ow1HArj.png"
+    },
+    {
+      "title": "Rai 1 (IT) · ڕای ١ (ئیتاڵیا)",
+      "playerLabel": "Rai 1 (IT)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8",
+      "image": "https://i.imgur.com/CAx7yRm.png"
+    },
+    {
+      "title": "Rai News 24 (IT) · ڕای نیوز ٢٤ (ئیتاڵیا)",
+      "playerLabel": "Rai News 24 (IT)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8",
+      "image": "https://i.imgur.com/n2u57y3.png"
+    },
+    {
+      "title": "RTP 1 (PT) · ئاڕ تی پی ١ (پۆرتوگال)",
+      "playerLabel": "RTP 1 (PT)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png"
+    },
+    {
+      "title": "ORF III (AT) · ئۆ ئاڕ ئێف ٣ (نەمسا)",
+      "playerLabel": "ORF III (AT)",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/ORF_III_Logo_Monochrom.svg/960px-ORF_III_Logo_Monochrom.svg.png"
+    },
+    {
+      "title": "ORF Sport+ (AT) · ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)",
+      "playerLabel": "ORF Sport+ (AT)",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png"
+    },
+    {
+      "title": "ETV (Estonia) · ئی تی ڤی (ئێستۆنیا)",
+      "playerLabel": "ETV (Estonia)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://sb.err.ee/live/etv.m3u8",
+      "image": "https://i.imgur.com/5URjPgG.png"
+    },
+    {
+      "title": "ETV+ (Estonia) · ئی تی ڤی+ (ئێستۆنیا)",
+      "playerLabel": "ETV+ (Estonia)",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://sb.err.ee/live/etvpluss.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/ETV%2B_logo.png"
+    },
+    {
+      "title": "Euronews Deutsch · یورۆنیوز ئەڵمانی",
+      "playerLabel": "Euronews Deutsch",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8",
+      "image": "https://i.imgur.com/8t9mdg9.png"
+    },
+    {
+      "title": "Euronews Français · یورۆنیوز فەرەنسی",
+      "playerLabel": "Euronews Français",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8",
+      "image": "https://i.imgur.com/5A0Wnrv.png"
+    },
+    {
+      "title": "Euronews Español · یورۆنیوز ئیسپانی",
+      "playerLabel": "Euronews Español",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8",
+      "image": "https://a.jsrdn.com/hls/22886/euronews-spa/extras/1080_logo.png"
+    },
+    {
+      "title": "Euronews Italiano · یورۆنیوز ئیتاڵی",
+      "playerLabel": "Euronews Italiano",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8",
+      "image": "https://i.imgur.com/8t9mdg9.png"
+    }
+  ]
+}

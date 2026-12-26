@@ -108,6 +108,13 @@
       "image": "https://i.imgur.com/8qQouTW.jpg"
     },
     {
+      "title": "Al Iraqia News · العراقیة نیوز",
+      "playerLabel": "Al Iraqia News",
+      "label": "NEWS · MULTI",
+      "action": "video:https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+      "image": "https://i.imgur.com/feQTXeZ.jpg"
+    },
+    {
       "title": "Al Iraqia Sport · العراقیة وەرزشی",
       "playerLabel": "Al Iraqia Sport",
       "label": "SPORTS · MULTI",
@@ -211,6 +218,174 @@
       "label": "RELIGIOUS · MULTI",
       "action": "video:https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
       "image": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png"
+    },
+    {
+      "title": "BBC News Arabic · بی بی سی عەرەبی",
+      "playerLabel": "BBC News Arabic",
+      "label": "NEWS · MULTI",
+      "action": "video:https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+      "image": "https://i.imgur.com/ScyTG6P.png"
+    },
+    {
+      "title": "Al Arabiya Business · ئەلعەرەبییە بزنس",
+      "playerLabel": "Al Arabiya Business",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/eEV4r6J.jpg"
+    },
+    {
+      "title": "Al Arabiya Programs · بەرنامەکانی ئەلعەرەبییە",
+      "playerLabel": "Al Arabiya Programs",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/Hoc3cfO.png"
+    },
+    {
+      "title": "CNBC Arabiya · سی ئێن بی سی عەرەبییە",
+      "playerLabel": "CNBC Arabiya",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/CNBC_Arabia_2025.svg"
+    },
+    {
+      "title": "Al Ghad TV · ئەلغەد تیڤی",
+      "playerLabel": "Al Ghad TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
+      "image": "https://i.imgur.com/ga6NXb9.png"
+    },
+    {
+      "title": "Syria TV · سووریا تیڤی",
+      "playerLabel": "Syria TV",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+      "image": "https://i.imgur.com/FjuVuXF.jpeg"
+    },
+    {
+      "title": "Asharq Discovery · ئەلشەرق دیسکەڤەری",
+      "playerLabel": "Asharq Discovery",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+      "image": "https://i.imgur.com/Czxi7yk.png"
+    },
+    {
+      "title": "Asharq Documentary · ئەلشەرق دۆکیومێنتاری",
+      "playerLabel": "Asharq Documentary",
+      "label": "DOCUMENTARY · MULTI",
+      "action": "video:https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+      "image": "https://i.imgur.com/v6VsFEt.png"
+    },
+    {
+      "title": "Spacetoon Arabic · سپەیستوون عەرەبی",
+      "playerLabel": "Spacetoon Arabic",
+      "label": "KIDS · MULTI",
+      "action": "video:https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png"
+    },
+    {
+      "title": "MBC Masr 2 · ئێم بی سی میسر ٢",
+      "playerLabel": "MBC Masr 2",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8",
+      "image": "https://i.imgur.com/KHo7Gtn.png"
+    },
+    {
+      "title": "MBC 5 · ئێم بی سی ٥",
+      "playerLabel": "MBC 5",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
+      "image": "https://i.imgur.com/fRWaDyF.png"
+    },
+    {
+      "title": "MBC Masr Drama · ئێم بی سی میسر دراما",
+      "playerLabel": "MBC Masr Drama",
+      "label": "ENTERTAINMENT · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
+      "image": "https://media0070.elcinema.com/tvguide/1399_1.png"
+    },
+    {
+      "title": "MBC FM · ئێم بی سی ئێف ئێم",
+      "playerLabel": "MBC FM",
+      "label": "MUSIC · MULTI",
+      "action": "video:https://dbbv9umqcd7cs.cloudfront.net/out/v1/db15b75c3cc0400c91961468d6a232ac/index.m3u8",
+      "image": "https://i.imgur.com/lF8UxvR.png"
+    },
+    {
+      "title": "Shahid Aflam · ئەفلام (شاهد)",
+      "playerLabel": "Shahid Aflam",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
+      "image": "https://i.imgur.com/cTLj7Yt.png"
+    },
+    {
+      "title": "Movies Action (Shahid) · فیلمی ئەکشن (شاهد)",
+      "playerLabel": "Movies Action (Shahid)",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
+      "image": "https://i.imgur.com/NIVhISa.png"
+    },
+    {
+      "title": "Movies Thriller (Shahid) · فیلمی تریلەر (شاهد)",
+      "playerLabel": "Movies Thriller (Shahid)",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
+      "image": "https://i.imgur.com/JWihdcl.png"
+    },
+    {
+      "title": "Rotana Cinema · ڕۆتانا سینەما",
+      "playerLabel": "Rotana Cinema",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8",
+      "image": "https://i.imgur.com/pGgp38I.png"
+    },
+    {
+      "title": "Rotana Classic · ڕۆتانا کلاسیک",
+      "playerLabel": "Rotana Classic",
+      "label": "MOVIES · MULTI",
+      "action": "video:https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
+      "image": "https://i.imgur.com/pMMUvkt.png"
+    },
+    {
+      "title": "Bahrain Sports 1 · بەحرەین وەرزشی ١",
+      "playerLabel": "Bahrain Sports 1",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+      "image": "https://i.imgur.com/fBpLsbC.png"
+    },
+    {
+      "title": "Bahrain Sports 2 · بەحرەین وەرزشی ٢",
+      "playerLabel": "Bahrain Sports 2",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+      "image": "https://i.imgur.com/ZkuZmIo.png"
+    },
+    {
+      "title": "Jordan Sport · ئوردن وەرزشی",
+      "playerLabel": "Jordan Sport",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8",
+      "image": "https://i.imgur.com/2EmrZPQ.png"
+    },
+    {
+      "title": "Qatar TV · تەلەڤیزیۆنی قەتەر",
+      "playerLabel": "Qatar TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8",
+      "image": "https://i.imgur.com/N5RB4sp.png"
+    },
+    {
+      "title": "Oman TV · تەلەڤیزیۆنی عومان",
+      "playerLabel": "Oman TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8",
+      "image": "https://i.imgur.com/rBftT9x.png"
+    },
+    {
+      "title": "MTV Lebanon · ئێم تی ڤی لوبنان",
+      "playerLabel": "MTV Lebanon",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png"
     }
   ]
 }

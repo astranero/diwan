@@ -232,7 +232,14 @@
           "category": "news",
           "country": "QA",
           "primary_hls": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
-          "backup_hls": []
+          "backup_hls": [],
+          "youtube": {
+            "handle": "@AlarabyTv_News",
+            "channel_id": "UC65i3Fyq91uiUkIS0i5GLNQ",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true
+          }
         },
         {
           "id": "AlArabyTV2.qa",
@@ -644,6 +651,335 @@
           "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
           "primary_hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
           "backup_hls": []
+        },
+        {
+          "id": "BBCArabic.uk",
+          "name_ckb": "بی بی سی عەرەبی",
+          "name_kmr": "BBC News Arabic",
+          "name_en": "BBC News Arabic",
+          "aliases": ["BBC Arabic", "BBC عربي", "بي بي سي عربي", "بي بي سي"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://i.imgur.com/ScyTG6P.png",
+          "primary_hls": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+          "backup_hls": [
+            "https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8"
+          ],
+          "youtube": {
+            "handle": "@BBCNewsArabic",
+            "channel_id": "UCelk6aHijZq-GJBBB9YpReA",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true
+          }
+        },
+        {
+          "id": "AlArabiyaBusiness.ae",
+          "name_ckb": "ئەلعەرەبییە بزنس",
+          "name_kmr": "Al Arabiya Business",
+          "name_en": "Al Arabiya Business",
+          "aliases": ["Al Arabiya Aswaaq", "العربية بزنس", "الأسواق العربية"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "AE",
+          "logo": "https://i.imgur.com/eEV4r6J.jpg",
+          "primary_hls": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AlArabiyaPrograms.ae",
+          "name_ckb": "بەرنامەکانی ئەلعەرەبییە",
+          "name_kmr": "Al Arabiya Programs",
+          "name_en": "Al Arabiya Programs",
+          "aliases": ["العربية برامج", "برامج العربية"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "AE",
+          "logo": "https://i.imgur.com/Hoc3cfO.png",
+          "primary_hls": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "CNBCArabiya.ae",
+          "name_ckb": "سی ئێن بی سی عەرەبییە",
+          "name_kmr": "CNBC Arabiya",
+          "name_en": "CNBC Arabiya",
+          "aliases": ["CNBC Arabia", "سي إن بي سي عربية"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "AE",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/CNBC_Arabia_2025.svg",
+          "primary_hls": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AlGhadTV.eg",
+          "name_ckb": "ئەلغەد تیڤی",
+          "name_kmr": "Al Ghad TV",
+          "name_en": "Al Ghad TV",
+          "aliases": ["Al Ghad", "الغد", "قناة الغد"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "EG",
+          "logo": "https://i.imgur.com/ga6NXb9.png",
+          "primary_hls": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "SyriaTV.sy",
+          "name_ckb": "سووریا تیڤی",
+          "name_kmr": "Syria TV",
+          "name_en": "Syria TV",
+          "aliases": ["تلفزيون سوريا", "سوريا"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "SY",
+          "logo": "https://i.imgur.com/FjuVuXF.jpeg",
+          "primary_hls": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+          "backup_hls": [
+            "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
+          ]
+        },
+        {
+          "id": "AsharqDiscovery.sa",
+          "name_ckb": "ئەلشەرق دیسکەڤەری",
+          "name_kmr": "Asharq Discovery",
+          "name_en": "Asharq Discovery",
+          "aliases": ["الشرق ديسكفري", "Asharq"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "SA",
+          "logo": "https://i.imgur.com/Czxi7yk.png",
+          "primary_hls": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AsharqDocumentary.sa",
+          "name_ckb": "ئەلشەرق دۆکیومێنتاری",
+          "name_kmr": "Asharq Documentary",
+          "name_en": "Asharq Documentary",
+          "aliases": ["الشرق الوثائقية", "Asharq Doc"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "SA",
+          "logo": "https://i.imgur.com/v6VsFEt.png",
+          "primary_hls": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "SpacetoonArabic.ae",
+          "name_ckb": "سپەیستوون عەرەبی",
+          "name_kmr": "Spacetoon Arabic",
+          "name_en": "Spacetoon Arabic",
+          "aliases": ["Spacetoon", "سبيستون", "سبيس تون"],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "AE",
+          "logo": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png",
+          "primary_hls": "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCMasr2.eg",
+          "name_ckb": "ئێم بی سی میسر ٢",
+          "name_kmr": "MBC Masr 2",
+          "name_en": "MBC Masr 2",
+          "aliases": ["MBC Egypt 2", "إم بي سي مصر 2"],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "EG",
+          "logo": "https://i.imgur.com/KHo7Gtn.png",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBC5.ae",
+          "name_ckb": "ئێم بی سی ٥",
+          "name_kmr": "MBC 5",
+          "name_en": "MBC 5",
+          "aliases": ["MBC5", "إم بي سي 5"],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "AE",
+          "logo": "https://i.imgur.com/fRWaDyF.png",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCMasrDrama.sa",
+          "name_ckb": "ئێم بی سی میسر دراما",
+          "name_kmr": "MBC Masr Drama",
+          "name_en": "MBC Masr Drama",
+          "aliases": ["إم بي سي مصر دراما"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "SA",
+          "logo": "https://media0070.elcinema.com/tvguide/1399_1.png",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MBCFM.ae",
+          "name_ckb": "ئێم بی سی ئێف ئێم",
+          "name_kmr": "MBC FM",
+          "name_en": "MBC FM",
+          "aliases": ["MBCFM", "إم بي سي إف إم"],
+          "dialect": "multi",
+          "category": "music",
+          "country": "AE",
+          "logo": "https://i.imgur.com/lF8UxvR.png",
+          "primary_hls": "https://dbbv9umqcd7cs.cloudfront.net/out/v1/db15b75c3cc0400c91961468d6a232ac/index.m3u8",
+          "backup_hls": [
+            "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-fm/3f36f7db6086acf058dc51681c87f8ad/index.m3u8"
+          ]
+        },
+        {
+          "id": "Aflam.sa",
+          "name_ckb": "ئەفلام (شاهد)",
+          "name_kmr": "Shahid Aflam",
+          "name_en": "Shahid Aflam",
+          "aliases": ["Aflam", "أفلام", "شاهد أفلام"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "logo": "https://i.imgur.com/cTLj7Yt.png",
+          "primary_hls": "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MoviesAction.sa",
+          "name_ckb": "فیلمی ئەکشن (شاهد)",
+          "name_kmr": "Movies Action (Shahid)",
+          "name_en": "Movies Action (Shahid)",
+          "aliases": ["Shahid Action", "أفلام أكشن"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "logo": "https://i.imgur.com/NIVhISa.png",
+          "primary_hls": "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MoviesThriller.sa",
+          "name_ckb": "فیلمی تریلەر (شاهد)",
+          "name_kmr": "Movies Thriller (Shahid)",
+          "name_en": "Movies Thriller (Shahid)",
+          "aliases": ["Shahid Thriller", "أفلام إثارة"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "logo": "https://i.imgur.com/JWihdcl.png",
+          "primary_hls": "https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RotanaCinemaKSA.sa",
+          "name_ckb": "ڕۆتانا سینەما",
+          "name_kmr": "Rotana Cinema",
+          "name_en": "Rotana Cinema",
+          "aliases": ["Rotana", "روتانا سينما"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "logo": "https://i.imgur.com/pGgp38I.png",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RotanaClassic.sa",
+          "name_ckb": "ڕۆتانا کلاسیک",
+          "name_kmr": "Rotana Classic",
+          "name_en": "Rotana Classic",
+          "aliases": ["روتانا كلاسيك"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "SA",
+          "logo": "https://i.imgur.com/pMMUvkt.png",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BahrainSports1.bh",
+          "name_ckb": "بەحرەین وەرزشی ١",
+          "name_kmr": "Bahrain Sports 1",
+          "name_en": "Bahrain Sports 1",
+          "aliases": ["البحرين الرياضية 1"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "BH",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "primary_hls": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BahrainSports2.bh",
+          "name_ckb": "بەحرەین وەرزشی ٢",
+          "name_kmr": "Bahrain Sports 2",
+          "name_en": "Bahrain Sports 2",
+          "aliases": ["البحرين الرياضية 2"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "BH",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "primary_hls": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "JordanSport.jo",
+          "name_ckb": "ئوردن وەرزشی",
+          "name_kmr": "Jordan Sport",
+          "name_en": "Jordan Sport",
+          "aliases": ["الأردن الرياضية"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "JO",
+          "logo": "https://i.imgur.com/2EmrZPQ.png",
+          "primary_hls": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "QatarTelevision.qa",
+          "name_ckb": "تەلەڤیزیۆنی قەتەر",
+          "name_kmr": "Qatar TV",
+          "name_en": "Qatar TV",
+          "aliases": ["تلفزيون قطر", "قطر"],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "QA",
+          "logo": "https://i.imgur.com/N5RB4sp.png",
+          "primary_hls": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8",
+          "backup_hls": [
+            "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "OmanTV.om",
+          "name_ckb": "تەلەڤیزیۆنی عومان",
+          "name_kmr": "Oman TV",
+          "name_en": "Oman TV",
+          "aliases": ["تلفزيون عمان", "عمان"],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "OM",
+          "logo": "https://i.imgur.com/rBftT9x.png",
+          "primary_hls": "https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MTVLebanon.lb",
+          "name_ckb": "ئێم تی ڤی لوبنان",
+          "name_kmr": "MTV Lebanon",
+          "name_en": "MTV Lebanon",
+          "aliases": ["MTV LB", "إم تي في لبنان"],
+          "dialect": "multi",
+          "category": "arabic",
+          "country": "LB",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png",
+          "primary_hls": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8",
+          "backup_hls": [
+            "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv_lebanon/live.livx/playlist.m3u8"
+          ]
         }
       ]
     },
@@ -875,32 +1211,6 @@
           "backup_hls": []
         },
         {
-          "id": "NBCNewsNOW.us",
-          "name_ckb": "ئێن بی سی نیوز ناو",
-          "name_kmr": "NBC News NOW",
-          "name_en": "NBC News NOW",
-          "dialect": "multi",
-          "category": "world",
-          "country": "US",
-          "primary_hls": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
-          "backup_hls": [
-            "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001"
-          ]
-        },
-        {
-          "id": "BloombergTV.us",
-          "name_ckb": "بلوومبێرگ تیڤی",
-          "name_kmr": "Bloomberg TV",
-          "name_en": "Bloomberg TV",
-          "dialect": "multi",
-          "category": "world",
-          "country": "US",
-          "primary_hls": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
-          "backup_hls": [
-            "https://bloomberg.com/media-manifest/streams/us.m3u8"
-          ]
-        },
-        {
           "id": "CNA.sg",
           "name_ckb": "سی ئێن ئەی",
           "name_kmr": "CNA",
@@ -937,28 +1247,6 @@
           "backup_hls": []
         },
         {
-          "id": "GBNews.uk",
-          "name_ckb": "جی بی نیوز",
-          "name_kmr": "GB News",
-          "name_en": "GB News",
-          "dialect": "multi",
-          "category": "world",
-          "country": "UK",
-          "primary_hls": "https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8",
-          "backup_hls": []
-        },
-        {
-          "id": "PBSKids.us",
-          "name_ckb": "پی بی ئێس منداڵان",
-          "name_kmr": "PBS Kids",
-          "name_en": "PBS Kids",
-          "dialect": "multi",
-          "category": "kids",
-          "country": "US",
-          "primary_hls": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
-          "backup_hls": []
-        },
-        {
           "id": "KartoonChannel.us",
           "name_ckb": "کەناڵی کارتۆن!",
           "name_kmr": "Kartoon Channel!",
@@ -979,6 +1267,1099 @@
           "country": "CN",
           "primary_hls": "https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8",
           "backup_hls": []
+        }
+      ]
+    },
+    {
+      "id": "nordic_fta",
+      "name_ckb": "نۆردیک (فینلاند، دانیمارک، سوید، ئایسلەند)",
+      "name_kmr": "Nordîk (Fînland, Danîmark, Swêd, Îsland)",
+      "name_en": "Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",
+      "description_ckb": "پەخشی فەرمیی گشتیی Yle TV1/TV2/Teema&Fem، DRTV، Expressen، Di TV، RÚV و OnniTV",
+      "description_kmr": "Weşanên fermî yên Yle TV1/TV2/Teema&Fem, DRTV, Expressen, Di TV, RÚV û OnniTV",
+      "description_en": "Official global FTA broadcasts: Yle TV1/TV2/Teema & Fem, DRTV, Expressen TV, Di TV, RÚV & OnniTV",
+      "channels": [
+        {
+          "id": "YleTV1.fi",
+          "name_ckb": "یوولێ تیڤی ١ (فینلاند)",
+          "name_kmr": "Yle TV1",
+          "name_en": "Yle TV1",
+          "aliases": ["Yle 1", "YLE TV1", "Suomi", "Finland"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FI",
+          "logo": "https://i.imgur.com/6yXZwUL.png",
+          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+          "backup_hls": [
+            "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8"
+          ]
+        },
+        {
+          "id": "YleTV2.fi",
+          "name_ckb": "یوولێ تیڤی ٢ (فینلاند)",
+          "name_kmr": "Yle TV2",
+          "name_en": "Yle TV2",
+          "aliases": ["Yle 2", "YLE TV2", "Suomi"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FI",
+          "logo": "https://i.imgur.com/4xkc6PL.png",
+          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+          "backup_hls": [
+            "https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8"
+          ]
+        },
+        {
+          "id": "YleTeemaFem.fi",
+          "name_ckb": "یوولێ تێما و فێم",
+          "name_kmr": "Yle Teema & Fem",
+          "name_en": "Yle Teema & Fem",
+          "aliases": ["Yle Teema", "Yle Fem", "YLE Teema"],
+          "dialect": "multi",
+          "category": "culture",
+          "country": "FI",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png",
+          "primary_hls": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+          "backup_hls": [
+            "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8"
+          ]
+        },
+        {
+          "id": "DRTV.dk",
+          "name_ckb": "دی ئاڕ تیڤی (دانیمارک)",
+          "name_kmr": "DRTV (Denmark)",
+          "name_en": "DRTV (Denmark)",
+          "aliases": ["DR TV", "Danmarks Radio"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DK",
+          "logo": "https://i.ibb.co/c6n2vbW/512px-DR-TV-logo-svg.png",
+          "primary_hls": "https://drlivedrtvahls.akamaized.net/hls/live/2113613/drlivedrtva/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ExpressenTV.se",
+          "name_ckb": "ئێکسپرێسێن تیڤی (سوید)",
+          "name_kmr": "Expressen TV (Sweden)",
+          "name_en": "Expressen TV",
+          "aliases": ["Expressen", "Sweden News", "Sverige"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "SE",
+          "logo": "https://i.imgur.com/ai0BIci.png",
+          "primary_hls": "https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "DiTV.se",
+          "name_ckb": "دی ئای تیڤی (سوید)",
+          "name_kmr": "Di TV (Sweden)",
+          "name_en": "Di TV",
+          "aliases": ["Dagens Industri", "DI TV"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "SE",
+          "logo": "https://i.imgur.com/zApTDWn.png",
+          "primary_hls": "https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RUV.is",
+          "name_ckb": "ئاڕ یوو ڤی (ئایسلەند)",
+          "name_kmr": "RÚV (Iceland)",
+          "name_en": "RÚV",
+          "aliases": ["RUV", "Iceland TV"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "IS",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/R%C3%9AV_ohf_2019_logo.svg/960px-R%C3%9AV_ohf_2019_logo.svg.png",
+          "primary_hls": "https://ruv-web-live.akamaized.net/streymi/ruverl/ruverl.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RUV2.is",
+          "name_ckb": "ئاڕ یوو ڤی ٢ (ئایسلەند)",
+          "name_kmr": "RÚV 2 (Iceland)",
+          "name_en": "RÚV 2",
+          "aliases": ["RUV 2"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "IS",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/R%C3%9AV_2_2019_logo.svg/960px-R%C3%9AV_2_2019_logo.svg.png",
+          "primary_hls": "https://ruvlive.akamaized.net/out/v1/2ff7673de40f419fa5164498fae89089/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Visir.is",
+          "name_ckb": "ڤیسیر نیوز (ئایسلەند)",
+          "name_kmr": "Vísir (Iceland)",
+          "name_en": "Vísir",
+          "aliases": ["Visir"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "IS",
+          "logo": "https://i.imgur.com/07Vlt6i.jpg",
+          "primary_hls": "https://live.visir.is/hls-live/visir.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "OnniTV.fi",
+          "name_ckb": "ئۆننی تیڤی (فینلاند)",
+          "name_kmr": "OnniTV (Finland)",
+          "name_en": "OnniTV",
+          "aliases": ["Onni TV", "KotiTV"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FI",
+          "logo": "https://i.imgur.com/Vba4jUk.png",
+          "primary_hls": "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "NarTV.fi",
+          "name_ckb": "نار-تیڤی (فینلاند)",
+          "name_kmr": "När-TV (Finland)",
+          "name_en": "När-TV",
+          "aliases": ["Nar-TV", "NarTV"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FI",
+          "logo": "https://i.imgur.com/Ht5yePq.png",
+          "primary_hls": "https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ATGLive.se",
+          "name_ckb": "ئەی تی جی لایڤ (سوید)",
+          "name_kmr": "ATG Live (Sweden)",
+          "name_en": "ATG Live",
+          "aliases": ["ATG"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "SE",
+          "logo": "https://i.imgur.com/bPWFXkL.png",
+          "primary_hls": "https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TVfromtheDanishParliament.dk",
+          "name_ckb": "پەرلەمانی دانیمارک",
+          "name_kmr": "Folketinget TV (Denmark)",
+          "name_en": "Folketinget TV",
+          "aliases": ["Danish Parliament", "Folketinget"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "DK",
+          "logo": "https://i.imgur.com/RqQDUzX.png",
+          "primary_hls": "https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "CanalMotor.no",
+          "name_ckb": "کاناڵ مۆتۆر (نەرویج)",
+          "name_kmr": "Canal Motor (Norway)",
+          "name_en": "Canal Motor",
+          "aliases": ["Norway Motor"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "NO",
+          "logo": "https://i.imgur.com/nCAt3QN.png",
+          "primary_hls": "https://digicom.hls.iptvdc.com/motorstv/index.m3u8",
+          "backup_hls": [
+            "https://digicom.hls.iptvdc.com/canalmotor/index.m3u8"
+          ]
+        },
+        {
+          "id": "TaivasTV7.fi",
+          "name_ckb": "تایڤاس تیڤی ٧",
+          "name_kmr": "Taivas TV7 (FI)",
+          "name_en": "Taivas TV7",
+          "aliases": ["TV7 Finland"],
+          "dialect": "multi",
+          "category": "religious",
+          "country": "FI",
+          "logo": "https://i.imgur.com/JyJNiXy.png",
+          "primary_hls": "https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "HimlenTV7.fi",
+          "name_ckb": "هیملێن تیڤی ٧",
+          "name_kmr": "Himlen TV7 (SE/FI)",
+          "name_en": "Himlen TV7",
+          "aliases": ["TV7 Sweden"],
+          "dialect": "multi",
+          "category": "religious",
+          "country": "FI",
+          "logo": "https://i.imgur.com/k8a7KNn.png",
+          "primary_hls": "https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8",
+          "backup_hls": []
+        }
+      ]
+    },
+    {
+      "id": "eu_fta",
+      "name_ckb": "ئەورووپا (ئەڵمانیا، فەرەنسا، ئیسپانیا، ئیتاڵیا، پۆرتوگال)",
+      "name_kmr": "Ewropa (Almanya, Fransa, Spanya, Îtalya, Portûgal)",
+      "name_en": "European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",
+      "description_ckb": "کەناڵە گشتییە خۆڕاییەکانی ئەورووپا: tagesschau24، ZDF، WDR، BFM TV، France 3/4، TV5Monde، RTVE، Rai، RTP، ORF و Euronews",
+      "description_kmr": "Qenalên giştî yên Ewropayê: tagesschau24, ZDF, WDR, BFM TV, France 3/4, TV5Monde, RTVE, Rai, RTP, ORF û Euronews",
+      "description_en": "Official European public & news channels: tagesschau24, ZDF, WDR, BFM TV, France 3/4, TV5Monde, RTVE 24h, Rai, RTP1, ORF & Euronews",
+      "channels": [
+        {
+          "id": "tagesschau24.de",
+          "name_ckb": "تاگێسشاو ٢٤ (ئەڵمانیا)",
+          "name_kmr": "tagesschau24 (DE)",
+          "name_en": "tagesschau24",
+          "aliases": ["ARD News", "Tagesschau", "Germany News"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "DE",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tagesschau24-2012.svg/500px-Tagesschau24-2012.svg.png",
+          "primary_hls": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "WDRFernsehen.de",
+          "name_ckb": "دەبلیو دی ئاڕ (ئەڵمانیا)",
+          "name_kmr": "WDR Fernsehen (DE)",
+          "name_en": "WDR Fernsehen",
+          "aliases": ["WDR", "ARD WDR"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DE",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/WDR_Fernsehen_Logo_2018.svg/960px-WDR_Fernsehen_Logo_2018.svg.png",
+          "primary_hls": "https://wdr-live.ard-mcdn.de/wdr/live/hls/de/master.m3u8",
+          "backup_hls": [
+            "https://wdrlokalzeit.akamaized.net/hls/live/2018026-b/wdrlz_bielefeld/master.m3u8"
+          ]
+        },
+        {
+          "id": "ZDF.de",
+          "name_ckb": "زێت دی ئێف (ئەڵمانیا)",
+          "name_kmr": "ZDF (DE)",
+          "name_en": "ZDF",
+          "aliases": ["ZDF Germany", "ZDF HD"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "DE",
+          "logo": "https://i.imgur.com/rtLb6m9.png",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/zdf/live.livx/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BFMTV.fr",
+          "name_ckb": "بی ئێف ئێم تیڤی (فەرەنسا)",
+          "name_kmr": "BFM TV (FR)",
+          "name_en": "BFM TV",
+          "aliases": ["BFMTV", "France News"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "FR",
+          "logo": "https://i.imgur.com/YJCcczD.png",
+          "primary_hls": "https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8",
+          "backup_hls": [
+            "https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "BFMBusiness.fr",
+          "name_ckb": "بی ئێف ئێم بزنس (فەرەنسا)",
+          "name_kmr": "BFM Business (FR)",
+          "name_en": "BFM Business",
+          "aliases": ["BFM"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "FR",
+          "logo": "https://i.imgur.com/psqIHn4.png",
+          "primary_hls": "https://live-cdn-stream-euw1.bfmb.bct.nextradiotv.com/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "France3.fr",
+          "name_ckb": "فڕانس ٣",
+          "name_kmr": "France 3",
+          "name_en": "France 3",
+          "aliases": ["France3"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2b/France_3_Alsace_-_Logo_2018.svg",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3_nice/live.livx/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "France4.fr",
+          "name_ckb": "فڕانس ٤",
+          "name_kmr": "France 4",
+          "name_en": "France 4",
+          "aliases": ["France4"],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "FR",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/France_4_2018.svg/960px-France_4_2018.svg.png",
+          "primary_hls": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_4/live.livx/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TV5MondeEurope.fr",
+          "name_ckb": "تی ڤی ٥ مۆند ئەورووپا",
+          "name_kmr": "TV5Monde Europe",
+          "name_en": "TV5Monde Europe",
+          "aliases": ["TV5Monde", "TV5"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "FR",
+          "logo": "https://i.imgur.com/rPAbMSu.png",
+          "primary_hls": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/TV5/default/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TV5MondeInfo.fr",
+          "name_ckb": "تی ڤی ٥ مۆند ئینفۆ",
+          "name_kmr": "TV5Monde Info",
+          "name_en": "TV5Monde Info",
+          "aliases": ["TV5 Info"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "FR",
+          "logo": "https://i.imgur.com/AJx5Fy2.png",
+          "primary_hls": "https://tvf-tvfm.otteravision.com/tvf/tvfm/tvfm_720.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "24h.es",
+          "name_ckb": "ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)",
+          "name_kmr": "RTVE 24h (ES)",
+          "name_en": "RTVE 24h",
+          "aliases": ["Canal 24 Horas", "24h Spain", "TVE 24h"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "ES",
+          "logo": "https://i.imgur.com/ZKR2jKr.png",
+          "primary_hls": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TVEInternacionalEuropeAsia.es",
+          "name_ckb": "تی ڤی ئی نێودەوڵەتی (ئیسپانیا)",
+          "name_kmr": "TVE Internacional (ES)",
+          "name_en": "TVE Internacional",
+          "aliases": ["RTVE Internacional", "TVE"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "ES",
+          "logo": "https://i.imgur.com/ow1HArj.png",
+          "primary_hls": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_dvr_1080.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Rai1.it",
+          "name_ckb": "ڕای ١ (ئیتاڵیا)",
+          "name_kmr": "Rai 1 (IT)",
+          "name_en": "Rai 1",
+          "aliases": ["RAI 1", "Italy"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "IT",
+          "logo": "https://i.imgur.com/CAx7yRm.png",
+          "primary_hls": "https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RaiNews24.it",
+          "name_ckb": "ڕای نیوز ٢٤ (ئیتاڵیا)",
+          "name_kmr": "Rai News 24 (IT)",
+          "name_en": "Rai News 24",
+          "aliases": ["RAI News 24"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "IT",
+          "logo": "https://i.imgur.com/n2u57y3.png",
+          "primary_hls": "https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "RTP1.pt",
+          "name_ckb": "ئاڕ تی پی ١ (پۆرتوگال)",
+          "name_kmr": "RTP 1 (PT)",
+          "name_en": "RTP 1",
+          "aliases": ["RTP1", "Portugal"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "PT",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png",
+          "primary_hls": "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ORFIII.at",
+          "name_ckb": "ئۆ ئاڕ ئێف ٣ (نەمسا)",
+          "name_kmr": "ORF III (AT)",
+          "name_en": "ORF III",
+          "aliases": ["ORF 3", "Austria"],
+          "dialect": "multi",
+          "category": "culture",
+          "country": "AT",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/ORF_III_Logo_Monochrom.svg/960px-ORF_III_Logo_Monochrom.svg.png",
+          "primary_hls": "https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ORFSportPlus.at",
+          "name_ckb": "ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)",
+          "name_kmr": "ORF Sport+ (AT)",
+          "name_en": "ORF Sport+",
+          "aliases": ["ORF Sport"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "AT",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png",
+          "primary_hls": "https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ETV.ee",
+          "name_ckb": "ئی تی ڤی (ئێستۆنیا)",
+          "name_kmr": "ETV (Estonia)",
+          "name_en": "ETV",
+          "aliases": ["ERR ETV", "Estonia"],
+          "dialect": "multi",
+          "category": "general",
+          "country": "EE",
+          "logo": "https://i.imgur.com/5URjPgG.png",
+          "primary_hls": "https://sb.err.ee/live/etv.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ETVPlus.ee",
+          "name_ckb": "ئی تی ڤی+ (ئێستۆنیا)",
+          "name_kmr": "ETV+ (Estonia)",
+          "name_en": "ETV+",
+          "aliases": ["ERR ETV+"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "EE",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a2/ETV%2B_logo.png",
+          "primary_hls": "https://sb.err.ee/live/etvpluss.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "EuronewsGerman.fr",
+          "name_ckb": "یورۆنیوز ئەڵمانی",
+          "name_kmr": "Euronews Deutsch",
+          "name_en": "Euronews German",
+          "aliases": ["Euronews DE"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "DE",
+          "logo": "https://i.imgur.com/8t9mdg9.png",
+          "primary_hls": "https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8",
+          "backup_hls": [
+            "https://575b7833.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0RldXRzY2hfSExT/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "EuronewsFrench.fr",
+          "name_ckb": "یورۆنیوز فەرەنسی",
+          "name_kmr": "Euronews Français",
+          "name_en": "Euronews French",
+          "aliases": ["Euronews FR"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "FR",
+          "logo": "https://i.imgur.com/5A0Wnrv.png",
+          "primary_hls": "https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8",
+          "backup_hls": [
+            "https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "EuronewsSpanish.fr",
+          "name_ckb": "یورۆنیوز ئیسپانی",
+          "name_kmr": "Euronews Español",
+          "name_en": "Euronews Spanish",
+          "aliases": ["Euronews ES"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "ES",
+          "logo": "https://a.jsrdn.com/hls/22886/euronews-spa/extras/1080_logo.png",
+          "primary_hls": "https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8",
+          "backup_hls": [
+            "https://69c8e7fb.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/WGlhb21pLWV1X0V1cm9uZXdzU3BhbmlzaF9ITFM/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "EuronewsItalian.fr",
+          "name_ckb": "یورۆنیوز ئیتاڵی",
+          "name_kmr": "Euronews Italiano",
+          "name_en": "Euronews Italian",
+          "aliases": ["Euronews IT"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "IT",
+          "logo": "https://i.imgur.com/8t9mdg9.png",
+          "primary_hls": "https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8",
+          "backup_hls": [
+            "https://acb6ca89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0l0YWxpYW5vX0hMUw/playlist.m3u8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usa_fta",
+      "name_ckb": "ئەمریکا (هەواڵ، فیلم، دۆکیومێنتاری و وەرزش)",
+      "name_kmr": "DYA / USA (Nûçe, Fîlm, Belgefîlm û Werzîş)",
+      "name_en": "USA Pack (News, Docs, Movies, Kids & Sports)",
+      "description_ckb": "پەخشی خۆڕایی ئەمریکی: ABC News، CBS News، NBC News، CNN، Bloomberg، Reuters، Scripps، Court TV، PBS Kids، Comet، Charge! و beIN XTRA",
+      "description_kmr": "Weşanên belaş ên DYA: ABC News, CBS News, NBC News, CNN, Bloomberg, Reuters, Scripps, Court TV, PBS Kids, Comet û beIN XTRA",
+      "description_en": "Official free US linear & FAST broadcasts: ABC News Live, CBS News 24/7, NBC News NOW, CNN, Bloomberg, Reuters, PBS Kids, Comet, Charge! & beIN XTRA",
+      "channels": [
+        {
+          "id": "ABCNewsLive1.us",
+          "name_ckb": "ئەی بی سی نیوز لایڤ",
+          "name_kmr": "ABC News Live",
+          "name_en": "ABC News Live",
+          "aliases": ["ABC News", "ABC Live"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png",
+          "primary_hls": "https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8",
+          "backup_hls": [],
+          "youtube": {
+            "handle": "@ABCNews",
+            "channel_id": "UCBi2mrWuNuyYy4gbM6fU18Q",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true
+          }
+        },
+        {
+          "id": "CBSNews247.us",
+          "name_ckb": "سی بی ئێس نیوز ٢٤/٧",
+          "name_kmr": "CBS News 24/7",
+          "name_en": "CBS News 24/7",
+          "aliases": ["CBS News", "CBSN"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png",
+          "primary_hls": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+          "backup_hls": [
+            "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8"
+          ]
+        },
+        {
+          "id": "NBCNewsNOW.us",
+          "name_ckb": "ئێن بی سی نیوز ناو",
+          "name_kmr": "NBC News NOW",
+          "name_en": "NBC News NOW",
+          "aliases": ["NBC News", "NBC"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/JZt2qh5.png",
+          "primary_hls": "https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8",
+          "backup_hls": [
+            "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+            "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001"
+          ],
+          "youtube": {
+            "handle": "@NBCNews",
+            "channel_id": "UCeY0bbntWzzVIaj2z3QigXg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true
+          }
+        },
+        {
+          "id": "CNNInternational.us",
+          "name_ckb": "سی ئێن ئێن نێودەوڵەتی",
+          "name_kmr": "CNN International",
+          "name_en": "CNN International",
+          "aliases": ["CNN", "CNNI"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/dfxefQw.png",
+          "primary_hls": "https://d2sybdl23b9psq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bocx3i7bjz0dg/CNNFAST_GB.m3u8",
+          "backup_hls": [
+            "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8"
+          ]
+        },
+        {
+          "id": "CNNOriginals.us",
+          "name_ckb": "سی ئێن ئێن ئۆریجیناڵز",
+          "name_kmr": "CNN Originals",
+          "name_en": "CNN Originals",
+          "aliases": ["CNN Docs"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "US",
+          "logo": "https://provider-static.plex.tv/epg/cms/production/f351d697-1e1f-4e7d-86c7-5995698e593f/CNN_Originals_ChannelLogo_Dark_1500x1000_2025_-_Grace_Hartwig.png",
+          "primary_hls": "https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BloombergTV.us",
+          "name_ckb": "بلوومبێرگ تیڤی",
+          "name_kmr": "Bloomberg TV",
+          "name_en": "Bloomberg TV",
+          "aliases": ["Bloomberg"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/OuogLHx.png",
+          "primary_hls": "https://bloomberg.com/media-manifest/streams/us-event.m3u8",
+          "backup_hls": [
+            "https://bloomberg.com/media-manifest/streams/eu.m3u8"
+          ],
+          "youtube": {
+            "handle": "@markets",
+            "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+            "mode": "backup",
+            "live_24x7": true,
+            "embeddable": true
+          }
+        },
+        {
+          "id": "BloombergOriginals.us",
+          "name_ckb": "بلوومبێرگ ئۆریجیناڵز",
+          "name_kmr": "Bloomberg Originals",
+          "name_en": "Bloomberg Originals",
+          "aliases": ["Bloomberg Quicktake"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "US",
+          "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png",
+          "primary_hls": "https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8",
+          "backup_hls": [
+            "https://e96a7526.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0Jsb29tYmVyZ09yaWdpbmFsc19ITFM/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "ReutersTV.us",
+          "name_ckb": "ڕۆیتەرز تیڤی",
+          "name_kmr": "Reuters TV",
+          "name_en": "Reuters TV",
+          "aliases": ["Reuters"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/6eQ2nCJ.png",
+          "primary_hls": "https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "ScrippsNews.us",
+          "name_ckb": "سکریپس نیوز",
+          "name_kmr": "Scripps News",
+          "name_en": "Scripps News",
+          "aliases": ["Newsy"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/UfN6aAi.png",
+          "primary_hls": "https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8",
+          "backup_hls": [
+            "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8"
+          ]
+        },
+        {
+          "id": "YahooFinance.us",
+          "name_ckb": "یاهوو فاینانس",
+          "name_kmr": "Yahoo! Finance",
+          "name_en": "Yahoo! Finance",
+          "aliases": ["Yahoo Finance"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/43oHsHL.png",
+          "primary_hls": "https://yahoo-plex.amagi.tv/playlist.m3u8",
+          "backup_hls": [
+            "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "CheddarNews.us",
+          "name_ckb": "چێدەر نیوز",
+          "name_kmr": "Cheddar News",
+          "name_en": "Cheddar News",
+          "aliases": ["Cheddar"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/tuP9GW8.png",
+          "primary_hls": "https://wurlcheddar.global.transmit.live/hls/689ceac9301c34d3919676f3/v1/Cheddar/samsung_us/latest/main/hls/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "LiveNOWfromFOX.us",
+          "name_ckb": "لایڤ ناو لە فۆکسەوە",
+          "name_kmr": "LiveNOW from FOX",
+          "name_en": "LiveNOW from FOX",
+          "aliases": ["FOX LiveNOW", "LiveNOW"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/1JnyzHv.png",
+          "primary_hls": "https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "AccuWeatherNOW.us",
+          "name_ckb": "ئەکیووێزەر ناو",
+          "name_kmr": "AccuWeather NOW",
+          "name_en": "AccuWeather NOW",
+          "aliases": ["AccuWeather", "Weather"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "US",
+          "logo": "https://i.imgur.com/M8wbVYK.png",
+          "primary_hls": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "PBSKids.us",
+          "name_ckb": "پی بی ئێس منداڵان",
+          "name_kmr": "PBS Kids",
+          "name_en": "PBS Kids",
+          "aliases": ["PBS Kids USA"],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "US",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/PBS_Kids_logo_%282022%29.svg",
+          "primary_hls": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+          "backup_hls": [
+            "https://livestream.pbskids.org/out/v1/3fe3030a2c8045a3932f4289d9eba3e6/mst.m3u8"
+          ]
+        },
+        {
+          "id": "CourtTV.us",
+          "name_ckb": "کۆرت تیڤی",
+          "name_kmr": "Court TV",
+          "name_en": "Court TV",
+          "aliases": ["CourtTV"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "US",
+          "logo": "https://i.imgur.com/jOKA735.png",
+          "primary_hls": "https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8",
+          "backup_hls": [
+            "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "ClassicArtsShowcase.us",
+          "name_ckb": "کلاسیک ئارتس",
+          "name_kmr": "Classic Arts Showcase",
+          "name_en": "Classic Arts Showcase",
+          "aliases": ["Classic Arts"],
+          "dialect": "multi",
+          "category": "culture",
+          "country": "US",
+          "logo": "https://i.imgur.com/M6FFkc3.png",
+          "primary_hls": "https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Comet.us",
+          "name_ckb": "کۆمێت (سای-فای)",
+          "name_kmr": "Comet (Sci-Fi)",
+          "name_en": "Comet",
+          "aliases": ["Comet TV", "Sci-Fi"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "US",
+          "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc6hGmj4N40DjDiiDJZpq30HWu-4NrgcQok8XOS6g_o1YI798ogZyxIxM9k4NvdUFU_98&usqp=CAU",
+          "primary_hls": "https://fast-channels.sinclairstoryline.com/COMET/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Charge.us",
+          "name_ckb": "چارج! (ئەکشن)",
+          "name_kmr": "Charge! (Action)",
+          "name_en": "Charge!",
+          "aliases": ["Charge TV"],
+          "dialect": "multi",
+          "category": "movies",
+          "country": "US",
+          "logo": "https://i.imgur.com/1rxmu2u.png",
+          "primary_hls": "https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "FailArmy.us",
+          "name_ckb": "فەیل ئارمی",
+          "name_kmr": "FailArmy",
+          "name_en": "FailArmy",
+          "aliases": ["Fail Army"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "US",
+          "logo": "https://i.imgur.com/VIpQJxL.png",
+          "primary_hls": "https://bd93cfed.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZhaWxBcm15X0hMUw/playlist.m3u8",
+          "backup_hls": [
+            "https://failarmy-international-gb.samsung.wurl.tv/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "TheBobRossChannel.us",
+          "name_ckb": "کەناڵی بۆب ڕۆس",
+          "name_kmr": "The Bob Ross Channel",
+          "name_en": "The Bob Ross Channel",
+          "aliases": ["Bob Ross"],
+          "dialect": "multi",
+          "category": "culture",
+          "country": "US",
+          "primary_hls": "https://wurlcineverse.global.transmit.live/hls/678863ef58870f59fceabf94/v1/cinedigm_entertainment_corp_thebobrosschannel_1/vizio_us/latest/main/hls/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "beINSPORTSXTRA.us",
+          "name_ckb": "بی ئین سپۆرتس ئێکسترا",
+          "name_kmr": "beIN SPORTS XTRA",
+          "name_en": "beIN SPORTS XTRA",
+          "aliases": ["beIN XTRA", "beIN Sports"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "US",
+          "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
+          "primary_hls": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+          "backup_hls": []
+        }
+      ]
+    },
+    {
+      "id": "uk_british_fta",
+      "name_ckb": "بەریتانیا (BBC، هەواڵ، دۆکیومێنتاری و وەرزش)",
+      "name_kmr": "Brîtanya / UK (BBC, Nûçe, Belgefîlm û Werzîş)",
+      "name_en": "British / UK Pack (BBC, News, Docs & Sports)",
+      "description_ckb": "پەخشی خۆڕایی بەریتانی: BBC News، BBC Earth، BBC Drama، GB News، CNBC UK، talkSPORT، FIFA+، History Hit، Mr Bean و NOW Music",
+      "description_kmr": "Weşanên belaş ên Brîtanyayê: BBC News, BBC Earth, BBC Drama, GB News, CNBC UK, talkSPORT, FIFA+, History Hit, Mr Bean û NOW Music",
+      "description_en": "Official free British FTA & FAST streams: BBC News, BBC Earth, BBC Drama, GB News, CNBC UK, talkSPORT, Eurovision Sport, FIFA+, History Hit & NOW Music",
+      "channels": [
+        {
+          "id": "BBCNews.uk",
+          "name_ckb": "بی بی سی نیوز",
+          "name_kmr": "BBC News",
+          "name_en": "BBC News",
+          "aliases": ["BBC", "BBC World", "BBC World News", "UK News"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://dtil.tmsimg.com/assets/s158142_ld_h15_aa.png?lock=720x540",
+          "primary_hls": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8",
+          "backup_hls": [
+            "https://b638a299.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDTmV3c19ITFM/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "BBCEarth.uk",
+          "name_ckb": "بی بی سی ئێرس (سروشت)",
+          "name_kmr": "BBC Earth",
+          "name_en": "BBC Earth",
+          "aliases": ["BBC Nature", "Earth"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "GB",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg",
+          "primary_hls": "https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8",
+          "backup_hls": [
+            "https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "BBCDrama.uk",
+          "name_ckb": "بی بی سی دراما",
+          "name_kmr": "BBC Drama",
+          "name_en": "BBC Drama",
+          "aliases": ["BBC Series"],
+          "dialect": "multi",
+          "category": "entertainment",
+          "country": "GB",
+          "logo": "https://i.imgur.com/HctHhLL.png",
+          "primary_hls": "https://linear-938.frequency.stream/mt/vizio/938/hls/master/playlist.m3u8",
+          "backup_hls": [
+            "https://amg00793-amg00793c40-rakuten-es-5444.playouts.now.amagi.tv/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "GBNews.uk",
+          "name_ckb": "جی بی نیوز",
+          "name_kmr": "GB News",
+          "name_en": "GB News",
+          "aliases": ["GBNews"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "primary_hls": "https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "CNBCUK.uk",
+          "name_ckb": "سی ئێن بی سی بەریتانیا",
+          "name_kmr": "CNBC UK",
+          "name_en": "CNBC UK",
+          "aliases": ["CNBC Europe", "CNBC"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/b/bc/CNBC_2025.svg",
+          "primary_hls": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "BloombergTVEurope.uk",
+          "name_ckb": "بلوومبێرگ ئەورووپا",
+          "name_kmr": "Bloomberg TV Europe",
+          "name_en": "Bloomberg TV Europe",
+          "aliases": ["Bloomberg UK", "Bloomberg Europe"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1074.png",
+          "primary_hls": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "TalkTV.uk",
+          "name_ckb": "تۆک تیڤی بەریتانیا",
+          "name_kmr": "TalkTV",
+          "name_en": "TalkTV",
+          "aliases": ["Talk TV"],
+          "dialect": "multi",
+          "category": "news",
+          "country": "GB",
+          "logo": "https://i.imgur.com/KxHWpQB.png",
+          "primary_hls": "https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "talkSPORT.uk",
+          "name_ckb": "تۆک سپۆرت",
+          "name_kmr": "talkSPORT",
+          "name_en": "talkSPORT",
+          "aliases": ["Talk Sport", "UK Football"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "GB",
+          "logo": "https://upload.wikimedia.org/wikipedia/en/9/9d/Talksport_logo.png",
+          "primary_hls": "https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "EurovisionSport.uk",
+          "name_ckb": "یورۆڤیژن سپۆرت",
+          "name_kmr": "Eurovision Sport",
+          "name_en": "Eurovision Sport",
+          "aliases": ["EBU Sport"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "GB",
+          "logo": "https://images.ctfassets.net/2b1dkanupt14/1A1Z8Gcn2NkbJRzTjxuj6h/2c14436cdc5b78e746a256e9f0c11a70/eurovision-icon.png",
+          "primary_hls": "https://amg26268-amg26268c34-amgplt0018.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg26268-amg26268c34-amgplt0018/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "FIFAPlus.uk",
+          "name_ckb": "فیفا پڵەس",
+          "name_kmr": "FIFA+",
+          "name_en": "FIFA+",
+          "aliases": ["FIFA Plus", "Football"],
+          "dialect": "multi",
+          "category": "sports",
+          "country": "GB",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9c/FIFA%2B_%282025%29.svg",
+          "primary_hls": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+          "backup_hls": [
+            "https://ba3e2e93.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c0VuZ2xpc2hfSExT/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "HistoryHit.uk",
+          "name_ckb": "هیستۆری هیت",
+          "name_kmr": "History Hit",
+          "name_en": "History Hit",
+          "aliases": ["Timeline", "History"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "GB",
+          "logo": "https://i.imgur.com/ulHoqlP.png",
+          "primary_hls": "https://timeline-samsung-uk.amagi.tv/playlist.m3u8",
+          "backup_hls": [
+            "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-timelinenz-samsungnz/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "RealWild.uk",
+          "name_ckb": "ڕیەڵ وایڵد (سروشت)",
+          "name_kmr": "Real Wild",
+          "name_en": "Real Wild",
+          "aliases": ["Wildlife", "Nature"],
+          "dialect": "multi",
+          "category": "documentary",
+          "country": "GB",
+          "logo": "https://i.imgur.com/T9HHmAO.png",
+          "primary_hls": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "MrBeanAnimated.uk",
+          "name_ckb": "مستەر بین (کارتۆن)",
+          "name_kmr": "Mr Bean Animated",
+          "name_en": "Mr Bean Animated",
+          "aliases": ["Mr Bean", "Mr. Bean"],
+          "dialect": "multi",
+          "category": "kids",
+          "country": "GB",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",
+          "primary_hls": "https://amg00627-amg00627c28-rakuten-uk-3984.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanukcc-rakutenuk/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Now70s.uk",
+          "name_ckb": "ناو ٧٠کان (میوزیک)",
+          "name_kmr": "NOW 70s",
+          "name_en": "NOW 70s",
+          "aliases": ["Now 70s Music"],
+          "dialect": "multi",
+          "category": "music",
+          "country": "GB",
+          "logo": "https://i.imgur.com/qiCCX5X.png",
+          "primary_hls": "https://lightning-now70s-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lightning-now70s-rakuten/CDN/playlist.m3u8",
+          "backup_hls": []
+        },
+        {
+          "id": "Now80s.uk",
+          "name_ckb": "ناو ٨٠کان (میوزیک)",
+          "name_kmr": "NOW 80s",
+          "name_en": "NOW 80s",
+          "aliases": ["Now 80s Music"],
+          "dialect": "multi",
+          "category": "music",
+          "country": "GB",
+          "logo": "https://i.imgur.com/YyPnMeB.png",
+          "primary_hls": "https://lightning-now80s-samsungse.amagi.tv/playlist.m3u8",
+          "backup_hls": [
+            "https://lightning-now80s-rakuten.amagi.tv/playlist.m3u8"
+          ]
+        },
+        {
+          "id": "NOWRock.uk",
+          "name_ckb": "ناو ڕۆک (میوزیک)",
+          "name_kmr": "NOW Rock",
+          "name_en": "NOW Rock",
+          "aliases": ["Now Rock Music"],
+          "dialect": "multi",
+          "category": "music",
+          "country": "GB",
+          "logo": "https://i.imgur.com/GuM4GnX.png",
+          "primary_hls": "https://lightning-now90s-samsungse.amagi.tv/playlist.m3u8",
+          "backup_hls": [
+            "https://lightning-now90s-rakuten.amagi.tv/playlist.m3u8"
+          ]
         }
       ]
     }

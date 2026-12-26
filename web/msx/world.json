@@ -66,20 +66,6 @@
       "image": "https://i.imgur.com/BrW7gk8.png"
     },
     {
-      "title": "NBC News NOW · ئێن بی سی نیوز ناو",
-      "playerLabel": "NBC News NOW",
-      "label": "WORLD · MULTI",
-      "action": "video:https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
-      "image": "https://i.imgur.com/JZt2qh5.png"
-    },
-    {
-      "title": "Bloomberg TV · بلوومبێرگ تیڤی",
-      "playerLabel": "Bloomberg TV",
-      "label": "WORLD · MULTI",
-      "action": "video:https://bloomberg.com/media-manifest/streams/eu.m3u8",
-      "image": "https://i.imgur.com/OuogLHx.png"
-    },
-    {
       "title": "CNA · سی ئێن ئەی",
       "playerLabel": "CNA",
       "label": "WORLD · MULTI",
@@ -99,20 +85,6 @@
       "label": "WORLD · MULTI",
       "action": "video:https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png"
-    },
-    {
-      "title": "GB News · جی بی نیوز",
-      "playerLabel": "GB News",
-      "label": "WORLD · MULTI",
-      "action": "video:https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png"
-    },
-    {
-      "title": "PBS Kids · پی بی ئێس منداڵان",
-      "playerLabel": "PBS Kids",
-      "label": "KIDS · MULTI",
-      "action": "video:https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
-      "image": "https://i.imgur.com/fg8c9WK.png"
     },
     {
       "title": "Kartoon Channel! · کەناڵی کارتۆن!",

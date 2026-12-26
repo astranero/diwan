@@ -53,8 +53,6 @@ https://hlspackager.akamaized.net/live/DB/MEDYA_HABER/HLS/MEDYA_HABER.m3u8
 https://komhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="KurdChannel.iq" tvg-name="Kurd Channel | کورد کاناڵ" tvg-logo="https://i.imgur.com/xPwzad9.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Kurd Channel | کورد کاناڵ
 https://kurdchhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="EmanTv.iq" tvg-name="Eman TV | ئیمان تیڤی" tvg-logo="https://i.imgur.com/QmgaPSi.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Religious",Eman TV | ئیمان تیڤی
-https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 tvg-id="AlIraqiaKurdish.iq" tvg-name="Al Iraqia Kurdish | العراقیة کوردی" tvg-logo="https://gateway.esite-lab.com/file-storage/api/v1/public/uploads/2025/3/8/7a8a2548d8e5850e87066d2e573796189.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - General",Al Iraqia Kurdish | العراقیة کوردی
 https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8
 #EXTINF:-1 tvg-id="AfarinTV.iq" tvg-name="Afarin TV | ئافەرین تیڤی" tvg-logo="https://i.imgur.com/6MnXD7g.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - Kids",Afarin TV | ئافەرین تیڤی
@@ -73,6 +71,8 @@ https://4kuhls.persiana.live/hls/stream.m3u8
 https://stream.ilketv.com.tr/hls/ilkecanli.m3u8
 #EXTINF:-1 tvg-id="SercemTV.tr" tvg-name="Sercem TV | سەرچەم تیڤی" tvg-logo="https://sercemtv.com.tr/sercemlogo.jpg" tvg-language="multi" tvg-country="TR" group-title="Kurdish - Culture",Sercem TV | سەرچەم تیڤی
 https://canli.sercemtv.com.tr/hls/0/stream.m3u8
+#EXTINF:-1 tvg-id="NRTTV.iq" tvg-name="NRT | ئێن ئاڕ تی" tvg-logo="https://i.imgur.com/uGKGtbW.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",NRT | ئێن ئاڕ تی
+https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8
 #EXTINF:-1 tvg-id="IshtarTV.iq" tvg-name="Ishtar TV | عەشتار تیڤی" tvg-logo="https://i.imgur.com/qzApokm.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Kurdistan Regional (Ankawa / Syriac-Assyrian)",Ishtar TV | عەشتار تیڤی
 https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8
 #EXTINF:-1 tvg-id="SuroyoTV.se" tvg-name="Suroyo TV | سورۆیۆ تیڤی" tvg-logo="https://i.imgur.com/Ed9bjr0.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Kurdistan Regional (Ankawa / Syriac-Assyrian)",Suroyo TV | سورۆیۆ تیڤی
@@ -107,6 +107,8 @@ https://indexforce.com/tvhighres/mystream/playlist.m3u8
 https://indexforce.com/newshighres/mystream/playlist.m3u8
 #EXTINF:-1 tvg-id="AlIraqia.iq" tvg-name="Al Iraqia | العراقیة" tvg-logo="https://i.imgur.com/8qQouTW.jpg" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Iraqia | العراقیة
 https://imn-live.esite-lab.com/hls/iraqia-general.m3u8
+#EXTINF:-1 tvg-id="AlIraqiaNews.iq" tvg-name="Al Iraqia News | العراقیة نیوز" tvg-logo="https://i.imgur.com/feQTXeZ.jpg" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Iraqia News | العراقیة نیوز
+https://imn-live.esite-lab.com/hls/iraqia-news.m3u8
 #EXTINF:-1 tvg-id="AlIraqiaSport.iq" tvg-name="Al Iraqia Sport | العراقیة وەرزشی" tvg-logo="https://i.imgur.com/DrrlxTO.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Iraqia Sport | العراقیة وەرزشی
 https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
 #EXTINF:-1 tvg-id="DijlahTV.iq" tvg-name="Dijlah TV | دیجلە تیڤی" tvg-logo="https://i.imgur.com/kyzH3G5.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Dijlah TV | دیجلە تیڤی
@@ -137,8 +139,58 @@ https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f
 https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
 #EXTINF:-1 tvg-id="MadinahSunnahTV.sa" tvg-name="Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)" tvg-logo="https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Madinah Sunnah TV | سوننەتی پێغەمبەر (مەدینە)
 https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
+#EXTINF:-1 tvg-id="BBCArabic.uk" tvg-name="BBC News Arabic | بی بی سی عەرەبی" tvg-logo="https://i.imgur.com/ScyTG6P.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - Arabic News, Iraqi & Official MBC",BBC News Arabic | بی بی سی عەرەبی
+https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8
+#EXTINF:-1 tvg-id="AlArabiyaBusiness.ae" tvg-name="Al Arabiya Business | ئەلعەرەبییە بزنس" tvg-logo="https://i.imgur.com/eEV4r6J.jpg" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Arabiya Business | ئەلعەرەبییە بزنس
+https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="AlArabiyaPrograms.ae" tvg-name="Al Arabiya Programs | بەرنامەکانی ئەلعەرەبییە" tvg-logo="https://i.imgur.com/Hoc3cfO.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Arabiya Programs | بەرنامەکانی ئەلعەرەبییە
+https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="CNBCArabiya.ae" tvg-name="CNBC Arabiya | سی ئێن بی سی عەرەبییە" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/ea/CNBC_Arabia_2025.svg" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",CNBC Arabiya | سی ئێن بی سی عەرەبییە
+https://cnbc-live.akamaized.net/cnbc/master.m3u8
+#EXTINF:-1 tvg-id="AlGhadTV.eg" tvg-name="Al Ghad TV | ئەلغەد تیڤی" tvg-logo="https://i.imgur.com/ga6NXb9.png" tvg-language="multi" tvg-country="EG" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Ghad TV | ئەلغەد تیڤی
+https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8
+#EXTINF:-1 tvg-id="SyriaTV.sy" tvg-name="Syria TV | سووریا تیڤی" tvg-logo="https://i.imgur.com/FjuVuXF.jpeg" tvg-language="multi" tvg-country="SY" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Syria TV | سووریا تیڤی
+https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8
+#EXTINF:-1 tvg-id="AsharqDiscovery.sa" tvg-name="Asharq Discovery | ئەلشەرق دیسکەڤەری" tvg-logo="https://i.imgur.com/Czxi7yk.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Asharq Discovery | ئەلشەرق دیسکەڤەری
+https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8
+#EXTINF:-1 tvg-id="AsharqDocumentary.sa" tvg-name="Asharq Documentary | ئەلشەرق دۆکیومێنتاری" tvg-logo="https://i.imgur.com/v6VsFEt.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Asharq Documentary | ئەلشەرق دۆکیومێنتاری
+https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8
+#EXTINF:-1 tvg-id="SpacetoonArabic.ae" tvg-name="Spacetoon Arabic | سپەیستوون عەرەبی" tvg-logo="https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Spacetoon Arabic | سپەیستوون عەرەبی
+https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8
+#EXTINF:-1 tvg-id="MBCMasr2.eg" tvg-name="MBC Masr 2 | ئێم بی سی میسر ٢" tvg-logo="https://i.imgur.com/KHo7Gtn.png" tvg-language="multi" tvg-country="EG" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Masr 2 | ئێم بی سی میسر ٢
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8
+#EXTINF:-1 tvg-id="MBC5.ae" tvg-name="MBC 5 | ئێم بی سی ٥" tvg-logo="https://i.imgur.com/fRWaDyF.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 5 | ئێم بی سی ٥
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8
+#EXTINF:-1 tvg-id="MBCMasrDrama.sa" tvg-name="MBC Masr Drama | ئێم بی سی میسر دراما" tvg-logo="https://media0070.elcinema.com/tvguide/1399_1.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Masr Drama | ئێم بی سی میسر دراما
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8
+#EXTINF:-1 tvg-id="MBCFM.ae" tvg-name="MBC FM | ئێم بی سی ئێف ئێم" tvg-logo="https://i.imgur.com/lF8UxvR.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC FM | ئێم بی سی ئێف ئێم
+https://dbbv9umqcd7cs.cloudfront.net/out/v1/db15b75c3cc0400c91961468d6a232ac/index.m3u8
+#EXTINF:-1 tvg-id="Aflam.sa" tvg-name="Shahid Aflam | ئەفلام (شاهد)" tvg-logo="https://i.imgur.com/cTLj7Yt.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Shahid Aflam | ئەفلام (شاهد)
+https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8
+#EXTINF:-1 tvg-id="MoviesAction.sa" tvg-name="Movies Action (Shahid) | فیلمی ئەکشن (شاهد)" tvg-logo="https://i.imgur.com/NIVhISa.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Movies Action (Shahid) | فیلمی ئەکشن (شاهد)
+https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
+#EXTINF:-1 tvg-id="MoviesThriller.sa" tvg-name="Movies Thriller (Shahid) | فیلمی تریلەر (شاهد)" tvg-logo="https://i.imgur.com/JWihdcl.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Movies Thriller (Shahid) | فیلمی تریلەر (شاهد)
+https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8
+#EXTINF:-1 tvg-id="RotanaCinemaKSA.sa" tvg-name="Rotana Cinema | ڕۆتانا سینەما" tvg-logo="https://i.imgur.com/pGgp38I.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Rotana Cinema | ڕۆتانا سینەما
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="RotanaClassic.sa" tvg-name="Rotana Classic | ڕۆتانا کلاسیک" tvg-logo="https://i.imgur.com/pMMUvkt.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Rotana Classic | ڕۆتانا کلاسیک
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="BahrainSports1.bh" tvg-name="Bahrain Sports 1 | بەحرەین وەرزشی ١" tvg-logo="https://i.imgur.com/fBpLsbC.png" tvg-language="multi" tvg-country="BH" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Bahrain Sports 1 | بەحرەین وەرزشی ١
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+#EXTINF:-1 tvg-id="BahrainSports2.bh" tvg-name="Bahrain Sports 2 | بەحرەین وەرزشی ٢" tvg-logo="https://i.imgur.com/ZkuZmIo.png" tvg-language="multi" tvg-country="BH" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Bahrain Sports 2 | بەحرەین وەرزشی ٢
+https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
+#EXTINF:-1 tvg-id="JordanSport.jo" tvg-name="Jordan Sport | ئوردن وەرزشی" tvg-logo="https://i.imgur.com/2EmrZPQ.png" tvg-language="multi" tvg-country="JO" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Jordan Sport | ئوردن وەرزشی
+https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
+#EXTINF:-1 tvg-id="QatarTelevision.qa" tvg-name="Qatar TV | تەلەڤیزیۆنی قەتەر" tvg-logo="https://i.imgur.com/N5RB4sp.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Qatar TV | تەلەڤیزیۆنی قەتەر
+https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8
+#EXTINF:-1 tvg-id="OmanTV.om" tvg-name="Oman TV | تەلەڤیزیۆنی عومان" tvg-logo="https://i.imgur.com/rBftT9x.png" tvg-language="multi" tvg-country="OM" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Oman TV | تەلەڤیزیۆنی عومان
+https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8
+#EXTINF:-1 tvg-id="MTVLebanon.lb" tvg-name="MTV Lebanon | ئێم تی ڤی لوبنان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png" tvg-language="multi" tvg-country="LB" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MTV Lebanon | ئێم تی ڤی لوبنان
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8
 #EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk | تی ئاڕ تی منداڵان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Çocuk | تی ئاڕ تی منداڵان
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik | تی ئاڕ تی میوزیک" tvg-logo="https://i.imgur.com/JgUzRH8.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Müzik | تی ئاڕ تی میوزیک
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk | تی ئاڕ تی تورک" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Türk | تی ئاڕ تی تورک
@@ -165,21 +217,163 @@ https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8
 https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
 #EXTINF:-1 tvg-id="ABCNews.au" tvg-name="ABC News AU | ئەی بی سی نیوز ئوسترالیا" tvg-logo="https://i.imgur.com/BrW7gk8.png" tvg-language="multi" tvg-country="AU" group-title="Free Pack - World News, Kids & Docs",ABC News AU | ئەی بی سی نیوز ئوسترالیا
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
-#EXTINF:-1 tvg-id="NBCNewsNOW.us" tvg-name="NBC News NOW | ئێن بی سی نیوز ناو" tvg-logo="https://i.imgur.com/JZt2qh5.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - World News, Kids & Docs",NBC News NOW | ئێن بی سی نیوز ناو
-https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003
-#EXTINF:-1 tvg-id="BloombergTV.us" tvg-name="Bloomberg TV | بلوومبێرگ تیڤی" tvg-logo="https://i.imgur.com/OuogLHx.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - World News, Kids & Docs",Bloomberg TV | بلوومبێرگ تیڤی
-https://bloomberg.com/media-manifest/streams/eu.m3u8
 #EXTINF:-1 tvg-id="CNA.sg" tvg-name="CNA | سی ئێن ئەی" tvg-logo="https://i.imgur.com/awIDugE.png" tvg-language="multi" tvg-country="SG" group-title="Free Pack - World News, Kids & Docs",CNA | سی ئێن ئەی
 https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8
 #EXTINF:-1 tvg-id="WION.in" tvg-name="WION | ویۆن نیوز" tvg-logo="https://dtil.tmsimg.com/assets/s144087_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="IN" group-title="Free Pack - World News, Kids & Docs",WION | ویۆن نیوز
 https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
 #EXTINF:-1 tvg-id="CGTNEnglish.cn" tvg-name="CGTN English | سی جی تی ئێن ئینگلیزی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png" tvg-language="multi" tvg-country="CN" group-title="Free Pack - World News, Kids & Docs",CGTN English | سی جی تی ئێن ئینگلیزی
 https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
-#EXTINF:-1 tvg-id="GBNews.uk" tvg-name="GB News | جی بی نیوز" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png" tvg-language="multi" tvg-country="UK" group-title="Free Pack - World News, Kids & Docs",GB News | جی بی نیوز
-https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8
-#EXTINF:-1 tvg-id="PBSKids.us" tvg-name="PBS Kids | پی بی ئێس منداڵان" tvg-logo="https://i.imgur.com/fg8c9WK.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - World News, Kids & Docs",PBS Kids | پی بی ئێس منداڵان
-https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8
 #EXTINF:-1 tvg-id="KartoonChannel.us" tvg-name="Kartoon Channel! | کەناڵی کارتۆن!" tvg-logo="https://i.imgur.com/1luzP3T.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - World News, Kids & Docs",Kartoon Channel! | کەناڵی کارتۆن!
 https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8
 #EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-name="CGTN Documentary | سی جی تی ئێن دۆکیومێنتاری" tvg-logo="https://i.imgur.com/JHv0WxM.png" tvg-language="multi" tvg-country="CN" group-title="Free Pack - World News, Kids & Docs",CGTN Documentary | سی جی تی ئێن دۆکیومێنتاری
 https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8
+#EXTINF:-1 tvg-id="YleTV1.fi" tvg-name="Yle TV1 | یوولێ تیڤی ١ (فینلاند)" tvg-logo="https://i.imgur.com/6yXZwUL.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle TV1 | یوولێ تیڤی ١ (فینلاند)
+https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8
+#EXTINF:-1 tvg-id="YleTV2.fi" tvg-name="Yle TV2 | یوولێ تیڤی ٢ (فینلاند)" tvg-logo="https://i.imgur.com/4xkc6PL.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle TV2 | یوولێ تیڤی ٢ (فینلاند)
+https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8
+#EXTINF:-1 tvg-id="YleTeemaFem.fi" tvg-name="Yle Teema & Fem | یوولێ تێما و فێم" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Yle Teema & Fem | یوولێ تێما و فێم
+https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8
+#EXTINF:-1 tvg-id="DRTV.dk" tvg-name="DRTV (Denmark) | دی ئاڕ تیڤی (دانیمارک)" tvg-logo="https://i.ibb.co/c6n2vbW/512px-DR-TV-logo-svg.png" tvg-language="multi" tvg-country="DK" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",DRTV (Denmark) | دی ئاڕ تیڤی (دانیمارک)
+https://drlivedrtvahls.akamaized.net/hls/live/2113613/drlivedrtva/master.m3u8
+#EXTINF:-1 tvg-id="ExpressenTV.se" tvg-name="Expressen TV (Sweden) | ئێکسپرێسێن تیڤی (سوید)" tvg-logo="https://i.imgur.com/ai0BIci.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Expressen TV (Sweden) | ئێکسپرێسێن تیڤی (سوید)
+https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8
+#EXTINF:-1 tvg-id="DiTV.se" tvg-name="Di TV (Sweden) | دی ئای تیڤی (سوید)" tvg-logo="https://i.imgur.com/zApTDWn.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Di TV (Sweden) | دی ئای تیڤی (سوید)
+https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8
+#EXTINF:-1 tvg-id="RUV.is" tvg-name="RÚV (Iceland) | ئاڕ یوو ڤی (ئایسلەند)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/R%C3%9AV_ohf_2019_logo.svg/960px-R%C3%9AV_ohf_2019_logo.svg.png" tvg-language="multi" tvg-country="IS" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",RÚV (Iceland) | ئاڕ یوو ڤی (ئایسلەند)
+https://ruv-web-live.akamaized.net/streymi/ruverl/ruverl.m3u8
+#EXTINF:-1 tvg-id="RUV2.is" tvg-name="RÚV 2 (Iceland) | ئاڕ یوو ڤی ٢ (ئایسلەند)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/R%C3%9AV_2_2019_logo.svg/960px-R%C3%9AV_2_2019_logo.svg.png" tvg-language="multi" tvg-country="IS" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",RÚV 2 (Iceland) | ئاڕ یوو ڤی ٢ (ئایسلەند)
+https://ruvlive.akamaized.net/out/v1/2ff7673de40f419fa5164498fae89089/index.m3u8
+#EXTINF:-1 tvg-id="Visir.is" tvg-name="Vísir (Iceland) | ڤیسیر نیوز (ئایسلەند)" tvg-logo="https://i.imgur.com/07Vlt6i.jpg" tvg-language="multi" tvg-country="IS" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Vísir (Iceland) | ڤیسیر نیوز (ئایسلەند)
+https://live.visir.is/hls-live/visir.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="OnniTV.fi" tvg-name="OnniTV (Finland) | ئۆننی تیڤی (فینلاند)" tvg-logo="https://i.imgur.com/Vba4jUk.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",OnniTV (Finland) | ئۆننی تیڤی (فینلاند)
+https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8
+#EXTINF:-1 tvg-id="NarTV.fi" tvg-name="När-TV (Finland) | نار-تیڤی (فینلاند)" tvg-logo="https://i.imgur.com/Ht5yePq.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",När-TV (Finland) | نار-تیڤی (فینلاند)
+https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8
+#EXTINF:-1 tvg-id="ATGLive.se" tvg-name="ATG Live (Sweden) | ئەی تی جی لایڤ (سوید)" tvg-logo="https://i.imgur.com/bPWFXkL.png" tvg-language="multi" tvg-country="SE" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",ATG Live (Sweden) | ئەی تی جی لایڤ (سوید)
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8
+#EXTINF:-1 tvg-id="TVfromtheDanishParliament.dk" tvg-name="Folketinget TV (Denmark) | پەرلەمانی دانیمارک" tvg-logo="https://i.imgur.com/RqQDUzX.png" tvg-language="multi" tvg-country="DK" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Folketinget TV (Denmark) | پەرلەمانی دانیمارک
+https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8
+#EXTINF:-1 tvg-id="CanalMotor.no" tvg-name="Canal Motor (Norway) | کاناڵ مۆتۆر (نەرویج)" tvg-logo="https://i.imgur.com/nCAt3QN.png" tvg-language="multi" tvg-country="NO" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Canal Motor (Norway) | کاناڵ مۆتۆر (نەرویج)
+https://digicom.hls.iptvdc.com/motorstv/index.m3u8
+#EXTINF:-1 tvg-id="TaivasTV7.fi" tvg-name="Taivas TV7 (FI) | تایڤاس تیڤی ٧" tvg-logo="https://i.imgur.com/JyJNiXy.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Taivas TV7 (FI) | تایڤاس تیڤی ٧
+https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="HimlenTV7.fi" tvg-name="Himlen TV7 (SE/FI) | هیملێن تیڤی ٧" tvg-logo="https://i.imgur.com/k8a7KNn.png" tvg-language="multi" tvg-country="FI" group-title="Free Pack - Nordic FTA (Finland, Denmark, Sweden, Iceland, Norway)",Himlen TV7 (SE/FI) | هیملێن تیڤی ٧
+https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="tagesschau24.de" tvg-name="tagesschau24 (DE) | تاگێسشاو ٢٤ (ئەڵمانیا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tagesschau24-2012.svg/500px-Tagesschau24-2012.svg.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",tagesschau24 (DE) | تاگێسشاو ٢٤ (ئەڵمانیا)
+https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8
+#EXTINF:-1 tvg-id="WDRFernsehen.de" tvg-name="WDR Fernsehen (DE) | دەبلیو دی ئاڕ (ئەڵمانیا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/WDR_Fernsehen_Logo_2018.svg/960px-WDR_Fernsehen_Logo_2018.svg.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",WDR Fernsehen (DE) | دەبلیو دی ئاڕ (ئەڵمانیا)
+https://wdr-live.ard-mcdn.de/wdr/live/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="ZDF.de" tvg-name="ZDF (DE) | زێت دی ئێف (ئەڵمانیا)" tvg-logo="https://i.imgur.com/rtLb6m9.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ZDF (DE) | زێت دی ئێف (ئەڵمانیا)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/zdf/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="BFMTV.fr" tvg-name="BFM TV (FR) | بی ئێف ئێم تیڤی (فەرەنسا)" tvg-logo="https://i.imgur.com/YJCcczD.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",BFM TV (FR) | بی ئێف ئێم تیڤی (فەرەنسا)
+https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8
+#EXTINF:-1 tvg-id="BFMBusiness.fr" tvg-name="BFM Business (FR) | بی ئێف ئێم بزنس (فەرەنسا)" tvg-logo="https://i.imgur.com/psqIHn4.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",BFM Business (FR) | بی ئێف ئێم بزنس (فەرەنسا)
+https://live-cdn-stream-euw1.bfmb.bct.nextradiotv.com/master.m3u8
+#EXTINF:-1 tvg-id="France3.fr" tvg-name="France 3 | فڕانس ٣" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/France_3_Alsace_-_Logo_2018.svg" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",France 3 | فڕانس ٣
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3_nice/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="France4.fr" tvg-name="France 4 | فڕانس ٤" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/France_4_2018.svg/960px-France_4_2018.svg.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",France 4 | فڕانس ٤
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_4/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="TV5MondeEurope.fr" tvg-name="TV5Monde Europe | تی ڤی ٥ مۆند ئەورووپا" tvg-logo="https://i.imgur.com/rPAbMSu.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",TV5Monde Europe | تی ڤی ٥ مۆند ئەورووپا
+https://ert-ucdn.broadpeak-aas.com/bpk-tv/TV5/default/index.m3u8
+#EXTINF:-1 tvg-id="TV5MondeInfo.fr" tvg-name="TV5Monde Info | تی ڤی ٥ مۆند ئینفۆ" tvg-logo="https://i.imgur.com/AJx5Fy2.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",TV5Monde Info | تی ڤی ٥ مۆند ئینفۆ
+https://tvf-tvfm.otteravision.com/tvf/tvfm/tvfm_720.m3u8
+#EXTINF:-1 tvg-id="24h.es" tvg-name="RTVE 24h (ES) | ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)" tvg-logo="https://i.imgur.com/ZKR2jKr.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTVE 24h (ES) | ئاڕ تی ڤی ئی ٢٤ کاتژمێر (ئیسپانیا)
+https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
+#EXTINF:-1 tvg-id="TVEInternacionalEuropeAsia.es" tvg-name="TVE Internacional (ES) | تی ڤی ئی نێودەوڵەتی (ئیسپانیا)" tvg-logo="https://i.imgur.com/ow1HArj.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",TVE Internacional (ES) | تی ڤی ئی نێودەوڵەتی (ئیسپانیا)
+https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_dvr_1080.m3u8
+#EXTINF:-1 tvg-id="Rai1.it" tvg-name="Rai 1 (IT) | ڕای ١ (ئیتاڵیا)" tvg-logo="https://i.imgur.com/CAx7yRm.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Rai 1 (IT) | ڕای ١ (ئیتاڵیا)
+https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8
+#EXTINF:-1 tvg-id="RaiNews24.it" tvg-name="Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)" tvg-logo="https://i.imgur.com/n2u57y3.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)
+https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
+#EXTINF:-1 tvg-id="RTP1.pt" tvg-name="RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png" tvg-language="multi" tvg-country="PT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)
+https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="ORFIII.at" tvg-name="ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/ORF_III_Logo_Monochrom.svg/960px-ORF_III_Logo_Monochrom.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)
+https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8
+#EXTINF:-1 tvg-id="ORFSportPlus.at" tvg-name="ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)
+https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8
+#EXTINF:-1 tvg-id="ETV.ee" tvg-name="ETV (Estonia) | ئی تی ڤی (ئێستۆنیا)" tvg-logo="https://i.imgur.com/5URjPgG.png" tvg-language="multi" tvg-country="EE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ETV (Estonia) | ئی تی ڤی (ئێستۆنیا)
+https://sb.err.ee/live/etv.m3u8
+#EXTINF:-1 tvg-id="ETVPlus.ee" tvg-name="ETV+ (Estonia) | ئی تی ڤی+ (ئێستۆنیا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a2/ETV%2B_logo.png" tvg-language="multi" tvg-country="EE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ETV+ (Estonia) | ئی تی ڤی+ (ئێستۆنیا)
+https://sb.err.ee/live/etvpluss.m3u8
+#EXTINF:-1 tvg-id="EuronewsGerman.fr" tvg-name="Euronews Deutsch | یورۆنیوز ئەڵمانی" tvg-logo="https://i.imgur.com/8t9mdg9.png" tvg-language="multi" tvg-country="DE" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Euronews Deutsch | یورۆنیوز ئەڵمانی
+https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsFrench.fr" tvg-name="Euronews Français | یورۆنیوز فەرەنسی" tvg-logo="https://i.imgur.com/5A0Wnrv.png" tvg-language="multi" tvg-country="FR" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Euronews Français | یورۆنیوز فەرەنسی
+https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsSpanish.fr" tvg-name="Euronews Español | یورۆنیوز ئیسپانی" tvg-logo="https://a.jsrdn.com/hls/22886/euronews-spa/extras/1080_logo.png" tvg-language="multi" tvg-country="ES" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Euronews Español | یورۆنیوز ئیسپانی
+https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsItalian.fr" tvg-name="Euronews Italiano | یورۆنیوز ئیتاڵی" tvg-logo="https://i.imgur.com/8t9mdg9.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Euronews Italiano | یورۆنیوز ئیتاڵی
+https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8
+#EXTINF:-1 tvg-id="ABCNewsLive1.us" tvg-name="ABC News Live | ئەی بی سی نیوز لایڤ" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",ABC News Live | ئەی بی سی نیوز لایڤ
+https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8
+#EXTINF:-1 tvg-id="CBSNews247.us" tvg-name="CBS News 24/7 | سی بی ئێس نیوز ٢٤/٧" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",CBS News 24/7 | سی بی ئێس نیوز ٢٤/٧
+https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
+#EXTINF:-1 tvg-id="NBCNewsNOW.us" tvg-name="NBC News NOW | ئێن بی سی نیوز ناو" tvg-logo="https://i.imgur.com/JZt2qh5.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",NBC News NOW | ئێن بی سی نیوز ناو
+https://xumo-drct-nbcnn-ir8ze.fast.nbcuni.com/live/master.m3u8
+#EXTINF:-1 tvg-id="CNNInternational.us" tvg-name="CNN International | سی ئێن ئێن نێودەوڵەتی" tvg-logo="https://i.imgur.com/dfxefQw.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",CNN International | سی ئێن ئێن نێودەوڵەتی
+https://d2sybdl23b9psq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bocx3i7bjz0dg/CNNFAST_GB.m3u8
+#EXTINF:-1 tvg-id="CNNOriginals.us" tvg-name="CNN Originals | سی ئێن ئێن ئۆریجیناڵز" tvg-logo="https://provider-static.plex.tv/epg/cms/production/f351d697-1e1f-4e7d-86c7-5995698e593f/CNN_Originals_ChannelLogo_Dark_1500x1000_2025_-_Grace_Hartwig.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",CNN Originals | سی ئێن ئێن ئۆریجیناڵز
+https://amg01918-cnnus-amg01918c2-vizio-us-9192.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnoriginals-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="BloombergTV.us" tvg-name="Bloomberg TV | بلوومبێرگ تیڤی" tvg-logo="https://i.imgur.com/OuogLHx.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Bloomberg TV | بلوومبێرگ تیڤی
+https://bloomberg.com/media-manifest/streams/us-event.m3u8
+#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-name="Bloomberg Originals | بلوومبێرگ ئۆریجیناڵز" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Bloomberg Originals | بلوومبێرگ ئۆریجیناڵز
+https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="ReutersTV.us" tvg-name="Reuters TV | ڕۆیتەرز تیڤی" tvg-logo="https://i.imgur.com/6eQ2nCJ.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Reuters TV | ڕۆیتەرز تیڤی
+https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-id="ScrippsNews.us" tvg-name="Scripps News | سکریپس نیوز" tvg-logo="https://i.imgur.com/UfN6aAi.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Scripps News | سکریپس نیوز
+https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-id="YahooFinance.us" tvg-name="Yahoo! Finance | یاهوو فاینانس" tvg-logo="https://i.imgur.com/43oHsHL.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Yahoo! Finance | یاهوو فاینانس
+https://yahoo-plex.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="CheddarNews.us" tvg-name="Cheddar News | چێدەر نیوز" tvg-logo="https://i.imgur.com/tuP9GW8.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Cheddar News | چێدەر نیوز
+https://wurlcheddar.global.transmit.live/hls/689ceac9301c34d3919676f3/v1/Cheddar/samsung_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="LiveNOWfromFOX.us" tvg-name="LiveNOW from FOX | لایڤ ناو لە فۆکسەوە" tvg-logo="https://i.imgur.com/1JnyzHv.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",LiveNOW from FOX | لایڤ ناو لە فۆکسەوە
+https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-id="AccuWeatherNOW.us" tvg-name="AccuWeather NOW | ئەکیووێزەر ناو" tvg-logo="https://i.imgur.com/M8wbVYK.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",AccuWeather NOW | ئەکیووێزەر ناو
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8
+#EXTINF:-1 tvg-id="PBSKids.us" tvg-name="PBS Kids | پی بی ئێس منداڵان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/PBS_Kids_logo_%282022%29.svg" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",PBS Kids | پی بی ئێس منداڵان
+https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8
+#EXTINF:-1 tvg-id="CourtTV.us" tvg-name="Court TV | کۆرت تیڤی" tvg-logo="https://i.imgur.com/jOKA735.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Court TV | کۆرت تیڤی
+https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8
+#EXTINF:-1 tvg-id="ClassicArtsShowcase.us" tvg-name="Classic Arts Showcase | کلاسیک ئارتس" tvg-logo="https://i.imgur.com/M6FFkc3.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Classic Arts Showcase | کلاسیک ئارتس
+https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
+#EXTINF:-1 tvg-id="Comet.us" tvg-name="Comet (Sci-Fi) | کۆمێت (سای-فای)" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc6hGmj4N40DjDiiDJZpq30HWu-4NrgcQok8XOS6g_o1YI798ogZyxIxM9k4NvdUFU_98&usqp=CAU" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Comet (Sci-Fi) | کۆمێت (سای-فای)
+https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
+#EXTINF:-1 tvg-id="Charge.us" tvg-name="Charge! (Action) | چارج! (ئەکشن)" tvg-logo="https://i.imgur.com/1rxmu2u.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",Charge! (Action) | چارج! (ئەکشن)
+https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8
+#EXTINF:-1 tvg-id="FailArmy.us" tvg-name="FailArmy | فەیل ئارمی" tvg-logo="https://i.imgur.com/VIpQJxL.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",FailArmy | فەیل ئارمی
+https://bd93cfed.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZhaWxBcm15X0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="TheBobRossChannel.us" tvg-name="The Bob Ross Channel | کەناڵی بۆب ڕۆس" tvg-logo="" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",The Bob Ross Channel | کەناڵی بۆب ڕۆس
+https://wurlcineverse.global.transmit.live/hls/678863ef58870f59fceabf94/v1/cinedigm_entertainment_corp_thebobrosschannel_1/vizio_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="beINSPORTSXTRA.us" tvg-name="beIN SPORTS XTRA | بی ئین سپۆرتس ئێکسترا" tvg-logo="https://i.ibb.co/HT49GPmB/XTRA-2.png" tvg-language="multi" tvg-country="US" group-title="Free Pack - USA Pack (News, Docs, Movies, Kids & Sports)",beIN SPORTS XTRA | بی ئین سپۆرتس ئێکسترا
+https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8
+#EXTINF:-1 tvg-id="BBCNews.uk" tvg-name="BBC News | بی بی سی نیوز" tvg-logo="https://dtil.tmsimg.com/assets/s158142_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",BBC News | بی بی سی نیوز
+https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8
+#EXTINF:-1 tvg-id="BBCEarth.uk" tvg-name="BBC Earth | بی بی سی ئێرس (سروشت)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",BBC Earth | بی بی سی ئێرس (سروشت)
+https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
+#EXTINF:-1 tvg-id="BBCDrama.uk" tvg-name="BBC Drama | بی بی سی دراما" tvg-logo="https://i.imgur.com/HctHhLL.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",BBC Drama | بی بی سی دراما
+https://linear-938.frequency.stream/mt/vizio/938/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="GBNews.uk" tvg-name="GB News | جی بی نیوز" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",GB News | جی بی نیوز
+https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8
+#EXTINF:-1 tvg-id="CNBCUK.uk" tvg-name="CNBC UK | سی ئێن بی سی بەریتانیا" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/bc/CNBC_2025.svg" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",CNBC UK | سی ئێن بی سی بەریتانیا
+https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="BloombergTVEurope.uk" tvg-name="Bloomberg TV Europe | بلوومبێرگ ئەورووپا" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1074.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",Bloomberg TV Europe | بلوومبێرگ ئەورووپا
+https://bloomberg.com/media-manifest/streams/eu.m3u8
+#EXTINF:-1 tvg-id="TalkTV.uk" tvg-name="TalkTV | تۆک تیڤی بەریتانیا" tvg-logo="https://i.imgur.com/KxHWpQB.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",TalkTV | تۆک تیڤی بەریتانیا
+https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8
+#EXTINF:-1 tvg-id="talkSPORT.uk" tvg-name="talkSPORT | تۆک سپۆرت" tvg-logo="https://upload.wikimedia.org/wikipedia/en/9/9d/Talksport_logo.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",talkSPORT | تۆک سپۆرت
+https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="EurovisionSport.uk" tvg-name="Eurovision Sport | یورۆڤیژن سپۆرت" tvg-logo="https://images.ctfassets.net/2b1dkanupt14/1A1Z8Gcn2NkbJRzTjxuj6h/2c14436cdc5b78e746a256e9f0c11a70/eurovision-icon.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",Eurovision Sport | یورۆڤیژن سپۆرت
+https://amg26268-amg26268c34-amgplt0018.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg26268-amg26268c34-amgplt0018/playlist.m3u8
+#EXTINF:-1 tvg-id="FIFAPlus.uk" tvg-name="FIFA+ | فیفا پڵەس" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9c/FIFA%2B_%282025%29.svg" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",FIFA+ | فیفا پڵەس
+https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="HistoryHit.uk" tvg-name="History Hit | هیستۆری هیت" tvg-logo="https://i.imgur.com/ulHoqlP.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",History Hit | هیستۆری هیت
+https://timeline-samsung-uk.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="RealWild.uk" tvg-name="Real Wild | ڕیەڵ وایڵد (سروشت)" tvg-logo="https://i.imgur.com/T9HHmAO.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",Real Wild | ڕیەڵ وایڵد (سروشت)
+https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8
+#EXTINF:-1 tvg-id="MrBeanAnimated.uk" tvg-name="Mr Bean Animated | مستەر بین (کارتۆن)" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",Mr Bean Animated | مستەر بین (کارتۆن)
+https://amg00627-amg00627c28-rakuten-uk-3984.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanukcc-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-id="Now70s.uk" tvg-name="NOW 70s | ناو ٧٠کان (میوزیک)" tvg-logo="https://i.imgur.com/qiCCX5X.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",NOW 70s | ناو ٧٠کان (میوزیک)
+https://lightning-now70s-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lightning-now70s-rakuten/CDN/playlist.m3u8
+#EXTINF:-1 tvg-id="Now80s.uk" tvg-name="NOW 80s | ناو ٨٠کان (میوزیک)" tvg-logo="https://i.imgur.com/YyPnMeB.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",NOW 80s | ناو ٨٠کان (میوزیک)
+https://lightning-now80s-samsungse.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="NOWRock.uk" tvg-name="NOW Rock | ناو ڕۆک (میوزیک)" tvg-logo="https://i.imgur.com/GuM4GnX.png" tvg-language="multi" tvg-country="GB" group-title="Free Pack - British / UK Pack (BBC, News, Docs & Sports)",NOW Rock | ناو ڕۆک (میوزیک)
+https://lightning-now90s-samsungse.amagi.tv/playlist.m3u8

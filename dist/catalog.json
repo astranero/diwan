@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T12:17:28Z",
+  "generated_at": "2026-12-26T08:19:10Z",
   "stats": {
     "total_channels": 37,
     "hls_native_ok": 37,
     "hls_browser_ok": 37,
     "hls_tizen_ok": 37,
     "youtube_primary": 0,
-    "youtube_backup": 12,
+    "youtube_backup": 13,
     "youtube_live_now": 4,
     "dropped_dead": 7
   },
@@ -179,7 +179,7 @@
         "channel_id": "UCl2vffa9EyOQg_9jBXklIQw",
         "alt_channel_id": "UCRSQJ8A6GEFqk_QEk9dOWTA",
         "mode": "backup",
-        "live_24x7": false,
+        "live_24x7": true,
         "embeddable": true,
         "live_status": "live",
         "live_now": true
@@ -828,32 +828,6 @@
       "curated": true
     },
     {
-      "id": "EmanTv.iq",
-      "name_ckb": "ئیمان تیڤی",
-      "name_kmr": "Eman TV",
-      "name_en": "Eman TV",
-      "dialect": "ckb",
-      "category": "religious",
-      "country": "IQ",
-      "logo": "https://i.imgur.com/QmgaPSi.png",
-      "hls_url": "https://avr.host247.net/live/emantv/playlist.m3u8",
-      "backup_hls": [],
-      "browser_ok": true,
-      "native_ok": true,
-      "cors_ok": true,
-      "tizen_cors_ok": true,
-      "audio_ok": true,
-      "hevc_only": false,
-      "variant_count": 1,
-      "probe_status": "ok",
-      "probe_detail": "",
-      "youtube": null,
-      "dispatcharr_profile": "Proxy",
-      "epg_source": "schedule.json",
-      "notes": "",
-      "curated": true
-    },
-    {
       "id": "AlIraqiaKurdish.iq",
       "name_ckb": "العراقیة کوردی",
       "name_kmr": "Al Iraqia Kurdish",
@@ -1085,6 +1059,40 @@
       "dispatcharr_profile": "Proxy",
       "epg_source": "schedule.json",
       "notes": "",
+      "curated": true
+    },
+    {
+      "id": "NRTTV.iq",
+      "name_ckb": "ئێن ئاڕ تی",
+      "name_kmr": "NRT",
+      "name_en": "NRT",
+      "dialect": "ckb",
+      "category": "news",
+      "country": "IQ",
+      "logo": "https://i.imgur.com/uGKGtbW.png",
+      "hls_url": "https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8",
+      "backup_hls": [],
+      "browser_ok": true,
+      "native_ok": true,
+      "cors_ok": true,
+      "tizen_cors_ok": true,
+      "audio_ok": true,
+      "hevc_only": false,
+      "variant_count": 3,
+      "probe_status": "ok",
+      "probe_detail": "",
+      "youtube": {
+        "handle": "@NRTHDchannel",
+        "channel_id": "UCQFfYvOF9OXBKGWGp1SK4AA",
+        "mode": "backup",
+        "live_24x7": false,
+        "embeddable": true,
+        "live_status": "offline",
+        "live_now": false
+      },
+      "dispatcharr_profile": "Streamlink",
+      "epg_source": "schedule.json",
+      "notes": "Restored 1080p HD Akamai ABR stream with Kurdish AAC audio",
       "curated": true
     }
   ]

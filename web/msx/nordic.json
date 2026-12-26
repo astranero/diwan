@@ -1,0 +1,125 @@
+{
+  "type": "pages",
+  "headline": "Nordic FTA (FI / DK / SE / IS / NO)",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,3,3",
+    "color": "msx-glass",
+    "imageFiller": "default",
+    "icon": "msx-white-soft:live-tv"
+  },
+  "items": [
+    {
+      "title": "Yle TV1 · یوولێ تیڤی ١ (فینلاند)",
+      "playerLabel": "Yle TV1",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+      "image": "https://i.imgur.com/6yXZwUL.png"
+    },
+    {
+      "title": "Yle TV2 · یوولێ تیڤی ٢ (فینلاند)",
+      "playerLabel": "Yle TV2",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+      "image": "https://i.imgur.com/4xkc6PL.png"
+    },
+    {
+      "title": "Yle Teema & Fem · یوولێ تێما و فێم",
+      "playerLabel": "Yle Teema & Fem",
+      "label": "CULTURE · MULTI",
+      "action": "video:https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Yle_Teema_%26_Fem.svg/960px-Yle_Teema_%26_Fem.svg.png"
+    },
+    {
+      "title": "DRTV (Denmark) · دی ئاڕ تیڤی (دانیمارک)",
+      "playerLabel": "DRTV (Denmark)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://drlivedrtvahls.akamaized.net/hls/live/2113613/drlivedrtva/master.m3u8",
+      "image": "https://i.ibb.co/c6n2vbW/512px-DR-TV-logo-svg.png"
+    },
+    {
+      "title": "Expressen TV (Sweden) · ئێکسپرێسێن تیڤی (سوید)",
+      "playerLabel": "Expressen TV (Sweden)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8",
+      "image": "https://i.imgur.com/ai0BIci.png"
+    },
+    {
+      "title": "Di TV (Sweden) · دی ئای تیڤی (سوید)",
+      "playerLabel": "Di TV (Sweden)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8",
+      "image": "https://i.imgur.com/zApTDWn.png"
+    },
+    {
+      "title": "RÚV (Iceland) · ئاڕ یوو ڤی (ئایسلەند)",
+      "playerLabel": "RÚV (Iceland)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://ruv-web-live.akamaized.net/streymi/ruverl/ruverl.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/R%C3%9AV_ohf_2019_logo.svg/960px-R%C3%9AV_ohf_2019_logo.svg.png"
+    },
+    {
+      "title": "RÚV 2 (Iceland) · ئاڕ یوو ڤی ٢ (ئایسلەند)",
+      "playerLabel": "RÚV 2 (Iceland)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://ruvlive.akamaized.net/out/v1/2ff7673de40f419fa5164498fae89089/index.m3u8",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/R%C3%9AV_2_2019_logo.svg/960px-R%C3%9AV_2_2019_logo.svg.png"
+    },
+    {
+      "title": "Vísir (Iceland) · ڤیسیر نیوز (ئایسلەند)",
+      "playerLabel": "Vísir (Iceland)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://live.visir.is/hls-live/visir.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/07Vlt6i.jpg"
+    },
+    {
+      "title": "OnniTV (Finland) · ئۆننی تیڤی (فینلاند)",
+      "playerLabel": "OnniTV (Finland)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8",
+      "image": "https://i.imgur.com/Vba4jUk.png"
+    },
+    {
+      "title": "När-TV (Finland) · نار-تیڤی (فینلاند)",
+      "playerLabel": "När-TV (Finland)",
+      "label": "GENERAL · MULTI",
+      "action": "video:https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8",
+      "image": "https://i.imgur.com/Ht5yePq.png"
+    },
+    {
+      "title": "ATG Live (Sweden) · ئەی تی جی لایڤ (سوید)",
+      "playerLabel": "ATG Live (Sweden)",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8",
+      "image": "https://i.imgur.com/bPWFXkL.png"
+    },
+    {
+      "title": "Folketinget TV (Denmark) · پەرلەمانی دانیمارک",
+      "playerLabel": "Folketinget TV (Denmark)",
+      "label": "NEWS · MULTI",
+      "action": "video:https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8",
+      "image": "https://i.imgur.com/RqQDUzX.png"
+    },
+    {
+      "title": "Canal Motor (Norway) · کاناڵ مۆتۆر (نەرویج)",
+      "playerLabel": "Canal Motor (Norway)",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://digicom.hls.iptvdc.com/motorstv/index.m3u8",
+      "image": "https://i.imgur.com/nCAt3QN.png"
+    },
+    {
+      "title": "Taivas TV7 (FI) · تایڤاس تیڤی ٧",
+      "playerLabel": "Taivas TV7 (FI)",
+      "label": "RELIGIOUS · MULTI",
+      "action": "video:https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/JyJNiXy.png"
+    },
+    {
+      "title": "Himlen TV7 (SE/FI) · هیملێن تیڤی ٧",
+      "playerLabel": "Himlen TV7 (SE/FI)",
+      "label": "RELIGIOUS · MULTI",
+      "action": "video:https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8",
+      "image": "https://i.imgur.com/k8a7KNn.png"
+    }
+  ]
+}
