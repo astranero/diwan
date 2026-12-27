@@ -143,6 +143,13 @@
       "image": "https://i.imgur.com/ltyRjPK.png"
     },
     {
+      "title": "Samarra TV · سامەڕا تیڤی",
+      "playerLabel": "Samarra TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
+      "image": "https://i.imgur.com/7uQoIXi.png"
+    },
+    {
       "title": "MBC 1 · ئێم بی سی ١",
       "playerLabel": "MBC 1",
       "label": "ARABIC · MULTI",
@@ -344,13 +351,6 @@
       "label": "SPORTS · MULTI",
       "action": "video:https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
       "image": "https://i.imgur.com/fBpLsbC.png"
-    },
-    {
-      "title": "Bahrain Sports 2 · بەحرەین وەرزشی ٢",
-      "playerLabel": "Bahrain Sports 2",
-      "label": "SPORTS · MULTI",
-      "action": "video:https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
-      "image": "https://i.imgur.com/ZkuZmIo.png"
     },
     {
       "title": "Jordan Sport · ئوردن وەرزشی",

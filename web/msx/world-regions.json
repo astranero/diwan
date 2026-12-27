@@ -24,13 +24,13 @@
         },
         {
           "title": "East Asia · ڕۆژهەڵاتی ئاسیا",
-          "label": "18 LIVE",
+          "label": "19 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/east-asia.json"
         },
         {
           "title": "South Asia · باشووری ئاسیا",
-          "label": "18 LIVE",
+          "label": "19 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/south-asia.json"
         },

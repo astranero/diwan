@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T10:52:45Z",
+  "generated_at": "2026-12-27T11:00:24Z",
   "stats": {
     "total_channels": 37,
     "hls_native_ok": 37,
@@ -268,9 +268,7 @@
       "country": "IQ",
       "logo": "https://i.imgur.com/qySEibb.png",
       "hls_url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8",
-      "backup_hls": [
-        "https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8"
-      ],
+      "backup_hls": [],
       "browser_ok": true,
       "native_ok": true,
       "cors_ok": true,
