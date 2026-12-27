@@ -512,7 +512,8 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
       static Events = { MEDIA_ATTACHED: "ma", MANIFEST_PARSED: "mp", ERROR: "err" };
       static ErrorTypes = { MEDIA_ERROR: "mediaError", NETWORK_ERROR: "networkError" };
       static isSupported() { return true; }
-      constructor() {
+      constructor(cfg) {
+        this.cfg = cfg;
         this.levels = [{ height: 1080 }, { height: 720 }, { height: 360 }];
         this.autoLevelCapping = -1;
         this.destroyed = 0;
@@ -541,6 +542,13 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
     assert.equal(quad.mount(), true);
     assert.equal(createdHls.length, 4);
     assert.ok(createdHls.every((h) => h.autoLevelCapping === 1), "Descending levels must still cap at 720p (index 1)");
+    assert.equal(createdHls[0].cfg.capLevelToPlayerSize, true);
+    assert.equal(createdHls[0].cfg.liveSyncDurationCount, 2);
+    assert.equal(createdHls[0].cfg.maxBufferLength, 16);
+    assert.equal(createdHls[0].cfg.backBufferLength, 15);
+    assert.equal(createdHls[0].cfg.startFragPrefetch, false, "Must keep startFragPrefetch off for Akamai demuxed audio streams");
+    assert.equal(createdHls[0].cfg.fragLoadPolicy.default.maxTimeToFirstByteMs, 8000);
+    assert.equal(createdHls[0].cfg.fragLoadPolicy.default.maxLoadTimeMs, 25000);
     const cells = rootEl.querySelectorAll(".multiview-cell");
     assert.equal(cells.length, 4);
     assert.equal(cells[0].querySelector(".multiview-video").muted, false);
@@ -618,6 +626,7 @@ describe("Cinema v2 (Studio Air) SVG Icons, Ambient Glow, Broadcast Controls, Ar
   it("prioritizes most-viewed channels in Multi-View and supports Top 4 & Shuffle 4 header controls", () => {
     const bigCatalog = [
       ...SAMPLE_CATALOG,
+      { id: "Kurdsat.iq", name_en: "Kurdsat HD", hls_url: "https://example.org/kurdsat.m3u8", native_ok: true, browser_ok: true, category: "general" },
       { id: "AlJazeeraArabic.qa", name_en: "Al Jazeera Arabic", hls_url: "https://example.org/aj.m3u8", native_ok: true, browser_ok: true, category: "arabic" },
       { id: "AlArabiya.ae", name_en: "Al Arabiya", hls_url: "https://example.org/aa.m3u8", native_ok: true, browser_ok: true, category: "arabic" },
       { id: "AlHadath.sa", name_en: "Al Hadath", hls_url: "https://example.org/ah.m3u8", native_ok: true, browser_ok: true, category: "arabic" },

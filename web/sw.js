@@ -3,7 +3,7 @@
  * live catalog/EPG/MSX feeds, and HLS media streams strictly network-first/live.
  */
 
-const SHELL_CACHE = "kurdish-tv-shell-v27";
+const SHELL_CACHE = "kurdish-tv-shell-v28";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

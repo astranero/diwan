@@ -366,7 +366,7 @@ function playerRecRunFetchLoad(loader, context, config, callbacks, shouldBustFn)
   const reqUrl = playerRecApplyCacheBust(context?.url || "", shouldBustFn());
   const policy = config?.loadPolicy || {};
   const ttfbMs = Number(policy.maxTimeToFirstByteMs || policy.maxLoadTimeMs || 10000);
-  const maxLoadMs = Number(policy.maxLoadTimeMs || 16000);
+  const maxLoadMs = Number(policy.maxLoadTimeMs || 25000);
   const onTimeout = () => { loader._abortInternal(); callbacks?.onTimeout?.(stats, context, loader.response); };
   const meta = { context, callbacks, reqUrl, maxLoadMs, onTimeout };
   playerRecSetLoaderTimeout(loader, ttfbMs, onTimeout);
@@ -435,7 +435,7 @@ export function playerRecBuildHlsConfig(shouldBustFn, extraOpts = null) {
     highBufferWatchdogPeriod: 3,
     backBufferLength: 30,
     fragLoadPolicy: {
-      default: { maxTimeToFirstByteMs: 8000, maxLoadTimeMs: 16000, timeoutRetry: retryCfg, errorRetry: retryCfg },
+      default: { maxTimeToFirstByteMs: 8000, maxLoadTimeMs: 25000, timeoutRetry: retryCfg, errorRetry: retryCfg },
     },
     xhrSetup: (xhr, url) => {
       const next = playerRecApplyCacheBust(url, shouldBustFn());

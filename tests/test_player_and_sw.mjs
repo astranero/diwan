@@ -698,6 +698,9 @@ describe("StreamPlayer browser capability, failover, and Cast initialization", (
     // Modern browser: atomic custom FetchLoader with referrerPolicy: "no-referrer" and progressive: false
     const webCfg = playerRecBuildHlsConfig(() => false);
     assert.equal(webCfg.progressive, false, "Must disable progressive partial-chunk streaming to prevent TS buffer holes");
+    assert.equal(webCfg.startFragPrefetch, false, "Must keep startFragPrefetch disabled for demuxed Akamai streams");
+    assert.equal(webCfg.fragLoadPolicy.default.maxTimeToFirstByteMs, 8000);
+    assert.equal(webCfg.fragLoadPolicy.default.maxLoadTimeMs, 25000, "Must allow slow 10s high-bitrate chunks (e.g. Kurdistan TV) without aborting at 16s");
     assert.equal(webCfg.maxBufferHole, 0.5);
     assert.equal(webCfg.nudgeMaxRetry, 6);
     assert.equal(webCfg.nudgeOffset, 0.2);

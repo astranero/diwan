@@ -20,7 +20,7 @@ export const MULTIVIEW_DEFAULT_IDS = [
   "RudawTV.iq",
   "Kurdistan24.iq",
   "AlJazeeraArabic.qa",
-  "KurdistanTV.iq",
+  "Kurdsat.iq",
 ];
 
 /** Return false on single-decoder Samsung Tizen hardware where 4 decoders are unsupported. */
@@ -167,7 +167,12 @@ function multiviewHandleHlsError(HlsCtor, hls, data, slot, channel, restUrls) {
 }
 
 function multiviewBuildHlsConfig() {
-  return playerRecBuildHlsConfig(() => false, { capLevelToPlayerSize: true, backBufferLength: 15 });
+  return playerRecBuildHlsConfig(() => false, {
+    capLevelToPlayerSize: true,
+    liveSyncDurationCount: 2,
+    maxBufferLength: 16,
+    backBufferLength: 15,
+  });
 }
 
 function multiviewAttachUrlQueue(slot, channel, urls) {
