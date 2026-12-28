@@ -13,7 +13,7 @@
     },
     {
       "icon": "public",
-      "label": "Arabic & MBC · عەرەبی (53)",
+      "label": "Arabic & MBC · عەرەبی (54)",
       "data": "https://{SERVER}/msx/arabic.json"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "icon": "public",
-      "label": "Europe / EU · ئەورووپا (26)",
+      "label": "Europe / EU · ئەورووپا (25)",
       "data": "https://{SERVER}/msx/eu.json"
     },
     {

@@ -177,6 +177,8 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlis
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="BahrainSports1.bh" tvg-name="Bahrain Sports 1 | بەحرەین وەرزشی ١" tvg-logo="https://i.imgur.com/fBpLsbC.png" tvg-language="multi" tvg-country="BH" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Bahrain Sports 1 | بەحرەین وەرزشی ١
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+#EXTINF:-1 tvg-id="BahrainSports2.bh" tvg-name="Bahrain Sports 2 | بەحرەین وەرزشی ٢" tvg-logo="https://i.imgur.com/ZkuZmIo.png" tvg-language="multi" tvg-country="BH" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Bahrain Sports 2 | بەحرەین وەرزشی ٢
+https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
 #EXTINF:-1 tvg-id="JordanSport.jo" tvg-name="Jordan Sport | ئوردن وەرزشی" tvg-logo="https://i.imgur.com/2EmrZPQ.png" tvg-language="multi" tvg-country="JO" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Jordan Sport | ئوردن وەرزشی
 https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
 #EXTINF:-1 tvg-id="QatarTelevision.qa" tvg-name="Qatar TV | تەلەڤیزیۆنی قەتەر" tvg-logo="https://i.imgur.com/N5RB4sp.png" tvg-language="multi" tvg-country="QA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Qatar TV | تەلەڤیزیۆنی قەتەر
@@ -407,8 +409,6 @@ https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/RAI1/Live.m3u8
 #EXTINF:-1 tvg-id="RaiNews24.it" tvg-name="Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)" tvg-logo="https://i.imgur.com/n2u57y3.png" tvg-language="multi" tvg-country="IT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",Rai News 24 (IT) | ڕای نیوز ٢٤ (ئیتاڵیا)
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
-#EXTINF:-1 tvg-id="RTP1.pt" tvg-name="RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png" tvg-language="multi" tvg-country="PT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",RTP 1 (PT) | ئاڕ تی پی ١ (پۆرتوگال)
-https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ORFIII.at" tvg-name="ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/ORF_III_Logo_Monochrom.svg/960px-ORF_III_Logo_Monochrom.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF III (AT) | ئۆ ئاڕ ئێف ٣ (نەمسا)
 https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8
 #EXTINF:-1 tvg-id="ORFSportPlus.at" tvg-name="ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png" tvg-language="multi" tvg-country="AT" group-title="Free Pack - European / EU Pack (DE, FR, ES, IT, PT, AT, EE)",ORF Sport+ (AT) | ئۆ ئاڕ ئێف سپۆرت+ (نەمسا)
@@ -677,8 +677,6 @@ https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8
 https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8
 #EXTINF:-1 tvg-id="24NewsHD.pk" tvg-name="24 News HD | 24 News HD" tvg-logo="https://i.imgur.com/IH6AaWm.jpeg" tvg-language="multi" tvg-country="PK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",24 News HD | 24 News HD
 https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8
-#EXTINF:-1 tvg-id="GaziTV.bd" tvg-name="Gazi TV | Gazi TV" tvg-logo="https://i.imgur.com/2Lzhiq6.png" tvg-language="multi" tvg-country="BD" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Gazi TV | Gazi TV
-https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="TalentTV.lk" tvg-name="Talent TV | Talent TV" tvg-logo="https://talenttv.lk/logo-footer.png" tvg-language="multi" tvg-country="LK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Talent TV | Talent TV
 https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8
 #EXTINF:-1 tvg-id="TVTodayJanakpur.np" tvg-name="TV Today Janakpur | TV Today Janakpur" tvg-logo="https://i.ibb.co/Gf9VH1VN/TV-Today-Janakpur.png" tvg-language="multi" tvg-country="NP" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",TV Today Janakpur | TV Today Janakpur
@@ -687,8 +685,6 @@ https://tvtoday.rpmc.com.np/hls/bipashatech/1_2/index.m3u8
 https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/asmita-livetv/master.m3u8
 #EXTINF:-1 tvg-id="365News.pk" tvg-name="365 News | 365 News" tvg-logo="https://i.imgur.com/8I6PWof.png" tvg-language="multi" tvg-country="PK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",365 News | 365 News
 https://cdn4.mjunoon.tv:8087/streamtest/140M/chunks.m3u8
-#EXTINF:-1 tvg-id="MyTV.bd" tvg-name="My TV | My TV" tvg-logo="https://i.imgur.com/475qK5T.png" tvg-language="multi" tvg-country="BD" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",My TV | My TV
-https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="HiruTV.lk" tvg-name="Hiru TV | Hiru TV" tvg-logo="https://i.imgur.com/M66UqPB.png" tvg-language="multi" tvg-country="LK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Hiru TV | Hiru TV
 https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8
 #EXTINF:-1 tvg-id="CapitalTVHD.np" tvg-name="Capital TV HD | Capital TV HD" tvg-logo="https://i.imgur.com/EICHpGd.png" tvg-language="multi" tvg-country="NP" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Capital TV HD | Capital TV HD
@@ -699,14 +695,10 @@ https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8
 https://cdn4.mjunoon.tv:8087/streamtest/111M/chunks.m3u8
 #EXTINF:-1 tvg-id="RajdhaniTV.bd" tvg-name="Rajdhani TV | Rajdhani TV" tvg-logo="https://i.imgur.com/MBm2gPz.jpeg" tvg-language="multi" tvg-country="BD" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Rajdhani TV | Rajdhani TV
 https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8
-#EXTINF:-1 tvg-id="KantipurTV.np" tvg-name="Kantipur TV | Kantipur TV" tvg-logo="https://i.imgur.com/HEVo2Gc.png" tvg-language="multi" tvg-country="NP" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Kantipur TV | Kantipur TV
-https://ktvhdsg.ekantipur.com:8443/high_quality_85840165/hd/playlist.m3u8
 #EXTINF:-1 tvg-id="ABPMajha.in" tvg-name="ABP Majha | ABP Majha" tvg-logo="https://dtil.tmsimg.com/assets/s142521_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="IN" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",ABP Majha | ABP Majha
 https://cdn.pishow.tv/ott/live/471/master.m3u8
 #EXTINF:-1 tvg-id="DunyaNews.pk" tvg-name="Dunya News | Dunya News" tvg-logo="https://i.imgur.com/1PbtW0y.png" tvg-language="multi" tvg-country="PK" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Dunya News | Dunya News
 https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8
-#EXTINF:-1 tvg-id="AnandaTV.bd" tvg-name="Ananda TV | Ananda TV" tvg-logo="https://i.imgur.com/jkbo7Qe.png" tvg-language="multi" tvg-country="BD" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Ananda TV | Ananda TV
-https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="RayTVHD.np" tvg-name="Ray TV HD | Ray TV HD" tvg-logo="https://i.ibb.co/HpXHd5bQ/Ray-TV-HD.png" tvg-language="multi" tvg-country="NP" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",Ray TV HD | Ray TV HD
 https://streaming.tvnepal.com:19360/raynewsdaily/480p.m3u8
 #EXTINF:-1 tvg-id="ABPNews.in" tvg-name="ABP News | ABP News" tvg-logo="https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540" tvg-language="multi" tvg-country="IN" group-title="Free Pack - South Asia Pack (India, Pakistan, Bangladesh, Nepal)",ABP News | ABP News
@@ -765,8 +757,6 @@ https://tv.elyssatv.com/live/master.m3u8
 https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8
 #EXTINF:-1 tvg-id="KBSTV.ug" tvg-name="KBS TV | KBS TV" tvg-logo="https://i.imgur.com/yOBbuCg.png" tvg-language="multi" tvg-country="UG" group-title="Free Pack - Africa Pack (South Africa, Maghreb, Nigeria, Ghana)",KBS TV | KBS TV
 https://kbstv.co.ug/live/abr/master.m3u8
-#EXTINF:-1 tvg-id="BalafonTV.cm" tvg-name="Balafon TV | Balafon TV" tvg-logo="https://i.imgur.com/EqOzhYw.png" tvg-language="multi" tvg-country="CM" group-title="Free Pack - Africa Pack (South Africa, Maghreb, Nigeria, Ghana)",Balafon TV | Balafon TV
-https://broadcasting-channels.com:9044/hls/test.m3u8
 #EXTINF:-1 tvg-id="SABCLehae.za" tvg-name="SABC Lehae | SABC Lehae" tvg-logo="https://i.imgur.com/YhdnZHH.png" tvg-language="multi" tvg-country="ZA" group-title="Free Pack - Africa Pack (South Africa, Maghreb, Nigeria, Ghana)",SABC Lehae | SABC Lehae
 https://sabctretalh.cdn.mangomolo.com/lehae/smil:lehae.stream.smil/master.m3u8
 #EXTINF:-1 tvg-id="LN247.ng" tvg-name="LN247 | LN247" tvg-logo="https://i.imgur.com/s6PUehQ.jpg" tvg-language="multi" tvg-country="NG" group-title="Free Pack - Africa Pack (South Africa, Maghreb, Nigeria, Ghana)",LN247 | LN247

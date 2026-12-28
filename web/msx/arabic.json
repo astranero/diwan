@@ -353,6 +353,13 @@
       "image": "https://i.imgur.com/fBpLsbC.png"
     },
     {
+      "title": "Bahrain Sports 2 · بەحرەین وەرزشی ٢",
+      "playerLabel": "Bahrain Sports 2",
+      "label": "SPORTS · MULTI",
+      "action": "video:https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+      "image": "https://i.imgur.com/ZkuZmIo.png"
+    },
+    {
       "title": "Jordan Sport · ئوردن وەرزشی",
       "playerLabel": "Jordan Sport",
       "label": "SPORTS · MULTI",
