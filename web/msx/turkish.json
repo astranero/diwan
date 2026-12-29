@@ -17,13 +17,6 @@
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png"
     },
     {
-      "title": "TRT Çocuk · تی ئاڕ تی منداڵان",
-      "playerLabel": "TRT Çocuk",
-      "label": "KIDS · MULTI",
-      "action": "video:https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png"
-    },
-    {
       "title": "TRT Müzik · تی ئاڕ تی میوزیک",
       "playerLabel": "TRT Müzik",
       "label": "MUSIC · MULTI",
@@ -148,13 +141,6 @@
       "label": "GENERAL · MULTI",
       "action": "video:https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
       "image": "https://i.imgur.com/uykIdML.png"
-    },
-    {
-      "title": "TGRT Haber · تی جی ئاڕ تی هەبەر",
-      "playerLabel": "TGRT Haber",
-      "label": "NEWS · MULTI",
-      "action": "video:https://canli.tgrthaber.com/tgrt.m3u8",
-      "image": "https://i.imgur.com/PrxwKDw.png"
     },
     {
       "title": "CNBC-e · سی ئێن بی سی تورکیا",

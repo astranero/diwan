@@ -45,13 +45,6 @@
       "image": "https://i.imgur.com/1h0XQlb.png"
     },
     {
-      "title": "EAC News TV",
-      "playerLabel": "EAC News TV",
-      "label": "NEWS · MULTI",
-      "action": "video:https://live.eac-news.com/LiveApp/streams/eacnews.m3u8",
-      "image": "https://i.imgur.com/EuYhS9Z.png"
-    },
-    {
       "title": "CNA Originals",
       "playerLabel": "CNA Originals",
       "label": "DOCUMENTARY · MULTI",

@@ -24,7 +24,7 @@
         },
         {
           "title": "East Asia · ڕۆژهەڵاتی ئاسیا",
-          "label": "19 LIVE",
+          "label": "18 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/east-asia.json"
         },
@@ -36,13 +36,13 @@
         },
         {
           "title": "SE Asia · باشووری ڕۆژهەڵاتی ئاسیا",
-          "label": "19 LIVE",
+          "label": "18 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/southeast-asia.json"
         },
         {
           "title": "Africa · ئەفریقا",
-          "label": "19 LIVE",
+          "label": "20 LIVE",
           "icon": "msx-white-soft:public",
           "action": "content:https://{SERVER}/msx/africa.json"
         },

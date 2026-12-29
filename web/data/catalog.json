@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T12:53:55Z",
+  "generated_at": "2026-12-29T12:07:35Z",
   "stats": {
     "total_channels": 37,
     "hls_native_ok": 37,
@@ -8,7 +8,7 @@
     "hls_tizen_ok": 37,
     "youtube_primary": 0,
     "youtube_backup": 13,
-    "youtube_live_now": 4,
+    "youtube_live_now": 5,
     "dropped_dead": 7
   },
   "channels": [
@@ -108,8 +108,8 @@
         "mode": "backup",
         "live_24x7": false,
         "embeddable": true,
-        "live_status": "offline",
-        "live_now": false
+        "live_status": "live",
+        "live_now": true
       },
       "dispatcharr_profile": "Proxy",
       "epg_source": "schedule.json",
@@ -164,7 +164,8 @@
       "logo": "https://github.com/user-attachments/assets/a9259f18-b9f2-4aa0-86f0-8fba1f343e69",
       "hls_url": "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8",
       "backup_hls": [
-        "https://familyhls.avatv.live/hls/stream.m3u8"
+        "https://familyhls.avatv.live/hls/stream.m3u8",
+        "https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV-avc1_2500000=10002,mp4a_128000=20000.m3u8"
       ],
       "browser_ok": true,
       "native_ok": true,
