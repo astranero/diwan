@@ -117,6 +117,8 @@ https://ghaasiflu.online/Dijlah/index.m3u8
 https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8
 #EXTINF:-1 tvg-id="AlRasheedTV.iq" tvg-name="Al Rasheed TV | ئەلڕەشید تیڤی" tvg-logo="https://i.imgur.com/ltyRjPK.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Al Rasheed TV | ئەلڕەشید تیڤی
 https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8
+#EXTINF:-1 tvg-id="SamarraTV.iq" tvg-name="Samarra TV | سامەڕا تیڤی" tvg-logo="https://i.imgur.com/7uQoIXi.png" tvg-language="multi" tvg-country="IQ" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Samarra TV | سامەڕا تیڤی
+https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="MBC1.ae" tvg-name="MBC 1 | ئێم بی سی ١" tvg-logo="https://i.imgur.com/CiA3plN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 1 | ئێم بی سی ١
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
 #EXTINF:-1 tvg-id="MBC3.ae" tvg-name="MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)" tvg-logo="https://i.imgur.com/PVt8OPN.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC 3 (Zarok) | ئێم بی سی ٣ (منداڵان)
@@ -149,10 +151,6 @@ https://cnbc-live.akamaized.net/cnbc/master.m3u8
 https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8
 #EXTINF:-1 tvg-id="SyriaTV.sy" tvg-name="Syria TV | سووریا تیڤی" tvg-logo="https://i.imgur.com/FjuVuXF.jpeg" tvg-language="multi" tvg-country="SY" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Syria TV | سووریا تیڤی
 https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8
-#EXTINF:-1 tvg-id="AsharqDiscovery.sa" tvg-name="Asharq Discovery | ئەلشەرق دیسکەڤەری" tvg-logo="https://i.imgur.com/Czxi7yk.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Asharq Discovery | ئەلشەرق دیسکەڤەری
-https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8
-#EXTINF:-1 tvg-id="AsharqDocumentary.sa" tvg-name="Asharq Documentary | ئەلشەرق دۆکیومێنتاری" tvg-logo="https://i.imgur.com/v6VsFEt.png" tvg-language="multi" tvg-country="SA" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Asharq Documentary | ئەلشەرق دۆکیومێنتاری
-https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8
 #EXTINF:-1 tvg-id="SpacetoonArabic.ae" tvg-name="Spacetoon Arabic | سپەیستوون عەرەبی" tvg-logo="https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png" tvg-language="multi" tvg-country="AE" group-title="Free Pack - Arabic News, Iraqi & Official MBC",Spacetoon Arabic | سپەیستوون عەرەبی
 https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8
 #EXTINF:-1 tvg-id="MBCMasr2.eg" tvg-name="MBC Masr 2 | ئێم بی سی میسر ٢" tvg-logo="https://i.imgur.com/KHo7Gtn.png" tvg-language="multi" tvg-country="EG" group-title="Free Pack - Arabic News, Iraqi & Official MBC",MBC Masr 2 | ئێم بی سی میسر ٢
@@ -253,6 +251,8 @@ https://kjhls.wns.live/hls/stream.m3u8
 https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
 #EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber | تی ئاڕ تی هەبەر" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Haber | تی ئاڕ تی هەبەر
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk | تی ئاڕ تی منداڵان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Çocuk | تی ئاڕ تی منداڵان
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik | تی ئاڕ تی میوزیک" tvg-logo="https://i.imgur.com/JgUzRH8.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Müzik | تی ئاڕ تی میوزیک
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk | تی ئاڕ تی تورک" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" tvg-language="multi" tvg-country="TR" group-title="Free Pack - Turkish FTA",TRT Türk | تی ئاڕ تی تورک

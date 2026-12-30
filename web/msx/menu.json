@@ -13,7 +13,7 @@
     },
     {
       "icon": "public",
-      "label": "Arabic & MBC · عەرەبی (53)",
+      "label": "Arabic & MBC · عەرەبی (52)",
       "data": "https://{SERVER}/msx/arabic.json"
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "icon": "tv",
-      "label": "Turkish · تورکی (32)",
+      "label": "Turkish · تورکی (33)",
       "data": "https://{SERVER}/msx/turkish.json"
     },
     {

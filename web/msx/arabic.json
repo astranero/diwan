@@ -143,6 +143,13 @@
       "image": "https://i.imgur.com/ltyRjPK.png"
     },
     {
+      "title": "Samarra TV · سامەڕا تیڤی",
+      "playerLabel": "Samarra TV",
+      "label": "ARABIC · MULTI",
+      "action": "video:https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
+      "image": "https://i.imgur.com/7uQoIXi.png"
+    },
+    {
       "title": "MBC 1 · ئێم بی سی ١",
       "playerLabel": "MBC 1",
       "label": "ARABIC · MULTI",
@@ -253,20 +260,6 @@
       "label": "NEWS · MULTI",
       "action": "video:https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
       "image": "https://i.imgur.com/FjuVuXF.jpeg"
-    },
-    {
-      "title": "Asharq Discovery · ئەلشەرق دیسکەڤەری",
-      "playerLabel": "Asharq Discovery",
-      "label": "DOCUMENTARY · MULTI",
-      "action": "video:https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
-      "image": "https://i.imgur.com/Czxi7yk.png"
-    },
-    {
-      "title": "Asharq Documentary · ئەلشەرق دۆکیومێنتاری",
-      "playerLabel": "Asharq Documentary",
-      "label": "DOCUMENTARY · MULTI",
-      "action": "video:https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
-      "image": "https://i.imgur.com/v6VsFEt.png"
     },
     {
       "title": "Spacetoon Arabic · سپەیستوون عەرەبی",
