@@ -87,13 +87,6 @@
       "image": "https://i.imgur.com/z854PC3.png"
     },
     {
-      "title": "HLAO-DTV",
-      "playerLabel": "HLAO-DTV",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://mbccbp.coreit.co.kr/cj_live/myStream.sdp/playlist.m3u8",
-      "image": "https://i.imgur.com/uR0gScb.png"
-    },
-    {
       "title": "Good TV",
       "playerLabel": "Good TV",
       "label": "GENERAL · MULTI",

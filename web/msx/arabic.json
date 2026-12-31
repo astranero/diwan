@@ -87,20 +87,6 @@
       "image": "https://i.imgur.com/dEfI2M9.png"
     },
     {
-      "title": "Al Sharqiya · ئەلشەرقییە",
-      "playerLabel": "Al Sharqiya",
-      "label": "ARABIC · MULTI",
-      "action": "video:https://indexforce.com/tvhighres/mystream/playlist.m3u8",
-      "image": "https://i.imgur.com/mJIG5IV.png"
-    },
-    {
-      "title": "Al Sharqiya News · ئەلشەرقییە نیوز",
-      "playerLabel": "Al Sharqiya News",
-      "label": "NEWS · MULTI",
-      "action": "video:https://indexforce.com/newshighres/mystream/playlist.m3u8",
-      "image": "https://i.imgur.com/PeAcXB9.png"
-    },
-    {
       "title": "Al Iraqia · العراقیة",
       "playerLabel": "Al Iraqia",
       "label": "ARABIC · MULTI",

@@ -197,6 +197,13 @@
       "image": "https://i.imgur.com/xPwzad9.png"
     },
     {
+      "title": "Eman TV · ئیمان تیڤی",
+      "playerLabel": "Eman TV",
+      "label": "RELIGIOUS · CKB",
+      "action": "video:https://avr.host247.net/live/emantv/playlist.m3u8",
+      "image": "https://i.imgur.com/QmgaPSi.png"
+    },
+    {
       "title": "Al Iraqia Kurdish · العراقیة کوردی",
       "playerLabel": "Al Iraqia Kurdish",
       "label": "GENERAL · MULTI",

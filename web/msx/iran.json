@@ -169,13 +169,6 @@
       "action": "video:https://musichls.persiana.live/hls/stream.m3u8"
     },
     {
-      "title": "Tapesh TV · تەپش تیڤی",
-      "playerLabel": "Tapesh TV",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://iptv.tapesh.tv/tapesh/playlist.m3u8",
-      "image": "https://i.imgur.com/50JzsmH.png"
-    },
-    {
       "title": "Iran e Farda TV · ئێران فەردا تیڤی",
       "playerLabel": "Iran e Farda TV",
       "label": "NEWS · MULTI",
