@@ -8,22 +8,22 @@
     },
     {
       "icon": "live-tv",
-      "label": "Kurdish · کوردی (38)",
+      "label": "Kurdish · کوردی (39)",
       "data": "https://{SERVER}/msx/kurdish.json"
     },
     {
       "icon": "public",
-      "label": "Arabic & MBC · عەرەبی (50)",
+      "label": "Arabic & MBC · عەرەبی (52)",
       "data": "https://{SERVER}/msx/arabic.json"
     },
     {
       "icon": "tv",
-      "label": "Iranian / Persian · ئێرانی (32)",
+      "label": "Iranian / Persian · ئێرانی (33)",
       "data": "https://{SERVER}/msx/iran.json"
     },
     {
       "icon": "tv",
-      "label": "Turkish · تورکی (33)",
+      "label": "Turkish · تورکی (34)",
       "data": "https://{SERVER}/msx/turkish.json"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "icon": "public",
-      "label": "Europe / EU · ئەورووپا (26)",
+      "label": "Europe / EU · ئەورووپا (25)",
       "data": "https://{SERVER}/msx/eu.json"
     },
     {

@@ -45,13 +45,6 @@
       "image": "https://i.imgur.com/hlFQTrB.png"
     },
     {
-      "title": "Nation TV",
-      "playerLabel": "Nation TV",
-      "label": "NEWS · MULTI",
-      "action": "video:https://live-us1.thaimomo.com/live-as/chNation-3/playlist.m3u8",
-      "image": "https://i.imgur.com/h3TY38F.png"
-    },
-    {
       "title": "Jambi TV",
       "playerLabel": "Jambi TV",
       "label": "GENERAL · MULTI",
@@ -113,20 +106,6 @@
       "label": "GENERAL · MULTI",
       "action": "video:https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8",
       "image": "https://i.imgur.com/EOMuO1z.png"
-    },
-    {
-      "title": "CLTV 36",
-      "playerLabel": "CLTV 36",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8",
-      "image": "https://i.imgur.com/2fGhl7q.png"
-    },
-    {
-      "title": "MSJ TV",
-      "playerLabel": "MSJ TV",
-      "label": "GENERAL · MULTI",
-      "action": "video:https://live.msjtv.com/live/streams/playlist.m3u8",
-      "image": "https://i.imgur.com/TilslGU.png"
     }
   ]
 }

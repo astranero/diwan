@@ -272,6 +272,13 @@
       "label": "NEWS · CKB",
       "action": "video:https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8",
       "image": "https://i.imgur.com/uGKGtbW.png"
+    },
+    {
+      "title": "Zagros 24",
+      "playerLabel": "Zagros 24",
+      "label": "NEWS · MULTI",
+      "action": "video:https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8",
+      "image": "https://zagros24.net/wp-content/uploads/2026/04/ZAGROS24-Pos-scaled.png"
     }
   ]
 }

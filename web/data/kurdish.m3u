@@ -75,3 +75,5 @@ https://stream.ilketv.com.tr/hls/ilkecanli.m3u8
 https://canli.sercemtv.com.tr/hls/0/stream.m3u8
 #EXTINF:-1 tvg-id="NRTTV.iq" tvg-name="NRT | ئێن ئاڕ تی" tvg-logo="https://i.imgur.com/uGKGtbW.png" tvg-language="ckb" tvg-country="IQ" group-title="Kurdish - News",NRT | ئێن ئاڕ تی
 https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD.m3u8
+#EXTINF:-1 tvg-id="Zagros24.iq" tvg-name="Zagros 24 | Zagros 24" tvg-logo="https://zagros24.net/wp-content/uploads/2026/04/ZAGROS24-Pos-scaled.png" tvg-language="multi" tvg-country="IQ" group-title="Kurdish - News",Zagros 24 | Zagros 24
+https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8
